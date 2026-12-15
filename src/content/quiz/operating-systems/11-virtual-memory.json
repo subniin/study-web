@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "os-11-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "프레임 수를 늘렸는데 오히려 페이지 폴트 횟수가 증가하는 Belady의 역설(Belady's Anomaly)이 발생할 수 있는 페이지 교체 알고리즘은?",
+      "choices": [
+        "FIFO",
+        "LRU",
+        "Optimal (OPT)",
+        "스택 성질을 만족하는 모든 알고리즘"
+      ],
+      "answer": 0,
+      "explanation": "LRU와 Optimal은 스택 성질을 만족해 프레임 증가 시 폴트가 늘지 않지만, FIFO는 스택 성질을 만족하지 않아 Belady의 역설이 나타날 수 있다."
+    },
+    {
+      "id": "os-11-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "가용 프레임이 3개이고 참조열이 1, 2, 3, 1, 4, 2일 때, LRU 알고리즘에서 발생하는 총 페이지 폴트 횟수는?",
+      "choices": [
+        "3회",
+        "4회",
+        "5회",
+        "6회"
+      ],
+      "answer": 2,
+      "explanation": "1(F:[1]), 2(F:[1,2]), 3(F:[1,2,3]), 1(H:[2,3,1]), 4(F: 2 교체->[3,1,4]), 2(F: 3 교체->[1,4,2])로 총 5회이다."
+    },
+    {
+      "id": "os-11-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Second-Chance(Clock) 알고리즘은 참조 비트가 1인 페이지를 만나면 즉시 교체하지 않고 참조 비트를 0으로 바꾼 뒤 다음 프레임으로 시계 바늘을 이동시킨다.",
+      "answer": true,
+      "explanation": "Clock 알고리즘은 ref=1인 페이지에 한 번의 기회를 더 주기 위해 ref를 0으로 내리고 넘어가며, ref=0인 첫 페이지를 희생자로 선택한다."
+    },
+    {
+      "id": "os-11-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "시스템에 스래싱(Thrashing)이 발생해 CPU 이용률이 급격히 낮아졌을 때 올바른 대응은?",
+      "choices": [
+        "CPU 이용률을 높이기 위해 새 프로세스를 더 많이 실행한다",
+        "일부 프로세스를 일시 중단(Suspend)해 남은 프로세스들이 Working Set만큼의 프레임을 확보하게 한다",
+        "모든 페이지의 Dirty 비트를 0으로 강제 초기화한다",
+        "페이지 폴트 핸들러를 비활성화한다"
+      ],
+      "answer": 1,
+      "explanation": "스래싱은 실행 중인 프로세스들의 Working Set 합이 가용 프레임을 초과해 발생하므로, 프로세스 수를 줄여(Suspend) 남은 프로세스에 충분한 프레임을 확보해 주어야 한다."
+    },
+    {
+      "id": "os-11-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "커널에서 PCB나 파일 디스크립터처럼 같은 크기의 커널 객체를 미리 연속 페이지 캐시에 모아 두고 빠르게 할당/해제해 내부 단편화를 줄이는 할당기 이름을 쓰라.",
+      "answer": "Slab Allocator (슬랩 할당기)",
+      "explanation": "Slab Allocator는 객체 타입별 캐시와 슬랩을 유지해 잦은 커널 객체 생성/해제 시 내부 단편화와 초기화 오버헤드를 줄인다."
+    },
+    {
+      "id": "os-11-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "요구 페이징에서 디스크로부터 누락된 페이지를 프레임에 적재하고 페이지 테이블을 갱신한 뒤에는 폴트를 일으킨 명령어의 다음 명령어부터 실행을 이어간다.",
+      "answer": false,
+      "explanation": "폴트를 일으킨 명령어는 메모리 피연산자를 읽지 못하고 중단되었으므로, 페이지 적재 후 반드시 폴트가 발생했던 바로 그 명령어를 재시작(restart)해야 한다."
+    }
+  ]
+}

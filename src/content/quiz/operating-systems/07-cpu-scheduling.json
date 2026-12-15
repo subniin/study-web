@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "os-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "도착 시각이 모두 0이고 실행 시간이 각각 20, 4, 4인 세 작업이 있을 때, FIFO에서 긴 작업이 먼저 실행되어 평균 반환 시간이 크게 나빠지는 현상을 무엇이라 하는가?",
+      "choices": [
+        "스래싱(Thrashing)",
+        "호위 효과(Convoy Effect)",
+        "우선순위 역전(Priority Inversion)",
+        "벨라디의 역설(Belady's Anomaly)"
+      ],
+      "answer": 1,
+      "explanation": "긴 CPU 작업이 앞을 차지해 뒤따르는 짧은 작업들이 모두 대기하면서 평균 반환 시간이 급격히 악화되는 현상이 호위 효과(Convoy Effect)다."
+    },
+    {
+      "id": "os-07-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "MLFQ에서 낮은 우선순위 큐에 머무는 장기 작업의 기아(Starvation) 문제를 해결하기 위해 도입된 규칙은?",
+      "choices": [
+        "새 작업을 최저 우선순위 큐에 배치한다",
+        "주기적으로 모든 작업을 최고 우선순위 큐로 올리는 Priority Boost를 수행한다",
+        "타임 슬라이스 크기를 0으로 줄인다",
+        "I/O를 호출한 작업을 즉시 강제 종료한다"
+      ],
+      "answer": 1,
+      "explanation": "MLFQ 규칙 5(Priority Boost)는 일정 주기 S마다 모든 작업을 최고 우선순위 큐로 이동시켜 기아를 방지하고 CPU 집중에서 대화형으로 성향이 바뀐 작업도 구제한다."
+    },
+    {
+      "id": "os-07-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "개선된 MLFQ 회계(Accounting) 규칙에서는 작업이 타임 슬라이스가 끝나기 직전에 반복적으로 I/O를 호출해 CPU를 양보하면 영원히 최고 우선순위 큐에 머물 수 있다.",
+      "answer": false,
+      "explanation": "개선된 규칙 4는 자발적 양보 횟수와 무관하게 해당 레벨에서 사용한 누적 CPU 시간이 할당량(Time Allotment)에 도달하면 우선순위를 강등하므로 악용(Gaming)을 막는다."
+    },
+    {
+      "id": "os-07-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Stride 스케줄링에서 상수 M = 1000이고 작업 A의 티켓이 200, 작업 B의 티켓이 50일 때 두 작업의 보폭(Stride)으로 옳은 것은?",
+      "choices": [
+        "작업 A는 5, 작업 B는 20이다",
+        "작업 A는 20, 작업 B는 5이다",
+        "작업 A는 200, 작업 B는 50이다",
+        "작업 A와 작업 B 모두 250이다"
+      ],
+      "answer": 0,
+      "explanation": "Stride = M / 티켓 수이므로 A는 1000/200 = 5, B는 1000/50 = 20이다. 티켓이 많은 작업일수록 보폭이 작아 Pass가 느리게 증가하므로 더 자주 선택된다."
+    },
+    {
+      "id": "os-07-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "MQMS(다중 큐 멀티프로세서 스케줄링)에서 특정 코어의 큐가 비어 있을 때 바쁜 다른 코어의 큐에서 작업을 가져와 부하 균형을 맞추는 기법을 무엇이라 하는가?",
+      "answer": "Work Stealing (작업 훔치기 또는 마이그레이션)",
+      "explanation": "MQMS는 락 경합을 줄이고 캐시 친화성을 높이지만 코어 간 부하 불균형이 생길 수 있으므로, 유휴 코어가 다른 코어의 큐를 살펴 작업을 가져오는 Work Stealing을 사용한다."
+    },
+    {
+      "id": "os-07-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "지수 평균 CPU burst 예측 공식에서 가중치 알파가 1에 가까울수록 오래된 과거 기록보다 가장 최근의 실측 CPU burst 길이를 더 강하게 반영한다.",
+      "answer": true,
+      "explanation": "다음 예측치는 알파 곱하기 직전 실측값과 (1 - 알파) 곱하기 직전 예측치의 합이므로 알파가 클수록 최근 실측값의 비중이 커진다."
+    }
+  ]
+}

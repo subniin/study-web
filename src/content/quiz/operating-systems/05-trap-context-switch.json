@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "os-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "read() 시스템 콜 호출 시 커널 버퍼에 이미 데이터가 준비되어 있어 즉시 복사 후 호출한 프로세스로 복귀했다. 이때 발생한 사건으로 옳은 것은?",
+      "choices": [
+        "Trap과 Context Switch가 모두 발생했다",
+        "Trap(Mode Switch)은 발생했지만 Context Switch는 발생하지 않았다",
+        "Context Switch만 발생하고 Trap은 발생하지 않았다",
+        "Trap과 Context Switch 모두 발생하지 않았다"
+      ],
+      "answer": 1,
+      "explanation": "시스템 콜은 커널 모드로 들어가야 하므로 Trap(Mode Switch)이 필수지만, 데이터가 이미 있어 대기하지 않고 같은 태스크로 돌아오면 Context Switch는 일어나지 않는다."
+    },
+    {
+      "id": "os-05-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Trap 진입 시 중단된 사용자 실행으로 정확히 복귀하기 위해 저장되는 Trap Frame의 저장 위치는?",
+      "choices": [
+        "현재 태스크의 사용자 스택",
+        "현재 태스크의 커널 스택",
+        "전역 힙 영역",
+        "디스크 스왑 영역"
+      ],
+      "answer": 1,
+      "explanation": "하드웨어와 커널 진입 스텁은 사용자 코드의 복귀 정보(RIP, RSP, RFLAGS 등)를 해당 태스크의 커널 스택 상단에 Trap Frame으로 저장한다."
+    },
+    {
+      "id": "os-05-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "x86-64의 syscall 명령은 32비트 int 0x80과 달리 IDT 테이블 조회를 생략하고 MSR에 등록된 커널 진입점으로 바로 점프한다.",
+      "answer": true,
+      "explanation": "syscall은 시스템 콜 전용 고속 경로로 설계되어 IDT 게이트 조회를 생략하고 MSR(LSTAR)의 커널 진입 주소로 직접 전환한다."
+    },
+    {
+      "id": "os-05-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "x86-64 Linux 시스템 콜 규약에서 시스템 콜 번호를 담는 레지스터와 4번째 인자를 담는 레지스터의 짝으로 옳은 것은?",
+      "choices": [
+        "번호 rax, 4번째 인자 r10",
+        "번호 eax, 4번째 인자 rcx",
+        "번호 rdi, 4번째 인자 rsi",
+        "번호 r11, 4번째 인자 rdx"
+      ],
+      "answer": 0,
+      "explanation": "x86-64 syscall은 번호를 rax에 넣고 인자를 rdi, rsi, rdx, r10, r8, r9 순으로 전달한다. rcx는 하드웨어가 복귀 RIP를 저장하는 데 쓰므로 4번째 인자에 r10을 사용한다."
+    },
+    {
+      "id": "os-05-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "커널 내부의 switch_to()가 Trap 진입 때보다 적은 수의 레지스터만 저장해도 안전한 이유를 한 문장으로 쓰라.",
+      "answer": "switch_to()는 정해진 C 함수 호출 지점에서 실행되므로 컴파일러 호출 규약에 따라 callee-saved 레지스터와 커널 스택 포인터만 보존하면 되기 때문이다.",
+      "explanation": "Trap은 임의의 사용자 명령어 지점에서 끊겨 모든 사용자 레지스터를 보존해야 하지만, switch_to()는 함수 호출 경계이므로 callee-saved 레지스터와 커널 SP만 저장하면 된다."
+    },
+    {
+      "id": "os-05-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Context Switch가 완료되면 실행 주체가 다른 태스크로 바뀌므로 커널 스택 포인터도 새 태스크의 커널 스택을 가리키게 된다.",
+      "answer": true,
+      "explanation": "switch_to()가 커널 스택 포인터를 새 태스크의 커널 스택으로 교체해야 이후 sysret/iret 복귀 시 새 태스크의 Trap Frame을 꺼내 사용자 모드로 돌아갈 수 있다."
+    }
+  ]
+}

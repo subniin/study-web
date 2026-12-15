@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "ml-12-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "크기 28 x 28 x 3 입력 이미지에 5 x 5 필터 8개를 padding=0(valid), stride=1로 적용하는 Conv2D 층의 출력 형태와 파라미터 수(편향 포함)는?",
+      "choices": [
+        "출력 (24, 24, 8), 파라미터 608개이다",
+        "출력 (24, 24, 8), 파라미터 208개이다",
+        "출력 (28, 28, 8), 파라미터 608개이다",
+        "출력 (24, 24, 3), 파라미터 600개이다"
+      ],
+      "answer": 0,
+      "explanation": "출력 높이와 너비는 (28 - 5)/1 + 1 = 24이고 채널은 필터 수 8이다. 파라미터 수는 (5*5*3 + 1) * 8 = 76 * 8 = 608개다."
+    },
+    {
+      "id": "ml-12-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 학습 가능한 가중치 파라미터 수가 0개인 CNN 구성 층은?",
+      "choices": [
+        "Conv2D 층",
+        "MaxPooling2D 층",
+        "Dense 완전 연결 층",
+        "BatchNormalization 층"
+      ],
+      "answer": 1,
+      "explanation": "MaxPooling2D는 지정된 영역에서 최댓값만 추출하므로 학습 파라미터가 0개다. BatchNormalization은 학습 가능한 스케일 gamma와 이동 beta 파라미터를 가진다."
+    },
+    {
+      "id": "ml-12-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "기본 RNN에서 입력 문장의 길이가 10단어에서 100단어로 길어지면 학습해야 하는 가중치 파라미터 수도 10배로 늘어난다.",
+      "answer": false,
+      "explanation": "RNN은 모든 시간 단계에서 동일한 가중치 행렬 W_xh와 W_hh를 공유하므로 시퀀스 길이가 바뀌어도 파라미터 수는 동일하다."
+    },
+    {
+      "id": "ml-12-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "LSTM이 기본 RNN보다 긴 시퀀스의 장기 의존성을 훨씬 잘 학습할 수 있는 핵심 구조적 이유는?",
+      "choices": [
+        "시퀀스 순서를 모두 무시하고 Bag-of-Words로 변환하기 때문이다",
+        "셀 상태(Cell State)의 덧셈 경로와 Forget/Input/Output 게이트로 기울기 소실을 완화하기 때문이다",
+        "모든 활성화 함수를 선형 항등 함수로 대체했기 때문이다",
+        "합성곱 필터로 이미지 픽셀만 입력받기 때문이다"
+      ],
+      "answer": 1,
+      "explanation": "LSTM은 셀 상태가 게이트 제어를 통해 덧셈 경로로 유지되므로 긴 시점 앞까지 기울기가 소실되지 않고 잘 전달된다."
+    },
+    {
+      "id": "ml-12-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "영화 리뷰 텍스트 시퀀스 전체를 입력받아 최종 시점에서 긍정 또는 부정이라는 단일 출력을 내는 RNN 입출력 구조 유형의 영어 명칭을 쓰라.",
+      "answer": "Many-to-One",
+      "explanation": "여러 시점의 입력을 받아 마지막에 하나의 분류/회귀 결과를 출력하는 구조가 Many-to-One이다."
+    },
+    {
+      "id": "ml-12-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Dropout은 훈련 중 일부 뉴런을 무작위로 비활성화해 과적합을 줄이며, 실제 테스트 추론 시점에는 무작위 비활성화를 끈 상태로 전체 뉴런을 사용한다.",
+      "answer": true,
+      "explanation": "Dropout은 훈련 시에만 적용하고 추론 시에는 비활성화 없이 모든 뉴런을 사용해 결정적이고 일관된 예측을 수행한다."
+    }
+  ]
+}

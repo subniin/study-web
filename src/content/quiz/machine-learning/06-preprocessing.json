@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "ml-06-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "데이터 전처리에서 StandardScaler를 훈련 세트와 테스트 세트에 적용하는 올바른 절차는?",
+      "choices": [
+        "전체 데이터에 fit_transform()을 적용한 뒤 train_test_split()으로 나눈다",
+        "train_test_split() 후 훈련 세트에 fit_transform(), 테스트 세트에 transform()만 적용한다",
+        "훈련 세트와 테스트 세트 각각에 독립적으로 fit_transform()을 적용한다",
+        "테스트 세트에 fit()을 먼저 수행한 뒤 훈련 세트를 transform()한다"
+      ],
+      "answer": 1,
+      "explanation": "데이터 누수를 막기 위해 반드시 분할 후 훈련 세트의 평균과 표준편차만 학습(fit)하고, 테스트 세트에는 동일한 기준을 transform()으로만 적용해야 한다."
+    },
+    {
+      "id": "ml-06-02",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "어느 3차원 데이터의 PCA 공분산 행렬 고윳값이 차례로 5.0, 3.0, 2.0일 때, 상위 2개 주성분(PC1, PC2)만 남겼을 때 보존되는 누적 설명된 분산 비율은?",
+      "choices": [
+        "50%",
+        "70%",
+        "80%",
+        "90%"
+      ],
+      "answer": 2,
+      "explanation": "전체 분산 합은 5 + 3 + 2 = 10이고 상위 2개 합은 5 + 3 = 8이므로 8 / 10 = 80%다."
+    },
+    {
+      "id": "ml-06-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "PCA는 클래스 레이블 정보를 활용해 클래스 간 거리를 최대화하는 지도 차원 축소 기법이다.",
+      "answer": false,
+      "explanation": "PCA는 클래스 레이블을 사용하지 않는 비지도 차원 축소이며, 클래스 레이블을 활용해 클래스 간 산포 대 클래스 내 산포 비율을 최대화하는 기법이 LDA다."
+    },
+    {
+      "id": "ml-06-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "특성이 20개이고 클래스가 4개인 분류 데이터셋에 LDA를 적용할 때 얻을 수 있는 최대 차원(선형 판별 축의 수)은?",
+      "choices": [
+        "3차원",
+        "4차원",
+        "19차원",
+        "20차원"
+      ],
+      "answer": 0,
+      "explanation": "LDA에서 클래스 간 산포 행렬 S_B의 최대 랭크는 C - 1이므로 클래스가 4개일 때 최대 4 - 1 = 3개 축만 추출할 수 있다."
+    },
+    {
+      "id": "ml-06-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "순서 관계가 없는 명목형 범주 특성(예: 색상 빨강, 파랑, 초록)을 수치 모델 입력으로 바꿀 때 각 범주를 독립 이진 열로 표현하는 인코딩 기법 이름을 쓰라.",
+      "answer": "원-핫 인코딩 (One-Hot Encoding)",
+      "explanation": "명목형 변수에 임의의 정수를 매기면 허구의 순서 관계가 생기므로 원-핫 인코딩으로 독립 이진 열을 만든다."
+    },
+    {
+      "id": "ml-06-06",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "표준화된 데이터 벡터 x = (3, 1)을 첫 번째 주성분 단위 고유벡터 v1 = (0.6, 0.8)에 투영한 좌표값은 2.6이다.",
+      "answer": true,
+      "explanation": "내적 x^T v1 = 3 * 0.6 + 1 * 0.8 = 1.8 + 0.8 = 2.6이며, 0.6^2 + 0.8^2 = 1이므로 이미 단위 벡터다."
+    }
+  ]
+}

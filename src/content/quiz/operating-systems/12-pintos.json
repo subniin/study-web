@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "os-12-01",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "초기 PintOS의 timer_sleep() 구현이 while 루프 안에서 thread_yield()를 반복 호출할 때 발생하는 핵심 문제는?",
+      "choices": [
+        "스레드가 영원히 깨어나지 않는 데드락이 발생한다",
+        "잠들어 있어야 할 스레드가 READY 큐에 계속 남아 CPU를 낭비하는 Busy Waiting이 발생한다",
+        "커널 스택이 4KB를 넘어 즉시 오버플로가 난다",
+        "타이머 인터럽트가 완전히 중단된다"
+      ],
+      "answer": 1,
+      "explanation": "초기 구현은 스레드를 BLOCKED 상태로 보내지 않고 READY 큐에서 계속 CPU를 받아 양보하기만 반복하므로 Busy Waiting으로 CPU 사이클을 낭비한다."
+    },
+    {
+      "id": "os-12-02",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "PintOS의 Alarm Clock 구현에서 timer_sleep()과 timer_interrupt()가 함께 접근하는 sleep_list를 보호하기 위해 사용하는 올바른 동기화 수단은?",
+      "choices": [
+        "인터럽트 비활성화(intr_disable / intr_set_level)",
+        "사용자 공간 pthread_mutex_lock",
+        "블로킹 세마포어 sema_down",
+        "동기화가 필요 없다"
+      ],
+      "answer": 0,
+      "explanation": "timer_interrupt()는 외부 인터럽트 핸들러 문맥이므로 잠들 수 있는 락이나 세마포어를 쓸 수 없고, thread_block() 역시 인터럽트가 꺼진 상태를 요구하므로 intr_disable()로 보호해야 한다."
+    },
+    {
+      "id": "os-12-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "PintOS에서 각 스레드는 4KB 페이지 하나를 사용하며, 페이지 하단에 struct thread가 위치하고 커널 스택은 페이지 상단에서 아래 방향으로 자란다.",
+      "answer": true,
+      "explanation": "PintOS 스레드는 4KB 페이지 바닥에 struct thread를 두고 꼭대기에서 아래로 커널 스택을 쌓으므로, 큰 지역 변수를 선언하면 struct thread를 덮어쓰는 스택 오버플로가 날 수 있다."
+    },
+    {
+      "id": "os-12-04",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "PintOS에서 최대 4개 스레드의 동시 입장을 허용하는 작업 풀과 공유 통계 카운터 inside를 함께 구현할 때 올바른 도구 배치는?",
+      "choices": [
+        "동시 입장 제한은 초기값 4의 세마포어, inside 갱신 보호는 락(mutex)을 사용한다",
+        "동시 입장 제한과 inside 갱신 모두 초기값 4의 세마포어 하나로 처리한다",
+        "동시 입장 제한과 inside 갱신 모두 하나의 락으로 전체 작업 구간을 감싼다",
+        "둘 다 동기화 없이 volatile 변수로 처리한다"
+      ],
+      "answer": 0,
+      "explanation": "초기값 4의 세마포어로 최대 4개 스레드의 동시 진입을 허용하고, 그 안에서 공유 변수 inside를 갱신하는 짧은 임계구역만 락으로 상호 배제해야 요구사항과 정확성을 모두 만족한다."
+    },
+    {
+      "id": "os-12-05",
+      "type": "short",
+      "origin": "assignment",
+      "question": "PintOS의 Alarm Clock에서 timer_interrupt()가 깨어날 시각(wakeup_tick)이 된 스레드를 sleep_list에서 제거한 뒤 READY 상태로 돌려놓기 위해 호출하는 커널 함수 이름을 쓰라.",
+      "answer": "thread_unblock()",
+      "explanation": "thread_block()으로 잠든 스레드는 timer_interrupt()에서 깨울 시점이 되었을 때 thread_unblock()을 호출해 THREAD_READY 상태로 바꾸고 ready_list에 삽입한다."
+    },
+    {
+      "id": "os-12-06",
+      "type": "ox",
+      "origin": "assignment",
+      "question": "PintOS의 timer_sleep(ticks)는 ticks가 0 이하로 전달되더라도 반드시 현재 스레드를 sleep_list에 넣고 thread_block()을 호출해야 한다.",
+      "answer": false,
+      "explanation": "ticks <= 0인 경우에는 대기할 시간이 없으므로 즉시 반환해야 alarm-zero 및 alarm-negative 테스트를 통과한다."
+    }
+  ]
+}
