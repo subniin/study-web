@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "dm-04-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "집합 $A = \\{a, \\{b, c\\}, d\\}$의 기수 $|A|$와 멱집합의 기수 $|\\mathcal{P}(A)|$를 순서대로 바르게 짝지은 것은?",
+      "choices": [
+        "기수 4, 멱집합 크기 16",
+        "기수 3, 멱집합 크기 8",
+        "기수 3, 멱집합 크기 6",
+        "기수 4, 멱집합 크기 8"
+      ],
+      "answer": 1,
+      "explanation": "$\\{b, c\\}$는 하나의 원소로 세므로 $|A| = 3$이고 $|\\mathcal{P}(A)| = 2^3 = 8$이다."
+    },
+    {
+      "id": "dm-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$A = \\{1, 2, 3, 4\\}$, $B = \\{3, 4, 5, 6\\}$일 때 대칭차집합 $A \\oplus B$는?",
+      "choices": [
+        "집합: $\\{3, 4\\}$",
+        "집합: $\\{1, 2\\}$",
+        "집합: $\\{1, 2, 5, 6\\}$",
+        "집합: $\\{1, 2, 3, 4, 5, 6\\}$"
+      ],
+      "answer": 2,
+      "explanation": "$A \\oplus B = (A - B) \\cup (B - A) = \\{1, 2\\} \\cup \\{5, 6\\} = \\{1, 2, 5, 6\\}$이다."
+    },
+    {
+      "id": "dm-04-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "집합 $S = \\{1, 2, 3, 4\\}$에 대해 $\\{\\emptyset, \\{1, 2\\}, \\{3, 4\\}\\}$는 $S$의 유효한 분할(partition)이다.",
+      "answer": false,
+      "explanation": "분할의 모든 블록은 공집합이 아니어야 하므로 $\\emptyset$이 포함된 모임은 분할이 될 수 없다."
+    },
+    {
+      "id": "dm-04-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "전체 학생 60명 중 수학 수강자가 35명, 물리 수강자가 28명, 둘 다 수강하는 학생이 12명일 때 두 과목 중 적어도 하나를 수강하는 학생 수는?",
+      "choices": [
+        "49명",
+        "51명",
+        "63명",
+        "43명"
+      ],
+      "answer": 1,
+      "explanation": "포함-배제 원리에 의해 $|M \\cup P| = 35 + 28 - 12 = 51$명이다."
+    },
+    {
+      "id": "dm-04-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "집합 $\\{\\emptyset, \\{\\emptyset\\}\\}$의 원소 개수를 숫자로 쓰라.",
+      "answer": "2",
+      "explanation": "원소 $\\emptyset$과 원소 $\\{\\emptyset\\}$은 서로 다른 대상이므로 원소 개수는 2개다."
+    }
+  ]
+}

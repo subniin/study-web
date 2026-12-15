@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "dm-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "바닥함수와 천장함수 값 $\\lfloor -4.2 \\rfloor + \\lceil -4.2 \\rceil$을 계산하면?",
+      "choices": [
+        "합계: $-8$",
+        "합계: $-9$",
+        "합계: $-7$",
+        "합계: $-10$"
+      ],
+      "answer": 1,
+      "explanation": "$\\lfloor -4.2 \\rfloor = -5$이고 $\\lceil -4.2 \\rceil = -4$이므로 합은 $-5 + (-4) = -9$이다."
+    },
+    {
+      "id": "dm-07-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "함수 $f: \\mathbb{Z} \\to \\mathbb{Z}$가 $f(n) = 3n + 2$로 정의될 때 $f$의 성질로 옳은 것은?",
+      "choices": [
+        "단사도 아니고 전사도 아니다.",
+        "단사이지만 전사가 아니다.",
+        "전사이지만 단사가 아니다.",
+        "전단사(일대일대응)이다."
+      ],
+      "answer": 1,
+      "explanation": "$3n_1+2 = 3n_2+2 \\Rightarrow n_1 = n_2$이므로 단사지만, $3n+2 = 0$을 만족하는 정수 $n$이 없으므로 전사는 아니다."
+    },
+    {
+      "id": "dm-07-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "유한집합 $X$에서 $Y$로의 전단사함수가 존재하려면 반드시 $|X| = |Y|$여야 한다.",
+      "answer": true,
+      "explanation": "단사가 되려면 $|X| \\le |Y|$, 전사가 되려면 $|X| \\ge |Y|$여야 하므로 전단사 조건은 $|X| = |Y|$이다."
+    },
+    {
+      "id": "dm-07-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "두 함수 $f(x) = x + 3$, $g(x) = 2x^2$일 때 합성함수 $(g \\circ f)(1)$의 값은?",
+      "choices": [
+        "함숫값: 5",
+        "함숫값: 11",
+        "함숫값: 32",
+        "함숫값: 16"
+      ],
+      "answer": 2,
+      "explanation": "$(g \\circ f)(1) = g(f(1)) = g(4) = 2 \\cdot 4^2 = 32$이다."
+    },
+    {
+      "id": "dm-07-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "전체집합 $U$의 부분집합 $A$에 대해 원소가 $A$에 속하면 $1$, 속하지 않으면 $0$을 반환하는 함수의 이름을 쓰라.",
+      "answer": "특성함수 (Characteristic Function)",
+      "explanation": "집합 소속 여부를 1과 0으로 나타내는 함수를 특성함수($\\chi_A$)라 한다."
+    }
+  ]
+}

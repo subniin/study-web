@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "stat-09-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "모표준편차 $\\sigma = 10$이 알려진 정규모집단에서 $n = 25$개를 뽑아 $\\bar{x} = 80$을 얻었다. 모평균 $\\mu$의 95% 신뢰구간($z_{0.025} = 1.96$)은?",
+      "choices": [
+        "신뢰구간: $[76.08,\\ 83.92]$",
+        "신뢰구간: $[78.04,\\ 81.96]$",
+        "신뢰구간: $[60.40,\\ 99.60]$",
+        "신뢰구간: $[74.84,\\ 85.16]$"
+      ],
+      "answer": 0,
+      "explanation": "$\\text{SE} = 10/\\sqrt{25} = 2$이므로 $E = 1.96 \\times 2 = 3.92$이고 신뢰구간은 $80 \\pm 3.92 = [76.08, 83.92]$이다."
+    },
+    {
+      "id": "stat-09-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다른 조건이 모두 같을 때 신뢰구간의 폭을 좁히는(추정 정밀도를 높이는) 변화로 옳은 것은?",
+      "choices": [
+        "신뢰수준을 95%에서 99%로 높인다.",
+        "표본 크기 $n$을 줄인다.",
+        "표본 크기 $n$을 늘리거나 신뢰수준을 95%에서 90%로 낮춘다.",
+        "모표준편차 $\\sigma$가 더 큰 모집단에서 추출한다."
+      ],
+      "answer": 2,
+      "explanation": "구간 폭은 $2 \\cdot z_{\\alpha/2} \\cdot \\sigma/\\sqrt{n}$이므로 $n$이 커지거나 신뢰수준이 낮아져 $z_{\\alpha/2}$가 작아지면 폭이 좁아진다."
+    },
+    {
+      "id": "stat-09-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "모비율의 표본 크기 결정 공식에서 사전 추정치 $\\hat{p}$가 주어지지 않았을 때 보수적으로 가장 큰 표본 크기를 얻기 위해 $\\hat{p} = 0.5$를 대입한다.",
+      "answer": true,
+      "explanation": "이차식 $p(1-p)$는 $p = 0.5$에서 최댓값 $0.25$를 가지므로 어떤 실제 $p$에 대해서도 오차한계 $E$ 이내를 보장한다."
+    },
+    {
+      "id": "stat-09-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "추정량 $\\hat{\\theta}$가 $E(\\hat{\\theta}) = \\theta$를 만족할 때 이 추정량이 가지는 성질은?",
+      "choices": [
+        "불편성 (Unbiasedness)",
+        "일치성 (Consistency)",
+        "충분성 (Sufficiency)",
+        "유의성 (Significance)"
+      ],
+      "answer": 0,
+      "explanation": "추정량의 기댓값이 참 모수 $\\theta$와 일치하는 성질을 불편성이라 한다."
+    },
+    {
+      "id": "stat-09-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "정규모집단에서 표본 크기가 $n = 12$이고 모표준편차 $\\sigma$를 모를 때 모평균 신뢰구간에 사용하는 $t$-분포의 자유도를 숫자로 쓰라.",
+      "answer": "11",
+      "explanation": "단일 표본 모평균의 $t$-구간 자유도는 $n - 1 = 12 - 1 = 11$이다."
+    }
+  ]
+}

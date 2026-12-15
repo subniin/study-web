@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "la-01-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "미지수가 4개인 연립일차방정식 $A\\mathbf{x} = \\mathbf{b}$의 첨가행렬을 기약행사다리꼴(RREF)로 바꿨더니 마지막 행이 $[0\\ 0\\ 0\\ 0 \\mid 0]$이고 피벗이 3개였다. 이 방정식의 해에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "해가 존재하지 않는다.",
+        "유일한 해가 존재한다.",
+        "자유변수가 1개이며 무수히 많은 해가 존재한다.",
+        "자유변수가 2개이며 무수히 많은 해가 존재한다."
+      ],
+      "answer": 2,
+      "explanation": "모순 행($0 = c, c\\neq 0$)이 없으므로 해가 존재하며, 미지수 4개 중 피벗 변수가 3개이므로 자유변수는 $4 - 3 = 1$개다."
+    },
+    {
+      "id": "la-01-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "행렬 $A = \\begin{pmatrix} 2 & 6 \\\\ 4 & 15 \\end{pmatrix}$를 $A = LDU$($L$ 단위 하삼각, $D$ 대각, $U$ 단위 상삼각)로 분해할 때 대각행렬 $D$의 대각성분은?",
+      "choices": [
+        "대각성분: $(2, 15)$",
+        "대각성분: $(2, 3)$",
+        "대각성분: $(1, 3)$",
+        "대각성분: $(2, 9)$"
+      ],
+      "answer": 1,
+      "explanation": "$R_2 \\leftarrow R_2 - 2R_1$을 적용하면 상삼각행렬은 $\\begin{pmatrix} 2 & 6 \\\\ 0 & 3 \\end{pmatrix}$이므로 피벗으로 이루어진 $D = \\operatorname{diag}(2, 3)$이다."
+    },
+    {
+      "id": "la-01-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "방정식 개수 $m$보다 미지수 개수 $n$이 더 많은 동차 연립일차방정식 $A\\mathbf{x} = \\mathbf{0}$은 항상 0이 아닌 비자명해를 무수히 많이 가진다.",
+      "answer": true,
+      "explanation": "동차방정식은 항상 $\\mathbf{x}=\\mathbf{0}$을 해로 가지며, 피벗 개수 $r \\le m < n$이므로 최소 $n - m \\ge 1$개의 자유변수가 존재해 무수히 많은 비자명해를 가진다."
+    },
+    {
+      "id": "la-01-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "가우스 소거법 중 $R_3 \\leftarrow R_3 - 5R_1$을 수행했을 때, $A = LU$ 분해에서 하삼각행렬 $L$의 $(3, 1)$ 성분에 기록되는 값은?",
+      "choices": [
+        "성분 값: $-5$",
+        "성분 값: $+5$",
+        "성분 값: $1/5$",
+        "성분 값: $0$"
+      ],
+      "answer": 1,
+      "explanation": "소거 연산의 역연산은 $R_3 + 5R_1$이므로 $L$의 $(3, 1)$ 성분에는 부호가 양수인 $+5$가 기록된다."
+    },
+    {
+      "id": "la-01-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "단위행렬 $I_n$에 단 한 번의 기본행연산을 적용해 얻는 정사각행렬을 무엇이라 부르는가?",
+      "answer": "기본행렬 (Elementary Matrix)",
+      "explanation": "기본행연산은 대응하는 기본행렬을 왼쪽에 곱하는 것과 동치이며, 모든 기본행렬은 가역이다."
+    }
+  ]
+}

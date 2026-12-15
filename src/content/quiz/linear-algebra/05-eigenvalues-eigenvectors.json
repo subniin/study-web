@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "la-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "행렬 $A = \\begin{pmatrix} 5 & 2 \\\\ 2 & 2 \\end{pmatrix}$의 두 고윳값의 합과 곱은 각각 얼마인가?",
+      "choices": [
+        "합 7, 곱 6",
+        "합 7, 곱 10",
+        "합 6, 곱 7",
+        "합 5, 곱 6"
+      ],
+      "answer": 0,
+      "explanation": "고윳값의 합은 대각합 $\\operatorname{tr}(A) = 5 + 2 = 7$, 곱은 행렬식 $\\det(A) = 10 - 4 = 6$이다(실제 고윳값은 6과 1)."
+    },
+    {
+      "id": "la-05-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "행렬 $B = \\begin{pmatrix} 3 & 1 \\\\ 0 & 3 \\end{pmatrix}$이 대각화 불가능한 이유로 가장 정확한 것은?",
+      "choices": [
+        "행렬식이 0이기 때문이다.",
+        "고윳값이 허수이기 때문이다.",
+        "고윳값 $\\lambda=3$의 대수적 중복도는 2이지만 기하적 중복도가 1이기 때문이다.",
+        "삼각행렬은 원래 대각화할 수 없기 때문이다."
+      ],
+      "answer": 2,
+      "explanation": "$B - 3I = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$의 영공간 차원이 1이므로 일차독립인 고유벡터가 1개뿐이어서 대각화가 불가능하다."
+    },
+    {
+      "id": "la-05-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "모든 실수 대칭행렬($A^T = A$)은 고윳값이 모두 실수이며 항상 직교행렬 $Q$에 의해 $Q^T A Q = D$로 직교대각화할 수 있다.",
+      "answer": true,
+      "explanation": "스펙트럼 정리에 의해 모든 실대칭행렬은 실수 고윳값을 갖고 서로 다른 고유공간은 직교하며 항상 직교대각화 가능하다."
+    },
+    {
+      "id": "la-05-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "가역행렬 $A$의 고윳값이 $\\lambda = 3$일 때, 행렬 $A^2 + 2A + I$의 대응하는 고윳값은?",
+      "choices": [
+        "고윳값: 10",
+        "고윳값: 15",
+        "고윳값: 16",
+        "고윳값: 18"
+      ],
+      "answer": 2,
+      "explanation": "$A\\mathbf{v} = \\lambda\\mathbf{v}$이면 $p(A)\\mathbf{v} = p(\\lambda)\\mathbf{v}$이므로 $3^2 + 2(3) + 1 = 9 + 6 + 1 = 16$이다."
+    },
+    {
+      "id": "la-05-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "정사각행렬 $A$가 고윳값 $\\lambda = 0$을 가질 필요충분조건을 행렬식 $\\det(A)$에 관한 등식으로 쓰라.",
+      "answer": "det(A) = 0",
+      "explanation": "$\\lambda=0$이 특성방정식 $\\det(A - \\lambda I) = 0$의 해라는 것은 곧 $\\det(A) = 0$(비가역)임을 뜻한다."
+    }
+  ]
+}

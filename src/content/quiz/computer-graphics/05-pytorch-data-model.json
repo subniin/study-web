@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "cg-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "PyTorch에서 `torch.utils.data.Dataset`을 상속해 커스텀 데이터셋을 만들 때 반드시 구현해야 하는 세 메서드는?",
+      "choices": [
+        "`__init__`, `__len__`, `__getitem__`",
+        "`__init__`, `forward`, `backward`",
+        "`load`, `batch`, `shuffle`",
+        "`__len__`, `train`, `eval`"
+      ],
+      "answer": 0,
+      "explanation": "커스텀 Dataset은 초기화(`__init__`), 전체 크기 반환(`__len__`), 단일 샘플 반환(`__getitem__`)을 구현해야 DataLoader와 연동된다."
+    },
+    {
+      "id": "cg-05-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "텐서 `x`의 모양이 `(16, 128, 4, 4)`일 때 `x.view(-1, 128 * 4 * 4)`의 결과 모양은?",
+      "choices": [
+        "모양: `(16, 2048)`",
+        "모양: `(128, 256)`",
+        "모양: `(1, 32768)`",
+        "모양: `(16, 128, 16)`"
+      ],
+      "answer": 0,
+      "explanation": "`128 * 4 * 4 = 2048`이며 첫 번째 차원 `-1`은 전체 원소 수에 맞춰 배치 크기 16으로 자동 결정된다."
+    },
+    {
+      "id": "cg-05-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "PyTorch 학습 루프에서 `optimizer.zero_grad()`를 생략해도 `loss.backward()`가 호출될 때마다 기존 기울기가 자동으로 덮어씌워진다.",
+      "answer": false,
+      "explanation": "PyTorch는 기울기를 덮어쓰지 않고 누적하므로 매 스텝마다 `optimizer.zero_grad()`로 초기화해야 한다."
+    },
+    {
+      "id": "cg-05-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "PyTorch 모델 평가 시 `model.eval()`과 `with torch.no_grad():`를 함께 사용하는 이유로 가장 정확한 것은?",
+      "choices": [
+        "`model.eval()`은 가중치를 저장하고 `no_grad()`는 배치 크기를 1로 고정한다.",
+        "`model.eval()`은 Dropout과 BatchNorm을 평가 모드로 바꾸고, `no_grad()`는 기울기 추적을 꺼 메모리를 절약한다.",
+        "둘 다 완전히 같은 기능이므로 가독성을 위해 중복 작성한다.",
+        "`model.eval()`은 학습률을 0으로 만들고 `no_grad()`는 손실 함수를 비활성화한다."
+      ],
+      "answer": 1,
+      "explanation": "`model.eval()`은 층의 동작 모드 전환을, `torch.no_grad()`는 자동 미분 그래프 비활성화를 각각 담당한다."
+    },
+    {
+      "id": "cg-05-05",
+      "type": "short",
+      "origin": "assignment",
+      "question": "훈련 정확도는 99%에 가까운데 검증 정확도가 84%에서 정체되며 두 정확도 사이에 큰 격차가 벌어지는 현상을 무엇이라 하는가?",
+      "answer": "과적합 (Overfitting)",
+      "explanation": "모델이 훈련 데이터의 세부 잡음까지 암기해 새로운 데이터에 대한 일반화 성능이 떨어지는 과적합 현상이다."
+    }
+  ]
+}

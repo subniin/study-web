@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "co-06-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "각각 32비트인 레지스터 16개를 멀티플렉서 기반 공통 버스로 연결할 때 필요한 멀티플렉서의 크기와 개수는?",
+      "choices": [
+        "크기 $16\\times1$ MUX, 32개",
+        "크기 $32\\times1$ MUX, 16개",
+        "크기 $4\\times1$ MUX, 32개",
+        "크기 $16\\times1$ MUX, 4개"
+      ],
+      "answer": 0,
+      "explanation": "송신 레지스터가 16개이므로 MUX 입력이 16개인 $16\\times1$ MUX가 필요하고, 데이터 폭이 32비트이므로 비트당 1개씩 32개가 필요하다."
+    },
+    {
+      "id": "co-06-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "레지스터 $A = 1100\\ 1010_2$에서 상위 4비트만 반전시키고 하위 4비트는 유지하려면 마스크 $B = 1111\\ 0000_2$와 어떤 연산을 수행해야 하는가?",
+      "choices": [
+        "선택적 셋: $A \\lor B$",
+        "선택적 보수: $A \\oplus B$",
+        "마스크: $A \\land B$",
+        "선택적 클리어: $A \\land B'$"
+      ],
+      "answer": 1,
+      "explanation": "XOR($\\oplus$)은 마스크 비트가 1인 위치만 반전시키고 0인 위치는 그대로 유지한다. 결과는 `0011 1010`이다."
+    },
+    {
+      "id": "co-06-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "8비트 2의 보수 레지스터 `1010 0100`에 산술 우측 시프트(`ashr`)를 1회 적용하면 결과는 `0101 0010`이다.",
+      "answer": false,
+      "explanation": "산술 우측 시프트(`ashr`)는 최상위 부호 비트(MSB=1)를 유지한 채 오른쪽으로 이동하므로 결과는 `1101 0010`이다."
+    },
+    {
+      "id": "co-06-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "캐리 예측 가산기(CLA)에서 비트 $i$의 캐리 생성 함수 $G_i$와 캐리 전파 함수 $P_i$의 올바른 정의는?",
+      "choices": [
+        "정의 1: $G_i = A_i + B_i$, $P_i = A_i B_i$",
+        "정의 2: $G_i = A_i B_i$, $P_i = A_i \\oplus B_i$",
+        "정의 3: $G_i = A_i \\oplus B_i$, $P_i = A_i B_i$",
+        "정의 4: $G_i = (A_i B_i)'$, $P_i = (A_i + B_i)'$"
+      ],
+      "answer": 1,
+      "explanation": "두 입력 비트가 모두 1이면 입력 캐리와 무관하게 캐리가 생성($G_i = A_i B_i$)되고, 둘 중 하나가 1이면 이전 캐리가 전파($P_i = A_i \\oplus B_i$)된다."
+    },
+    {
+      "id": "co-06-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "3-상태 버퍼(Three-State Buffer)에서 제어 입력이 비활성화되었을 때 출력이 버스로부터 전기적으로 분리되는 상태를 무엇이라 부르는가?",
+      "answer": "고임피던스 상태 (High-Impedance, High-Z)",
+      "explanation": "3-상태 버퍼는 논리 0, 논리 1 외에 버스 연결을 끊어 놓은 것과 같은 고임피던스(High-Z) 상태를 제공한다."
+    }
+  ]
+}

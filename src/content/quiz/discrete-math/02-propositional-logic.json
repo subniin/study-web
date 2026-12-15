@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "dm-02-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "조건명제 $p \\to q$의 부정 $\\neg(p \\to q)$와 논리적으로 동치인 식은?",
+      "choices": [
+        "식 1: $p \\to \\neg q$",
+        "식 2: $\\neg p \\to \\neg q$",
+        "식 3: $p \\land \\neg q$",
+        "식 4: $\\neg p \\lor q$"
+      ],
+      "answer": 2,
+      "explanation": "$p \\to q \\equiv \\neg p \\lor q$이므로 드모르간 법칙으로 부정하면 $\\neg(\\neg p \\lor q) \\equiv p \\land \\neg q$이다."
+    },
+    {
+      "id": "dm-02-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "한정자 명제 $\\forall x\\, (P(x) \\to Q(x))$의 올바른 부정은?",
+      "choices": [
+        "부정 1: $\\exists x\\, (P(x) \\land \\neg Q(x))$",
+        "부정 2: $\\exists x\\, (\\neg P(x) \\to \\neg Q(x))$",
+        "부정 3: $\\forall x\\, (P(x) \\land \\neg Q(x))$",
+        "부정 4: $\\exists x\\, (\\neg P(x) \\lor \\neg Q(x))$"
+      ],
+      "answer": 0,
+      "explanation": "$\\neg\\forall x\\,(P(x) \\to Q(x)) \\equiv \\exists x\\,\\neg(P(x) \\to Q(x)) \\equiv \\exists x\\,(P(x) \\land \\neg Q(x))$이다."
+    },
+    {
+      "id": "dm-02-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "전제 $p \\to q$와 $q$로부터 결론 $p$를 이끌어내는 논증은 유효추론이다.",
+      "answer": false,
+      "explanation": "$p$가 거짓이고 $q$가 참일 때 두 전제는 모두 참이지만 결론 $p$는 거짓이므로 허위추론(후건 긍정의 오류)이다."
+    },
+    {
+      "id": "dm-02-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "전제 $p \\to q$와 $\\neg q$로부터 결론 $\\neg p$를 도출하는 추론 법칙의 이름은?",
+      "choices": [
+        "긍정논법 (Modus Ponens)",
+        "부정논법 (Modus Tollens)",
+        "선언 삼단논법 (Disjunctive Syllogism)",
+        "단순화 (Simplification)"
+      ],
+      "answer": 1,
+      "explanation": "결론이 거짓($\\neg q$)이면 가정도 거짓($\\neg p$)임을 도출하는 규칙은 부정논법(Modus Tollens)이다."
+    },
+    {
+      "id": "dm-02-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "모든 진릿값 조합에서 항상 참(T)이 되는 합성명제를 무엇이라 부르는가?",
+      "answer": "항진명제 (Tautology)",
+      "explanation": "구성 명제의 진릿값과 무관하게 항상 참인 명제를 항진명제(tautology)라 한다."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "cg-03-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "완전 연결(FC) 층과 비교했을 때 합성곱(Conv) 층의 핵심 장점으로 가장 적절한 것은?",
+      "choices": [
+        "입력을 1차원 벡터로 펼쳐 모든 픽셀을 전역 연결한다.",
+        "입력 이미지의 공간 구조를 유지하면서 국소 특징을 추출한다.",
+        "항상 흑백 이미지만 입력으로 받아 연산량을 줄인다.",
+        "층의 파라미터 수를 의도적으로 극대화한다."
+      ],
+      "answer": 1,
+      "explanation": "합성곱 층은 이미지를 1차원으로 펼치지 않고 2D/3D 공간 구조를 유지한 채 필터를 이동시키며 특징을 추출한다."
+    },
+    {
+      "id": "cg-03-02",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "풀링(Pooling) 층은 특징 지도의 공간 크기(가로, 세로)뿐만 아니라 깊이(채널 수)도 함께 절반으로 줄인다.",
+      "answer": false,
+      "explanation": "풀링은 각 채널에 독립적으로 적용되므로 가로와 세로 크기만 줄어들고 깊이(채널 수)는 그대로 유지된다."
+    },
+    {
+      "id": "cg-03-03",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "ReLU 활성화 함수는 음수 입력이 들어올 때 음수 값을 그대로 출력한다.",
+      "answer": false,
+      "explanation": "ReLU는 $f(x) = \\max(0, x)$로 정의되므로 음수 입력에 대해 항상 0을 출력한다."
+    },
+    {
+      "id": "cg-03-04",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "$2\\times2$ 블록의 원소가 $[3, 9, 1, 7]$일 때 Max, Min, Average 풀링 결과를 순서대로 바르게 나열한 것은?",
+      "choices": [
+        "Max 9, Min 1, Avg 5.0",
+        "Max 9, Min 3, Avg 5.0",
+        "Max 7, Min 1, Avg 4.5",
+        "Max 9, Min 1, Avg 4.0"
+      ],
+      "answer": 0,
+      "explanation": "최댓값은 9, 최솟값은 1, 평균은 $(3+9+1+7)/4 = 20/4 = 5.0$이다."
+    },
+    {
+      "id": "cg-03-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "공간 크기(가로, 세로)는 그대로 두고 같은 위치의 채널 간 가중 합을 수행해 깊이를 조절하는 합성곱 필터 크기를 쓰라.",
+      "answer": "1x1 합성곱",
+      "explanation": "1x1 합성곱은 공간 해상도를 유지하면서 채널 수를 늘리거나 줄이고 채널 간 특징을 결합하는 데 쓰인다."
+    }
+  ]
+}

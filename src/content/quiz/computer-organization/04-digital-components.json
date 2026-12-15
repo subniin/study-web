@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "co-04-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "$2\\times1$ 멀티플렉서(MUX)만 사용하여 $8\\times1$ 멀티플렉서를 구현할 때 필요한 $2\\times1$ MUX의 최소 개수는?",
+      "choices": [
+        "4개",
+        "6개",
+        "7개",
+        "8개"
+      ],
+      "answer": 2,
+      "explanation": "1단계 4개, 2단계 2개, 3단계 1개로 총 $4 + 2 + 1 = 7$개($N - 1 = 8 - 1$)가 필요하다."
+    },
+    {
+      "id": "co-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "용량이 $16\\text{K} \\times 32$인 RAM 모듈에 필요한 주소선(address lines) 개수와 데이터선 개수는?",
+      "choices": [
+        "주소선 14개, 데이터선 32개",
+        "주소선 16개, 데이터선 32개",
+        "주소선 12개, 데이터선 16개",
+        "주소선 14개, 데이터선 5개"
+      ],
+      "answer": 0,
+      "explanation": "$16\\text{K} = 2^4 \\times 2^{10} = 2^{14}$이므로 주소선은 14개이고, 워드 폭이 32비트이므로 데이터선은 32개다."
+    },
+    {
+      "id": "co-04-03",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "D 플립플롭으로 만든 4비트 단방향 시프트 레지스터에서는 4개의 플립플롭이 모두 같은 공통 클록(Clock) 신호를 받는다.",
+      "answer": true,
+      "explanation": "동기식 시프트 레지스터는 모든 플립플롭이 같은 클록 엣지에서 동시에 앞 단의 출력 $Q$를 받아들여 1비트씩 이동한다."
+    },
+    {
+      "id": "co-04-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "4비트 동기식 카운터의 제어 입력 우선순위가 `Clear > Load > Inc`일 때, `Clear=0, Load=1, Inc=1`이 인가되면 다음 클록에서 일어나는 동작은?",
+      "choices": [
+        "카운터가 0으로 초기화된다.",
+        "외부 병렬 입력 값이 카운터에 적재(Load)된다.",
+        "현재 카운터 값이 1 증가한다.",
+        "현재 값이 그대로 유지된다."
+      ],
+      "answer": 1,
+      "explanation": "`Clear=0`이고 `Load`가 `Inc`보다 우선순위가 높으므로 `Load=1`에 의해 병렬 적재가 수행된다."
+    },
+    {
+      "id": "co-04-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "Enable 입력이 있는 $2\\times4$ 디코더 2개와 NOT 게이트 1개를 결합해 만들 수 있는 더 큰 디코더의 규격을 쓰라.",
+      "answer": "3x8 디코더",
+      "explanation": "최상위 입력 비트와 그 반전을 두 $2\\times4$ 디코더의 Enable에 연결하면 3비트 입력으로 8개 출력을 선택하는 $3\\times8$ 디코더가 된다."
+    }
+  ]
+}
