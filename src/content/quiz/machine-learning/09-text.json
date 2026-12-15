@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "ml-09-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "전체 1,000개 문서 중 모든 1,000개 문서에 등장하는 단어 'the'와 단 10개 문서에만 등장하는 단어 'quantum'이 어떤 문서에 각각 2번씩 등장했다. 기본 TF-IDF(tf * log10(N/df)) 값은?",
+      "choices": [
+        "the는 0, quantum은 4이다",
+        "the는 4, quantum은 0이다",
+        "the는 2, quantum은 2이다",
+        "the는 6, quantum은 2이다"
+      ],
+      "answer": 0,
+      "explanation": "the의 idf = log10(1000/1000) = 0이므로 tf-idf = 0이다. quantum의 idf = log10(1000/10) = 2이므로 tf-idf = 2 * 2 = 4이다."
+    },
+    {
+      "id": "ml-09-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "두 문서의 TF-IDF 벡터가 u = (1, 0, 1), v = (3, 0, 3)일 때 코사인 유사도는?",
+      "choices": [
+        "0.0",
+        "0.5",
+        "0.707",
+        "1.0"
+      ],
+      "answer": 3,
+      "explanation": "v = 3u로 방향이 완전히 같은 벡터이므로 내적 6을 노름 곱 sqrt(2)*sqrt(18)=6으로 나누면 코사인 유사도는 1.0이다."
+    },
+    {
+      "id": "ml-09-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "유니그램(1-gram) Bag-of-Words 모델은 문장 내 단어의 등장 순서를 정확히 반영하므로 'not good'과 'good not'을 서로 다른 벡터로 표현한다.",
+      "answer": false,
+      "explanation": "유니그램 BoW는 단어 순서를 무시하고 출현 빈도만 세므로 두 표현의 벡터가 완전히 같다. 순서 정보를 일부 반영하려면 N-gram(예: bigram)이 필요하다."
+    },
+    {
+      "id": "ml-09-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "원-핫 인코딩과 비교한 Word2Vec 단어 임베딩의 장점으로 옳은 것은?",
+      "choices": [
+        "차원 수가 어휘 사전 크기와 같아져 희소성이 커진다",
+        "저차원 밀집 벡터로 표현하며 비슷한 문맥에 쓰이는 단어들이 벡터 공간에서 가까이 배치된다",
+        "모든 서로 다른 단어 쌍의 내적이 항상 0으로 유지된다",
+        "사전에 없는 문서를 무조건 레이블 1로 분류한다"
+      ],
+      "answer": 1,
+      "explanation": "Word2Vec은 분포 가설에 따라 의미가 비슷한 단어들이 가까이 놓이는 저차원 밀집 벡터를 학습한다."
+    },
+    {
+      "id": "ml-09-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "Word2Vec의 두 학습 구조 중, 주변 문맥 단어들을 입력받아 가운데 중심 단어를 예측하는 모델의 약어를 쓰라.",
+      "answer": "CBOW (Continuous Bag-of-Words)",
+      "explanation": "CBOW는 주변 문맥 단어로 중심 단어를 예측하고, Skip-gram은 중심 단어로 주변 문맥 단어를 예측한다."
+    },
+    {
+      "id": "ml-09-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "BPE(Byte Pair Encoding)는 말뭉치에서 가장 자주 인접해 등장하는 문자 또는 서브워드 쌍을 반복 병합해 어휘 사전을 구성한다.",
+      "answer": true,
+      "explanation": "BPE는 빈도가 높은 인접 기호 쌍을 순차 병합해 서브워드 사전을 만들어 희귀어와 미등록어(OOV)를 효과적으로 분할한다."
+    }
+  ]
+}

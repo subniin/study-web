@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "os-04-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 프로세스가 사용자 정의 핸들러를 등록해 무시하거나 가로챌 수 없는 시그널은?",
+      "choices": [
+        "SIGINT",
+        "SIGTERM",
+        "SIGKILL",
+        "SIGUSR1"
+      ],
+      "answer": 2,
+      "explanation": "SIGTERM이나 SIGINT는 핸들러를 등록해 정리 작업이나 무시가 가능하지만, SIGKILL(9)과 SIGSTOP(19)은 커널이 강제 처리하므로 잡거나 무시할 수 없다."
+    },
+    {
+      "id": "os-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "제한된 직접 실행(LDE)에서 무한 루프에 빠진 사용자 프로세스로부터 OS가 CPU 제어권을 확실히 회수하기 위해 사용하는 메커니즘은?",
+      "choices": [
+        "협력적 yield() 호출 강제",
+        "하드웨어 타이머 인터럽트",
+        "사용자 스택의 크기 축소",
+        "컴파일 타임 정적 루프 검사"
+      ],
+      "answer": 1,
+      "explanation": "사용자 프로세스가 실행 중일 때는 OS가 CPU를 점유하지 않으므로, 하드웨어 타이머 인터럽트가 주기적으로 커널 핸들러를 깨워 제어권을 회수한다."
+    },
+    {
+      "id": "os-04-03",
+      "type": "ox",
+      "origin": "assignment",
+      "question": "waitpid(pid, &status, 0)로 자식을 수거했을 때 자식이 exit(5)로 종료했다면 status 변수 자체의 정수 값은 항상 5이다.",
+      "answer": false,
+      "explanation": "status 정수에는 정상 종료 코드와 시그널 종료 정보가 비트 필드로 함께 저장되므로 반드시 WIFEXITED(status)와 WEXITSTATUS(status) 매크로로 종료 코드를 추출해야 한다."
+    },
+    {
+      "id": "os-04-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "트랩 테이블(IDT)을 부팅 시점에 커널 모드로 미리 설정해 두는 핵심 이유는?",
+      "choices": [
+        "사용자 프로그램이 임의의 커널 메모리 주소로 점프하는 것을 막고 정해진 진입점으로만 커널에 들어오게 하기 위해서이다",
+        "사용자 프로세스가 커널 스택을 직접 수정할 수 있게 하기 위해서이다",
+        "시스템 콜 호출 시 모드 전환 없이 사용자 모드에서 디스크를 제어하기 위해서이다",
+        "모든 프로세스가 동일한 가상 주소 공간을 공유하도록 만들기 위해서이다"
+      ],
+      "answer": 0,
+      "explanation": "사용자 프로그램은 시스템 콜 번호만 전달할 수 있으며, 실제 점프할 커널 핸들러 주소는 커널이 부팅 시 설정한 트랩 테이블(IDT)이 결정한다."
+    },
+    {
+      "id": "os-04-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "waitpid() 호출 시 종료된 자식이 없더라도 부모가 블록되지 않고 즉시 0을 반환받도록 지정하는 옵션 상수 이름을 쓰라.",
+      "answer": "WNOHANG",
+      "explanation": "WNOHANG 옵션을 주면 종료된 자식이 없을 때 대기하지 않고 즉시 0을 반환하므로 셸의 백그라운드 자식 수거 등에 활용된다."
+    },
+    {
+      "id": "os-04-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "사용자 프로세스가 특권 명령어를 사용자 모드에서 실행하려 하면 CPU는 예외를 발생시켜 커널로 제어권을 넘긴다.",
+      "answer": true,
+      "explanation": "특권 명령어는 커널 모드에서만 허용되므로 사용자 모드에서 시도하면 하드웨어가 트랩/예외를 발생시키고 커널이 해당 프로세스를 종료하는 등 보호 조치를 취한다."
+    }
+  ]
+}

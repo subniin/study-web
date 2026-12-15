@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "ml-08-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "K-means++ 알고리즘이 무작위 초기화보다 좋은 성능을 내기 위해 다음 초기 중심점을 선택하는 방식은?",
+      "choices": [
+        "기존 중심점들과의 최단 거리가 가장 가까운 점을 우선 선택한다",
+        "기존 중심점들과의 최단 거리 제곱에 비례하는 확률로 선택한다",
+        "항상 데이터 전체의 평균 위치에 모든 중심점을 겹쳐 놓는다",
+        "라벨 y가 같은 샘플들 중에서 하나씩 고른다"
+      ],
+      "answer": 1,
+      "explanation": "K-means++는 이미 선택된 중심점들로부터 멀리 떨어진 점일수록(최단 거리 제곱에 비례) 다음 중심점으로 뽑힐 확률을 높여 초기 중심을 고르게 퍼뜨린다."
+    },
+    {
+      "id": "ml-08-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "어떤 데이터 점의 같은 군집 내 평균 거리 a = 2, 가장 가까운 다른 군집과의 평균 거리 b = 10일 때 이 점의 실루엣 계수는?",
+      "choices": [
+        "0.2",
+        "0.5",
+        "0.8",
+        "-0.8"
+      ],
+      "answer": 2,
+      "explanation": "실루엣 계수 s = (b - a) / max(a, b) = (10 - 2) / 10 = 0.8이다."
+    },
+    {
+      "id": "ml-08-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "DBSCAN은 실행 전에 반드시 군집 개수 K를 하이퍼파라미터로 직접 지정해야 한다.",
+      "answer": false,
+      "explanation": "DBSCAN은 반경 eps와 최소 이웃 수 MinPts만으로 밀도 연결 영역을 찾으므로 군집 수 K를 미리 지정할 필요가 없다."
+    },
+    {
+      "id": "ml-08-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "초승달 모양처럼 비볼록(non-convex) 분포를 이루고 이상치(noise)가 섞여 있는 2차원 데이터에 가장 적합한 군집화 알고리즘은?",
+      "choices": [
+        "K-means",
+        "DBSCAN",
+        "선형 회귀",
+        "PCA"
+      ],
+      "answer": 1,
+      "explanation": "K-means는 구형 군집을 가정하고 이상치를 분리하지 못하지만, 밀도 기반 DBSCAN은 임의의 비볼록 형태와 노이즈(-1)를 효과적으로 분리한다."
+    },
+    {
+      "id": "ml-08-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "DBSCAN에서 자기 자신의 eps 반경 내 이웃 수는 MinPts 미만이지만, 어떤 핵심 점(Core Point)의 eps 반경 안에 속해 군집에 포함되는 점을 무엇이라 부르는가?",
+      "answer": "경계 점 (Border Point)",
+      "explanation": "핵심 점은 직접 MinPts 이상을 보유하고, 경계 점은 핵심 점의 이웃에 속하며, 어느 쪽에도 해당하지 않는 점이 잡음 점(Noise)이다."
+    },
+    {
+      "id": "ml-08-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "병합 계층적 군집화에서 Complete Linkage는 두 군집에 속한 점 쌍들 사이의 가장 먼 거리를 군집 간 거리로 정의한다.",
+      "answer": true,
+      "explanation": "Single Linkage는 최단 거리, Complete Linkage는 최장 거리, Average Linkage는 평균 거리를 군집 간 거리로 사용한다."
+    }
+  ]
+}

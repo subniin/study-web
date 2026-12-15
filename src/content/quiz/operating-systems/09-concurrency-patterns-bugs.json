@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "os-09-01",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "세마포어(empty, full)와 뮤텍스(mutex)로 Bounded Buffer 생산자를 구현할 때 데드락을 피하기 위한 올바른 획득 순서는?",
+      "choices": [
+        "sem_wait(empty)를 먼저 호출한 뒤 lock(mutex)을 호출한다",
+        "lock(mutex)을 먼저 호출한 뒤 sem_wait(empty)를 호출한다",
+        "sem_wait(full)을 먼저 호출한 뒤 lock(mutex)을 호출한다",
+        "획득 순서는 데드락과 무관하다"
+      ],
+      "answer": 0,
+      "explanation": "lock(mutex)을 먼저 잡은 상태에서 버퍼가 가득 차 sem_wait(empty)에서 잠들면 소비자가 mutex를 얻을 수 없어 데드락이 발생한다. 반드시 sem_wait(empty) 후에 lock(mutex)을 잡아야 한다."
+    },
+    {
+      "id": "os-09-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "두 스레드가 계좌 이체 함수에서 항상 계좌 번호가 작은 락을 먼저 획득하고 큰 락을 나중에 획득하도록 강제했다. 이는 데드락의 4가지 필요조건 중 무엇을 깨는 예방 전략인가?",
+      "choices": [
+        "상호 배제(Mutual Exclusion)",
+        "점유 대기(Hold and Wait)",
+        "비선점(No Preemption)",
+        "순환 대기(Circular Wait)"
+      ],
+      "answer": 3,
+      "explanation": "모든 스레드가 전역적으로 정해진 번호 오름차순으로만 락을 획득하면 대기 그래프에 사이클이 생길 수 없으므로 순환 대기(Circular Wait) 조건이 원천 차단된다."
+    },
+    {
+      "id": "os-09-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "자원 할당 그래프(RAG)에서 모든 자원 유형이 다중 인스턴스를 가질 때 그래프에 사이클이 존재하면 반드시 데드락 상태이다.",
+      "answer": false,
+      "explanation": "사이클이 데드락의 필요충분조건인 것은 각 자원 유형의 인스턴스가 1개일 때뿐이다. 다중 인스턴스에서는 사이클이 있더라도 다른 스레드가 자원을 반납하면 해소가 가능할 수 있다."
+    },
+    {
+      "id": "os-09-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Banker's Algorithm에서 시스템이 Unsafe State에 들어갔을 때의 올바른 해석은?",
+      "choices": [
+        "이미 모든 스레드가 데드락에 빠져 실행이 중단된 상태이다",
+        "안전 순서열을 보장할 수 없어 향후 요청 패턴에 따라 데드락이 발생할 가능성이 열린 상태이다",
+        "가용 자원(Available)이 모든 유형에서 0인 상태를 뜻한다",
+        "어떤 스레드도 자원을 반납할 수 없는 상태이다"
+      ],
+      "answer": 1,
+      "explanation": "Unsafe State는 데드락 그 자체가 아니라 안전 순서열을 보장하지 못해 데드락이 일어날 가능성이 생긴 상태다. 스레드들이 최대량보다 적게 요청하고 끝나면 데드락 없이 완료될 수도 있다."
+    },
+    {
+      "id": "os-09-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "낮은 우선순위 스레드가 잡은 락 때문에 높은 우선순위 스레드가 대기하는 동안 중간 우선순위 스레드가 CPU를 선점해 고우선순위 작업을 지연시키는 현상과 대표적 해결 기법 이름을 쓰라.",
+      "answer": "현상: Priority Inversion (우선순위 역전), 해결 기법: Priority Inheritance (우선순위 상속) 또는 Priority Ceiling",
+      "explanation": "락을 쥔 저우선순위 스레드에게 대기 중인 고우선순위 스레드의 우선순위를 임시 상속하면 중간 우선순위 스레드의 선점을 막아 지연을 해소할 수 있다."
+    },
+    {
+      "id": "os-09-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Livelock 상태의 스레드들은 데드락과 달리 실행 상태가 계속 변하고 CPU를 소비하지만, 실질적인 작업 진전은 이루어지지 않는다.",
+      "answer": true,
+      "explanation": "Deadlock은 스레드들이 블록되어 멈춘 상태인 반면, Livelock은 서로 양보와 재시도를 무한 반복하며 CPU를 쓰지만 앞으로 나아가지 못하는 상태다."
+    }
+  ]
+}

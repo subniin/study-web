@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "ml-11-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "TensorFlow에서 학습 중 옵티마이저가 값을 갱신하고 tf.GradientTape이 기본적으로 자동 추적하는 텐서 객체는?",
+      "choices": [
+        "tf.constant",
+        "tf.Variable",
+        "Python tuple",
+        "NumPy int64 스칼라"
+      ],
+      "answer": 1,
+      "explanation": "tf.Variable은 가변 상태를 저장하는 파라미터용 텐서이며 GradientTape이 별도의 watch() 호출 없이 자동으로 기울기를 추적한다."
+    },
+    {
+      "id": "ml-11-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Keras에서 두 개의 서로 다른 입력을 받아 중간에 특징을 합치거나 잔차 연결(skip connection)을 구현할 때 사용해야 하는 API는?",
+      "choices": [
+        "Sequential API",
+        "Functional API",
+        "CountVectorizer API",
+        "SimpleImputer API"
+      ],
+      "answer": 1,
+      "explanation": "Sequential API는 단일 입력-단일 출력의 직선형 구조만 지원하므로 분기, 병합, 다중 입력/출력은 Functional API(또는 Model 서브클래싱)로 구성해야 한다."
+    },
+    {
+      "id": "ml-11-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "10클래스 분류에서 정답 레이블 y가 원-핫 벡터가 아니라 0부터 9까지의 정수 배열로 주어졌을 때 Keras 손실 함수로 sparse_categorical_crossentropy를 사용한다.",
+      "answer": true,
+      "explanation": "정수 클래스 인덱스에는 sparse_categorical_crossentropy, 원-핫 인코딩된 레이블에는 categorical_crossentropy를 사용한다."
+    },
+    {
+      "id": "ml-11-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "계산 그래프 f(x, y) = (x + 2) * y에서 x = 3, y = 4일 때 편미분 (df/dx, df/dy)의 값은?",
+      "choices": [
+        "편미분 결과 (4, 5)이다",
+        "편미분 결과 (5, 4)이다",
+        "편미분 결과 (3, 4)이다",
+        "편미분 결과 (1, 20)이다"
+      ],
+      "answer": 0,
+      "explanation": "중간 노드 q = x + 2 = 5이고 f = q * y이므로 df/dq = y = 4, df/dy = q = 5이며, 덧셈 게이트를 거치면 df/dx = df/dq * 1 = 4이다."
+    },
+    {
+      "id": "ml-11-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "1차 모멘트(기울기의 지수이동평균)와 2차 모멘트(기울기 제곱의 지수이동평균)를 결합하고 편향 보정을 적용해 딥러닝에서 기본 옵티마이저로 널리 쓰이는 알고리즘 이름을 쓰라.",
+      "answer": "Adam (Adaptive Moment Estimation)",
+      "explanation": "Adam은 Momentum의 1차 모멘트와 RMSProp 계열의 2차 모멘트 적응 학습률을 결합해 빠르고 안정적으로 수렴한다."
+    },
+    {
+      "id": "ml-11-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "AdaGrad는 과거의 모든 기울기 제곱을 계속 누적해 분모에 넣기 때문에 학습이 오래 진행되면 유효 학습률이 지나치게 작아질 수 있다.",
+      "answer": true,
+      "explanation": "AdaGrad의 누적 제곱합은 단조 증가하므로 후반부에 학습률이 0에 수렴해 갱신이 사실상 멈출 수 있으며, RMSProp과 Adam은 지수이동평균으로 이를 해결한다."
+    }
+  ]
+}

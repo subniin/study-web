@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "os-08-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "임계구역 문제의 세 가지 요구조건으로 올바르게 짝지어진 것은?",
+      "choices": [
+        "상호 배제(Mutual Exclusion), 진행(Progress), 한정 대기(Bounded Waiting)",
+        "상호 배제(Mutual Exclusion), 선점(Preemption), 기아(Starvation)",
+        "지역성(Locality), 원자성(Atomicity), 일관성(Consistency)",
+        "병렬성(Parallelism), 공평성(Fairness), 캐시 친화성(Cache Affinity)"
+      ],
+      "answer": 0,
+      "explanation": "올바른 임계구역 해법은 상호 배제, 진행, 한정 대기의 세 가지 조건을 모두 충족해야 한다."
+    },
+    {
+      "id": "os-08-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Condition Variable에서 pthread_cond_wait()를 호출할 때 조건 검사를 if가 아닌 while 루프로 감싸야 하는 핵심 이유는?",
+      "choices": [
+        "if 문은 C 언어 문법상 pthread_cond_wait()와 함께 컴파일되지 않기 때문이다",
+        "Mesa semantics에서는 신호를 받아 깨어난 뒤 락을 재획득하는 사이에 다른 스레드가 조건을 다시 거짓으로 바꿀 수 있기 때문이다",
+        "while 루프를 써야 pthread_cond_wait()가 뮤텍스를 해제하지 않고 유지할 수 있기 때문이다",
+        "while 루프가 자동으로 데드락을 탐지하고 복구해 주기 때문이다"
+      ],
+      "answer": 1,
+      "explanation": "Mesa semantics에서는 신호 후 깨어난 스레드가 실제로 실행되어 뮤텍스를 다시 잡기 전에 다른 스레드가 공유 상태를 변경할 수 있으며, 가짜 깨어남(spurious wakeup)도 가능하므로 while로 조건을 재검사해야 한다."
+    },
+    {
+      "id": "os-08-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Peterson의 알고리즘은 현대 멀티코어 CPU의 명령어 재배치(reordering)와 스토어 버퍼 환경에서도 메모리 배리어 없이 항상 상호 배제를 보장한다.",
+      "answer": false,
+      "explanation": "Peterson 알고리즘은 순차적 일관성을 가정하므로, 현대 CPU의 명령어 재배치나 스토어 버퍼가 개입하면 메모리 배리어 없이는 두 스레드가 동시에 임계구역에 들어갈 수 있다."
+    },
+    {
+      "id": "os-08-04",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "스레드 A가 작업을 끝낼 때까지 스레드 B가 기다리도록 세마포어 done을 사용해 순서 동기화를 구현할 때, done의 올바른 초기값은?",
+      "choices": [
+        "초기값 0",
+        "초기값 1",
+        "초기값 2",
+        "초기값 -1"
+      ],
+      "answer": 0,
+      "explanation": "순서 대기(signaling) 용도의 세마포어는 0으로 초기화한다. B가 먼저 sem_wait하면 0에서 대기하고, A가 먼저 sem_post하면 1이 되어 B가 바로 통과한다."
+    },
+    {
+      "id": "os-08-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "pthread_cond_wait(&cv, &mtx)가 호출될 때 뮤텍스 해제(unlock)와 스레드 대기(sleep)를 반드시 원자적으로 수행해야 하는 이유를 설명하라.",
+      "answer": "unlock과 sleep 사이에 다른 스레드가 상태 변경 후 signal을 보내면 대기 스레드가 신호를 영원히 놓치는 Lost Wakeup이 발생하기 때문이다.",
+      "explanation": "unlock과 sleep이 분리되어 있으면 그 틈에 signal이 지나가 버려 영구 대기에 빠지므로 커널이 두 동작을 원자적으로 처리한다."
+    },
+    {
+      "id": "os-08-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Fetch-and-Add 하드웨어 원자 명령으로 구현하는 Ticket Lock은 대기 중인 스레드들에게 도착 순서대로 진입 권한을 부여해 한정 대기(공정성)를 보장한다.",
+      "answer": true,
+      "explanation": "Ticket Lock은 각 스레드가 Fetch-and-Add로 고유 티켓 번호를 받고 turn이 자기 번호와 같아질 때 진입하므로 FIFO 순서와 한정 대기가 보장된다."
+    }
+  ]
+}

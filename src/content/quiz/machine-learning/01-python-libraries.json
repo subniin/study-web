@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "ml-01-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "shape이 (4, 3)인 2차원 NumPy 배열 X에 대해 X.mean(axis=0)을 실행했을 때 결과 배열의 shape은?",
+      "choices": [
+        "형태 (3,)으로 각 열의 평균 3개가 나온다",
+        "형태 (4,)로 각 행의 평균 4개가 나온다",
+        "형태 (4, 3)으로 원본과 같다",
+        "형태 ()인 스칼라 1개가 나온다"
+      ],
+      "answer": 0,
+      "explanation": "axis=0은 0번 축(행 방향, 4개 행)을 따라 평균을 내어 축소하므로 열 개수와 같은 (3,) 형태의 배열이 반환된다."
+    },
+    {
+      "id": "ml-01-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Pandas DataFrame에서 정수 위치 인덱스로 첫 3개 행(0, 1, 2번)과 1번 열만 선택하는 올바른 코드는?",
+      "choices": [
+        "df.iloc[0:3, 1]",
+        "df.iloc[0:2, 1]",
+        "df.loc[0:3, 1]",
+        "df.values[0:2, 1]"
+      ],
+      "answer": 0,
+      "explanation": "iloc은 정수 위치 기반이며 끝점을 제외하므로 0:3이 0, 1, 2번 행을 선택한다."
+    },
+    {
+      "id": "ml-01-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "2차원 NumPy 배열 A와 B에 대해 A * B 연산은 수학적 행렬 곱(matrix multiplication)을 수행한다.",
+      "answer": false,
+      "explanation": "NumPy에서 * 연산자는 같은 위치 원소끼리 곱하는 원소별 곱이며, 행렬 곱은 A @ B 또는 np.dot(A, B)를 사용해야 한다."
+    },
+    {
+      "id": "ml-01-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Python의 4대 기본 컨테이너 중 생성 후 원소를 수정할 수 없는 불변(immutable) 시퀀스 자료형은?",
+      "choices": [
+        "list",
+        "tuple",
+        "dict",
+        "set"
+      ],
+      "answer": 1,
+      "explanation": "tuple은 순서가 있지만 생성 후 원소를 변경할 수 없는 불변 시퀀스다."
+    },
+    {
+      "id": "ml-01-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "Pandas DataFrame에서 두 불리언 조건을 모두 만족하는 행을 필터링할 때 and 대신 사용해야 하는 연산자 기호를 쓰라.",
+      "answer": "& (각 조건을 괄호로 묶어 (cond1) & (cond2) 형태로 사용)",
+      "explanation": "Pandas Series의 원소별 논리 AND는 비트 연산자 &를 사용하며 연산자 우선순위 때문에 각 조건식을 괄호로 감싸야 한다."
+    },
+    {
+      "id": "ml-01-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Pandas의 loc 슬라이싱 df.loc['a':'c']는 끝점 라벨 'c' 행을 결과에 포함한다.",
+      "answer": true,
+      "explanation": "iloc과 달리 라벨 기반 선택자인 loc의 슬라이싱은 시작 라벨과 끝 라벨을 모두 포함한다."
+    }
+  ]
+}

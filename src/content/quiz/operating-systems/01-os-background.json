@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "os-01-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 프로세스가 디스크 I/O 완료 인터럽트를 받았을 때 전이하는 상태로 옳은 것은?",
+      "choices": [
+        "Waiting에서 Ready로 전이한다",
+        "Waiting에서 Running으로 즉시 전이한다",
+        "New에서 Running으로 전이한다",
+        "Running에서 Terminated로 전이한다"
+      ],
+      "answer": 0,
+      "explanation": "I/O가 완료되면 프로세스는 실행 가능한 상태가 되므로 Waiting에서 Ready 큐로 이동하며, 이후 스케줄러의 선택을 받아야 Running 상태가 된다."
+    },
+    {
+      "id": "os-01-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "프로세스의 가상 주소 공간에서 동적 메모리 할당 함수 malloc()이 사용하는 영역은?",
+      "choices": [
+        "코드(Text) 영역",
+        "데이터(Data) 영역",
+        "힙(Heap) 영역",
+        "스택(Stack) 영역"
+      ],
+      "answer": 2,
+      "explanation": "동적 할당 메모리는 힙(Heap) 영역에 배치되며, 지역 변수와 함수 호출 프레임은 스택(Stack) 영역에 저장된다."
+    },
+    {
+      "id": "os-01-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "마이크로커널은 대부분의 운영체제 서비스를 커널 공간에 모아 두므로 IPC 오버헤드가 모놀리식 커널보다 작다.",
+      "answer": false,
+      "explanation": "서비스를 커널 공간에 모아 두는 것은 모놀리식 커널이다. 마이크로커널은 서비스를 사용자 공간 서버로 분리하므로 안정성은 높지만 IPC 비용이 더 크다."
+    },
+    {
+      "id": "os-01-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 CPU가 다음에 실행할 명령어의 메모리 주소를 보관하는 레지스터는?",
+      "choices": [
+        "스택 포인터(SP)",
+        "프로그램 카운터(PC)",
+        "상태 레지스터(RFLAGS)",
+        "기준 레지스터(Base Register)"
+      ],
+      "answer": 1,
+      "explanation": "프로그램 카운터(PC, x86-64의 RIP)는 다음에 인출할 명령어의 주소를 가리킨다."
+    },
+    {
+      "id": "os-01-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "운영체제가 프로세스마다 유지하며 PID, 상태, 레지스터 정보, 메모리 관리 정보 등을 담는 자료구조의 이름(약어 포함)을 쓰라.",
+      "answer": "PCB (Process Control Block, 리눅스에서는 struct task_struct)",
+      "explanation": "PCB는 커널이 각 프로세스를 식별하고 문맥 교환 시 실행 상태를 보존하기 위해 유지하는 핵심 관리 블록이다."
+    },
+    {
+      "id": "os-01-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "같은 실행 파일을 두 번 실행하더라도 생성된 두 프로세스는 각자 독립된 PID와 스택 영역을 가진다.",
+      "answer": true,
+      "explanation": "프로그램은 하나의 정적 파일이지만 실행할 때마다 독립된 프로세스가 생성되어 별도의 PID, 스택, 힙, PCB를 부여받는다."
+    }
+  ]
+}
