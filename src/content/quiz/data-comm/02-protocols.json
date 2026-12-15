@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "id": "dc-02-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "네트워크 계층 PDU와 데이터링크 계층 PDU의 이름을 순서대로 바르게 쓴 것은?",
+      "choices": ["패킷, 프레임", "프레임, 패킷", "세그먼트, 프레임", "메시지, 패킷"],
+      "answer": 0,
+      "explanation": "네트워크 계층은 패킷, 데이터링크 계층은 프레임이다. 세그먼트는 전송 계층이다."
+    },
+    {
+      "id": "dc-02-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "빠른 송신자가 느린 수신자를 넘치게 하지 않도록 속도를 맞추는 기능은?",
+      "choices": ["흐름 제어", "혼잡 제어", "라우팅", "인증"],
+      "answer": 0,
+      "explanation": "송신자와 수신자 둘 사이의 속도 조절이 흐름 제어다. 네트워크 전체의 과부하는 혼잡 제어가 맡는다."
+    },
+    {
+      "id": "dc-02-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "신뢰성은 연결 지향이냐 비연결이냐와 독립된 축이어서, 확인 응답이 없는 비연결 서비스를 데이터그램 서비스라 한다.",
+      "answer": true,
+      "explanation": "연결 방식과 확인 응답 여부는 서로 다른 축이다. 확인 응답 없는 비연결 서비스가 데이터그램이다."
+    },
+    {
+      "id": "dc-02-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "패킷 길이 8,000비트, 링크 속도 4 Mbps인 링크 4개를 저장 후 전달 방식으로 지날 때 종단 지연은? (전파와 처리 지연 무시)",
+      "choices": ["8 ms", "2 ms", "4 ms", "32 ms"],
+      "answer": 0,
+      "explanation": "링크 하나의 전송 지연은 $8000/(4\\times10^6) = 2$ ms이고 링크가 4개이므로 $4\\times2 = 8$ ms이다."
+    },
+    {
+      "id": "dc-02-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "상위 계층의 데이터를 payload로 삼아 아래 계층으로 내려가면서 헤더를 붙이는 과정을 무엇이라 하는가?",
+      "answer": "캡슐화(encapsulation)",
+      "explanation": "각 계층이 자기 헤더를 덧붙이는 과정이 캡슐화이고, 수신 측에서는 반대로 헤더를 벗긴다."
+    },
+    {
+      "id": "dc-02-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "회선 교환은 인터넷 공동체에서, 패킷 교환은 전화 회사에서 유래했다.",
+      "answer": false,
+      "explanation": "반대다. 패킷 교환은 인터넷 공동체에서, 회선 교환은 전화 회사에서 왔다."
+    }
+  ]
+}

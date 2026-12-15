@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "dc-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "비트율 $N$일 때 최소 대역폭이 $N$으로 가장 넓은 부호화 방식은?",
+      "choices": ["Manchester", "NRZ-I", "AMI", "단극 NRZ"],
+      "answer": 0,
+      "explanation": "비트마다 전이가 필요한 RZ와 Manchester는 $B=N$이고 나머지는 $N/2$이다."
+    },
+    {
+      "id": "dc-05-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "AMI로 비트열 $1\\,0\\,1\\,1$을 보낼 때 첫 1을 $+V$로 시작한다. 이어지는 파형은?",
+      "choices": ["+V, 0, -V, +V", "+V, 0, +V, -V", "+V, -V, +V, -V", "0, +V, 0, -V"],
+      "answer": 0,
+      "explanation": "0은 0이고 1은 $+V$와 $-V$를 교대하므로 $+V, 0, -V, +V$이다."
+    },
+    {
+      "id": "dc-05-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "3 Mbps 신호를 4B/5B와 NRZ-I로 보낼 때 최소 대역폭은?",
+      "choices": ["1.875 MHz", "1.5 MHz", "3 MHz", "3.75 MHz"],
+      "answer": 0,
+      "explanation": "신호율은 $3\\times5/4 = 3.75$ Mbaud, 대역폭은 그 절반인 $1.875$ MHz이다."
+    },
+    {
+      "id": "dc-05-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "최고 주파수 6 kHz인 신호를 64 레벨로 PCM 한다. 비트율은?",
+      "choices": ["72 kbps", "36 kbps", "48 kbps", "96 kbps"],
+      "answer": 0,
+      "explanation": "$f_s = 12$ kHz, $n_b = \\log_2 64 = 6$이므로 $12000\\times6 = 72000$ bps이다."
+    },
+    {
+      "id": "dc-05-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "NRZ-I에서는 반전이 일어난 비트가 1이고, 반전이 없는 비트가 0이다.",
+      "answer": true,
+      "explanation": "NRZ-I는 반전 여부가 비트 값을 결정하며, 1에서 반전한다."
+    },
+    {
+      "id": "dc-05-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "PCM의 세 단계를 순서대로 쓰시오.",
+      "answer": "표본화, 양자화, 부호화",
+      "explanation": "진폭을 일정 간격으로 재고(표본화), 이산 레벨에 맞추고(양자화), 이진 부호로 바꾼다(부호화)."
+    }
+  ]
+}

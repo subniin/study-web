@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "id": "dc-08-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "꼬임쌍선에서 두 선을 꼬는 가장 큰 이유는?",
+      "choices": ["외부 전자기 간섭을 상쇄하기 위해", "전송 속도를 높이기 위해", "전압을 높이기 위해", "선의 길이를 줄이기 위해"],
+      "answer": 0,
+      "explanation": "간섭이 두 선에 똑같이 걸려 차이를 취할 때 상쇄된다."
+    },
+    {
+      "id": "dc-08-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "단일 모드 광섬유의 특징으로 알맞은 것은?",
+      "choices": ["코어가 매우 작고 분산이 적어 장거리 고속에 적합하다", "코어가 크고 LED를 쓴다", "단거리 전용이다", "굴절률이 코어보다 클래딩이 더 높다"],
+      "answer": 0,
+      "explanation": "단일 모드는 약 10 마이크로미터 코어를 쓰며 반도체 레이저와 함께 장거리 고속에 쓰인다."
+    },
+    {
+      "id": "dc-08-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "광링크에서 송신 전력 2 dBm, 감쇠 0.3 dB/km, 길이 50 km, 커넥터 손실 합 2 dB일 때 수신 전력은?",
+      "choices": ["-15 dBm", "-13 dBm", "-17 dBm", "-11 dBm"],
+      "answer": 0,
+      "explanation": "손실은 $0.3\\times50 + 2 = 17$ dB이므로 $2 - 17 = -15$ dBm이다."
+    },
+    {
+      "id": "dc-08-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "마이크로파는 벽을 잘 투과하므로 실내에서 방송용으로 가장 적합하다.",
+      "answer": false,
+      "explanation": "마이크로파는 직진성이 강하고 벽을 투과하지 못한다. 벽을 투과하는 쪽은 저주파 전파다."
+    },
+    {
+      "id": "dc-08-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "지상에서 정지해 보이며 고도가 약 35,786 km인 위성 궤도의 이름은?",
+      "answer": "GEO(정지궤도)",
+      "explanation": "정지궤도(GEO)는 지구 자전 주기와 같아 지상에서 멈춰 보이고, 지연이 크다."
+    },
+    {
+      "id": "dc-08-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "광섬유에서 전반사가 일어나려면 클래딩의 굴절률이 코어보다 낮아야 한다.",
+      "answer": true,
+      "explanation": "코어에서 더 낮은 굴절률의 클래딩으로 향하는 빛이 임계각보다 크게 입사하면 전반사된다."
+    }
+  ]
+}

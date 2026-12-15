@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "dc-11-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "프레임 길이 2000비트, 링크 속도 1 Mbps, 편도 전파 지연 9 ms인 링크에서 정지 대기의 이용률은? (ACK 시간 무시)",
+      "choices": [
+        "10%",
+        "50%",
+        "20%",
+        "1%"
+      ],
+      "answer": 0,
+      "explanation": "$T_f = 2$ ms, $a = 9/2 = 4.5$, $U = 1/(1+9) = 0.1$이다."
+    },
+    {
+      "id": "dc-11-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "정지 대기 ARQ에서 ACK가 분실되었을 때 송신기가 취하는 행동은?",
+      "choices": [
+        "타임아웃 후 같은 프레임을 재전송한다",
+        "다음 프레임을 보낸다",
+        "연결을 해제한다",
+        "수신기의 응답을 영원히 기다린다"
+      ],
+      "answer": 0,
+      "explanation": "타이머가 끝나도록 ACK가 오지 않으면 분실로 보고 재전송한다. 순서 번호가 있어 수신기가 중복을 걸러낸다."
+    },
+    {
+      "id": "dc-11-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "순서 번호를 두는 가장 직접적인 목적은?",
+      "choices": [
+        "재전송된 프레임과 새 프레임을 구별하기 위해",
+        "프레임 손상을 검출하기 위해",
+        "전송 속도를 높이기 위해",
+        "프레임 크기를 줄이기 위해"
+      ],
+      "answer": 0,
+      "explanation": "ACK 분실이나 이른 타임아웃으로 같은 프레임이 두 번 도착해도 수신기가 중복을 구별해 한 번만 전달하게 한다."
+    },
+    {
+      "id": "dc-11-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "피기배킹은 ACK를 다음 데이터 프레임에 얹어 보내 별도 ACK 프레임의 헤더와 체크섬 오버헤드를 줄이는 방법이다.",
+      "answer": true,
+      "explanation": "양방향 전송에서 ACK를 데이터에 함께 실어 채널 대역폭을 아낀다."
+    },
+    {
+      "id": "dc-11-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "정지 대기에서 이용률이 $1/(1+2a)$일 때 $a$의 정의를 쓰시오.",
+      "answer": "편도 전파 지연을 프레임 전송 시간으로 나눈 값 $T_p/T_f$",
+      "explanation": "$a$는 전파 지연을 프레임 시간 단위로 잰 값으로, 클수록 링크가 놀아 이용률이 떨어진다."
+    },
+    {
+      "id": "dc-11-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Utopia 프로토콜은 ACK와 순서 번호가 필요하지 않은 이상적인 프로토콜이다.",
+      "answer": true,
+      "explanation": "채널이 완벽하고 수신기가 무한히 빠르다고 가정하므로 오류 제어와 흐름 제어가 모두 필요 없다."
+    },
+    {
+      "id": "dc-11-07",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "프레임 4개(각 1000바이트), 8 Mbps, 편도 전파 3 ms, 타이머 12 ms인 정지 대기에서 프레임 2의 ACK만 한 번 분실된다. 마지막 ACK가 도착하는 시각은? (ACK 시간 무시)",
+      "choices": [
+        "40 ms",
+        "28 ms",
+        "33 ms",
+        "47 ms"
+      ],
+      "answer": 0,
+      "explanation": "한 주기는 $1+3+3=7$ ms. 프레임 2는 7 ms에 시작해 19 ms에 재전송, ACK는 26 ms에 도착하고 프레임 3과 4가 7 ms씩 걸려 40 ms이다."
+    }
+  ]
+}

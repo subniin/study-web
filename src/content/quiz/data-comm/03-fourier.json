@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "dc-03-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "주기가 4 ms인 신호의 주파수는?",
+      "choices": [
+        "250 Hz",
+        "4 Hz",
+        "400 Hz",
+        "25 Hz"
+      ],
+      "answer": 0,
+      "explanation": "$f = 1/T = 1/0.004 = 250$ Hz이다."
+    },
+    {
+      "id": "dc-03-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "전파 속도 $3\\times10^8$ m/s에서 주파수가 600 MHz인 전파의 파장은?",
+      "choices": [
+        "0.5 m",
+        "2 m",
+        "5 m",
+        "0.2 m"
+      ],
+      "answer": 0,
+      "explanation": "$\\lambda = c/f = 3\\times10^8 / 6\\times10^8 = 0.5$ m이다."
+    },
+    {
+      "id": "dc-03-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "주기 신호는 기본 주파수의 정수배인 고조파들의 합으로 나타낼 수 있다.",
+      "answer": true,
+      "explanation": "이것이 푸리에 급수의 핵심이다. 비주기 신호는 푸리에 변환으로 연속 주파수 성분으로 나타낸다."
+    },
+    {
+      "id": "dc-03-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "8비트 문자를 반복 전송하는 비트율 2400 bps 신호의 기본 주파수와, 대역폭 1500 Hz 채널이 통과시키는 고조파 수는?",
+      "choices": [
+        "300 Hz, 5개",
+        "2400 Hz, 1개",
+        "300 Hz, 8개",
+        "600 Hz, 2개"
+      ],
+      "answer": 0,
+      "explanation": "$f = 2400/8 = 300$ Hz이고 통과 고조파는 $\\lfloor 1500/300 \\rfloor = 5$개이다."
+    },
+    {
+      "id": "dc-03-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "신호가 포함하는 가장 높은 주파수와 가장 낮은 주파수의 차이를 무엇이라 하는가?",
+      "answer": "대역폭(bandwidth)",
+      "explanation": "대역폭은 주파수 범위의 폭이다. 가장 높은 주파수 값 자체가 아니다."
+    },
+    {
+      "id": "dc-03-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "주파수가 0인 신호는 시간에 따라 전혀 변하지 않는 신호다.",
+      "answer": true,
+      "explanation": "주파수는 시간에 대한 변화 속도이므로, 전혀 변하지 않는 직류 신호의 주파수는 0이다."
+    },
+    {
+      "id": "dc-03-07",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "$-T/2<t<T/2$에서 $s(t)=\\dfrac{2A}{T}t$인 톱니파의 푸리에 급수에서 직류 항 $c$와 코사인 계수 $b_n$은?",
+      "choices": [
+        "모두 0이다 (홀수 함수이므로)",
+        "모두 0이 아니다",
+        "$c$만 0이다",
+        "$b_n$만 0이다"
+      ],
+      "answer": 0,
+      "explanation": "$s(-t) = -s(t)$인 홀수 함수라 직류와 코사인 성분이 사라지고 사인 성분만 남는다."
+    }
+  ]
+}

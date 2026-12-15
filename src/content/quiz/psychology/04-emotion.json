@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "psy-04-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "\"심장이 뛰니까 무서운 것을 안다\"는 순서를 주장한 이론은?",
+      "choices": ["James-Lange 이론", "Cannon-Bard 이론", "Schachter-Singer 이론", "Zajonc의 정서우선성 가설"],
+      "answer": 0,
+      "explanation": "James-Lange 이론은 신체 변화가 먼저 일어나고 뇌가 이를 정서로 해석한다고 본다."
+    },
+    {
+      "id": "psy-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "시상이 활성화되어 신체 변화와 정서 경험이 동시에 일어난다고 설명한 이론은?",
+      "choices": ["Cannon-Bard 이론", "James-Lange 이론", "인지평가이론", "학습된 무기력 이론"],
+      "answer": 0,
+      "explanation": "Cannon-Bard 이론은 생리적 각성과 정서 경험이 시상에서 나온 같은 신경 자극에서 동시에 발생한다고 가정한다."
+    },
+    {
+      "id": "psy-04-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 에크만의 여섯 기본 정서에 속하지 않는 것은?",
+      "choices": ["수치심", "분노", "혐오", "놀라움"],
+      "answer": 0,
+      "explanation": "여섯 기본 정서는 분노, 혐오, 공포, 행복, 슬픔, 놀라움이다."
+    },
+    {
+      "id": "psy-04-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "최근 3주 동안 거의 매일 우울한 기분, 흥미 감소, 불면, 피로, 집중력 저하를 겪고 있다. 주요우울장애의 증상 기준에 대한 설명으로 알맞은 것은?",
+      "choices": ["증상 5개이고 기간과 핵심 증상 조건을 충족한다", "증상이 5개 미만이라 충족하지 않는다", "기간이 2주 미만이라 충족하지 않는다", "핵심 증상이 없어 충족하지 않는다"],
+      "answer": 0,
+      "explanation": "9개 중 5개 이상, 2주 이상, 그중 하나는 우울한 기분 또는 흥미 상실이어야 한다. 제시된 증상은 이를 충족한다. 실제 진단은 전문가가 한다."
+    },
+    {
+      "id": "psy-04-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "샥터와 싱어의 실험에서 각성의 원인(약의 효과)을 정확히 안 집단은 주변 상황에 따라 강한 정서를 느꼈다.",
+      "answer": false,
+      "explanation": "원인을 정확히 안 집단은 각성을 약 탓으로 돌려 정서를 거의 느끼지 않았고, 모르는 집단이 주변 단서에 따라 정서를 명명했다."
+    },
+    {
+      "id": "psy-04-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "자살 위기에 처한 사람에게는 비밀을 지켜 주겠다고 먼저 약속하는 것이 좋은 대응이다.",
+      "answer": false,
+      "explanation": "비밀을 약속하지 않고 가족과 전문가 등 주변의 도움을 함께 구해야 한다."
+    },
+    {
+      "id": "psy-04-07",
+      "type": "short",
+      "origin": "authored",
+      "question": "우울을 일으키기 쉬운 귀인에서 부정적 결과를 어떤 원인에 돌리는가? (세 가지 차원)",
+      "answer": "내부, 안정, 전반적 원인",
+      "explanation": "우울유발적 귀인은 부정적 결과를 내부, 안정, 전반으로 돌리고 긍정적 결과를 외부, 불안정, 특수로 돌린다."
+    }
+  ]
+}
