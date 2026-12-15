@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "at-03-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "플라스틱이나 금속 가루를 레이저로 선택적으로 녹여 붙이는 3D 프린팅 방식에서 원료의 물리적 형태는?",
+      "choices": [
+        "분말",
+        "열가소성 필라멘트",
+        "액상 광경화 수지",
+        "박막 시트"
+      ],
+      "answer": 0,
+      "explanation": "SLS는 분말 층에 레이저를 선택적으로 쏘아 녹여 붙이는 방식이다."
+    },
+    {
+      "id": "at-03-02",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "수지 통에 담긴 감광성 액체에 자외선 빛을 비춰 층마다 굳혀 가며 만드는 방식은?",
+      "choices": [
+        "광경화 수지 조형(SLA)",
+        "압출 적층(FDM)",
+        "선택적 레이저 소결(SLS)",
+        "절삭 가공"
+      ],
+      "answer": 0,
+      "explanation": "광경화성 액상 수지에 자외선 레이저를 쏘아 층별로 굳히는 것이 SLA이다."
+    },
+    {
+      "id": "at-03-03",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "적층 제조는 금형이 필요 없어서 제품 종류가 많고 수량이 적은 생산에는 알맞지 않다.",
+      "answer": false,
+      "explanation": "금형 없이 디자인을 바로 바꿀 수 있어 다품종 소량 생산과 시제품 제작에 유리하다."
+    },
+    {
+      "id": "at-03-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "높이 30mm 물체를 층 두께 0.2mm로 출력할 때 층 수는?",
+      "answer": "150",
+      "explanation": "30 / 0.2 = 150층이다."
+    },
+    {
+      "id": "at-03-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "SLS 방식에서는 주변 분말이 출력물을 지지하므로 별도의 지지대가 필요 없다.",
+      "answer": true,
+      "explanation": "분말 베드가 돌출부를 받쳐 주기 때문이다."
+    },
+    {
+      "id": "at-03-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "슬라이서가 모델을 층으로 잘라 만들어 프린터에 보내는, 기계 이동 명령이 담긴 파일 형식의 이름은?",
+      "answer": "G-code",
+      "explanation": "STL은 모델 모양, G-code는 이동과 압출 같은 기계 명령을 담는다."
+    }
+  ]
+}

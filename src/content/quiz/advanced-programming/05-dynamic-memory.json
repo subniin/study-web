@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ap-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`int *a = new int[10];`로 할당한 배열을 올바르게 해제하는 문장은?",
+      "choices": [
+        "`delete[] a;`",
+        "`delete a;`",
+        "`free(a);`",
+        "`a = nullptr;`"
+      ],
+      "answer": 0,
+      "explanation": "`new[]`로 만든 것은 `delete[]`로 해제해야 한다. 포인터를 `nullptr`로 바꾸는 것만으로는 메모리가 반환되지 않는다."
+    },
+    {
+      "id": "ap-05-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "포인터 멤버를 가진 클래스에서 복사 생성자를 정의하지 않으면 기본 복사로 두 객체가 같은 메모리를 가리키게 된다.",
+      "answer": true,
+      "explanation": "기본 복사는 주소 값만 복사하는 얕은 복사라 소멸 때 이중 해제 문제가 생긴다."
+    },
+    {
+      "id": "ap-05-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`delete p;`를 두 번 연달아 실행했을 때 안전한 경우는?",
+      "choices": [
+        "첫 `delete` 직후 `p = nullptr;`을 했을 때",
+        "p가 배열을 가리킬 때",
+        "p가 지역 변수일 때",
+        "항상 안전하다"
+      ],
+      "answer": 0,
+      "explanation": "`nullptr`에 대한 `delete`는 아무 일도 하지 않지만 이미 해제된 주소의 두 번째 `delete`는 정의되지 않은 동작이다."
+    },
+    {
+      "id": "ap-05-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "복사 대입 연산자에서 `a = a;`처럼 자기 자신에게 대입할 때 데이터 손실을 막기 위해 가장 먼저 확인하는 조건식은?",
+      "answer": "this == &o",
+      "explanation": "자기 대입이면 바로 `*this`를 반환해 기존 메모리를 먼저 해제하는 실수를 막는다."
+    },
+    {
+      "id": "ap-05-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`new`는 실패 시 기본적으로 `NULL`을 반환한다.",
+      "answer": false,
+      "explanation": "기본 `new`는 실패하면 `std::bad_alloc` 예외를 던진다. `NULL`을 돌려주는 것은 `malloc`이다."
+    },
+    {
+      "id": "ap-05-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "행 3개, 열 4개 2차원 배열을 `int **m`로 동적 할당할 때 `new`를 호출하는 총 횟수는?",
+      "answer": "4",
+      "explanation": "행 포인터 배열에 1번, 각 행에 3번이라 모두 4번이다."
+    }
+  ]
+}

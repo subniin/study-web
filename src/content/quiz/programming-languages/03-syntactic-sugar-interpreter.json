@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "pl-03-01",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "`for (init; C; step) S`를 기본 구문으로 변환한 것으로 알맞은 것은?",
+      "choices": [
+        "`init; while (C) { S; step; }`",
+        "`while (C) { step; S; } init;`",
+        "`init; do S while (C);`",
+        "`while (init) { S; }`"
+      ],
+      "answer": 0,
+      "explanation": "초기식을 먼저 한 번 실행하고 조건이 참인 동안 본문 뒤에 증감식을 실행한다."
+    },
+    {
+      "id": "pl-03-02",
+      "type": "short",
+      "origin": "authored",
+      "question": "`x = 5; do { print x; x = x + 1; } while (x < 3);`가 출력하는 값을 쓰라.",
+      "answer": "5",
+      "explanation": "do-while은 조건 검사 전에 본문을 한 번 실행한다."
+    },
+    {
+      "id": "pl-03-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "설탕 구문은 파서에서 기존 구문의 AST로 바꿔 주면 인터프리터의 `Eval`을 새로 만들지 않아도 된다.",
+      "answer": true,
+      "explanation": "설탕 구문은 새 의미가 아니라 기존 의미를 편하게 쓰는 표기이기 때문이다."
+    },
+    {
+      "id": "pl-03-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "상태를 변수와 값의 쌍으로 쌓은 스택으로 둘 때 `lookup`이 탐색하는 방향과 이유는?",
+      "choices": [
+        "스택 맨 위에서 아래로, 가장 최근에 선언된 변수를 먼저 찾기 위해",
+        "맨 아래에서 위로, 가장 먼저 선언된 변수를 찾기 위해",
+        "무작위",
+        "해시 값 순서"
+      ],
+      "answer": 0,
+      "explanation": "같은 이름이 여러 번 선언되면 가장 안쪽(최근) 선언이 가려 쓰여야 한다."
+    },
+    {
+      "id": "pl-03-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "`for (i = 0; i < 3; i = i + 1) print i;`가 출력하는 값을 공백으로 구분해 쓰라.",
+      "answer": "0 1 2",
+      "explanation": "i가 0, 1, 2일 때 출력하고 3에서 조건이 거짓이 된다."
+    },
+    {
+      "id": "pl-03-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "블록이 끝난 뒤 지역 변수를 상태에서 `pop`하지 않아도 이후 실행에 영향이 없다.",
+      "answer": false,
+      "explanation": "남은 변수가 이름 충돌이나 블록 밖 접근을 허용해 잘못된 실행을 만들 수 있다."
+    }
+  ]
+}

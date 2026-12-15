@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ss-06-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "16비트 명령어 `0x2007`에서 opcode(상위 4비트)를 16진수 한 자리로 쓰라.",
+      "answer": "2",
+      "explanation": "`(0x2007 & 0xF000) >> 12 = 2`이고 operand는 `0x007`이다."
+    },
+    {
+      "id": "ss-06-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "16비트 명령어를 한 번 인출한 뒤 PC가 증가하는 값은?",
+      "choices": [
+        "2",
+        "1",
+        "4",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "명령어가 2바이트이므로 PC를 2씩 늘려 다음 명령어를 가리킨다."
+    },
+    {
+      "id": "ss-06-03",
+      "type": "short",
+      "origin": "assignment",
+      "question": "`writeAt(0x10, 0xABCD)`를 빅 엔디안으로 실행했을 때 `data[0x11]`의 값을 16진수로 쓰라.",
+      "answer": "CD",
+      "explanation": "상위 바이트 AB는 낮은 주소 0x10, 하위 바이트 CD는 0x11에 저장된다."
+    },
+    {
+      "id": "ss-06-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "12비트 operand로는 4096개의 바이트 주소까지 지정할 수 있다.",
+      "answer": true,
+      "explanation": "2^12 = 4096이므로 0부터 4095까지의 주소를 가리킬 수 있다."
+    },
+    {
+      "id": "ss-06-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "메모리 `0x100`에 5가 있고 프로그램이 `LDA 0x100`, `ADD 3`, `MUL 4`를 차례로 실행하면 `AC`의 값(10진수)은?",
+      "answer": "32",
+      "explanation": "5에서 시작해 5+3 = 8, 8*4 = 32이다."
+    },
+    {
+      "id": "ss-06-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "니모닉 `LDA`(opcode 0)와 operand `0x100`을 기계어로 만드는 식으로 알맞은 것은?",
+      "choices": [
+        "`(opcode << 12) | (operand & 0x0FFF)`",
+        "`(opcode >> 12) | operand`",
+        "`opcode + operand`",
+        "`opcode * 0x1000 - operand`"
+      ],
+      "answer": 0,
+      "explanation": "opcode를 상위 4비트 자리로 시프트하고 operand를 하위 12비트로 마스크해 합친다."
+    }
+  ]
+}

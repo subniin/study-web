@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "at-04-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "시료와 탐침 사이에 전압을 걸어 흐르는 터널링 전류의 변화로 원자 수준의 표면 변화를 처음 관찰한 장비는?",
+      "choices": [
+        "STM",
+        "TEM",
+        "SEM",
+        "AFM"
+      ],
+      "answer": 0,
+      "explanation": "주사 터널링 현미경(STM)이며 전류를 쓰므로 도체나 반도체 시료가 필요하다. AFM은 원자간 힘을 쓴다."
+    },
+    {
+      "id": "at-04-02",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "TEM의 특징으로 알맞지 않은 것은?",
+      "choices": [
+        "시료 표면의 입체 형상을 기울여 보기에 가장 적합하다",
+        "전자가 시료를 투과하는 현상을 이용한다",
+        "내부 구조 관찰에 알맞다",
+        "시료를 얇게 잘라야 한다"
+      ],
+      "answer": 0,
+      "explanation": "표면의 입체 관찰은 SEM의 장점이다. TEM은 얇은 시료를 투과한 전자로 내부를 본다."
+    },
+    {
+      "id": "at-04-03",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "다음 중 구성 원소가 탄소 하나가 아닌 것은?",
+      "choices": [
+        "탄소 섬유와 수지를 섞은 복합체",
+        "그래핀",
+        "풀러렌",
+        "다이아몬드"
+      ],
+      "answer": 0,
+      "explanation": "그래핀, 풀러렌, 다이아몬드는 탄소 동소체이고 복합체는 서로 다른 재료를 섞은 것이다."
+    },
+    {
+      "id": "at-04-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "두께 0.34nm인 그래핀 층 100장이 쌓였을 때 두께는 몇 nm인가?",
+      "answer": "34",
+      "explanation": "0.34 * 100 = 34nm이다."
+    },
+    {
+      "id": "at-04-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "AFM은 STM과 달리 전기가 통하지 않는 부도체 표면도 관찰할 수 있다.",
+      "answer": true,
+      "explanation": "AFM은 전류가 아니라 탐침과 표면 사이의 힘을 측정하기 때문이다."
+    },
+    {
+      "id": "at-04-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "1나노미터는 10의 6제곱분의 1미터(마이크로미터 단위)이다.",
+      "answer": false,
+      "explanation": "1nm는 10^-9m이고 10^-6m는 1마이크로미터이다."
+    }
+  ]
+}

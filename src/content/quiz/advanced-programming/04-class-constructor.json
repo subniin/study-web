@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ap-04-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "`P a(\"x\"); { P b(\"y\"); } P c(\"z\");`를 가진 `main`이 끝날 때까지 생성자는 `+이름`, 소멸자는 `-이름`을 출력한다. 전체 출력을 공백으로 구분해 쓰라.",
+      "answer": "+x +y -y +z -z -x",
+      "explanation": "b는 안쪽 블록이 끝날 때 소멸하고, a와 c는 main이 끝날 때 생성의 역순인 c, a 순으로 소멸한다."
+    },
+    {
+      "id": "ap-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "인자를 받는 생성자만 정의한 클래스 `T`에서 오류가 나는 문장은?",
+      "choices": [
+        "`T a;`",
+        "`T a(3);`",
+        "`T *p = new T(3);`",
+        "`T b = T(5);`"
+      ],
+      "answer": 0,
+      "explanation": "생성자를 직접 정의하면 컴파일러가 기본 생성자를 만들어 주지 않으므로 인자 없는 선언이 오류가 된다."
+    },
+    {
+      "id": "ap-04-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`const` 멤버 변수는 생성자 본문에서 대입해 초기화해도 된다.",
+      "answer": false,
+      "explanation": "`const` 멤버는 초기화 리스트에서 초기화해야 하며 본문 대입은 오류다."
+    },
+    {
+      "id": "ap-04-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`static` 멤버 변수의 특징으로 맞는 것은?",
+      "choices": [
+        "클래스에 하나만 존재하며 모든 객체가 공유한다",
+        "객체마다 하나씩 따로 존재한다",
+        "생성자에서만 읽을 수 있다",
+        "`private`로 둘 수 없다"
+      ],
+      "answer": 0,
+      "explanation": "static 멤버는 객체 수와 상관없이 클래스당 하나이고 클래스 밖에서 정의해야 한다."
+    },
+    {
+      "id": "ap-04-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`T b = a;`(a는 이미 있는 T 객체) 문장은 복사 생성자를 호출한다.",
+      "answer": true,
+      "explanation": "선언과 동시에 다른 객체로 초기화하는 것이므로 복사 생성자가 호출된다. 이미 만들어진 객체에 대입하는 `b = a;`는 대입 연산자다."
+    },
+    {
+      "id": "ap-04-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "객체가 만들어질 때 호출되는 멤버 함수의 이름은 무엇과 같은가?",
+      "answer": "클래스 이름",
+      "explanation": "생성자는 클래스 이름과 같고 반환형이 없다."
+    }
+  ]
+}

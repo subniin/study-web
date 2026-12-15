@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ext-08-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "간선이 `1->2 (4)`, `1->3 (1)`, `3->2 (2)`, `2->4 (5)`, `3->4 (8)`일 때 노드 1에서 노드 4까지의 최단 거리는?",
+      "answer": "8",
+      "explanation": "1 -> 3 -> 2 -> 4의 거리 1 + 2 + 5 = 8이 최소이다."
+    },
+    {
+      "id": "ext-08-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "우선순위 큐를 쓰는 다익스트라의 시간 복잡도는?",
+      "choices": [
+        "O(E log V)",
+        "O(V^3)",
+        "O(V + E)",
+        "O(2^V)"
+      ],
+      "answer": 0,
+      "explanation": "각 간선이 힙에 한 번씩 들어가며 힙 연산이 log이다. O(V^3)은 플로이드 워셜이다."
+    },
+    {
+      "id": "ext-08-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "다익스트라 알고리즘은 음수 가중치 간선이 있어도 올바른 최단 거리를 구한다.",
+      "answer": false,
+      "explanation": "한 번 확정한 거리가 나중에 더 줄어들 수 없다는 전제가 음수 간선에서 깨진다."
+    },
+    {
+      "id": "ext-08-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "노드 수가 최대 400이고 모든 쌍의 최단 거리가 필요할 때 알맞은 알고리즘은?",
+      "choices": [
+        "플로이드 워셜",
+        "N번 DFS",
+        "이진 탐색",
+        "계수 정렬"
+      ],
+      "answer": 0,
+      "explanation": "O(V^3) = 6.4 x 10^7이라 충분히 가능하다."
+    },
+    {
+      "id": "ext-08-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "노드 4개, 간선 (A,B,1), (B,C,2), (A,C,3), (C,D,4), (B,D,5)에서 크루스칼 최소 신장 트리의 가중치 합은?",
+      "answer": "7",
+      "explanation": "A-B(1), B-C(2), C-D(4)를 선택해 합이 7이다. A-C는 사이클이라 제외한다."
+    },
+    {
+      "id": "ext-08-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "서로소 집합에서 `find`에 경로 압축을 적용하면 이후 탐색이 거의 상수 시간에 가까워진다.",
+      "answer": true,
+      "explanation": "탐색 경로의 모든 노드가 루트를 직접 가리키게 만들어 트리 높이가 낮아진다."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ap-08-01",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "입력 파일의 모든 문자 코드에 3을 더해 출력 파일에 쓸 때 문자를 하나씩 읽고 쓰는 데 알맞은 함수 쌍은?",
+      "choices": [
+        "`get`과 `put`",
+        "`getline`과 `close`",
+        "`open`과 `eof`",
+        "`read`와 `seekp`"
+      ],
+      "answer": 0,
+      "explanation": "`fin.get(ch)`로 공백과 줄 바꿈까지 포함해 한 문자를 읽고 `fout.put(...)`으로 한 문자를 쓴다."
+    },
+    {
+      "id": "ap-08-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`ofstream`으로 이미 있는 파일을 모드 지정 없이 열면 기존 내용이 지워진다.",
+      "answer": true,
+      "explanation": "기본 모드는 덮어쓰기다. 이어 쓰려면 `ios::app` 모드를 준다."
+    },
+    {
+      "id": "ap-08-03",
+      "type": "short",
+      "origin": "authored",
+      "question": "알파벳 소문자 `x`에 `(ch - 'a' + 5) % 26 + 'a'`를 적용하면 어떤 문자가 되는가?",
+      "answer": "c",
+      "explanation": "x는 23번째(0부터)이고 23+5 = 28, 28 % 26 = 2이므로 'c'가 된다."
+    },
+    {
+      "id": "ap-08-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "파일을 끝까지 안전하게 읽는 반복 조건으로 가장 알맞은 것은?",
+      "choices": [
+        "`while (getline(fin, line))`",
+        "`while (!fin.eof())`",
+        "`while (true)`",
+        "`while (fin.is_open())`"
+      ],
+      "answer": 0,
+      "explanation": "읽기 연산의 성공 여부를 조건으로 쓰면 마지막에 잘못된 값을 한 번 더 처리하지 않는다."
+    },
+    {
+      "id": "ap-08-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`ifstream fin(\"none.txt\");`에서 파일이 없으면 프로그램이 즉시 종료되므로 별도의 검사가 필요 없다.",
+      "answer": false,
+      "explanation": "열기 실패는 스트림이 실패 상태가 될 뿐이라 `if (!fin)`으로 직접 검사해야 한다."
+    },
+    {
+      "id": "ap-08-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "파일 내용이 `ab`와 `cde` 두 줄일 때 `getline`으로 한 줄씩 읽으며 줄 수와 글자 수(줄 바꿈 제외)를 센 결과를 `줄 글자` 형식으로 쓰라.",
+      "answer": "2 5",
+      "explanation": "줄은 2개, 글자는 2+3 = 5개이다."
+    }
+  ]
+}

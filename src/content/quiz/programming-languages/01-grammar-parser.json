@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "pl-01-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "EBNF에서 중괄호 `{ ... }`가 의미하는 것은?",
+      "choices": [
+        "0번 이상 반복",
+        "0번 또는 1번 선택",
+        "반드시 한 번 등장",
+        "주석"
+      ],
+      "answer": 0,
+      "explanation": "`[ ... ]`가 0번 또는 1번 선택이고 `{ ... }`가 0번 이상 반복이다."
+    },
+    {
+      "id": "pl-01-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "좌재귀 규칙 `<expr> -> <expr> + <term>`을 재귀 하강 파서 함수로 그대로 옮기면 무한 재귀가 발생한다.",
+      "answer": true,
+      "explanation": "`expr()`이 토큰을 소비하기 전에 자기 자신을 먼저 호출하기 때문이다. 반복 `{ }` 형태로 바꿔 해결한다."
+    },
+    {
+      "id": "pl-01-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "문법 `<expr> -> <term> { (+|-) <term> }`, `<term> -> <factor> { (*|/) <factor> }`에서 `1 + 2 * 3`을 계산할 때 먼저 묶이는 연산은?",
+      "choices": [
+        "`2 * 3`",
+        "`1 + 2`",
+        "둘 다 동시에",
+        "문법상 정할 수 없다"
+      ],
+      "answer": 0,
+      "explanation": "곱셈이 더 아래 규칙(term)에서 묶이므로 우선순위가 높다."
+    },
+    {
+      "id": "pl-01-04",
+      "type": "short",
+      "origin": "assignment",
+      "question": "토큰 종류를 문자열이 아니라 `enum`으로 정의할 때의 장점을 한 가지만 쓰라(예: 오타를 컴파일 시점에 잡는다).",
+      "answer": "컴파일 시점에 오타를 잡는다",
+      "explanation": "`switch` 분기가 쉬워지고 문자열 비교보다 안전하며 빠르다."
+    },
+    {
+      "id": "pl-01-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "EBNF `<decl> -> int ID [ = <expr> ] ;`에서 `[ = <expr> ]`는 파서 코드에서 어떤 제어문으로 옮기는가?",
+      "answer": "if",
+      "explanation": "선택(0번 또는 1번)이므로 다음 토큰이 `=`인지 `if`로 확인한다."
+    },
+    {
+      "id": "pl-01-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Lexer는 토큰 사이의 문법적 순서가 올바른지 검사하는 역할을 한다.",
+      "answer": false,
+      "explanation": "토큰으로 자르는 것이 Lexer의 역할이고 토큰 순서 검사는 파서가 한다."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "id": "at-02-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "12V 전원에 300옴과 600옴 저항이 병렬로 연결되어 있다. 합성 저항은 몇 옴인가?",
+      "answer": "200",
+      "explanation": "300*600/(300+600) = 180000/900 = 200옴이다."
+    },
+    {
+      "id": "at-02-02",
+      "type": "short",
+      "origin": "past-exam",
+      "question": "전원 5V, LED 전압 2V, LED 허용 전류 20mA일 때 직렬 제한 저항은 몇 옴 이상이어야 하는가?",
+      "answer": "150",
+      "explanation": "저항에 걸리는 전압이 3V이므로 R = 3/0.02 = 150옴이다."
+    },
+    {
+      "id": "at-02-03",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "`analogWrite(10, 64)`의 PWM 듀티 사이클에 가장 가까운 값은?",
+      "choices": [
+        "25%",
+        "50%",
+        "64%",
+        "10%"
+      ],
+      "answer": 0,
+      "explanation": "듀티는 값/255이므로 64/255 = 약 25%이다."
+    },
+    {
+      "id": "at-02-04",
+      "type": "short",
+      "origin": "past-exam",
+      "question": "이진수 `101101`을 십진수로 바꾸면?",
+      "answer": "45",
+      "explanation": "32 + 8 + 4 + 1 = 45이다."
+    },
+    {
+      "id": "at-02-05",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "입력 핀을 풀업 저항으로 5V에 이어 둔 스위치를 눌러 핀이 접지와 연결되었을 때 핀의 전압은?",
+      "choices": [
+        "0V",
+        "5V",
+        "2.5V",
+        "10V"
+      ],
+      "answer": 0,
+      "explanation": "누르면 핀이 GND와 연결되어 LOW(0V)가 읽힌다. 안 눌렀을 때가 5V(HIGH)이다."
+    },
+    {
+      "id": "at-02-06",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "Arduino 스케치에서 `setup()`은 한 번만 실행되고 `loop()`은 계속 반복 실행된다.",
+      "answer": true,
+      "explanation": "setup은 초기화용으로 한 번, loop는 이후 계속 반복된다."
+    },
+    {
+      "id": "at-02-07",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`analogWrite` 함수의 값 범위는 0에서 1023까지이다.",
+      "answer": false,
+      "explanation": "analogWrite는 0~255이고 0~1023은 analogRead의 범위이다."
+    }
+  ]
+}

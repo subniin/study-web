@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ap-06-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "`struct A{A(){cout<<\"A+ \";} virtual ~A(){cout<<\"A- \";}}; struct B:A{B(){cout<<\"B+ \";} ~B(){cout<<\"B- \";}}; int main(){ B b; }`의 출력을 쓰라.",
+      "answer": "A+ B+ B- A-",
+      "explanation": "기반 생성자가 먼저, 파생 소멸자가 먼저 실행된다."
+    },
+    {
+      "id": "ap-06-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`Base *p = new Derived; delete p;`에서 파생 소멸자까지 호출되게 하려면?",
+      "choices": [
+        "Base의 소멸자를 `virtual`로 선언한다",
+        "Derived의 소멸자를 `private`로 한다",
+        "`delete[]`를 쓴다",
+        "p를 `const`로 선언한다"
+      ],
+      "answer": 0,
+      "explanation": "기반 소멸자가 가상이어야 실제 객체 형식의 소멸자가 호출된다."
+    },
+    {
+      "id": "ap-06-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "순수 가상 함수를 하나라도 가진 클래스의 객체는 직접 만들 수 있다.",
+      "answer": false,
+      "explanation": "추상 클래스라 객체를 만들 수 없고 파생 클래스에서 모두 구현해야 한다."
+    },
+    {
+      "id": "ap-06-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "`struct X{virtual void f(){cout<<\"X\";} void g(){cout<<\"X\";}}; struct Y:X{void f() override{cout<<\"Y\";} void g(){cout<<\"Y\";}}; X *p=new Y; p->f(); p->g();`의 출력은?",
+      "answer": "YX",
+      "explanation": "가상인 f는 실제 형식 Y를, 비가상인 g는 포인터 형식 X를 따라 호출된다."
+    },
+    {
+      "id": "ap-06-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 오버라이딩에 해당하는 것은?",
+      "choices": [
+        "파생 클래스에서 기반의 가상 함수를 같은 시그니처로 다시 정의",
+        "같은 클래스에 이름이 같고 인자가 다른 함수를 추가",
+        "기반 클래스의 `private` 멤버에 직접 접근",
+        "객체를 값으로 복사"
+      ],
+      "answer": 0,
+      "explanation": "오버라이딩은 상속 관계에서 같은 시그니처를 재정의하는 것이고 인자가 다르면 오버로딩이다."
+    },
+    {
+      "id": "ap-06-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "파생 클래스 객체를 기반 클래스 변수에 값으로 대입하면 파생 클래스의 멤버가 잘려 나가는 슬라이싱이 일어난다.",
+      "answer": true,
+      "explanation": "기반 부분만 복사되고 가상 함수도 기반 버전으로 동작한다. 포인터나 참조로 다룬다."
+    }
+  ]
+}

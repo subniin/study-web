@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ds-04-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "후위 표기식 `6 2 3 + * 4 -`의 값은?",
+      "answer": "26",
+      "explanation": "2+3=5, 6*5=30, 30-4=26이다."
+    },
+    {
+      "id": "ds-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "스택에 1, 2, 3을 차례로 push한 뒤 pop을 두 번 하면 꺼낸 값의 순서는?",
+      "choices": [
+        "3, 2",
+        "1, 2",
+        "2, 3",
+        "3, 1"
+      ],
+      "answer": 0,
+      "explanation": "LIFO이므로 마지막에 넣은 3이 먼저, 그다음 2가 나온다."
+    },
+    {
+      "id": "ds-04-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "문자열 `([)]`는 괄호 짝 검사에서 올바른 문자열로 판정된다.",
+      "answer": false,
+      "explanation": "`)`를 만났을 때 스택의 top이 `[`라 종류가 맞지 않는다."
+    },
+    {
+      "id": "ds-04-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "용량 5인 원형 큐에서 개수 변수 없이 한 칸을 비워 둘 때, 가득 참을 판정하는 조건식을 쓰라(`front`, `rear`, 용량 5 사용).",
+      "answer": "(rear+1)%5 == front",
+      "explanation": "rear의 다음 칸이 front이면 더 넣을 수 없는 가득 참 상태다."
+    },
+    {
+      "id": "ds-04-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "너비 우선 탐색에서 방문 대기 노드를 보관하는 데 알맞은 자료구조는?",
+      "choices": [
+        "큐",
+        "스택",
+        "해시 테이블",
+        "이진 탐색 트리"
+      ],
+      "answer": 0,
+      "explanation": "먼저 발견한 노드를 먼저 처리해야 하므로 FIFO 큐를 쓴다."
+    },
+    {
+      "id": "ds-04-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "스택의 `push`와 `pop`은 배열 구현에서 `O(n)` 시간이 걸린다.",
+      "answer": false,
+      "explanation": "top 인덱스만 바꾸므로 둘 다 `O(1)`이다."
+    }
+  ]
+}
