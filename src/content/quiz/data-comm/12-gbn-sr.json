@@ -1,0 +1,90 @@
+{
+  "items": [
+    {
+      "id": "dc-12-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "순서 번호가 4비트일 때 GBN의 송신 윈도우 최대 크기는?",
+      "choices": [
+        "15",
+        "16",
+        "8",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "GBN은 $2^m - 1 = 2^4 - 1 = 15$이다."
+    },
+    {
+      "id": "dc-12-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "순서 번호가 4비트일 때 SR의 송신 윈도우 최대 크기는?",
+      "choices": [
+        "8",
+        "15",
+        "16",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "SR은 $2^{m-1} = 2^3 = 8$이다."
+    },
+    {
+      "id": "dc-12-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$a = 15$일 때 링크 이용률이 100%가 되려면 필요한 최소 윈도우 크기는? (오류 없음)",
+      "choices": [
+        "31",
+        "15",
+        "16",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "$W \\ge 1 + 2a = 1 + 30 = 31$이다."
+    },
+    {
+      "id": "dc-12-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "GBN에서 $W=3$, 프레임 0~4를 보내는데 프레임 1이 한 번 분실되고 그 사이 송신기가 윈도우가 허용하는 만큼 계속 보낸다고 하자. 프레임 1이 타임아웃되었을 때 송신기가 다시 보내는 프레임은? (프레임 0은 정상 확인됨)",
+      "choices": [
+        "1, 2, 3",
+        "1만",
+        "2, 3",
+        "0, 1, 2"
+      ],
+      "answer": 0,
+      "explanation": "윈도우가 3이므로 0, 1, 2를 보내고 0의 ACK 후 3까지 보낸 상태다. 타임아웃이 나면 1부터 이후 보낸 프레임인 1, 2, 3을 모두 다시 보낸다."
+    },
+    {
+      "id": "dc-12-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "GBN 수신기는 순서가 어긋난 프레임이 올바르게 도착해도 버리고 중복 ACK를 보낸다.",
+      "answer": true,
+      "explanation": "GBN 수신 윈도우는 1이라 기대한 프레임만 수락한다."
+    },
+    {
+      "id": "dc-12-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "SR에서 첫 번째로 빠진 프레임 $k$의 재전송을 타임아웃 전에 요구하는 제어 프레임의 이름은?",
+      "answer": "NAK",
+      "explanation": "NAK $k$를 받으면 송신기는 프레임 $k$만 즉시 다시 보낸다."
+    },
+    {
+      "id": "dc-12-07",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "링크 8 Mbps, 프레임 8000비트, 왕복 전파 지연 20 ms인 오류 없는 링크에서 6.4 Mbps 이상을 내려면 필요한 최소 윈도우와, 그 윈도우를 위해 SR이 필요로 하는 최소 순서 번호 비트 수는?",
+      "choices": [
+        "윈도우 17, 6비트",
+        "윈도우 17, 5비트",
+        "윈도우 16, 5비트",
+        "윈도우 21, 6비트"
+      ],
+      "answer": 0,
+      "explanation": "한 주기는 $1+20=21$ ms이고 $W/21 \\ge 0.8$에서 $W \\ge 16.8$이므로 17이다. SR은 $2^{m-1} \\ge 17$이라 $m=6$이다. GBN이면 $m=5$이다."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "dc-14-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "10 Mbps 버스에서 편도 전파 시간이 15 $\\mu$s일 때 CSMA/CD의 최소 프레임 길이는?",
+      "choices": ["300비트", "150비트", "600비트", "75비트"],
+      "answer": 0,
+      "explanation": "$2\\tau = 30\\ \\mu$s이므로 최소 프레임은 $10^7\\times30\\times10^{-6} = 300$비트이다."
+    },
+    {
+      "id": "dc-14-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "BEB에서 4번째 충돌 후 대기 시간 계수 $R$을 뽑는 구간은?",
+      "choices": ["0부터 15까지", "0부터 7까지", "0부터 16까지", "1부터 4까지"],
+      "answer": 0,
+      "explanation": "$k$번째 충돌 후 $[0, 2^k - 1]$이므로 $k=4$이면 $[0, 15]$이다."
+    },
+    {
+      "id": "dc-14-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "채널이 사용 중일 때 계속 감지하다가 비는 즉시 전송하는 방식은?",
+      "choices": ["1-persistent CSMA", "non-persistent CSMA", "p-persistent CSMA", "비트맵 프로토콜"],
+      "answer": 0,
+      "explanation": "1-persistent는 비는 즉시 확률 1로 전송한다. 같은 구간을 기다린 국들이 동시에 보내 충돌하기 쉽다."
+    },
+    {
+      "id": "dc-14-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "이진 카운트다운에서 국 주소가 $0011, 0101, 0100$일 때 채널을 얻는 국은?",
+      "choices": ["0101", "0011", "0100", "세 국 모두 충돌"],
+      "answer": 0,
+      "explanation": "최상위 비트는 모두 0이고 둘째 비트에서 $0011$이 탈락한다. 셋째 비트가 $0101$은 0, $0100$도 0이고, 넷째 비트가 $0101$은 1, $0100$은 0이므로 $0101$이 이긴다."
+    },
+    {
+      "id": "dc-14-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "CSMA/CD에서 송신국이 충돌을 반드시 감지하려면 프레임 전송 시간이 $2\\tau$ 이상이어야 한다.",
+      "answer": true,
+      "explanation": "프레임이 끝난 뒤에 충돌 신호가 도착하면 송신국이 충돌을 알지 못한 채 전송을 마칠 수 있다."
+    },
+    {
+      "id": "dc-14-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "비트맵 프로토콜에서 경쟁 슬롯 하나를 쓰는 데 드는 국당 오버헤드는 몇 비트인가?",
+      "answer": "1비트",
+      "explanation": "국 $j$는 슬롯 $j$에 전송 의사를 나타내는 1비트를 넣는다."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "items": [
+    {
+      "id": "dc-06-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "반송파의 주파수를 바꾸어 0과 1을 구별하는 방식은?",
+      "choices": [
+        "FSK",
+        "ASK",
+        "PSK",
+        "AM"
+      ],
+      "answer": 0,
+      "explanation": "FSK가 주파수를 바꾼다. ASK는 진폭, PSK는 위상이다. AM은 아날로그 신호용이다."
+    },
+    {
+      "id": "dc-06-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "보율 4 Mbaud인 64-QAM의 비트율은?",
+      "choices": [
+        "24 Mbps",
+        "16 Mbps",
+        "32 Mbps",
+        "8 Mbps"
+      ],
+      "answer": 0,
+      "explanation": "$\\log_2 64 = 6$이므로 $4\\times6 = 24$ Mbps이다."
+    },
+    {
+      "id": "dc-06-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "I-Q 평면에서 점 $(3, 3)$의 위상은?",
+      "choices": [
+        "45도",
+        "30도",
+        "60도",
+        "90도"
+      ],
+      "answer": 0,
+      "explanation": "위상은 $\\arctan(3/3) = 45^\\circ$이고 진폭은 $3\\sqrt2$이다."
+    },
+    {
+      "id": "dc-06-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Gray 부호는 이웃한 성상점의 비트 패턴이 1비트만 다르도록 배치해 심볼 오류가 1비트 오류에 그치게 한다.",
+      "answer": true,
+      "explanation": "잡음은 대개 인접 결정 영역으로 신호를 옮기므로 이웃의 비트 차이가 1이면 비트 오류도 1개다."
+    },
+    {
+      "id": "dc-06-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "한 심볼에 8비트를 싣기 위해 필요한 QAM의 신호점 수는?",
+      "answer": "256",
+      "explanation": "$2^8 = 256$이므로 256-QAM이다."
+    },
+    {
+      "id": "dc-06-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "고차 변조일수록 이웃한 성상점 사이 거리가 줄어 잡음에 더 취약해진다.",
+      "answer": true,
+      "explanation": "같은 평균 전력에 점을 더 많이 넣으면 점 사이 간격이 좁아져 잡음 여유가 줄어든다."
+    },
+    {
+      "id": "dc-06-07",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "성상도 위의 두 점 $(2, 0)$과 $(6, 0)$이 나타내는 변조 방식은?",
+      "choices": [
+        "이진 ASK",
+        "BPSK",
+        "QPSK",
+        "FSK"
+      ],
+      "answer": 0,
+      "explanation": "위상은 같고 진폭만 2와 6으로 달라 진폭을 바꾸는 이진 ASK이다."
+    },
+    {
+      "id": "dc-06-08",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "심볼율 예산 30 Msymbol/s를 6개 채널에 균등 배분하고 채널당 15 Mbps 이상이 필요하다. 4, 16, 64, 256-QAM 중 최소로 충족하는 방식과 전체 비트율은?",
+      "choices": [
+        "16-QAM, 120 Mbps",
+        "4-QAM, 60 Mbps",
+        "64-QAM, 180 Mbps",
+        "16-QAM, 20 Mbps"
+      ],
+      "answer": 0,
+      "explanation": "채널당 5 Msymbol/s이고 $5\\log_2 L \\ge 15$에서 $L \\ge 8$이므로 16-QAM이다. 채널당 20 Mbps, 전체 $6\\times20 = 120$ Mbps이다."
+    }
+  ]
+}

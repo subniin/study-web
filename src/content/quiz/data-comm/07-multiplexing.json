@@ -1,0 +1,98 @@
+{
+  "items": [
+    {
+      "id": "dc-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "각 80 kHz인 채널 5개를 5 kHz 보호 대역으로 분리해 FDM 할 때 링크의 최소 대역폭은?",
+      "choices": [
+        "420 kHz",
+        "400 kHz",
+        "425 kHz",
+        "415 kHz"
+      ],
+      "answer": 0,
+      "explanation": "채널 $5\\times80 = 400$ kHz에 보호 대역 $(5-1)\\times5 = 20$ kHz를 더해 420 kHz이다."
+    },
+    {
+      "id": "dc-07-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "100 kbps 채널 6개를 동기식 TDM으로 합칠 때 출력 링크의 비트율은? (동기 비트 없음)",
+      "choices": [
+        "600 kbps",
+        "100 kbps",
+        "16.7 kbps",
+        "60 kbps"
+      ],
+      "answer": 0,
+      "explanation": "동기식 TDM의 출력 속도는 입력 속도의 합 $6\\times100 = 600$ kbps이다."
+    },
+    {
+      "id": "dc-07-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "코드 $C_1 = [+1,+1,+1,+1]$, $C_2 = [+1,-1,+1,-1]$로 1번이 비트 1, 2번이 비트 1을 보낼 때 합성 신호는?",
+      "choices": [
+        "[2, 0, 2, 0]",
+        "[0, 2, 0, 2]",
+        "[2, 2, 2, 2]",
+        "[0, 0, 0, 0]"
+      ],
+      "answer": 0,
+      "explanation": "$S = C_1 + C_2 = [1+1, 1-1, 1+1, 1-1] = [2,0,2,0]$이다."
+    },
+    {
+      "id": "dc-07-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "통계적 TDM은 각 슬롯에 수신자 주소가 필요하므로 헤더 오버헤드가 생긴다.",
+      "answer": true,
+      "explanation": "활성 사용자에게 동적으로 슬롯을 주기 때문에 슬롯이 누구 것인지 표시해야 한다."
+    },
+    {
+      "id": "dc-07-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "OFDM의 부반송파는 직교하므로 보호 대역 없이도 겹쳐서 쓸 수 있다.",
+      "answer": true,
+      "explanation": "한 부반송파의 정점이 이웃 부반송파의 영점과 맞물려 간섭이 없고 스펙트럼 효율이 높다."
+    },
+    {
+      "id": "dc-07-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "의사 난수 패턴에 따라 반송파 주파수를 계속 바꾸는 대역 확산 방식의 약어는?",
+      "answer": "FHSS",
+      "explanation": "주파수 도약 대역 확산(FHSS)이다. DSSS는 확산 코드를 곱해 같은 대역에 퍼뜨리는 방식이다."
+    },
+    {
+      "id": "dc-07-07",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "각 60 kHz인 신호 5개를 보호 대역 8 kHz로 FDM 하고 스펙트럼이 100 kHz에서 시작한다. 채널 3이 차지하는 주파수 범위는?",
+      "choices": [
+        "236~296 kHz",
+        "228~288 kHz",
+        "244~304 kHz",
+        "160~220 kHz"
+      ],
+      "answer": 0,
+      "explanation": "채널 1은 100~160, 보호 160~168, 채널 2는 168~228, 보호 228~236이므로 채널 3은 236~296 kHz이다."
+    },
+    {
+      "id": "dc-07-08",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "동기식 TDM이 90 kbps 입력 6개를 슬롯당 3비트로 합치고 프레임마다 동기 비트 2개를 추가한다. 출력 링크의 비트율은?",
+      "choices": [
+        "600 kbps",
+        "540 kbps",
+        "570 kbps",
+        "660 kbps"
+      ],
+      "answer": 0,
+      "explanation": "프레임율 $90000/3 = 30000$, 프레임 $6\\times3+2 = 20$비트이므로 $30000\\times20 = 600$ kbps이다."
+    }
+  ]
+}

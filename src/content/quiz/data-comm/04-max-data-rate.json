@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "dc-04-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "대역폭 6 kHz인 잡음 없는 채널에서 신호 레벨이 4일 때 Nyquist 최대 비트율은?",
+      "choices": [
+        "24 kbps",
+        "12 kbps",
+        "48 kbps",
+        "6 kbps"
+      ],
+      "answer": 0,
+      "explanation": "$C = 2\\cdot6000\\cdot\\log_2 4 = 12000\\cdot2 = 24000$ bps이다."
+    },
+    {
+      "id": "dc-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "대역폭 1 MHz, SNR 20 dB인 채널의 Shannon 용량에 가장 가까운 값은?",
+      "choices": [
+        "6.66 Mbps",
+        "20 Mbps",
+        "2 Mbps",
+        "13.3 Mbps"
+      ],
+      "answer": 0,
+      "explanation": "$S/N = 10^{2} = 100$이므로 $C = 10^6\\log_2 101 \\approx 6.66\\times10^6$ bps이다."
+    },
+    {
+      "id": "dc-04-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "대역폭 10 kHz인 잡음 없는 채널에서 100 kbps를 내려면 필요한 신호 레벨 수는?",
+      "choices": [
+        "32",
+        "16",
+        "8",
+        "64"
+      ],
+      "answer": 0,
+      "explanation": "$100000 = 2\\cdot10000\\cdot\\log_2 V$에서 $\\log_2 V = 5$이므로 $V = 32$이다."
+    },
+    {
+      "id": "dc-04-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Shannon 공식에 SNR을 넣을 때는 dB 값을 그대로 대입한다.",
+      "answer": false,
+      "explanation": "선형 비율 $S/N$을 넣어야 한다. dB 값이면 $10^{\\mathrm{dB}/10}$으로 먼저 변환한다."
+    },
+    {
+      "id": "dc-04-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "입력 전력 20 mW가 출력 전력 2 mW가 되었다. 변화량은 몇 dB인가?",
+      "answer": "-10 dB",
+      "explanation": "$10\\log_{10}(2/20) = 10\\log_{10}0.1 = -10$ dB이다."
+    },
+    {
+      "id": "dc-04-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "처리량(throughput)은 링크 대역폭보다 클 수 있다.",
+      "answer": false,
+      "explanation": "처리량은 실제로 전달되는 속도이므로 대역폭 이하다."
+    },
+    {
+      "id": "dc-04-07",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "부대역 A(150 kHz, SNR 30 dB)와 B(250 kHz, SNR 20 dB)가 같은 레벨 수 $L=8$을 쓴다. Shannon 합은 약 3.16 Mbps이다. 달성 가능한 최대 데이터율은?",
+      "choices": [
+        "2.4 Mbps (Nyquist가 병목)",
+        "3.16 Mbps (Shannon이 병목)",
+        "5.56 Mbps (둘의 합)",
+        "1.6 Mbps"
+      ],
+      "answer": 0,
+      "explanation": "Nyquist 상한은 $2\\times400000\\times3 = 2.4$ Mbps이고 Shannon 상한 3.16 Mbps보다 작으므로 작은 값인 2.4 Mbps이다."
+    }
+  ]
+}
