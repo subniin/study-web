@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "db-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "SELECT 문의 논리적 처리 순서로 옳은 것은?",
+      "choices": [
+        "SELECT, FROM, WHERE, GROUP BY",
+        "FROM, WHERE, GROUP BY, HAVING, SELECT",
+        "WHERE, FROM, SELECT, HAVING",
+        "FROM, SELECT, WHERE, GROUP BY"
+      ],
+      "answer": 1,
+      "explanation": "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY 순이다."
+    },
+    {
+      "id": "db-07-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "WHERE 절에서는 집계 함수를 바로 쓸 수 있다.",
+      "answer": false,
+      "explanation": "집계는 그룹이 만들어진 뒤 계산되므로 그룹 조건은 HAVING에 쓴다."
+    },
+    {
+      "id": "db-07-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "COUNT(*)와 COUNT(열)의 차이로 옳은 것은?",
+      "choices": [
+        "COUNT(열)은 널인 행을 세지 않는다",
+        "COUNT(*)는 널이 있으면 오류가 난다",
+        "둘은 항상 같은 값이다",
+        "COUNT(열)이 더 많이 센다"
+      ],
+      "answer": 0,
+      "explanation": "COUNT(열)은 해당 열이 널인 행을 세지 않는다."
+    },
+    {
+      "id": "db-07-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "널인 값을 찾는 올바른 조건식을 쓰라. (열 이름은 salary)",
+      "answer": "salary IS NULL",
+      "explanation": "= NULL 비교는 불명이 되어 행이 선택되지 않는다."
+    },
+    {
+      "id": "db-07-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "직원 (3000, 4000, 3500, 2800, 4500)의 평균 급여는?",
+      "choices": [
+        "3,400",
+        "3,500",
+        "3,560",
+        "3,600"
+      ],
+      "answer": 2,
+      "explanation": "합 17,800을 5로 나누면 3,560이다."
+    },
+    {
+      "id": "db-07-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "UPDATE 문에서 WHERE를 생략하면 모든 행이 수정된다.",
+      "answer": true,
+      "explanation": "WHERE가 없으면 조건 없이 전체 행에 적용된다."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-08-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "호스트 B가 바이트 199까지 받았을 때 A가 보낸 다음 세그먼트(데이터 60바이트)의 순서 번호는?",
+      "choices": [
+        "199",
+        "200",
+        "260",
+        "60"
+      ],
+      "answer": 1,
+      "explanation": "기다리는 번호가 200이므로 순서 번호는 200이고 다음은 260이다."
+    },
+    {
+      "id": "cn-08-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "EstimatedRTT 60 ms, DevRTT 8 ms일 때 TimeoutInterval은?",
+      "choices": [
+        "68 ms",
+        "76 ms",
+        "84 ms",
+        "92 ms"
+      ],
+      "answer": 3,
+      "explanation": "60 + 4×8 = 92 ms다."
+    },
+    {
+      "id": "cn-08-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "TCP의 ACK 번호는 마지막으로 받은 바이트의 번호다.",
+      "answer": false,
+      "explanation": "ACK는 받기를 기대하는 다음 바이트 번호다."
+    },
+    {
+      "id": "cn-08-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "3-way handshake에서 서버가 보내는 두 번째 세그먼트에 켜진 두 플래그를 쓰라.",
+      "answer": "SYN, ACK",
+      "explanation": "서버는 SYN+ACK로 응답하고 자기 초기 순서 번호를 알린다."
+    },
+    {
+      "id": "cn-08-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "TCP 흐름 제어에서 수신자가 알리는 값은?",
+      "choices": [
+        "rwnd",
+        "cwnd",
+        "ssthresh",
+        "MSS"
+      ],
+      "answer": 0,
+      "explanation": "수신 버퍼의 남은 공간 rwnd를 헤더에 담아 알린다."
+    },
+    {
+      "id": "cn-08-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "재전송된 세그먼트의 ACK로도 SampleRTT를 갱신한다.",
+      "answer": false,
+      "explanation": "어느 전송에 대한 ACK인지 모호하므로 재전송 세그먼트는 샘플에서 제외한다."
+    }
+  ]
+}

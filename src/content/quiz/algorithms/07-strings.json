@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "alg-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "P = ababa의 KMP 실패 함수(pi 배열)는?",
+      "choices": [
+        "[0, 0, 0, 1, 2]",
+        "[0, 0, 1, 2, 3]",
+        "[0, 1, 2, 3, 4]",
+        "[0, 0, 1, 1, 2]"
+      ],
+      "answer": 1,
+      "explanation": "위치별 접두부이자 접미부인 최장 길이는 0, 0, 1, 2, 3이다."
+    },
+    {
+      "id": "alg-07-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Rabin-Karp에서 해시값이 같으면 두 문자열은 반드시 같다.",
+      "answer": false,
+      "explanation": "가짜 일치가 있으므로 해시가 같은 위치에서 문자를 직접 비교해 확인한다."
+    },
+    {
+      "id": "alg-07-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "직선적 문자열 매칭의 최악 시간 복잡도는? (텍스트 n, 패턴 m)",
+      "choices": [
+        "O(n + m)",
+        "O(n)",
+        "O(mn)",
+        "O(n log m)"
+      ],
+      "answer": 2,
+      "explanation": "위치 n-m+1곳에서 최대 m번씩 비교하므로 O(mn)이다."
+    },
+    {
+      "id": "alg-07-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "KMP에서 불일치가 났을 때 텍스트 포인터는 어떻게 되는가? 간단히 쓰라.",
+      "answer": "되돌아가지 않는다(그대로 유지한다)",
+      "explanation": "패턴 쪽 q만 pi 값으로 줄여 같은 텍스트 위치를 다시 비교한다."
+    },
+    {
+      "id": "alg-07-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "T = 314159265, P = 592, 진법 10, q = 7일 때 P의 해시값 p = 592 mod 7은?",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "592 = 7 × 84 + 4이므로 4이다."
+    },
+    {
+      "id": "alg-07-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "KMP의 전체 시간은 전처리와 매칭을 합쳐 O(n + m)이다.",
+      "answer": true,
+      "explanation": "전처리 O(m)과 매칭 O(n)의 합이다."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-17-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "TTL이 0이 된 라우터가 돌려보내는 ICMP 메시지 유형은?",
+      "choices": [
+        "유형 0",
+        "유형 3",
+        "유형 11",
+        "유형 8"
+      ],
+      "answer": 2,
+      "explanation": "TTL 만료는 유형 11이다. traceroute가 이를 이용한다."
+    },
+    {
+      "id": "cn-17-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "OpenFlow의 packet-in은 컨트롤러가 스위치로 패킷을 내보내라고 지시하는 메시지다.",
+      "answer": false,
+      "explanation": "packet-in은 스위치가 컨트롤러로 보낸다. 컨트롤러가 내보내라고 지시하는 것은 packet-out이다."
+    },
+    {
+      "id": "cn-17-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "SDN의 장점으로 가장 적절한 것은?",
+      "choices": [
+        "정책을 소프트웨어로 쉽게 바꿀 수 있다",
+        "라우터마다 계산이 늘어난다",
+        "포워딩이 소프트웨어로만 이루어진다",
+        "IP를 쓰지 않아도 된다"
+      ],
+      "answer": 0,
+      "explanation": "제어 평면이 분리되어 망 전체를 보고 소프트웨어로 정책을 바꾸기 쉽다."
+    },
+    {
+      "id": "cn-17-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "traceroute가 경로의 각 라우터를 알아내기 위해 1부터 늘려 가며 보내는 IP 헤더 필드는?",
+      "answer": "TTL",
+      "explanation": "TTL이 0이 된 라우터가 ICMP 유형 11을 돌려보낸다."
+    },
+    {
+      "id": "cn-17-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "관리 서버가 장비의 상태를 질의하고 장애를 trap으로 받는 네트워크 관리 프로토콜은?",
+      "choices": [
+        "ICMP",
+        "SNMP",
+        "BGP",
+        "DHCP"
+      ],
+      "answer": 1,
+      "explanation": "SNMP가 질의와 trap을 지원한다."
+    },
+    {
+      "id": "cn-17-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "ping은 ICMP echo request와 echo reply를 사용한다.",
+      "answer": true,
+      "explanation": "ping은 echo request(8)를 보내고 echo reply(0)를 받는다."
+    }
+  ]
+}

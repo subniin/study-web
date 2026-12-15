@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "db-10-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "ACID 중 \"커밋된 결과는 장애가 나도 유지된다\"를 뜻하는 성질은?",
+      "choices": [
+        "원자성",
+        "일관성",
+        "격리성",
+        "지속성"
+      ],
+      "answer": 3,
+      "explanation": "지속성(Durability)이다."
+    },
+    {
+      "id": "db-10-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "체크포인트 이전에 이미 커밋된 트랜잭션은 장애 회복 때 redo하지 않아도 된다.",
+      "answer": true,
+      "explanation": "체크포인트가 그 시점까지의 변경이 디스크에 반영되었음을 보장한다."
+    },
+    {
+      "id": "db-10-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "스케줄 r1(A), w2(A), w1(A)의 선행 그래프는?",
+      "choices": [
+        "T1 → T2만 있다",
+        "T2 → T1만 있다",
+        "T1 → T2와 T2 → T1이 모두 있다",
+        "간선이 없다"
+      ],
+      "answer": 2,
+      "explanation": "T1 → T2(읽기-쓰기)와 T2 → T1(쓰기-쓰기)로 사이클이 생긴다."
+    },
+    {
+      "id": "db-10-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "읽기와 읽기 연산 쌍은 충돌 쌍이다.",
+      "answer": false,
+      "explanation": "적어도 하나가 쓰기여야 충돌이다."
+    },
+    {
+      "id": "db-10-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "선행 그래프에 사이클이 없을 때 이 스케줄의 성질을 쓰라.",
+      "answer": "충돌 직렬 가능",
+      "explanation": "위상 정렬 순서가 동치인 직렬 스케줄이다."
+    },
+    {
+      "id": "db-10-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "2단계 로킹(2PL)에서 금지되는 행동은?",
+      "choices": [
+        "락을 처음 얻는 것",
+        "락을 해제한 뒤 새 락을 얻는 것",
+        "공유 락을 얻는 것",
+        "커밋하는 것"
+      ],
+      "answer": 1,
+      "explanation": "락 해제를 시작한 뒤 새 락을 얻는 것이 금지된다."
+    }
+  ]
+}

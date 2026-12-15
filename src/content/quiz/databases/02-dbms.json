@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "db-02-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "서버가 꺼진 뒤 완료된 거래를 복원하는 DBMS 기능은?",
+      "choices": [
+        "정의",
+        "조작",
+        "보안",
+        "회복"
+      ],
+      "answer": 3,
+      "explanation": "장애 후 복구는 제어 기능 중 회복이다."
+    },
+    {
+      "id": "db-02-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "저장 장치를 교체해도 응용이 그대로 동작하는 것은 물리적 독립성이다.",
+      "answer": true,
+      "explanation": "물리적 변경이 논리 구조와 응용에 영향을 주지 않는 성질이다."
+    },
+    {
+      "id": "db-02-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 DBMS의 단점으로 가장 적절한 것은?",
+      "choices": [
+        "도입과 운영 비용이 크다",
+        "데이터 중복이 늘어난다",
+        "동시 접근이 불가능하다",
+        "보안 기능이 없다"
+      ],
+      "answer": 0,
+      "explanation": "도입과 운영 비용, 복잡성, 중앙 집중 위험이 단점이다."
+    },
+    {
+      "id": "db-02-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "조직 전체의 논리 구조가 바뀌어도 응용이 받는 뷰가 영향을 덜 받는 성질을 무엇이라 하는가?",
+      "answer": "논리적 독립성",
+      "explanation": "외부와 개념 스키마 사이의 사상으로 보장된다."
+    },
+    {
+      "id": "db-02-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "여러 사용자가 같은 데이터를 동시에 접근할 때 충돌을 조율하는 기능은 동시성 제어다.",
+      "answer": true,
+      "explanation": "동시성 제어는 DBMS 제어 기능에 속한다."
+    }
+  ]
+}

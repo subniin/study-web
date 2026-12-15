@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-10-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Reno에서 cwnd가 20 MSS일 때 중복 ACK 3개로 손실을 감지하면 새 ssthresh는?",
+      "choices": [
+        "10 MSS",
+        "20 MSS",
+        "1 MSS",
+        "5 MSS"
+      ],
+      "answer": 0,
+      "explanation": "ssthresh는 손실 시점 cwnd의 절반인 10 MSS다."
+    },
+    {
+      "id": "cn-10-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Reno에서 타임아웃이 발생했을 때 cwnd의 값은?",
+      "choices": [
+        "ssthresh와 같다",
+        "절반이 된다",
+        "1 MSS가 된다",
+        "변하지 않는다"
+      ],
+      "answer": 2,
+      "explanation": "타임아웃은 심각한 신호이므로 cwnd를 1 MSS로 되돌리고 slow start를 한다."
+    },
+    {
+      "id": "cn-10-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "slow start에서 cwnd는 RTT마다 대략 두 배가 된다.",
+      "answer": true,
+      "explanation": "ACK마다 1 MSS씩 늘리므로 한 RTT 동안 지수로 증가한다."
+    },
+    {
+      "id": "cn-10-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "손실이 없을 때 cwnd를 RTT당 1 MSS씩 올리고, 손실이 있으면 절반으로 줄이는 방식의 약자는?",
+      "answer": "AIMD",
+      "explanation": "Additive Increase Multiplicative Decrease이다."
+    },
+    {
+      "id": "cn-10-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "MSS 1,000바이트, RTT 50 ms, 손실 시점의 창이 20 MSS인 연결의 평균 처리량은? (0.75 × W/RTT)",
+      "choices": [
+        "1.6 Mbps",
+        "2.4 Mbps",
+        "3.2 Mbps",
+        "4.8 Mbps"
+      ],
+      "answer": 1,
+      "explanation": "평균 창 15 MSS = 15,000바이트, 15,000 × 8 / 0.05 = 2.4 Mbps다."
+    },
+    {
+      "id": "cn-10-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Tahoe는 중복 ACK 3개와 타임아웃을 구분해 처리한다.",
+      "answer": false,
+      "explanation": "Tahoe는 어떤 손실이든 cwnd를 1로 되돌린다. 구분하는 쪽은 Reno다."
+    }
+  ]
+}

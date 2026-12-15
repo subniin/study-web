@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "alg-04-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "i번째로 작은 값을 찾는 퀵 선택의 평균 시간 복잡도는?",
+      "choices": [
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "answer": 0,
+      "explanation": "분할 후 필요한 한쪽만 재귀하므로 평균 O(n)이다."
+    },
+    {
+      "id": "alg-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "X = \"ABCB\", Y = \"BCB\"의 LCS 길이는?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Y 전체 \"BCB\"가 X의 부분 수열이므로 길이 3이다."
+    },
+    {
+      "id": "alg-04-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "탐욕 알고리즘은 모든 최적화 문제에서 최적해를 보장한다.",
+      "answer": false,
+      "explanation": "탐욕 선택 성질이 증명되는 문제에서만 최적이며 0/1 배낭은 반례다."
+    },
+    {
+      "id": "alg-04-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "DP를 적용하기 위한 두 가지 조건 중 하나는 최적 부분 구조이다. 나머지 하나를 쓰라.",
+      "answer": "부분 문제의 중복(겹치는 부분 문제)",
+      "explanation": "같은 부분 문제가 반복되어야 표에 저장해 재사용하는 이득이 생긴다."
+    },
+    {
+      "id": "alg-04-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "런 64개를 한 번에 4개씩 병합하는 외부 정렬의 병합 패스 수는?",
+      "choices": [
+        "2패스",
+        "3패스",
+        "4패스",
+        "16패스"
+      ],
+      "answer": 1,
+      "explanation": "log_4 64 = 3이므로 3패스다."
+    },
+    {
+      "id": "alg-04-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "허프만 코드는 빈도가 가장 낮은 두 노드를 반복해서 합친다.",
+      "answer": true,
+      "explanation": "이 탐욕 선택이 최적 접두 코드를 만든다."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "cn-03-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "RTT 40 ms, 객체 전송 시간 무시. 비영속 HTTP로 객체 5개를 순차로 받는 데 걸리는 시간은?",
+      "choices": [
+        "200 ms",
+        "240 ms",
+        "280 ms",
+        "400 ms"
+      ],
+      "answer": 3,
+      "explanation": "객체마다 연결 1 RTT와 요청 1 RTT가 필요하므로 2×40×5 = 400 ms다."
+    },
+    {
+      "id": "cn-03-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "웹 서버는 쿠키 없이도 요청마다 이전 요청의 상태를 기억한다.",
+      "answer": false,
+      "explanation": "HTTP 서버는 stateless이며 상태 유지를 위해 쿠키 같은 장치가 필요하다."
+    },
+    {
+      "id": "cn-03-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "웹메일 사용자가 보낸 메일이 받는 사람의 IMAP 클라이언트에 닿기까지 쓰이는 프로토콜을 순서대로 나열한 것은?",
+      "choices": [
+        "SMTP, SMTP, IMAP",
+        "HTTP, SMTP, IMAP",
+        "HTTP, IMAP, SMTP",
+        "SMTP, HTTP, IMAP"
+      ],
+      "answer": 1,
+      "explanation": "호스트에서 자기 서버는 HTTP, 서버 사이는 SMTP, 받는 쪽은 IMAP이다."
+    },
+    {
+      "id": "cn-03-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "조건부 GET에서 사본이 최신이면 서버가 돌려주는 상태 코드와 이름은?",
+      "answer": "304 Not Modified",
+      "explanation": "서버는 본문 없이 304를 보내 클라이언트가 캐시 사본을 쓰게 한다."
+    },
+    {
+      "id": "cn-03-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "영속 HTTP는 첫 객체 이후 TCP 연결 설정 RTT를 줄여 준다.",
+      "answer": true,
+      "explanation": "연결을 유지해 재사용하므로 객체마다 연결 설정이 필요하지 않다."
+    }
+  ]
+}

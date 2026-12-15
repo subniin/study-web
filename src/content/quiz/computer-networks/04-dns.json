@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-04-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "반복 질의로 로컬 DNS 서버가 이름을 찾을 때 차례로 묻는 서버 순서는? (캐시 없음)",
+      "choices": [
+        "권한, TLD, 루트",
+        "TLD, 루트, 권한",
+        "루트, TLD, 권한",
+        "루트, 권한, TLD"
+      ],
+      "answer": 2,
+      "explanation": "루트가 TLD를, TLD가 권한 서버를 알려 주는 순서로 좁혀 간다."
+    },
+    {
+      "id": "cn-04-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "로컬 DNS 서버는 DNS 계층(루트, TLD, 권한)의 일부다.",
+      "answer": false,
+      "explanation": "로컬 서버는 호스트를 대신해 질의하는 대리인이며 계층 밖에 있다."
+    },
+    {
+      "id": "cn-04-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "도메인의 메일 서버 이름을 알려 주는 레코드 유형은?",
+      "choices": [
+        "A",
+        "NS",
+        "CNAME",
+        "MX"
+      ],
+      "answer": 3,
+      "explanation": "MX가 메일 서버를, A는 주소를, NS는 권한 서버를, CNAME은 별칭을 준다."
+    },
+    {
+      "id": "cn-04-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "로컬 서버가 응답을 캐시에 얼마나 오래 보관할지 정하는 레코드 필드는?",
+      "answer": "TTL",
+      "explanation": "TTL이 지나면 캐시 항목을 폐기하고 다시 질의한다."
+    },
+    {
+      "id": "cn-04-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "로컬 서버까지 5 ms, 루트 30 ms, TLD 20 ms, 권한 25 ms인데 TLD 주소가 캐시에 있다. 반복 질의 총 소요 시간은?",
+      "choices": [
+        "30 ms",
+        "50 ms",
+        "80 ms",
+        "55 ms"
+      ],
+      "answer": 1,
+      "explanation": "루트 질의를 생략하므로 5 + 20 + 25 = 50 ms다."
+    },
+    {
+      "id": "cn-04-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "DNS는 단일 서버가 모든 이름을 맡을 때의 단일 장애점과 트래픽 집중을 피하려고 분산 구조를 쓴다.",
+      "answer": true,
+      "explanation": "계층형 분산 DB로 부하와 장애를 분산한다."
+    }
+  ]
+}

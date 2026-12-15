@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "alg-08-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "A(0,0), B(2,0), C(1,2)에서 외적 (B-A)×(C-A)의 값은?",
+      "choices": [
+        "0",
+        "2",
+        "-4",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "(2)(2) - (0)(1) = 4이다."
+    },
+    {
+      "id": "alg-08-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "외적 값이 0이면 세 점은 한 직선 위에 있다.",
+      "answer": true,
+      "explanation": "외적 0은 일직선(collinear)을 뜻한다."
+    },
+    {
+      "id": "alg-08-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "꼭짓점 (0,0), (4,0), (4,3), (0,3)인 직사각형의 신발끈 공식 합의 절댓값은?",
+      "choices": [
+        "12",
+        "24",
+        "7",
+        "14"
+      ],
+      "answer": 1,
+      "explanation": "0 + 12 + 12 + 0 = 24이며 넓이는 12이다. 합은 넓이의 두 배다."
+    },
+    {
+      "id": "alg-08-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "Graham 스캔의 시간 복잡도를 쓰라.",
+      "answer": "O(n log n)",
+      "explanation": "각도순 정렬이 지배한다."
+    },
+    {
+      "id": "alg-08-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "두 선분의 교차 판정에서 외적이 0인 경우는 따로 범위 검사가 필요하다.",
+      "answer": true,
+      "explanation": "한 점이 다른 선분의 직선 위일 때 선분 범위 안인지 확인해야 한다."
+    }
+  ]
+}

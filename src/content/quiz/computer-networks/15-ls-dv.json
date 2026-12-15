@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-15-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Dijkstra 알고리즘의 각 단계에서 N'에 새로 넣는 노드는?",
+      "choices": [
+        "이웃 수가 가장 많은 노드",
+        "번호가 가장 작은 노드",
+        "D 값이 가장 작은 노드",
+        "가장 최근에 갱신된 노드"
+      ],
+      "answer": 2,
+      "explanation": "N' 밖의 노드 중 D 값이 가장 작은 노드를 확정한다."
+    },
+    {
+      "id": "cn-15-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "노드 x의 이웃 w, y에 대해 c(x,w)=2, c(x,y)=6, Dw(u)=9, Dy(u)=3이다. Dx(u)는?",
+      "choices": [
+        "9와 같지 않은 11",
+        "9",
+        "8",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "min(2+9, 6+3) = min(11, 9) = 9이다."
+    },
+    {
+      "id": "cn-15-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "거리 벡터 알고리즘에서 노드는 전체 망의 지도를 알고 있다.",
+      "answer": false,
+      "explanation": "이웃이 알려 준 벡터만 알고 있으며 전체 지도를 가진 쪽은 링크 상태 방식이다."
+    },
+    {
+      "id": "cn-15-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "DV에서 비용이 증가하는 나쁜 소식이 천천히 퍼져 비용이 계속 커지는 현상의 이름은?",
+      "answer": "count-to-infinity(무한 세기)",
+      "explanation": "poisoned reverse로 일부 경우를 완화한다."
+    },
+    {
+      "id": "cn-15-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Dijkstra는 링크 비용이 음수이어도 올바르게 동작한다.",
+      "answer": false,
+      "explanation": "확정된 노드의 값은 바뀌지 않는다는 가정이 비용이 음수가 아닐 때만 성립한다."
+    },
+    {
+      "id": "cn-15-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "링크 상태 방식의 특징으로 옳은 것은?",
+      "choices": [
+        "메시지가 많고 수렴이 빠르다",
+        "이웃끼리만 교환해 메시지가 적다",
+        "경로 계산을 이웃에게 맡긴다",
+        "수렴이 느리고 메시지가 적다"
+      ],
+      "answer": 0,
+      "explanation": "모든 노드가 전체 링크 상태를 방송해 같은 지도로 계산하므로 수렴이 빠르지만 메시지가 많다."
+    }
+  ]
+}

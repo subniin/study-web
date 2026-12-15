@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "alg-09-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "BFS가 사용하는 자료 구조는?",
+      "choices": [
+        "큐",
+        "스택",
+        "힙",
+        "해시 표"
+      ],
+      "answer": 0,
+      "explanation": "BFS는 큐(FIFO)로 가까운 정점부터 방문한다."
+    },
+    {
+      "id": "alg-09-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "해밀턴 경로 문제는 선형 시간에 풀린다.",
+      "answer": false,
+      "explanation": "NP-완비 문제이며 다항시간 알고리즘이 알려져 있지 않다."
+    },
+    {
+      "id": "alg-09-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "무방향 그래프에 오일러 회로가 존재하기 위한 조건은?",
+      "choices": [
+        "모든 정점의 차수가 홀수",
+        "정점이 짝수 개",
+        "연결되어 있고 모든 정점의 차수가 짝수",
+        "간선이 짝수 개"
+      ],
+      "answer": 2,
+      "explanation": "연결되어 있고 모든 정점의 차수가 짝수여야 한다."
+    },
+    {
+      "id": "alg-09-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "오일러 모델의 SBH 그래프에서 정점과 간선은 각각 무엇인가?",
+      "answer": "정점은 (l-1)-mer, 간선은 l-mer",
+      "explanation": "l-mer의 앞 l-1글자에서 뒤 l-1글자로 향하는 간선을 둔다."
+    },
+    {
+      "id": "alg-09-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "l-mer 집합 {ACA, CAC, ACG, CGT}에서 복원되는 문자열은?",
+      "choices": [
+        "ACGTAC",
+        "ACACGT",
+        "CACGTA",
+        "ACGACT"
+      ],
+      "answer": 1,
+      "explanation": "AC에서 CA, AC, CG, GT 순으로 지나며 ACACGT가 된다."
+    },
+    {
+      "id": "alg-09-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "방향 그래프의 오일러 경로에서 시작 정점은 out-degree가 in-degree보다 1 크다.",
+      "answer": true,
+      "explanation": "끝 정점은 반대로 in-degree가 1 크고 나머지는 같다."
+    }
+  ]
+}

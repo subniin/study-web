@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "db-06-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "차수 4, 카디널리티 6인 R과 차수 3, 카디널리티 5인 S의 R × S의 차수와 카디널리티는?",
+      "choices": [
+        "차수 12, 카디널리티 11",
+        "차수 7, 카디널리티 11",
+        "차수 12, 카디널리티 30",
+        "차수 7, 카디널리티 30"
+      ],
+      "answer": 3,
+      "explanation": "차수는 합 7, 카디널리티는 곱 30이다."
+    },
+    {
+      "id": "db-06-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "프로젝션 연산 결과에서 중복된 튜플은 제거된다.",
+      "answer": true,
+      "explanation": "관계 대수의 릴레이션은 집합이라 중복이 없다."
+    },
+    {
+      "id": "db-06-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "\"모든 필수 과목을 수강한 학생\"을 찾는 질의에 알맞은 연산은?",
+      "choices": [
+        "선택",
+        "합집합",
+        "나누기",
+        "카티션 곱"
+      ],
+      "answer": 2,
+      "explanation": "모든 ~를 한 질의는 나누기 연산으로 풀 수 있다."
+    },
+    {
+      "id": "db-06-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "짝이 없는 튜플을 널로 채워 보존하는 조인의 종류를 하나 쓰라.",
+      "answer": "외부 조인(왼쪽, 오른쪽, 완전 중 하나)",
+      "explanation": "내부 조인은 짝이 없는 튜플을 버린다."
+    },
+    {
+      "id": "db-06-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "합집합은 속성 수와 도메인이 서로 달라도 수행할 수 있다.",
+      "answer": false,
+      "explanation": "합병 가능(속성 수와 도메인이 같음)해야 한다."
+    }
+  ]
+}

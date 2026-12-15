@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "db-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "차수가 5이고 튜플이 40개인 릴레이션의 카디널리티는?",
+      "choices": [
+        "5",
+        "40",
+        "45",
+        "200"
+      ],
+      "answer": 1,
+      "explanation": "카디널리티는 튜플의 개수이므로 40이다. 차수는 속성의 개수다."
+    },
+    {
+      "id": "db-05-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "유일성을 만족하면서 속성을 더 줄일 수 없는 키는?",
+      "choices": [
+        "슈퍼키",
+        "외래키",
+        "후보키",
+        "대체키"
+      ],
+      "answer": 2,
+      "explanation": "최소 슈퍼키를 후보키라 한다."
+    },
+    {
+      "id": "db-05-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "기본키를 구성하는 속성은 널 값을 가질 수 있다.",
+      "answer": false,
+      "explanation": "개체 무결성 규칙상 기본키 속성은 널일 수 없다."
+    },
+    {
+      "id": "db-05-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "외래키 값은 참조되는 릴레이션의 기본키에 존재하는 값이거나 널이어야 한다.",
+      "answer": true,
+      "explanation": "참조 무결성의 정의다."
+    },
+    {
+      "id": "db-05-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "부모 튜플을 삭제할 때 참조하는 자식 튜플도 함께 삭제하는 참조 무결성 정책의 이름은?",
+      "answer": "CASCADE",
+      "explanation": "RESTRICT는 거부, SET NULL은 널로 바꾼다."
+    },
+    {
+      "id": "db-05-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "{m_id}와 {email}이 모두 후보키이고 m_id를 기본키로 정했다. email은 무엇인가?",
+      "choices": [
+        "대체키",
+        "외래키",
+        "슈퍼키만 해당",
+        "복합키"
+      ],
+      "answer": 0,
+      "explanation": "기본키로 선택되지 않은 후보키는 대체키다."
+    }
+  ]
+}
