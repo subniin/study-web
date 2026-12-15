@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ext-05-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "`a = [(\"kim\",80), (\"lee\",95), (\"park\",80)]`를 `key=lambda x: (-x[1], x[0])`로 정렬했을 때 맨 마지막 원소의 이름은?",
+      "answer": "park",
+      "explanation": "점수 내림차순이라 lee(95)가 먼저, 80점인 kim과 park은 이름 오름차순이라 park이 마지막이다."
+    },
+    {
+      "id": "ext-05-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "점수가 0에서 100 사이의 정수이고 학생이 100만 명일 때 가장 알맞은 정렬은?",
+      "choices": [
+        "계수 정렬",
+        "선택 정렬",
+        "삽입 정렬",
+        "버블 정렬"
+      ],
+      "answer": 0,
+      "explanation": "값 범위 K가 100으로 작아 O(N + K)로 정렬할 수 있다. 나머지는 O(N^2)이다."
+    },
+    {
+      "id": "ext-05-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "파이썬의 `list.sort()`는 정렬된 새 리스트를 반환하므로 `a = a.sort()`처럼 쓸 수 있다.",
+      "answer": false,
+      "explanation": "`sort()`는 제자리 정렬이며 `None`을 반환한다. 새 리스트가 필요하면 `sorted`를 쓴다."
+    },
+    {
+      "id": "ext-05-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "퀵 정렬의 최악 시간 복잡도와 그 원인으로 알맞은 것은?",
+      "choices": [
+        "O(N^2), 피벗이 항상 최솟값이나 최댓값일 때",
+        "O(N log N), 항상",
+        "O(N), 이미 정렬된 입력일 때",
+        "O(2^N), 중복이 많을 때"
+      ],
+      "answer": 0,
+      "explanation": "분할이 한쪽으로 치우치면 재귀 깊이가 N이 되어 O(N^2)이다."
+    },
+    {
+      "id": "ext-05-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "문자열 `\"10\"`, `\"9\"`, `\"100\"`을 문자열 그대로 오름차순 정렬하면 순서는? 공백으로 구분해 쓰라.",
+      "answer": "10 100 9",
+      "explanation": "문자 코드 순으로 비교하므로 `10` < `100` < `9`이다."
+    },
+    {
+      "id": "ext-05-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "비교 기반 정렬의 시간 복잡도 하한은 O(N log N)이다.",
+      "answer": true,
+      "explanation": "원소 간 비교만으로 정렬하는 알고리즘은 최악의 경우 N log N번 이상 비교가 필요하다."
+    }
+  ]
+}

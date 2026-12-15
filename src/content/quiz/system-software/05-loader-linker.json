@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ss-05-01",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "`gcc -O1 -c sub.c` 명령이 만드는 산출물은?",
+      "choices": [
+        "링크되지 않은 오브젝트 파일 `sub.o`",
+        "실행 파일",
+        "어셈블리 파일 `sub.s`",
+        "전처리된 소스"
+      ],
+      "answer": 0,
+      "explanation": "-c는 링크 직전까지만 수행해 오브젝트 파일을 만든다. 어셈블리 파일은 -S 옵션이다."
+    },
+    {
+      "id": "ss-05-02",
+      "type": "short",
+      "origin": "authored",
+      "question": "프로그램이 `0000`을 기준으로 작성되어 `2000`에 적재될 때 주소 필드 `0014`는 재배치 후 얼마가 되는가?",
+      "answer": "2014",
+      "explanation": "0014 + 2000 = 2014이다(16진수)."
+    },
+    {
+      "id": "ss-05-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`undefined reference to 'sub'`는 링크할 때 `sub`를 정의한 오브젝트나 라이브러리를 찾지 못했다는 뜻이다.",
+      "answer": true,
+      "explanation": "컴파일은 선언만 보고 통과하고 정의가 없는 경우를 링커가 발견한다."
+    },
+    {
+      "id": "ss-05-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 재배치가 필요 없는 주소 지정 방식은?",
+      "choices": [
+        "PC 상대 주소 지정",
+        "절대 주소 지정",
+        "형식 4의 직접 주소",
+        "외부 심볼 참조"
+      ],
+      "answer": 0,
+      "explanation": "PC 상대는 명령어와 대상의 거리가 바뀌지 않아 적재 위치가 달라져도 값이 같다."
+    },
+    {
+      "id": "ss-05-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "오브젝트 파일이나 실행 파일을 기계어 바이트와 어셈블리로 나란히 보여 주는 도구의 이름은?",
+      "answer": "objdump",
+      "explanation": "`objdump -d`가 역어셈블 결과를 보여 준다."
+    },
+    {
+      "id": "ss-05-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`main.c`와 `sub.c`에 같은 전역 변수가 각각 정의되어 있으면 링크 오류 없이 하나로 합쳐진다.",
+      "answer": false,
+      "explanation": "중복 정의 오류가 난다. 한 파일에만 정의하고 나머지는 `extern`으로 선언한다."
+    }
+  ]
+}

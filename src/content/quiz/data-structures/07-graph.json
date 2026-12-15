@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ds-07-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "무방향 그래프 간선이 `0-1, 0-2, 1-3, 2-3, 3-4`이고 번호가 작은 이웃부터 방문할 때 0에서 시작한 BFS 방문 순서를 공백으로 구분해 쓰라.",
+      "answer": "0 1 2 3 4",
+      "explanation": "0의 이웃 1, 2를 먼저, 그다음 3, 마지막으로 4를 방문한다."
+    },
+    {
+      "id": "ds-07-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "정점 V개인 연결 그래프가 트리이려면 간선 수는?",
+      "choices": [
+        "V-1",
+        "V",
+        "V+1",
+        "V(V-1)/2"
+      ],
+      "answer": 0,
+      "explanation": "사이클이 없으면서 모두 연결되려면 정점마다 하나씩 이어 총 V-1개의 간선이 필요하다."
+    },
+    {
+      "id": "ds-07-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "간선이 매우 적은 희소 그래프를 저장할 때 공간 효율이 좋은 표현은?",
+      "choices": [
+        "인접 리스트",
+        "인접 행렬",
+        "둘의 공간은 항상 같다",
+        "해시 함수"
+      ],
+      "answer": 0,
+      "explanation": "인접 리스트는 `O(V+E)`, 인접 행렬은 `O(V^2)` 공간을 쓴다."
+    },
+    {
+      "id": "ds-07-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "간선 `A-B 4, A-C 1, B-C 2, B-D 5, C-D 8`로 이루어진 그래프에서 최소 신장 트리의 가중치 합은?",
+      "answer": "8",
+      "explanation": "Kruskal로 A-C(1), B-C(2), B-D(5)를 선택해 합이 8이다."
+    },
+    {
+      "id": "ds-07-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "방문 여부를 기록하지 않고 DFS를 하면 사이클이 있는 그래프에서도 항상 종료한다.",
+      "answer": false,
+      "explanation": "사이클을 따라 같은 정점을 계속 방문하므로 무한 재귀가 된다."
+    },
+    {
+      "id": "ds-07-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Dijkstra 알고리즘은 음수 가중치 간선이 있는 그래프에서도 올바른 최단 경로를 보장한다.",
+      "answer": false,
+      "explanation": "한 번 확정한 거리가 이후 더 짧아질 수 없다는 전제가 음수 간선에서 깨진다."
+    }
+  ]
+}

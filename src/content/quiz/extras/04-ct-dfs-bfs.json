@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "id": "ext-04-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "간선이 `1-2, 1-3, 2-4, 3-4, 4-5`이고 번호가 작은 이웃부터 방문할 때 1에서 시작한 DFS 방문 순서를 공백으로 구분해 쓰라.",
+      "answer": "1 2 4 3 5",
+      "explanation": "1에서 2, 2에서 4, 4에서 2는 방문했으므로 3, 마지막으로 5로 간다."
+    },
+    {
+      "id": "ext-04-02",
+      "type": "short",
+      "origin": "authored",
+      "question": "같은 그래프에서 1에서 5까지의 최소 간선 수(BFS 거리)는?",
+      "answer": "3",
+      "explanation": "1에서 2, 2에서 4, 4에서 5로 가는 3개 간선이 최소이다."
+    },
+    {
+      "id": "ext-04-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "가중치 없는 그래프에서 시작점으로부터 각 노드까지의 최단 간선 수를 구하는 데 알맞은 탐색은?",
+      "choices": [
+        "BFS",
+        "DFS",
+        "이진 탐색",
+        "정렬"
+      ],
+      "answer": 0,
+      "explanation": "BFS가 가까운 노드부터 방문하므로 처음 도달한 거리가 최소이다."
+    },
+    {
+      "id": "ext-04-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "BFS에서 방문 표시는 큐에서 노드를 꺼낼 때 하는 것이 중복 삽입을 막는 가장 효율적인 방법이다.",
+      "answer": false,
+      "explanation": "큐에 넣는 시점에 표시해야 같은 노드가 여러 번 큐에 들어가는 것을 막는다."
+    },
+    {
+      "id": "ext-04-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "격자 `##..#` / `#...#` / `..#..`(`#`이 칸)에서 상하좌우로 연결된 `#` 영역의 개수는?",
+      "answer": "3",
+      "explanation": "왼쪽 위 3칸, 오른쪽 위 2칸, 가운데 아래 1칸으로 3개이다."
+    },
+    {
+      "id": "ext-04-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "파이썬에서 큐로 `collections.deque`를 쓰는 이유는 `popleft`가 O(1)이기 때문이다.",
+      "answer": true,
+      "explanation": "리스트의 `pop(0)`은 O(N)이라 BFS가 느려질 수 있다."
+    }
+  ]
+}

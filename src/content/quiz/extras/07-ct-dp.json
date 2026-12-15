@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ext-07-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "한 번에 1, 2, 3칸을 오를 수 있을 때 6칸에 오르는 방법의 수는? (dp[0] = 1)",
+      "answer": "24",
+      "explanation": "dp = 1, 1, 2, 4, 7, 13, 24이므로 dp[6] = 24이다."
+    },
+    {
+      "id": "ext-07-02",
+      "type": "short",
+      "origin": "authored",
+      "question": "동전 {1, 4, 6}으로 8을 만드는 최소 동전 개수는?",
+      "answer": "2",
+      "explanation": "dp[8] = min(dp[7]+1, dp[4]+1, dp[2]+1) = min(3, 2, 3) = 2이다(4+4)."
+    },
+    {
+      "id": "ext-07-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "DP를 적용하기 위한 조건으로 알맞은 것은?",
+      "choices": [
+        "최적 부분 구조와 중복되는 부분 문제",
+        "입력이 정렬되어 있을 것",
+        "그래프가 트리일 것",
+        "N이 10 이하일 것"
+      ],
+      "answer": 0,
+      "explanation": "작은 문제의 최적해로 큰 문제를 풀 수 있고 같은 작은 문제가 반복되어야 저장의 이득이 있다."
+    },
+    {
+      "id": "ext-07-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "0-1 배낭을 1차원 배열로 풀 때 용량을 작은 쪽에서 큰 쪽으로 갱신하면 같은 물건이 여러 번 사용될 수 있다.",
+      "answer": true,
+      "explanation": "한 물건을 한 번만 쓰려면 용량을 큰 쪽에서 작은 쪽으로(역순) 갱신해야 한다."
+    },
+    {
+      "id": "ext-07-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "용량 7, 물건 (무게 3, 가치 4), (무게 4, 가치 5), (무게 5, 가치 7)일 때 0-1 배낭의 최대 가치는?",
+      "answer": "9",
+      "explanation": "무게 3과 4를 함께 담아 가치 4+5 = 9이다. 단독 5는 가치 7이다."
+    },
+    {
+      "id": "ext-07-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "피보나치 수를 단순 재귀로 계산할 때와 DP로 계산할 때의 시간 복잡도를 순서대로 나타낸 것은?",
+      "choices": [
+        "O(2^N), O(N)",
+        "O(N), O(2^N)",
+        "O(N^2), O(N)",
+        "O(log N), O(N)"
+      ],
+      "answer": 0,
+      "explanation": "단순 재귀는 같은 값을 반복 계산해 지수 시간이고 DP는 각 값을 한 번씩 계산한다."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ap-03-01",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "`int area(int w, int h)`와 `double area(double r)`가 함께 정의되어 있을 때 `area(5, 4)`가 호출하는 함수는?",
+      "choices": [
+        "`int area(int w, int h)`",
+        "`double area(double r)`",
+        "둘 다 호출된다",
+        "컴파일 오류"
+      ],
+      "answer": 0,
+      "explanation": "인자 개수가 둘이라 정수 두 개를 받는 함수가 정확히 일치한다."
+    },
+    {
+      "id": "ap-03-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`int f(int a)`와 `double f(int a)`는 반환형이 달라 함께 정의할 수 있다.",
+      "answer": false,
+      "explanation": "오버로딩은 매개변수 목록으로만 구별하므로 반환형만 다르면 컴파일 오류다."
+    },
+    {
+      "id": "ap-03-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`void pr(int a, double b)`와 `void pr(double a, int b)`가 있을 때 `pr(1, 2)` 호출의 결과는?",
+      "choices": [
+        "모호한 호출로 컴파일 오류",
+        "첫 번째 함수 호출",
+        "두 번째 함수 호출",
+        "런타임 오류"
+      ],
+      "answer": 0,
+      "explanation": "두 함수 모두 변환이 한 번씩 필요해 우열이 없으므로 모호하다."
+    },
+    {
+      "id": "ap-03-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "`void show(int)`, `void show(double)`가 있을 때 `show('A')`는 `char`가 `int`로 승격되어 어느 자료형 버전을 부르는가?",
+      "answer": "int",
+      "explanation": "정확히 일치하는 `char` 버전이 없으면 승격이 변환보다 먼저 적용되어 `int` 버전이 선택된다."
+    },
+    {
+      "id": "ap-03-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`void f(int a)`와 `void f(int a, int b = 5)`가 함께 있으면 `f(2)` 호출은 문제없이 컴파일된다.",
+      "answer": false,
+      "explanation": "두 함수 모두 후보가 되어 모호한 호출 오류가 난다."
+    },
+    {
+      "id": "ap-03-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "`int getVolume(int a)`가 정육면체 부피를 구한다. `getVolume(4)`의 값은?",
+      "answer": "64",
+      "explanation": "4*4*4 = 64이다."
+    }
+  ]
+}

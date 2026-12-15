@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ext-09-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "토익 전체 문항 수는 LC와 RC를 합쳐 몇 문항인가?",
+      "answer": "200",
+      "explanation": "LC 100문항과 RC 100문항을 합쳐 200문항이다."
+    },
+    {
+      "id": "ext-09-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "문항 수가 가장 많은 파트는?",
+      "choices": [
+        "Part 7(독해)",
+        "Part 3(짧은 대화)",
+        "Part 5(단문 빈칸 채우기)",
+        "Part 2(질의 응답)"
+      ],
+      "answer": 0,
+      "explanation": "Part 7이 54문항으로 가장 많고 Part 3은 39문항이다."
+    },
+    {
+      "id": "ext-09-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "토익은 오답에 감점이 있으므로 확실하지 않은 문제는 빈칸으로 두는 편이 유리하다.",
+      "answer": false,
+      "explanation": "정답 개수로 점수를 환산하며 오답 감점이 없으므로 모든 문항을 마킹한다."
+    },
+    {
+      "id": "ext-09-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "LC의 Part 1부터 Part 4의 문항 수는 6, 25, 39와 몇 문항인가(Part 4)?",
+      "answer": "30",
+      "explanation": "LC 100문항에서 6 + 25 + 39 = 70을 빼면 Part 4는 30문항이다."
+    },
+    {
+      "id": "ext-09-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "RC 75분을 배분할 때 가장 많은 시간을 쓰는 것이 합리적인 파트는?",
+      "choices": [
+        "Part 7",
+        "Part 5",
+        "Part 6",
+        "Part 2"
+      ],
+      "answer": 0,
+      "explanation": "Part 7은 지문이 길고 54문항이라 시간 부족이 흔하므로 Part 5, 6에서 시간을 아껴 확보한다. Part 2는 LC이다."
+    },
+    {
+      "id": "ext-09-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "토익의 점수는 LC와 RC 합계가 10점에서 990점이며 5점 단위이다.",
+      "answer": true,
+      "explanation": "각 영역은 5~495점이고 합계가 10~990점이다."
+    }
+  ]
+}

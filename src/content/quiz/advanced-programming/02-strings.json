@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ap-02-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "`string c = \"mybase\";` 일 때 `c.find(\"se\")`가 돌려주는 값은?",
+      "answer": "4",
+      "explanation": "m(0) y(1) b(2) a(3) s(4) e(5)이므로 \"se\"는 인덱스 4에서 시작한다."
+    },
+    {
+      "id": "ap-02-02",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "문자열 `\"a7b15c100\"`에서 숫자 구간을 `stoi`로 변환해 모두 더한 값은?",
+      "choices": [
+        "122",
+        "22",
+        "7115100",
+        "13"
+      ],
+      "answer": 0,
+      "explanation": "구간은 7, 15, 100이고 합은 122이다."
+    },
+    {
+      "id": "ap-02-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`string::find`는 찾지 못하면 -1을 돌려주므로 `== -1`로 비교하는 것이 표준 방식이다.",
+      "answer": false,
+      "explanation": "반환값은 `string::npos`이며 이 값과 비교하는 것이 올바른 방식이다."
+    },
+    {
+      "id": "ap-02-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`cin >> n;` 다음에 `getline(cin, s);`를 쓰면 첫 줄이 빈 문자열로 읽히는 이유와 해결 방법은?",
+      "choices": [
+        "남은 줄 바꿈을 읽기 때문이며 `cin.ignore()`로 버린다",
+        "`getline`이 숫자를 읽을 수 없기 때문이며 `stoi`를 쓴다",
+        "`cin`이 닫혀 있기 때문이며 `cin.close()`를 쓴다",
+        "`string`이 비어 있기 때문이며 `s.clear()`를 쓴다"
+      ],
+      "answer": 0,
+      "explanation": "숫자를 읽고 난 뒤 줄 끝의 개행 문자가 버퍼에 남아 `getline`이 곧바로 빈 줄을 읽는다."
+    },
+    {
+      "id": "ap-02-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "`string s = \"database\";` 일 때 `s.substr(4, 3)`의 결과는?",
+      "answer": "bas",
+      "explanation": "두 번째 인자는 길이다. 인덱스 4부터 3글자인 b, a, s를 읽는다."
+    },
+    {
+      "id": "ap-02-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`string` 객체끼리는 `==` 연산자로 내용이 같은지 비교할 수 있다.",
+      "answer": true,
+      "explanation": "string은 연산자를 재정의해 내용을 비교하며 C 문자열 배열과 다르다."
+    }
+  ]
+}

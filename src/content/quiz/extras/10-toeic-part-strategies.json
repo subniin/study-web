@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "ext-10-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`The manager asked for a ___ review of the budget.` 빈칸에 알맞은 것은?",
+      "choices": [
+        "thorough",
+        "thoroughly",
+        "thoroughness",
+        "thoroughest"
+      ],
+      "answer": 0,
+      "explanation": "관사 a와 명사 review 사이이므로 명사를 꾸미는 형용사가 필요하다. 최상급은 the와 함께 쓴다."
+    },
+    {
+      "id": "ext-10-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`When does the new employee start?`에 대한 가장 알맞은 응답은?",
+      "choices": [
+        "Next Monday.",
+        "In the conference room.",
+        "Yes, he is.",
+        "The red one."
+      ],
+      "answer": 0,
+      "explanation": "의문사 When에는 시간 표현으로 답한다."
+    },
+    {
+      "id": "ext-10-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Part 3, 4는 대화를 다 들은 뒤에 문제를 읽는 것이 시간을 절약하는 방법이다.",
+      "answer": false,
+      "explanation": "듣기 전에 문제를 먼저 읽어 두어야 필요한 정보를 듣는 동안 바로 고를 수 있다."
+    },
+    {
+      "id": "ext-10-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Part 1에서는 사진에서 확인할 수 없는 추측성 설명도 정답이 될 수 있다.",
+      "answer": false,
+      "explanation": "사진에서 직접 보이는 동작과 상태를 설명한 보기만 정답이다."
+    },
+    {
+      "id": "ext-10-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "Part 7에서 지문의 표현을 같은 뜻의 다른 말로 바꿔 정답에 쓰는 출제 방식을 무엇이라 하는가?",
+      "answer": "패러프레이징",
+      "explanation": "지문의 단어가 그대로 나오는 보기는 오답 함정인 경우가 많으므로 뜻이 같은지 확인한다."
+    },
+    {
+      "id": "ext-10-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Part 5에서 빈칸 앞뒤 단어만 보고도 풀 수 있는 가능성이 가장 큰 문제 유형은?",
+      "choices": [
+        "품사 문제",
+        "어휘 문제",
+        "문장 삽입 문제",
+        "삼중 지문 연결 문제"
+      ],
+      "answer": 0,
+      "explanation": "품사 문제는 빈칸의 위치와 앞뒤 단어의 역할로 판단되지만 어휘 문제는 문장 전체 의미가 필요하다."
+    }
+  ]
+}

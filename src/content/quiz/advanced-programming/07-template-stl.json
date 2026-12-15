@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ap-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`template<typename T> T add(T a, T b)`가 있을 때 오류가 나는 호출은?",
+      "choices": [
+        "`add(1, 2.0)`",
+        "`add(1, 2)`",
+        "`add(1.5, 2.0)`",
+        "`add<double>(1, 2.0)`"
+      ],
+      "answer": 0,
+      "explanation": "인자가 int와 double이라 T를 하나로 정할 수 없다. 나머지는 자료형이 일치하거나 명시했다."
+    },
+    {
+      "id": "ap-07-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`map<string,int> m;` 상태에서 `cout << m[\"x\"];`를 실행하면 키 \"x\"가 새로 만들어지고 0이 출력된다.",
+      "answer": true,
+      "explanation": "`operator[]`는 없는 키를 기본값으로 생성한다. 존재 확인에는 `count`나 `find`를 쓴다."
+    },
+    {
+      "id": "ap-07-03",
+      "type": "short",
+      "origin": "authored",
+      "question": "`vector<string> w = {\"a\",\"b\",\"a\",\"c\",\"a\",\"b\"};`로 `map<string,int> f; for (auto &s : w) f[s]++;`를 실행한 뒤 `f[\"a\"]`의 값은?",
+      "answer": "3",
+      "explanation": "\"a\"는 세 번 등장한다."
+    },
+    {
+      "id": "ap-07-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`v.end()`가 가리키는 위치는?",
+      "choices": [
+        "마지막 원소 바로 다음 위치",
+        "마지막 원소",
+        "첫 번째 원소",
+        "중간 원소"
+      ],
+      "answer": 0,
+      "explanation": "구간이 `[begin, end)`라 `end()`는 역참조하면 안 되는 위치다."
+    },
+    {
+      "id": "ap-07-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`vector`는 원소가 연속된 메모리에 저장되어 인덱스 접근이 `O(1)`이다.",
+      "answer": true,
+      "explanation": "동적 배열이라 임의 접근이 상수 시간이고 중간 삽입은 `O(n)`이다."
+    },
+    {
+      "id": "ap-07-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "정렬된 `vector`에서 값이 존재하는지 `O(log n)`에 확인하는 `<algorithm>` 함수 이름을 쓰라.",
+      "answer": "binary_search",
+      "explanation": "`lower_bound`로 위치를 찾는 방법도 있다. 두 함수 모두 정렬된 구간이 전제다."
+    }
+  ]
+}

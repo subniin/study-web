@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "pl-05-01",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "인터프리터가 호출식 `f(a1, a2)`를 평가할 때 올바른 순서는?",
+      "choices": [
+        "인자 평가, 프레임 생성과 바인딩, 본문 실행, 반환값 전달, 프레임 제거",
+        "본문 실행, 인자 평가, 프레임 생성",
+        "프레임 제거, 인자 평가, 본문 실행",
+        "반환값 전달, 인자 평가, 본문 실행"
+      ],
+      "answer": 0,
+      "explanation": "인자는 호출자 상태에서 먼저 계산한 뒤 새 프레임에 바인딩하고 본문을 실행한다."
+    },
+    {
+      "id": "pl-05-02",
+      "type": "short",
+      "origin": "authored",
+      "question": "`int fact(int n){ if(n<=1) return 1; return n*fact(n-1); }`에서 `fact(4)`의 값은?",
+      "answer": "24",
+      "explanation": "4*3*2*1 = 24이다."
+    },
+    {
+      "id": "pl-05-03",
+      "type": "short",
+      "origin": "authored",
+      "question": "`void inc(int x){ x = x + 1; } int a = 5; inc(a); print a;`가 출력하는 값은? (값 전달 방식)",
+      "answer": "5",
+      "explanation": "x는 a의 복사본이므로 함수 안의 변경이 a에 영향을 주지 않는다."
+    },
+    {
+      "id": "pl-05-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "함수 호출의 인자는 새로 만든 프레임의 상태에서 평가한다.",
+      "answer": false,
+      "explanation": "인자는 호출한 쪽 상태에서 평가한 뒤 그 값을 새 프레임의 매개변수에 바인딩한다."
+    },
+    {
+      "id": "pl-05-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`fact(3)`을 재귀로 호출할 때 호출 스택의 최대 깊이는(본문 호출 `fact(3)`을 1로 센다)?",
+      "choices": [
+        "3",
+        "1",
+        "2",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "fact(3), fact(2), fact(1)이 동시에 스택에 존재하는 순간이 최대이다."
+    },
+    {
+      "id": "pl-05-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "종료 조건 없이 자기 자신을 호출하는 함수는 호출 스택이 계속 쌓여 스택 오버플로가 발생할 수 있다.",
+      "answer": true,
+      "explanation": "프레임이 제거되지 않고 쌓이므로 스택 용량을 넘는다."
+    }
+  ]
+}

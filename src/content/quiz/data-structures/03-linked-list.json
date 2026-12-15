@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ds-03-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "단일 연결 리스트에서 노드 `prev` 뒤에 새 노드 `n`을 넣는 올바른 순서는?",
+      "choices": [
+        "n->next = prev->next; prev->next = n;",
+        "prev->next = n; n->next = prev->next;",
+        "prev->next = NULL; n->next = prev;",
+        "n->next = prev; prev->next = n->next;"
+      ],
+      "answer": 0,
+      "explanation": "새 노드가 먼저 뒤쪽 노드를 가리킨 뒤 prev가 새 노드를 가리켜야 뒤쪽 리스트를 잃지 않는다."
+    },
+    {
+      "id": "ds-03-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "연결 리스트의 i번째 노드에 접근하는 시간은 배열처럼 `O(1)`이다.",
+      "answer": false,
+      "explanation": "머리부터 포인터를 따라가야 하므로 `O(i)`, 최악 `O(n)`이다."
+    },
+    {
+      "id": "ds-03-03",
+      "type": "short",
+      "origin": "authored",
+      "question": "리스트 `1 -> 2 -> 3 -> 4`를 `reverse` 함수(포인터 3개 방식)로 뒤집으면 어떤 순서가 되는가? 화살표로 쓰라.",
+      "answer": "4 -> 3 -> 2 -> 1",
+      "explanation": "각 노드의 next를 이전 노드로 돌려 놓으므로 순서가 반대가 된다."
+    },
+    {
+      "id": "ds-03-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "꼬리 포인터 하나만 유지하는 원형 연결 리스트에서 `O(1)`로 접근할 수 있는 노드는?",
+      "choices": [
+        "머리와 꼬리 모두",
+        "꼬리만",
+        "머리만",
+        "가운데 노드"
+      ],
+      "answer": 0,
+      "explanation": "꼬리의 next가 머리이므로 두 끝 모두 상수 시간에 접근한다."
+    },
+    {
+      "id": "ds-03-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "이중 연결 리스트는 삭제할 노드의 주소를 알면 앞 노드를 따로 찾지 않고 `O(1)`에 삭제할 수 있다.",
+      "answer": true,
+      "explanation": "prev 포인터로 앞 노드를 바로 얻을 수 있기 때문이다."
+    },
+    {
+      "id": "ds-03-06",
+      "type": "short",
+      "origin": "authored",
+      "question": "연결 리스트의 고리를 찾을 때 한 칸씩 가는 포인터와 두 칸씩 가는 포인터를 함께 쓴다. 두 포인터를 각각 무엇이라 부르는가?",
+      "answer": "느린 포인터와 빠른 포인터",
+      "explanation": "고리가 있으면 빠른 포인터가 느린 포인터를 따라잡아 만난다. 토끼와 거북이 방법이라고도 부른다."
+    }
+  ]
+}

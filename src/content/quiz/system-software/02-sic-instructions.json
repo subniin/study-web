@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "ss-02-01",
+      "type": "short",
+      "origin": "authored",
+      "question": "`P=12`, `Q=5`, `ONE=1`에서 `LDA P`, `SUB Q`, `ADD ONE`를 차례로 실행한 뒤 `A`의 값(10진수)은?",
+      "answer": "8",
+      "explanation": "12 - 5 = 7, 7 + 1 = 8이다."
+    },
+    {
+      "id": "ss-02-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "`LDCH m` 명령이 바꾸는 부분은?",
+      "choices": [
+        "`A`의 가장 오른쪽 바이트",
+        "`A` 전체 3바이트",
+        "`X` 레지스터",
+        "`PC` 레지스터"
+      ],
+      "answer": 0,
+      "explanation": "한 바이트를 읽어 A의 오른쪽 바이트에 넣고 나머지 바이트는 그대로 둔다."
+    },
+    {
+      "id": "ss-02-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "SIC에는 메모리 두 칸을 직접 더해 결과를 메모리에 저장하는 명령이 있다.",
+      "answer": false,
+      "explanation": "연산은 누산기를 거쳐야 하므로 로드, 연산, 저장 세 단계가 필요하다."
+    },
+    {
+      "id": "ss-02-04",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "`COMP Q` 다음에 `JGT TARGET`이 있을 때 `TARGET`으로 점프하는 경우는?",
+      "choices": [
+        "`A`가 `Q`보다 큰 경우",
+        "`A`가 `Q`보다 작은 경우",
+        "`A`와 `Q`가 같은 경우",
+        "항상"
+      ],
+      "answer": 0,
+      "explanation": "COMP는 A와 Q를 비교해 조건 코드를 정하고 JGT는 그 코드가 `>`일 때 점프한다."
+    },
+    {
+      "id": "ss-02-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "`I=1`, `LIMIT=3`에서 `SUM += I; I += 1;` 이후 `COMP LIMIT`가 `>`일 때 빠져나가는 반복 프로그램이 끝났을 때 `SUM`의 값은?",
+      "answer": "6",
+      "explanation": "I가 1, 2, 3인 동안 더하므로 1+2+3 = 6이다."
+    },
+    {
+      "id": "ss-02-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "`SUB m`은 `A <- A - m`을 계산하므로 피연산자 순서를 바꾸면 결과의 부호가 바뀐다.",
+      "answer": true,
+      "explanation": "SUB는 누산기에서 메모리 값을 빼므로 순서가 달라지면 부호가 반대가 된다."
+    }
+  ]
+}
