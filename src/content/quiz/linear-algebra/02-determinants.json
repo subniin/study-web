@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "la-02-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$3\\times3$ 행렬 $A$의 행렬식이 $\\det(A) = 4$일 때 $\\det(2A^T)$의 값은?",
+      "choices": [
+        "행렬식 값: 8",
+        "행렬식 값: 16",
+        "행렬식 값: 32",
+        "행렬식 값: 64"
+      ],
+      "answer": 2,
+      "explanation": "$\\det(2A^T) = 2^3 \\det(A^T) = 8 \\cdot \\det(A) = 8 \\cdot 4 = 32$이다."
+    },
+    {
+      "id": "la-02-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "행렬 $A = \\begin{pmatrix} 3 & 1 & 2 \\\\ 0 & -2 & 5 \\\\ 0 & 0 & 4 \\end{pmatrix}$의 행렬식 $\\det(A)$와 $\\det(A^{-1})$는?",
+      "choices": [
+        "행렬식 $\\det(A) = -24$, 역행렬식 $\\det(A^{-1}) = -1/24$",
+        "행렬식 $\\det(A) = 24$, 역행렬식 $\\det(A^{-1}) = 1/24$",
+        "행렬식 $\\det(A) = -24$, 역행렬식 $\\det(A^{-1}) = 24$",
+        "행렬식 $\\det(A) = 0$, 역행렬 없음"
+      ],
+      "answer": 0,
+      "explanation": "상삼각행렬의 행렬식은 주대각성분의 곱이므로 $3\\cdot(-2)\\cdot4 = -24$이고 $\\det(A^{-1}) = 1/(-24)$이다."
+    },
+    {
+      "id": "la-02-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "임의의 $n\\times n$ 정사각행렬 $A, B$에 대해 $\\det(A + B) = \\det(A) + \\det(B)$가 항상 성립한다.",
+      "answer": false,
+      "explanation": "행렬식은 곱에 대해 $\\det(AB) = \\det(A)\\det(B)$가 성립하지만, 합에 대해서는 일반적으로 $\\det(A+B) \\neq \\det(A)+\\det(B)$다."
+    },
+    {
+      "id": "la-02-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "수반행렬 $\\operatorname{adj}(A)$를 이용해 가역행렬 $A$의 역행렬을 구하는 올바른 식은?",
+      "choices": [
+        "공식 1: $A^{-1} = \\det(A)\\cdot \\operatorname{adj}(A)$",
+        "공식 2: $A^{-1} = \\frac{1}{\\det(A)} \\operatorname{adj}(A)$",
+        "공식 3: $A^{-1} = \\frac{1}{\\det(A)} [C_{ij}]$ (전치 없음)",
+        "공식 4: $A^{-1} = -\\frac{1}{\\det(A)} \\operatorname{adj}(A)$"
+      ],
+      "answer": 1,
+      "explanation": "$A \\cdot \\operatorname{adj}(A) = (\\det A) I_n$이므로 양변을 $\\det(A)$로 나누면 $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$이다."
+    },
+    {
+      "id": "la-02-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "가역 연립일차방정식 $A\\mathbf{x}=\\mathbf{b}$에서 $A$의 $j$열을 $\\mathbf{b}$로 바꾼 행렬 $A_j$의 행렬식 비율 $\\det(A_j)/\\det(A)$로 $x_j$를 구하는 공식의 이름을 쓰라.",
+      "answer": "크래머 공식 (Cramer's Rule)",
+      "explanation": "크래머 공식은 $\\det(A)\\neq 0$일 때 각 미지수를 $x_j = \\det(A_j)/\\det(A)$로 직접 표현한다."
+    }
+  ]
+}

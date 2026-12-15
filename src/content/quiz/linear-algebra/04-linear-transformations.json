@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "la-04-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 함수 $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ 중 선형변환(linear transformation)이 아닌 것은?",
+      "choices": [
+        "함수 1: $T(x, y) = (2x - y,\\ 3y)$",
+        "함수 2: $T(x, y) = (y,\\ -x)$",
+        "함수 3: $T(x, y) = (x + 1,\\ y)$",
+        "함수 4: $T(x, y) = (0,\\ 0)$"
+      ],
+      "answer": 2,
+      "explanation": "$T(0, 0) = (1, 0) \\neq (0, 0)$이므로 평행이동 $T(x, y) = (x+1, y)$는 선형변환이 아니다."
+    },
+    {
+      "id": "la-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "선형변환 $T: \\mathbb{R}^5 \\to \\mathbb{R}^3$이 전사(onto)일 때, 핵 $\\ker(T)$의 차원은 얼마인가?",
+      "choices": [
+        "차원: 0",
+        "차원: 2",
+        "차원: 3",
+        "차원: 5"
+      ],
+      "answer": 1,
+      "explanation": "전사이므로 $\\dim(\\operatorname{Im} T) = 3$이고, 차원 정리에 의해 $\\dim(\\ker T) = \\dim(\\mathbb{R}^5) - 3 = 5 - 3 = 2$다."
+    },
+    {
+      "id": "la-04-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "유한차원 벡터공간 $V, W$에서 $\\dim(V) = \\dim(W)$일 때, 선형변환 $T: V \\to W$가 단사(일대일)이면 반드시 전사(onto)이기도 하다.",
+      "answer": true,
+      "explanation": "단사이므로 $\\dim(\\ker T) = 0$이고 차원 정리에 의해 $\\dim(\\operatorname{Im} T) = \\dim(V) = \\dim(W)$가 되어 자동으로 전사다."
+    },
+    {
+      "id": "la-04-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "선형변환 $T(x, y) = (3x - y,\\ x + 2y,\\ -4y)$의 표준행렬의 크기는?",
+      "choices": [
+        "크기 $2\\times3$ 행렬",
+        "크기 $3\\times2$ 행렬",
+        "크기 $3\\times3$ 행렬",
+        "크기 $2\\times2$ 행렬"
+      ],
+      "answer": 1,
+      "explanation": "$\\mathbb{R}^2$에서 $\\mathbb{R}^3$으로 가는 선형변환의 표준행렬은 $(\\text{공역 차원}) \\times (\\text{정의역 차원}) = 3\\times2$ 크기다."
+    },
+    {
+      "id": "la-04-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "두 $n\\times n$ 행렬 $A, B$ 사이에 가역행렬 $P$가 존재하여 $B = P^{-1}AP$를 만족할 때 두 행렬의 관계를 무엇이라 부르는가?",
+      "answer": "닮음 (Similarity)",
+      "explanation": "같은 선형연산자를 서로 다른 기저로 표현한 두 행렬은 닮음(similar) 관계에 있으며 행렬식, 대각합, 고윳값이 같다."
+    }
+  ]
+}

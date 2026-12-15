@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "stat-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "두 사건 $A, B$가 서로 독립이고 $P(A) = 0.4$, $P(B) = 0.5$일 때 합사건의 확률 $P(A \\cup B)$는?",
+      "choices": [
+        "확률: 0.90",
+        "확률: 0.70",
+        "확률: 0.20",
+        "확률: 0.60"
+      ],
+      "answer": 1,
+      "explanation": "독립이므로 $P(A \\cap B) = 0.4 \\times 0.5 = 0.2$이고, $P(A \\cup B) = 0.4 + 0.5 - 0.2 = 0.70$이다."
+    },
+    {
+      "id": "stat-05-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "서로 독립인 두 확률변수 $X, Y$에 대해 $\\operatorname{Var}(X) = 4$, $\\operatorname{Var}(Y) = 3$일 때 $\\operatorname{Var}(2X - Y + 5)$는?",
+      "choices": [
+        "분산 값: 5",
+        "분산 값: 13",
+        "분산 값: 19",
+        "분산 값: 24"
+      ],
+      "answer": 2,
+      "explanation": "상수 $+5$는 분산에 영향이 없고 $(-1)^2 = 1$이므로 $2^2 \\operatorname{Var}(X) + (-1)^2 \\operatorname{Var}(Y) = 4(4) + 1(3) = 19$이다."
+    },
+    {
+      "id": "stat-05-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "확률이 모두 0보다 큰 두 사건 $A, B$가 서로 배반($A \\cap B = \\emptyset$)이면 두 사건은 서로 독립이다.",
+      "answer": false,
+      "explanation": "배반이면 $P(A \\cap B) = 0$이지만 $P(A)P(B) > 0$이므로 독립 조건 $P(A \\cap B) = P(A)P(B)$를 만족할 수 없다."
+    },
+    {
+      "id": "stat-05-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "스팸 필터에서 전체 메일의 20%가 스팸이고, 스팸의 90%와 정상 메일의 10%가 특정 단어를 포함한다. 해당 단어가 포함된 메일이 실제 스팸일 확률은?",
+      "choices": [
+        "확률: 0.26",
+        "확률: 0.50",
+        "확률: $18/26 \\approx 0.692$",
+        "확률: 0.90"
+      ],
+      "answer": 2,
+      "explanation": "$P(\\text{단어}) = 0.2(0.9) + 0.8(0.1) = 0.18 + 0.08 = 0.26$이므로 $P(\\text{스팸} \\mid \\text{단어}) = 0.18/0.26 \\approx 0.692$이다."
+    },
+    {
+      "id": "stat-05-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "확률변수 $X$의 기댓값 $E(X)$와 제곱의 기댓값 $E(X^2)$을 이용해 분산 $\\operatorname{Var}(X)$를 계산하는 간편 공식을 쓰라.",
+      "answer": "E(X^2) - [E(X)]^2",
+      "explanation": "$E[(X - \\mu)^2] = E(X^2 - 2\\mu X + \\mu^2) = E(X^2) - \\mu^2 = E(X^2) - [E(X)]^2$이다."
+    }
+  ]
+}

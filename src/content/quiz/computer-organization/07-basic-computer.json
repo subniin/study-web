@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "co-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "기본 컴퓨터(Basic Computer)의 명령어 인출(Fetch) 단계 $T_1$에서 동시에 수행되는 마이크로연산으로 옳은 것은?",
+      "choices": [
+        "연산 1: `AR <- PC`, `SC <- 0`",
+        "연산 2: `IR <- M[AR]`, `PC <- PC + 1`",
+        "연산 3: `DR <- M[AR]`, `AC <- DR`",
+        "연산 4: `AR <- IR(0-11)`, `I <- IR(15)`"
+      ],
+      "answer": 1,
+      "explanation": "$T_0$에서 `AR <- PC`로 주소를 설정한 뒤, $T_1$에서 메모리에서 명령어를 `IR`로 읽고 동시에 `PC`를 1 증가시킨다."
+    },
+    {
+      "id": "co-07-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "기본 컴퓨터에서 16비트 명령어 코드의 최상위 4비트가 `0111`($D_7=1, I=0$)일 때 이 명령어는 어느 분류에 속하는가?",
+      "choices": [
+        "직접 주소 메모리 참조 명령어",
+        "간접 주소 메모리 참조 명령어",
+        "레지스터 참조 명령어",
+        "입출력(I/O) 명령어"
+      ],
+      "answer": 2,
+      "explanation": "Opcode가 `111`($D_7=1$)이고 $I=0$이면 레지스터 참조 명령어($r = D_7 I' T_3$), $I=1$이면 입출력 명령어($p = D_7 I T_3$)다."
+    },
+    {
+      "id": "co-07-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "기본 컴퓨터의 인터럽트 사이클($R=1$)은 복귀할 `PC` 값을 메모리 0번지에 저장하고 다음 실행 주소 `PC`를 1번지로 설정한다.",
+      "answer": true,
+      "explanation": "$R T_0$: `AR <- 0, TR <- PC`, $R T_1$: `M[0] <- TR, PC <- 0`, $R T_2$: `PC <- 1, IEN <- 0, R <- 0, SC <- 0`으로 동작한다."
+    },
+    {
+      "id": "co-07-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "기본 컴퓨터에서 메모리 참조 명령어 `BSA 0x200`(직접 주소)이 `PC=0x050`에서 인출되어 실행 완료된 직후의 결과로 옳은 것은?",
+      "choices": [
+        "`M[0x200] = 0x050`, `PC = 0x200`",
+        "`M[0x200] = 0x051`, `PC = 0x201`",
+        "`M[0x201] = 0x051`, `PC = 0x200`",
+        "`M[0x051] = 0x200`, `PC = 0x201`"
+      ],
+      "answer": 1,
+      "explanation": "$T_1$에서 `PC`가 `0x051`이 되므로 $T_4$에서 `M[0x200] <- 0x051, AR <- 0x201`, $T_5$에서 `PC <- 0x201`이 된다."
+    },
+    {
+      "id": "co-07-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "기본 컴퓨터에서 `AR`이 가리키는 메모리 값을 1 증가시킨 뒤, 그 결과가 0이면 다음 명령어를 건너뛰도록 `PC`를 1 증가시키는 메모리 참조 명령어 기호를 쓰라.",
+      "answer": "ISZ",
+      "explanation": "`ISZ`(Increment and Skip if Zero)는 반복문 카운터 구현에 쓰이는 메모리 참조 명령어다."
+    }
+  ]
+}

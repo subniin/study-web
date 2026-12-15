@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "la-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "이차형식 $Q(x_1, x_2) = 3x_1^2 - 8x_1 x_2 + 6x_2^2$에 대응하는 실대칭행렬 $A$는?",
+      "choices": [
+        "행렬 1: $\\begin{pmatrix} 3 & -8 \\\\ 0 & 6 \\end{pmatrix}$",
+        "행렬 2: $\\begin{pmatrix} 3 & -4 \\\\ -4 & 6 \\end{pmatrix}$",
+        "행렬 3: $\\begin{pmatrix} 3 & -8 \\\\ -8 & 6 \\end{pmatrix}$",
+        "행렬 4: $\\begin{pmatrix} 6 & -4 \\\\ -4 & 3 \\end{pmatrix}$"
+      ],
+      "answer": 1,
+      "explanation": "대각성분은 제곱항 계수 $3, 6$이고, 교차항 계수 $-8$은 반으로 나누어 비대각성분 $-4, -4$에 배치한다."
+    },
+    {
+      "id": "la-07-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "대칭행렬 $A = \\begin{pmatrix} -3 & 2 \\\\ 2 & -5 \\end{pmatrix}$의 선행 주부분행렬식 $\\Delta_1, \\Delta_2$와 정부호성 판별 결과는?",
+      "choices": [
+        "$\\Delta_1 = -3, \\Delta_2 = 11$, 음정부호",
+        "$\\Delta_1 = -3, \\Delta_2 = 11$, 부정부호",
+        "$\\Delta_1 = -3, \\Delta_2 = -19$, 음정부호",
+        "$\\Delta_1 = 3, \\Delta_2 = 11$, 양정부호"
+      ],
+      "answer": 0,
+      "explanation": "$\\Delta_1 = -3 < 0$, $\\Delta_2 = (-3)(-5) - 4 = 11 > 0$으로 교대 부호($-, +$)를 만족하므로 음정부호다."
+    },
+    {
+      "id": "la-07-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "이차곡선 $\\mathbf{x}^T A \\mathbf{x} = 10$에서 대칭행렬 $A$의 두 고윳값이 $\\lambda_1 = 4$, $\\lambda_2 = -2$이면 이 곡선은 쌍곡선(hyperbola)을 나타낸다.",
+      "answer": true,
+      "explanation": "주축 정리로 변환하면 $4y_1^2 - 2y_2^2 = 10$이 되어 두 제곱항의 부호가 반대이므로 쌍곡선이다."
+    },
+    {
+      "id": "la-07-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "2변수 함수 $f(x, y)$의 임계점 $\\mathbf{p}$에서 계산한 헤세 행렬(Hessian)이 부정부호(indefinite)일 때, 점 $\\mathbf{p}$의 성질은?",
+      "choices": [
+        "극솟점 (Local Minimum)",
+        "극댓점 (Local Maximum)",
+        "안장점 (Saddle Point)",
+        "항상 상수 함수가 되는 점"
+      ],
+      "answer": 2,
+      "explanation": "부정부호는 양수 고윳값과 음수 고윳값이 모두 존재하므로 방향에 따라 함수가 증가하기도 하고 감소하기도 하는 안장점이다."
+    },
+    {
+      "id": "la-07-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "대칭행렬의 선행 주부분행렬식 $\\Delta_1, \\Delta_2, \\dots, \\Delta_n$의 부호만으로 양정부호와 음정부호를 판정하는 정리의 이름을 쓰라.",
+      "answer": "실베스터 판정법 (Sylvester's Criterion)",
+      "explanation": "실베스터 판정법은 모든 $\\Delta_k > 0$이면 양정부호, $(-1)^k\\Delta_k > 0$이면 음정부호임을 보장한다."
+    }
+  ]
+}

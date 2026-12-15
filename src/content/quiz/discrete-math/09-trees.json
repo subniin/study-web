@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "dm-09-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "정점이 12개인 트리가 가지는 간선의 개수는?",
+      "choices": [
+        "간선 10개",
+        "간선 11개",
+        "간선 12개",
+        "간선 24개"
+      ],
+      "answer": 1,
+      "explanation": "정점이 $n$개인 트리는 항상 정확히 $n - 1$개의 간선을 가지므로 $12 - 1 = 11$개다."
+    },
+    {
+      "id": "dm-09-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "이진탐색트리(BST)의 모든 키 값을 오름차순으로 정렬해 출력하려면 어떤 순회를 수행해야 하는가?",
+      "choices": [
+        "전위 순회 (Preorder)",
+        "중위 순회 (Inorder)",
+        "후위 순회 (Postorder)",
+        "레벨 순회 (Level-order)"
+      ],
+      "answer": 1,
+      "explanation": "BST는 왼쪽 < 루트 < 오른쪽 구조를 가지므로 왼쪽-루트-오른쪽 순인 중위 순회를 하면 오름차순 정렬 결과를 얻는다."
+    },
+    {
+      "id": "dm-09-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "크루스칼(Kruskal) 알고리즘은 간선을 가중치 오름차순으로 검토하며 사이클을 형성하지 않는 간선만 선택해 최소신장트리를 만든다.",
+      "answer": true,
+      "explanation": "크루스칼 알고리즘은 정렬된 간선 목록에서 사이클이 생기지 않는 간선 $n-1$개를 탐욕적으로 선택한다."
+    },
+    {
+      "id": "dm-09-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "루트 노드를 인덱스 1에 저장한 완전이진트리 배열에서 인덱스 6인 노드의 부모와 오른쪽 자식의 인덱스는?",
+      "choices": [
+        "부모 2, 오른쪽 자식 12",
+        "부모 3, 오른쪽 자식 12",
+        "부모 3, 오른쪽 자식 13",
+        "부모 4, 오른쪽 자식 13"
+      ],
+      "answer": 2,
+      "explanation": "1-based 배열에서 노드 $i$의 부모는 $\\lfloor i/2 \\rfloor = 3$, 왼쪽 자식은 $2i = 12$, 오른쪽 자식은 $2i + 1 = 13$이다."
+    },
+    {
+      "id": "dm-09-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "문자 빈도가 가장 작은 두 트리를 반복적으로 합쳐 접두어 자유(prefix-free) 최적 가변 길이 부호를 생성하는 알고리즘의 이름을 쓰라.",
+      "answer": "허프만 알고리즘 (Huffman Algorithm)",
+      "explanation": "허프만 알고리즘은 빈도가 낮은 두 노드를 반복 결합해 평균 부호 길이가 최소인 이진 트리를 구성한다."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "stat-02-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 측정 척도가 구간 척도(Interval Scale)에 해당하며 절대영점이 없는 변수는?",
+      "choices": [
+        "직원의 월 급여(원)",
+        "섭씨 기온($^\\circ\\text{C}$)",
+        "제품의 무게(kg)",
+        "혈액형(A, B, AB, O)"
+      ],
+      "answer": 1,
+      "explanation": "섭씨 기온은 차이는 의미 있지만 $0^\\circ\\text{C}$가 절대영점이 아니므로 구간 척도다. 급여와 무게는 비율 척도, 혈액형은 명목 척도다."
+    },
+    {
+      "id": "stat-02-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "소규모 양적 자료의 분포 형태를 파악하면서 동시에 원래 개별 관측값을 손실 없이 그대로 보존할 수 있는 그래프 도구는?",
+      "choices": [
+        "원그래프 (Pie Chart)",
+        "히스토그램 (Histogram)",
+        "줄기-잎 그림 (Stem-and-Leaf Plot)",
+        "막대그래프 (Bar Chart)"
+      ],
+      "answer": 2,
+      "explanation": "히스토그램은 계급으로 묶이면서 개별 값이 사라지지만, 줄기-잎 그림은 분포 모양과 원자료 수치를 동시에 보존한다."
+    },
+    {
+      "id": "stat-02-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "리커트 5점 척도(1: 매우 불만족 ~ 5: 매우 만족)로 수집한 응답은 범주 간 순서가 존재하므로 서열 척도(Ordinal Scale)에 해당한다.",
+      "answer": true,
+      "explanation": "만족도 단계는 크고 작음의 서열은 명확하지만 인접 단계 간 심리적 간격이 물리적으로 동일하다고 보장할 수 없으므로 서열 척도다."
+    },
+    {
+      "id": "stat-02-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "전체 자료 수가 $n = 40$인 도수분포표에서 어느 계급의 도수가 10일 때 이 계급의 상대도수는?",
+      "choices": [
+        "상대도수: 0.10",
+        "상대도수: 0.25",
+        "상대도수: 0.40",
+        "상대도수: 4.00"
+      ],
+      "answer": 1,
+      "explanation": "상대도수는 $f_i / n = 10 / 40 = 0.25$이다."
+    },
+    {
+      "id": "stat-02-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "연속형 자료의 계급 구간을 가로축에 붙여서 배치하고, 각 막대의 면적이 해당 계급의 도수(또는 상대도수)에 비례하도록 그린 그래프의 이름을 쓰라.",
+      "answer": "히스토그램 (Histogram)",
+      "explanation": "히스토그램은 연속형 양적 자료의 분포 모양을 파악하는 대표적인 그래프다."
+    }
+  ]
+}

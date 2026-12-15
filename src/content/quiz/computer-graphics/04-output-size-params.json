@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "cg-04-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "입력 크기 $W=7$, 필터 크기 $F=3$, 보폭 $S=2$, 패딩 $P=0$일 때 합성곱 출력 크기는?",
+      "choices": [
+        "출력 크기: 2",
+        "출력 크기: 3",
+        "출력 크기: 4",
+        "출력 크기: 5"
+      ],
+      "answer": 1,
+      "explanation": "$(7 - 3 + 0)/2 + 1 = 4/2 + 1 = 3$이다."
+    },
+    {
+      "id": "cg-04-02",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "입력 볼륨이 $32\\times32\\times3$이고 $5\\times5$ 필터 8개(편향 포함)를 적용할 때 이 합성곱 층의 총 파라미터 수는?",
+      "choices": [
+        "600개",
+        "608개",
+        "208개",
+        "760개"
+      ],
+      "answer": 1,
+      "explanation": "필터 1개당 $5\\times5\\times3 + 1 = 76$개이므로 8개 필터의 총 파라미터 수는 $76 \\times 8 = 608$개다."
+    },
+    {
+      "id": "cg-04-03",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "입력 크기가 $32\\times32$이고 필터 $F=5$, 보폭 $S=1$, 패딩 $P=2$이면 출력 크기는 입력과 같은 $32\\times32$가 된다.",
+      "answer": true,
+      "explanation": "$(32 - 5 + 2\\cdot2)/1 + 1 = 31 + 1 = 32$로 입력 공간 크기가 유지된다."
+    },
+    {
+      "id": "cg-04-04",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "다음 중 CNN의 학습 파라미터(parameter)가 아니라 하이퍼파라미터(hyperparameter)에 해당하는 것은?",
+      "choices": [
+        "합성곱 커널의 각 원소 가중치",
+        "출력 필터에 더해지는 편향 값",
+        "완전 연결 층의 가중치 행렬",
+        "패딩 크기와 보폭(stride)"
+      ],
+      "answer": 3,
+      "explanation": "가중치와 편향은 역전파로 학습되는 파라미터이고, 패딩 크기와 보폭은 설계자가 학습 전에 정하는 하이퍼파라미터다."
+    },
+    {
+      "id": "cg-04-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "입력이 $16\\times16\\times16$일 때 $2\\times2$, 보폭 2 MaxPool을 거친 뒤 Flatten하면 완전 연결 층의 입력 차원은 얼마인가?",
+      "answer": "1024",
+      "explanation": "MaxPool 후 출력은 $8\\times8\\times16$이며, 이를 1차원으로 펼치면 $8 \\times 8 \\times 16 = 1024$차원이 된다."
+    }
+  ]
+}

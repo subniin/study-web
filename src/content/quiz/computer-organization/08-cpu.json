@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "co-08-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "1워드 명령어 `LOAD`가 주소 `100`에 있고 주소 필드 값이 `250`, 다음 명령어 주소 `PC = 101`, `M[250] = 400`, `M[351] = 777`일 때 PC 상대(Relative) 모드의 유효 주소(EA)와 적재 값은?",
+      "choices": [
+        "EA `250`, 값 `400`",
+        "EA `350`, 값 `400`",
+        "EA `351`, 값 `777`",
+        "EA `400`, 값 `777`"
+      ],
+      "answer": 2,
+      "explanation": "PC 상대 모드는 인출 후 증가된 다음 명령어 주소 `PC = 101`에 오프셋 `250`을 더하므로 `EA = 351`, 적재 값은 `M[351] = 777`이다."
+    },
+    {
+      "id": "co-08-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "다음 중 RISC 아키텍처의 특징으로 가장 거리가 먼 것은?",
+      "choices": [
+        "고정 길이 명령어 형식을 사용해 해독과 파이프라이닝에 유리하다.",
+        "메모리 접근을 `LOAD`와 `STORE` 명령어로만 제한한다.",
+        "산술 명령어가 메모리 두 피연산자를 직접 읽어 계산하고 메모리에 바로 저장한다.",
+        "비교적 많은 범용 레지스터와 하드와이어드 제어를 채택한다."
+      ],
+      "answer": 2,
+      "explanation": "메모리 피연산자를 직접 산술 연산하는 방식은 CISC 특징이며, RISC는 Load/Store 구조로 연산을 레지스터 간으로 제한한다."
+    },
+    {
+      "id": "co-08-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "0으로 나누기(divide by zero)나 잘못된 연산코드(illegal opcode)에 의해 발생하는 예외는 CPU 외부 장치에서 오는 외부 인터럽트에 해당한다.",
+      "answer": false,
+      "explanation": "명령어 실행 과정에서 동기적으로 발생하는 오류는 외부 인터럽트가 아니라 내부 인터럽트(트랩, Trap)이다."
+    },
+    {
+      "id": "co-08-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "0-주소(스택 기반) CPU에서 중위 수식 `(A + B) * C`를 계산하기 위한 올바른 명령어 순서는?",
+      "choices": [
+        "`PUSH A`, `PUSH B`, `ADD`, `PUSH C`, `MUL`",
+        "`PUSH A`, `ADD`, `PUSH B`, `MUL`, `PUSH C`",
+        "`PUSH A`, `PUSH B`, `PUSH C`, `ADD`, `MUL`",
+        "`LOAD A`, `ADD B`, `MUL C`"
+      ],
+      "answer": 0,
+      "explanation": "스택 기반 CPU는 후위 표기법 `A B + C *` 순으로 피연산자를 푸시하고 연산자를 실행한다."
+    },
+    {
+      "id": "co-08-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "버클리 RISC에서 서브루틴 호출과 반환 시 매개변수 전달과 레지스터 저장을 위한 메모리 접근을 줄이기 위해 도입한 레지스터 구조를 무엇이라 부르는가?",
+      "answer": "중첩 레지스터 윈도우 (Overlapped Register Windows)",
+      "explanation": "호출자와 피호출자의 윈도우 일부를 공유(중첩)시켜 스택 메모리 접근 없이 빠르게 인자와 반환값을 전달한다."
+    }
+  ]
+}

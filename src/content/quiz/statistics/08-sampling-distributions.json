@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "stat-08-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "모평균 $\\mu = 50$, 모표준편차 $\\sigma = 12$인 모집단에서 크기 $n = 36$의 확률표본을 추출할 때 표본평균 $\\bar{X}$의 표준오차(SE)는?",
+      "choices": [
+        "표준오차: 12",
+        "표준오차: 6",
+        "표준오차: 2",
+        "표준오차: 0.33"
+      ],
+      "answer": 2,
+      "explanation": "$\\text{SE}(\\bar{X}) = \\sigma / \\sqrt{n} = 12 / \\sqrt{36} = 12 / 6 = 2$이다."
+    },
+    {
+      "id": "stat-08-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "전국 대학생을 1~4학년으로 나눈 뒤, 4개 학년 **모두**에서 각 학년 학생 수에 비례해 무작위로 표본을 뽑는 표본추출법은?",
+      "choices": [
+        "단순무작위추출",
+        "층화추출 (Stratified Sampling)",
+        "집락추출 (Cluster Sampling)",
+        "계통추출 (Systematic Sampling)"
+      ],
+      "answer": 1,
+      "explanation": "모집단을 동질적인 층(학년)으로 나누어 모든 층에서 무작위 추출하는 방법은 층화추출이다."
+    },
+    {
+      "id": "stat-08-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "중심극한정리(CLT)에 따르면 표본 크기 $n$을 충분히 크게 뽑으면 원자료 $X_1, \\dots, X_n$의 히스토그램 모양 자체가 정규분포에 가까워진다.",
+      "answer": false,
+      "explanation": "원자료 히스토그램은 원래 모집단 분포 모양을 따르며, 정규분포에 수렴하는 것은 표본평균 $\\bar{X}$의 표본분포다."
+    },
+    {
+      "id": "stat-08-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "표본평균의 표준오차를 현재의 $1/3$로 줄이려면 표본 크기 $n$을 몇 배로 늘려야 하는가?",
+      "choices": [
+        "3배",
+        "6배",
+        "9배",
+        "27배"
+      ],
+      "answer": 2,
+      "explanation": "$\\text{SE} = \\sigma/\\sqrt{n}$이므로 분모 $\\sqrt{n}$이 3배가 되려면 $n$은 $3^2 = 9$배가 되어야 한다."
+    },
+    {
+      "id": "stat-08-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "정규모집단 $N(\\mu, \\sigma^2)$에서 크기 $n$ 표본을 뽑았을 때 통계량 $(n-1)S^2 / \\sigma^2$이 따르는 확률분포의 이름과 자유도를 쓰라.",
+      "answer": "자유도 n-1인 카이제곱분포",
+      "explanation": "정규모집단의 표본분산 통계량 $(n-1)S^2/\\sigma^2$은 자유도 $n-1$인 카이제곱($\\chi^2$) 분포를 따른다."
+    }
+  ]
+}

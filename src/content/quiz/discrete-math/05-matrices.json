@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "dm-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "부울 행렬 $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$에 대해 부울곱 $A \\odot A$의 $(1, 2)$ 성분은?",
+      "choices": [
+        "성분 값: 0",
+        "성분 값: 1",
+        "성분 값: 2",
+        "정의되지 않는다."
+      ],
+      "answer": 1,
+      "explanation": "$(1\\land1) \\lor (1\\land1) = 1 \\lor 1 = 1$이다. 부울곱의 성분은 항상 0 또는 1이다."
+    },
+    {
+      "id": "dm-05-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "행렬 $A = \\begin{pmatrix} 2 & 3 \\\\ 4 & 7 \\end{pmatrix}$의 행렬식 $\\det(A)$는?",
+      "choices": [
+        "행렬식 값: $-2$",
+        "행렬식 값: $2$",
+        "행렬식 값: $26$",
+        "행렬식 값: $0$"
+      ],
+      "answer": 1,
+      "explanation": "$\\det(A) = 2\\cdot7 - 3\\cdot4 = 14 - 12 = 2$이다."
+    },
+    {
+      "id": "dm-05-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "가역 정사각행렬 $A, B$에 대해 $(AB)^{-1} = A^{-1} B^{-1}$이 항상 성립한다.",
+      "answer": false,
+      "explanation": "행렬곱은 교환법칙이 성립하지 않으므로 $(AB)^{-1} = B^{-1} A^{-1}$처럼 순서가 반대로 바뀐다."
+    },
+    {
+      "id": "dm-05-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "가우스-조단 소거법으로 역행렬을 구할 때 첨가행렬 $[A \\mid I_n]$을 기본행연산으로 어떤 형태로 변환하는가?",
+      "choices": [
+        "변환 결과: $[I_n \\mid A^{-1}]$",
+        "변환 결과: $[A^T \\mid I_n]$",
+        "변환 결과: $[0 \\mid A^{-1}]$",
+        "변환 결과: $[I_n \\mid A]$"
+      ],
+      "answer": 0,
+      "explanation": "왼쪽 블록 $A$를 단위행렬 $I_n$으로 만드는 동안 오른쪽 블록 $I_n$이 $A^{-1}$로 바뀐다."
+    },
+    {
+      "id": "dm-05-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "전치행렬이 원래 행렬과 같은($A^T = A$) 정사각행렬을 무엇이라 부르는가?",
+      "answer": "대칭행렬 (Symmetric Matrix)",
+      "explanation": "모든 $i, j$에 대해 $a_{ij} = a_{ji}$인 정사각행렬을 대칭행렬이라 한다."
+    }
+  ]
+}

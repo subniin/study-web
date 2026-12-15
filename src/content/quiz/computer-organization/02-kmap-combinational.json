@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "co-02-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "3변수 함수 $F(x, y, z) = x'z + xy$를 최소항 합($\\Sigma m$) 표기로 바르게 나타낸 것은?",
+      "choices": [
+        "최소항 합: $\\Sigma m(1, 3, 6, 7)$",
+        "최소항 합: $\\Sigma m(0, 2, 6, 7)$",
+        "최소항 합: $\\Sigma m(1, 3, 4, 5)$",
+        "최소항 합: $\\Sigma m(1, 2, 6, 7)$"
+      ],
+      "answer": 0,
+      "explanation": "$x'z = x'y'z + x'yz = m_1 + m_3$이고 $xy = xyz' + xyz = m_6 + m_7$이므로 $\\Sigma m(1, 3, 6, 7)$이다."
+    },
+    {
+      "id": "co-02-02",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "4변수 카르노 맵에서 한 묶음(group)이 8개의 `1` 칸을 덮고 있을 때, 그 묶음에 대응하는 곱항(product term)에 남는 리터럴의 개수는?",
+      "choices": [
+        "리터럴 1개",
+        "리터럴 2개",
+        "리터럴 3개",
+        "리터럴 4개"
+      ],
+      "answer": 0,
+      "explanation": "$2^k$개 칸을 묶으면 $k$개 변수가 소거된다. $8 = 2^3$이므로 4변수 중 3변수가 소거되어 리터럴 1개만 남는다."
+    },
+    {
+      "id": "co-02-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "카르노 맵의 무관 조건(don't-care, $X$) 칸은 반드시 하나 이상의 묶음에 포함시켜야 한다.",
+      "answer": false,
+      "explanation": "무관 조건은 `1` 묶음을 더 크게 만들어 식을 단순화할 수 있을 때만 선택적으로 포함하며, 포함하지 않아도 된다."
+    },
+    {
+      "id": "co-02-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "전가산기(Full Adder)의 세 입력이 $x=1, y=0, C_{\\text{in}}=1$일 때 합($S$)과 출력 자리올림($C_{\\text{out}}$)은?",
+      "choices": [
+        "합 $S=1$, 자리올림 $C_{\\text{out}}=0$",
+        "합 $S=0$, 자리올림 $C_{\\text{out}}=1$",
+        "합 $S=1$, 자리올림 $C_{\\text{out}}=1$",
+        "합 $S=0$, 자리올림 $C_{\\text{out}}=0$"
+      ],
+      "answer": 1,
+      "explanation": "$1 + 0 + 1 = 2 = 10_2$이므로 합 $S = 0$, 자리올림 $C_{\\text{out}} = 1$이다."
+    },
+    {
+      "id": "co-02-05",
+      "type": "short",
+      "origin": "past-exam",
+      "question": "카르노 맵에서 2단계 POS(OR-AND) 회로를 단일 종류의 범용 게이트만으로 직접 치환해 구현할 때 사용하는 게이트 이름을 쓰라.",
+      "answer": "NOR 게이트",
+      "explanation": "2단계 SOP(AND-OR)는 NAND-NAND로, 2단계 POS(OR-AND)는 NOR-NOR로 직접 변환할 수 있다."
+    }
+  ]
+}
