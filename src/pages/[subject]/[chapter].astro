@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import subjectsData from '../../data/subjects.json';
+import { withBase } from '../../lib/url.ts';
+
+export async function getStaticPaths() {
+  const chapters = await getCollection('chapters');
+  const quizzes = await getCollection('quiz');
+  const quizById = new Map(quizzes.map((entry) => [entry.id, entry.data]));
+
+  return chapters.map((entry) => {
+    const [subjectSlug, chapterSlug] = entry.id.split('/');
+    const subjectMeta = subjectsData.subjects.find((s) => s.slug === subjectSlug);
+    return {
+      params: { subject: subjectSlug, chapter: chapterSlug },
+      props: {
+        entry,
+        subjectName: subjectMeta?.name ?? subjectSlug,
+        quizData: quizById.get(entry.id) ?? null,
+      },
+    };
+  });
+}
+
+const { entry, subjectName, quizData } = Astro.props;
+const { Content } = await render(entry);
+const homeHref = withBase('');
+---
+
+<Base title={`${entry.data.title} - ${subjectName}`} description={entry.data.summary}>
+  <main id="main-content" class="prose">
+    <nav aria-label="위치">
+      <a href={homeHref}>전체 과목으로 돌아가기</a>
+    </nav>
+
+    <header class="chapter-header">
+      <p class="text-muted chapter-subject">{subjectName}</p>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.summary}</p>
+    </header>
+
+    <article>
+      <Content />
+    </article>
+
+    {quizData && (
+      <section aria-labelledby="quiz-preview-heading" class="quiz-preview">
+        <h2 id="quiz-preview-heading">단원 퀴즈 ({quizData.items.length}문항)</h2>
+        <p class="text-muted">
+          대화형 채점 UI는 P2-4에서 연결된다. 현재는 스키마 검증과 문항 로드 확인용 미리보기다.
+        </p>
+        <ol>
+          {quizData.items.map((item) => (
+            <li>
+              <span>{item.question}</span>
+              <span class="text-muted"> ({item.type})</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+  </main>
+</Base>
+
+<style>
+  .chapter-header {
+    margin-top: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .chapter-subject {
+    margin-bottom: 0.25rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+
+  .quiz-preview {
+    margin-top: 2.5rem;
+  }
+</style>

@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "groups": [
+    { "id": "systems-networks", "label": "시스템과 네트워크" },
+    { "id": "programming-theory", "label": "프로그래밍과 이론" },
+    { "id": "ai-data", "label": "AI와 데이터" },
+    { "id": "math", "label": "수학" },
+    { "id": "humanities", "label": "교양" },
+    { "id": "design-extras", "label": "설계와 기타" }
+  ],
+  "subjects": [
+    {
+      "slug": "data-comm",
+      "name": "데이터통신입문",
+      "group": "systems-networks",
+      "grade": "A",
+      "description": "물리 계층 신호 해석부터 데이터링크 오류 제어, 다중 접속, Ethernet과 WLAN까지 통신 원리를 다룬다.",
+      "coverageNote": "강의 교안 전체와 과제를 바탕으로 정리하고, Fourier 직관, 전송률 계산, CRC, 슬라이딩 윈도우 유도를 보충한다.",
+      "chapters": [
+        { "slug": "01-network-overview", "order": 1, "title": "L01 네트워크 개요" },
+        { "slug": "02-protocols", "order": 2, "title": "L02 프로토콜" },
+        { "slug": "03-fourier", "order": 3, "title": "L03 Fourier 분석" },
+        { "slug": "04-max-data-rate", "order": 4, "title": "L04 최대 전송률" },
+        { "slug": "05-digital-transmission", "order": 5, "title": "L05 디지털 전송" },
+        { "slug": "06-analog-transmission", "order": 6, "title": "L06 아날로그 전송" },
+        { "slug": "07-multiplexing", "order": 7, "title": "L07 다중화" },
+        { "slug": "08-transmission-media", "order": 8, "title": "L08 전송 매체" },
+        { "slug": "09-framing", "order": 9, "title": "L09 Framing" },
+        { "slug": "10-error-control", "order": 10, "title": "L10 오류 제어" },
+        { "slug": "11-basic-datalink-protocols", "order": 11, "title": "L11 기본 데이터링크 프로토콜" },
+        { "slug": "12-gbn-sr", "order": 12, "title": "L12 GBN과 SR" },
+        { "slug": "13-aloha", "order": 13, "title": "L13 ALOHA" },
+        { "slug": "14-csma", "order": 14, "title": "L14 CSMA" },
+        { "slug": "15-ethernet", "order": 15, "title": "L15 Ethernet" },
+        { "slug": "16-wlan", "order": 16, "title": "L16 WLAN" }
+      ]
+    },
+    {
+      "slug": "computer-networks",
+      "name": "컴퓨터네트워크",
+      "group": "systems-networks",
+      "grade": "A",
+      "description": "응용 계층 프로토콜, 신뢰 전송과 TCP 혼잡 제어, IP 주소와 라우팅, SDN까지 인터넷 구조를 다룬다.",
+      "coverageNote": "강의 교안 전체와 과제를 바탕으로 정리하고, 영어 용어 해설과 서브네팅, Dijkstra, cwnd 풀이를 보충한다.",
+      "chapters": [
+        { "slug": "01-edge-core", "order": 1, "title": "L01 Edge와 Core" },
+        { "slug": "02-performance-layers", "order": 2, "title": "L02 성능과 계층" },
+        { "slug": "03-web-email", "order": 3, "title": "L03 Web과 Email" },
+        { "slug": "04-dns", "order": 4, "title": "L04 DNS" },
+        { "slug": "05-streaming-socket", "order": 5, "title": "L05 Streaming과 Socket" },
+        { "slug": "06-multiplexing", "order": 6, "title": "L06 다중화와 역다중화" },
+        { "slug": "07-udp-rdt", "order": 7, "title": "L07 UDP와 rdt" },
+        { "slug": "08-tcp-connection", "order": 8, "title": "L08 TCP 연결" },
+        { "slug": "09-congestion-principles", "order": 9, "title": "L09 혼잡 제어 원리" },
+        { "slug": "10-tcp-congestion-control", "order": 10, "title": "L10 TCP 혼잡 제어" },
+        { "slug": "11-router", "order": 11, "title": "L11 Router" },
+        { "slug": "12-ip-addressing", "order": 12, "title": "L12 IP 주소" },
+        { "slug": "13-nat-ipv6", "order": 13, "title": "L13 NAT와 IPv6" },
+        { "slug": "14-generalized-forwarding", "order": 14, "title": "L14 Generalized Forwarding" },
+        { "slug": "15-ls-dv", "order": 15, "title": "L15 LS와 DV" },
+        { "slug": "16-ospf-bgp", "order": 16, "title": "L16 OSPF와 BGP" },
+        { "slug": "17-sdn-icmp", "order": 17, "title": "L17 SDN과 ICMP" }
+      ]
+    },
+    {
+      "slug": "operating-systems",
+      "name": "운영체제",
+      "group": "systems-networks",
+      "grade": "A",
+      "description": "프로세스와 스레드, CPU 스케줄링, 동기화와 데드락, 메모리 가상화와 PintOS 실습을 다룬다.",
+      "coverageNote": "강의 교안과 C 과제를 바탕으로 정리하고, 주소 변환, 페이지 교체, MLFQ 추적을 보충한다. 파일 시스템은 원본 자료 범위 밖이다.",
+      "chapters": [
+        { "slug": "01-os-background", "order": 1, "title": "OS 배경" },
+        { "slug": "02-process-creation", "order": 2, "title": "프로세스 생성" },
+        { "slug": "03-process-api-ipc", "order": 3, "title": "Process API와 IPC" },
+        { "slug": "04-process-api-lde", "order": 4, "title": "Process API 심화와 LDE" },
+        { "slug": "05-trap-context-switch", "order": 5, "title": "Trap과 Context Switch" },
+        { "slug": "06-thread", "order": 6, "title": "Thread" },
+        { "slug": "07-cpu-scheduling", "order": 7, "title": "CPU 스케줄링" },
+        { "slug": "08-synchronization", "order": 8, "title": "동기화" },
+        { "slug": "09-concurrency-patterns-bugs", "order": 9, "title": "동기화 패턴과 버그 (Deadlock 포함)" },
+        { "slug": "10-main-memory", "order": 10, "title": "Main Memory" },
+        { "slug": "11-virtual-memory", "order": 11, "title": "Virtual Memory" },
+        { "slug": "12-pintos", "order": 12, "title": "PintOS" }
+      ]
+    },
+    {
+      "slug": "computer-organization",
+      "name": "컴퓨터구성",
+      "group": "systems-networks",
+      "grade": "B",
+      "description": "디지털 논리회로, 데이터 표현, 레지스터 전송, 기본 컴퓨터 구조와 CPU, 입출력을 다룬다.",
+      "coverageNote": "1~5장 교안과 실습을 바탕으로 작성하며, 8장 CPU와 9장 입출력 설명을 보충한다. 6장과 7장은 원본 자료가 없다.",
+      "chapters": [
+        { "slug": "01-logic-gates-boolean", "order": 1, "title": "1-1 논리 게이트와 Boolean Algebra" },
+        { "slug": "02-kmap-combinational", "order": 2, "title": "1-2 Karnaugh Map과 조합회로" },
+        { "slug": "03-flipflop-sequential", "order": 3, "title": "1-3 Flip-Flop과 순차회로" },
+        { "slug": "04-digital-components", "order": 4, "title": "2 디지털 부품" },
+        { "slug": "05-data-representation", "order": 5, "title": "3 데이터 표현" },
+        { "slug": "06-register-transfer", "order": 6, "title": "4 레지스터 전송과 마이크로연산" },
+        { "slug": "07-basic-computer", "order": 7, "title": "5 기본 컴퓨터 구조" },
+        { "slug": "08-cpu", "order": 8, "title": "8 CPU" },
+        { "slug": "09-io", "order": 9, "title": "9 입출력" }
+      ]
+    },
+    {
+      "slug": "system-software",
+      "name": "시스템소프트웨어",
+      "group": "systems-networks",
+      "grade": "C",
+      "description": "SIC/XE 머신 구조, 명령어와 주소 지정, Two-Pass Assembler, Loader와 Linker, CPU 시뮬레이터를 다룬다.",
+      "coverageNote": "주간 실습 5개와 중간/기말 프로젝트를 기준으로 범위를 잡았으며, 이론 설명과 Loader/Linker 단원을 보충한다.",
+      "chapters": [
+        { "slug": "01-sic-architecture", "order": 1, "title": "SIC 구조와 실행 환경" },
+        { "slug": "02-sic-instructions", "order": 2, "title": "SIC 명령어" },
+        { "slug": "03-addressing-sic-xe", "order": 3, "title": "주소 지정과 SIC/XE" },
+        { "slug": "04-two-pass-assembler", "order": 4, "title": "Two-Pass Assembler" },
+        { "slug": "05-loader-linker", "order": 5, "title": "Loader와 Linker" },
+        { "slug": "06-cpu-simulator", "order": 6, "title": "CPU Simulator" }
+      ]
+    },
+    {
+      "slug": "algorithms",
+      "name": "알고리즘",
+      "group": "programming-theory",
+      "grade": "A",
+      "description": "점근 복잡도, 정렬, 동적 계획법과 그리디, 균형 탐색 트리, 문자열 매칭, 기하, 그래프와 BWT를 다룬다.",
+      "coverageNote": "강의 교안과 녹음 정리를 바탕으로 작성하며, DP 점화식, Red-Black 삭제, KMP 실패 함수 추적을 보충한다.",
+      "chapters": [
+        { "slug": "01-complexity", "order": 1, "title": "Lec1 복잡도" },
+        { "slug": "02-sorting-1", "order": 2, "title": "Lec2 정렬 1" },
+        { "slug": "03-sorting-2", "order": 3, "title": "Lec3 정렬 2" },
+        { "slug": "04-selection-dp-greedy", "order": 4, "title": "Lec4 선택, 외부 정렬, DP, Greedy" },
+        { "slug": "05-search-1", "order": 5, "title": "Lec5 탐색 1" },
+        { "slug": "06-red-black-tree", "order": 6, "title": "Lec6 Red-Black Tree" },
+        { "slug": "07-strings", "order": 7, "title": "Lec7 문자열" },
+        { "slug": "08-geometry", "order": 8, "title": "Lec8 기하" },
+        { "slug": "09-graphs", "order": 9, "title": "Lec9 그래프" },
+        { "slug": "10-fast-matching-bwt", "order": 10, "title": "Lec10 초고속 매칭과 BWT" }
+      ]
+    },
+    {
+      "slug": "databases",
+      "name": "데이터베이스",
+      "group": "programming-theory",
+      "grade": "A",
+      "description": "데이터 모델링, 관계 모델과 관계 연산, SQL, 정규화, 회복과 병행 제어, 보안과 응용 기술을 다룬다.",
+      "coverageNote": "강의 교안 14개 전체를 바탕으로 정리하고, 정규화 판정과 직렬 가능성 판정 절차 및 연습 문제를 새로 작성한다.",
+      "chapters": [
+        { "slug": "01-basics", "order": 1, "title": "1 기본 개념" },
+        { "slug": "02-dbms", "order": 2, "title": "2 DBMS" },
+        { "slug": "03-db-systems", "order": 3, "title": "3 DB 시스템" },
+        { "slug": "04-data-modeling", "order": 4, "title": "4 데이터 모델링" },
+        { "slug": "05-relational-model", "order": 5, "title": "5 관계 모델" },
+        { "slug": "06-relational-operations", "order": 6, "title": "6 관계 연산" },
+        { "slug": "07-sql", "order": 7, "title": "7 SQL" },
+        { "slug": "08-db-design", "order": 8, "title": "8 데이터베이스 설계" },
+        { "slug": "09-normalization", "order": 9, "title": "9 정규화와 함수 종속" },
+        { "slug": "10-recovery-concurrency", "order": 10, "title": "10 회복과 병행 제어" },
+        { "slug": "11-security", "order": 11, "title": "11 데이터베이스 보안" },
+        { "slug": "12-applications", "order": 12, "title": "12 응용 기술" }
+      ]
+    },
+    {
+      "slug": "data-structures",
+      "name": "자료구조",
+      "group": "programming-theory",
+      "grade": "C",
+      "description": "재귀와 포인터, 배열과 다항식, 연결 리스트, 스택과 큐, 트리, 힙, 그래프, 해싱을 다룬다.",
+      "coverageNote": "과제에서 재귀, 포인터, 다항식 범위가 확인되었으며, 나머지 단원은 일반 교과 순서에 따라 보충한다.",
+      "chapters": [
+        { "slug": "01-recursion-pointers", "order": 1, "title": "재귀와 포인터" },
+        { "slug": "02-arrays-polynomials", "order": 2, "title": "배열과 다항식" },
+        { "slug": "03-linked-list", "order": 3, "title": "Linked List" },
+        { "slug": "04-stack-queue", "order": 4, "title": "Stack과 Queue" },
+        { "slug": "05-tree", "order": 5, "title": "Tree" },
+        { "slug": "06-heap", "order": 6, "title": "Heap" },
+        { "slug": "07-graph", "order": 7, "title": "Graph" },
+        { "slug": "08-hashing", "order": 8, "title": "Hashing" }
+      ]
+    },
+    {
+      "slug": "advanced-programming",
+      "name": "심화프로그래밍",
+      "group": "programming-theory",
+      "grade": "C",
+      "description": "C++ 입출력과 제어문, 문자열, 함수 중복, 클래스와 동적 메모리, 상속과 다형성, 템플릿과 STL, 파일 입출력을 다룬다.",
+      "coverageNote": "입출력, 문자열, 함수 중복, 파일 입출력이 과제에서 확인되었으며, 클래스부터 STL까지는 교과 순서에 따라 보충한다.",
+      "chapters": [
+        { "slug": "01-cpp-io-control", "order": 1, "title": "C++ 입출력과 제어문" },
+        { "slug": "02-strings", "order": 2, "title": "문자열" },
+        { "slug": "03-function-overloading", "order": 3, "title": "함수 중복" },
+        { "slug": "04-class-constructor", "order": 4, "title": "Class와 생성자" },
+        { "slug": "05-dynamic-memory", "order": 5, "title": "동적 메모리" },
+        { "slug": "06-inheritance-polymorphism", "order": 6, "title": "상속과 다형성" },
+        { "slug": "07-template-stl", "order": 7, "title": "Template과 STL" },
+        { "slug": "08-file-io", "order": 8, "title": "파일 입출력" }
+      ]
+    },
+    {
+      "slug": "programming-languages",
+      "name": "프로그래밍언어론",
+      "group": "programming-theory",
+      "grade": "C",
+      "description": "형식 문법과 파서, AST와 Language S, 인터프리터, 타입 검사, 함수 호출 스택, 스코프와 의미론을 다룬다.",
+      "coverageNote": "과제 5개와 Java 구현 코드를 기준으로 범위를 잡았으며, 이론 교안이 없는 EBNF, 스코프, 의미론 설명을 보충한다.",
+      "chapters": [
+        { "slug": "01-grammar-parser", "order": 1, "title": "문법과 Parser" },
+        { "slug": "02-ast-language-s", "order": 2, "title": "AST와 Language S" },
+        { "slug": "03-syntactic-sugar-interpreter", "order": 3, "title": "설탕 구문과 Interpreter" },
+        { "slug": "04-type-checking-arrays", "order": 4, "title": "Type Checking과 배열" },
+        { "slug": "05-functions-call-stack", "order": 5, "title": "함수와 호출 Stack" },
+        { "slug": "06-scope-semantics", "order": 6, "title": "Scope와 의미론" }
+      ]
+    },
+    {
+      "slug": "deep-learning",
+      "name": "딥러닝입문",
+      "group": "ai-data",
+      "grade": "A",
+      "description": "신경망 기초와 역전파, 정규화와 최적화, CNN, RNN과 LSTM, Transformer, VAE, GAN과 Diffusion을 다룬다.",
+      "coverageNote": "강의 교안 19개와 과제, 중간 분석을 바탕으로 정리하고, 기말 범위(L09~L18) 연습 문제와 핵심 수식 유도를 보충한다.",
+      "chapters": [
+        { "slug": "01-intro", "order": 1, "title": "L01 소개" },
+        { "slug": "02-math", "order": 2, "title": "L02 수학 기초" },
+        { "slug": "03-ml-review", "order": 3, "title": "L03 ML 복습" },
+        { "slug": "04-perceptron-shallow-nn", "order": 4, "title": "L04 Perceptron과 Shallow NN" },
+        { "slug": "05-deep-nn", "order": 5, "title": "L05 Deep NN" },
+        { "slug": "06-loss-mle", "order": 6, "title": "L06 손실 함수와 MLE" },
+        { "slug": "07-backprop", "order": 7, "title": "L07 Backpropagation" },
+        { "slug": "08-regularization", "order": 8, "title": "L08 Regularization" },
+        { "slug": "09-optimizer", "order": 9, "title": "L09 Optimizer" },
+        { "slug": "10-bn-image-networks", "order": 10, "title": "L10 Batch Normalization과 이미지 네트워크" },
+        { "slug": "11-cnn", "order": 11, "title": "L11 CNN" },
+        { "slug": "12-cnn-applications", "order": 12, "title": "L12 CNN 응용" },
+        { "slug": "13-rnn", "order": 13, "title": "L13 RNN" },
+        { "slug": "14-bptt-lstm", "order": 14, "title": "L14 BPTT와 LSTM" },
+        { "slug": "15-seq2seq", "order": 15, "title": "L15 Seq2Seq" },
+        { "slug": "16-transformer", "order": 16, "title": "L16 Transformer" },
+        { "slug": "17-vae", "order": 17, "title": "L17 VAE" },
+        { "slug": "18-gan-diffusion", "order": 18, "title": "L18 GAN과 Diffusion" }
+      ]
+    },
+    {
+      "slug": "machine-learning",
+      "name": "머신러닝",
+      "group": "ai-data",
+      "grade": "A",
+      "description": "Python 데이터 도구, 지도/비지도 학습, 앙상블, 텍스트 처리, 신경망과 강화학습 기초를 다룬다.",
+      "coverageNote": "강의 교안과 주차별 실습을 바탕으로 정리하고, SVM 마진 유도, MDP와 Q-learning 손계산, 기말 문제를 보충한다.",
+      "chapters": [
+        { "slug": "01-python-libraries", "order": 1, "title": "1 Python과 라이브러리" },
+        { "slug": "02-ml-concepts", "order": 2, "title": "2 ML 개념" },
+        { "slug": "03-gradient-descent", "order": 3, "title": "3 경사하강법" },
+        { "slug": "04-logistic-regression", "order": 4, "title": "4 로지스틱 회귀" },
+        { "slug": "05-dt-knn-svm", "order": 5, "title": "5 의사결정나무, kNN, SVM" },
+        { "slug": "06-preprocessing", "order": 6, "title": "6 전처리" },
+        { "slug": "07-evaluation-ensemble", "order": 7, "title": "7 평가와 앙상블" },
+        { "slug": "08-unsupervised", "order": 8, "title": "9 비지도 학습" },
+        { "slug": "09-text", "order": 9, "title": "10 텍스트 분석" },
+        { "slug": "10-mlp", "order": 10, "title": "11 MLP" },
+        { "slug": "11-tensorflow", "order": 11, "title": "12 TensorFlow" },
+        { "slug": "12-cnn-rnn", "order": 12, "title": "13 CNN과 RNN" },
+        { "slug": "13-gan-transformer", "order": 13, "title": "14 GAN과 Transformer" },
+        { "slug": "14-reinforcement-learning", "order": 14, "title": "15 강화학습" }
+      ]
+    },
+    {
+      "slug": "computer-graphics",
+      "name": "컴퓨터그래픽스",
+      "subtitle": "이미지 분류와 CNN",
+      "group": "ai-data",
+      "grade": "B",
+      "description": "강의 실제 주제에 맞춰 kNN, 선형 분류기(SVM, Softmax), CNN 구조와 파라미터 계산, PyTorch 실습을 다룬다.",
+      "coverageNote": "원본 강의 교안이 렌더링 파이프라인이 아니라 이미지 분류와 CNN을 다루므로 실제 강의 내용에 맞춰 구성하고 kNN 개념과 학습 루프를 보충한다.",
+      "chapters": [
+        { "slug": "01-knn-cross-validation", "order": 1, "title": "kNN과 교차 검증" },
+        { "slug": "02-linear-classifiers", "order": 2, "title": "선형 분류기 (SVM, Softmax)" },
+        { "slug": "03-cnn-basics", "order": 3, "title": "CNN 기초" },
+        { "slug": "04-output-size-params", "order": 4, "title": "출력 크기와 파라미터 수" },
+        { "slug": "05-pytorch-data-model", "order": 5, "title": "PyTorch 데이터와 모델" }
+      ]
+    },
+    {
+      "slug": "discrete-math",
+      "name": "이산수학",
+      "group": "math",
+      "grade": "B",
+      "description": "수의 표현, 명제 논리, 증명 기법, 집합, 행렬, 관계, 함수, 그래프와 트리를 다룬다.",
+      "coverageNote": "이미지 교안과 예제를 직접 확인해 정리하며, 증명 전략, 폐포와 동치관계 풀이, 자주 틀리는 유형을 보충한다.",
+      "chapters": [
+        { "slug": "01-number-systems", "order": 1, "title": "1 수의 표현과 연산" },
+        { "slug": "02-propositional-logic", "order": 2, "title": "2 명제와 논리" },
+        { "slug": "03-proofs", "order": 3, "title": "3 증명" },
+        { "slug": "04-sets", "order": 4, "title": "4 집합" },
+        { "slug": "05-matrices", "order": 5, "title": "5 행렬" },
+        { "slug": "06-relations", "order": 6, "title": "6 관계" },
+        { "slug": "07-functions", "order": 7, "title": "7 함수" },
+        { "slug": "08-graphs", "order": 8, "title": "8 그래프" },
+        { "slug": "09-trees", "order": 9, "title": "9 트리" }
+      ]
+    },
+    {
+      "slug": "linear-algebra",
+      "name": "공학선형대수학",
+      "group": "math",
+      "grade": "C",
+      "description": "행렬과 연립방정식, 행렬식, 벡터공간, 선형변환, 고윳값과 고유벡터, 복소벡터공간, 이차형식을 다룬다.",
+      "coverageNote": "강의 범위 미확인, 교재 차례 기준으로 범위를 구성했으며 개념 설명과 새 예제를 보충한다.",
+      "chapters": [
+        { "slug": "01-matrices-linear-systems", "order": 1, "title": "1 행렬과 연립방정식" },
+        { "slug": "02-determinants", "order": 2, "title": "2 행렬식" },
+        { "slug": "03-vector-spaces", "order": 3, "title": "3 벡터공간" },
+        { "slug": "04-linear-transformations", "order": 4, "title": "4 선형변환" },
+        { "slug": "05-eigenvalues-eigenvectors", "order": 5, "title": "5 고윳값과 고유벡터" },
+        { "slug": "06-complex-vector-spaces", "order": 6, "title": "6 복소벡터공간" },
+        { "slug": "07-quadratic-forms", "order": 7, "title": "7 이차형식" }
+      ]
+    },
+    {
+      "slug": "statistics",
+      "name": "확률및통계학입문",
+      "group": "math",
+      "grade": "C",
+      "description": "기술통계, 확률과 분포, 표본 분포, 추정과 가설검정, 범주형 자료, 회귀와 분산분석을 다룬다.",
+      "coverageNote": "강의 범위 미확인, 교재 차례 기준으로 범위를 구성했으며 검정 선택 기준과 새 예제를 보충한다.",
+      "chapters": [
+        { "slug": "01-intro-statistics", "order": 1, "title": "1 통계학이란" },
+        { "slug": "02-data-summary", "order": 2, "title": "2 자료 요약" },
+        { "slug": "03-univariate-data", "order": 3, "title": "3 일변량 자료" },
+        { "slug": "04-bivariate-data", "order": 4, "title": "4 이변량 자료" },
+        { "slug": "05-probability", "order": 5, "title": "5 확률" },
+        { "slug": "06-discrete-distributions", "order": 6, "title": "6 이산 확률분포" },
+        { "slug": "07-continuous-distributions", "order": 7, "title": "7 연속 확률분포" },
+        { "slug": "08-sampling-distributions", "order": 8, "title": "8 표본 분포" },
+        { "slug": "09-estimation", "order": 9, "title": "9 추정" },
+        { "slug": "10-hypothesis-testing", "order": 10, "title": "10 가설검정" },
+        { "slug": "11-two-parameter-inference", "order": 11, "title": "11 두 모수 추론" },
+        { "slug": "12-categorical-data", "order": 12, "title": "12 범주형 자료" },
+        { "slug": "13-regression", "order": 13, "title": "13 회귀 분석" },
+        { "slug": "14-anova", "order": 14, "title": "14 분산분석" }
+      ]
+    },
+    {
+      "slug": "psychology",
+      "name": "사람의 마음 알기",
+      "group": "humanities",
+      "grade": "A",
+      "description": "심리학의 관점, 생물학적 기초, 동기와 정서, 공감, 진화심리학, 성격, 학습, 사회적 영향과 중독을 다룬다.",
+      "coverageNote": "강의 교안 13개와 01~07 기존 정리본을 대조해 작성하며, 09~14 단원 정리와 연습 문제를 보충한다.",
+      "chapters": [
+        { "slug": "01-history-perspectives", "order": 1, "title": "01 역사와 관점" },
+        { "slug": "02-biological-bases", "order": 2, "title": "02 생물학적 기초" },
+        { "slug": "03-motivation", "order": 3, "title": "03 동기" },
+        { "slug": "04-emotion", "order": 4, "title": "04 정서" },
+        { "slug": "05-empathy", "order": 5, "title": "05 공감" },
+        { "slug": "06-lack-of-empathy", "order": 6, "title": "06 공감의 부재" },
+        { "slug": "07-evolutionary-psychology", "order": 7, "title": "07 진화심리학" },
+        { "slug": "08-survival", "order": 8, "title": "09 생존" },
+        { "slug": "09-aggression", "order": 9, "title": "10 공격성" },
+        { "slug": "10-personality", "order": 10, "title": "11 성격" },
+        { "slug": "11-learning", "order": 11, "title": "12 학습" },
+        { "slug": "12-social-influence", "order": 12, "title": "13 사회적 영향" },
+        { "slug": "13-addiction", "order": 13, "title": "14 중독" }
+      ]
+    },
+    {
+      "slug": "buddhism",
+      "name": "불교와인간",
+      "group": "humanities",
+      "grade": "B",
+      "description": "종교의 의미, 부처 당시 인도 사회, 부처의 생애, 사성제, 오온과 12처와 18계를 다룬다.",
+      "coverageNote": "요점 교안과 출제 경향을 바탕으로 작성하고, 압축된 개념의 서술형 해설과 원어 및 한자 풀이를 보충한다.",
+      "chapters": [
+        { "slug": "01-what-is-religion", "order": 1, "title": "1 종교란 무엇인가" },
+        { "slug": "02-indian-society", "order": 2, "title": "2 부처 당시의 인도 사회" },
+        { "slug": "03-life-of-buddha", "order": 3, "title": "3 부처의 일생" },
+        { "slug": "04-four-noble-truths", "order": 4, "title": "4 사성제" },
+        { "slug": "05-skandhas-ayatanas-dhatus", "order": 5, "title": "5 오온, 12처, 18계" }
+      ]
+    },
+    {
+      "slug": "autonomous-things",
+      "name": "자율사물입문",
+      "group": "design-extras",
+      "grade": "C",
+      "description": "로봇과 AI, Arduino 회로 기초, 3D 프린팅, 현미경과 나노 소재, 산업혁명과 설비 예지보전을 다룬다.",
+      "coverageNote": "기말 출제 주제를 기준으로 범위를 구성했으며, 각 주제의 개념 설명을 새로 보충한다.",
+      "chapters": [
+        { "slug": "01-robots-ai", "order": 1, "title": "로봇과 AI" },
+        { "slug": "02-arduino-circuits", "order": 2, "title": "Arduino와 회로 기초" },
+        { "slug": "03-3d-printing", "order": 3, "title": "3D Printing" },
+        { "slug": "04-microscopy-nanomaterials", "order": 4, "title": "현미경과 나노 소재" },
+        { "slug": "05-industry-predictive-maintenance", "order": 5, "title": "산업혁명과 설비 예지보전" }
+      ]
+    },
+    {
+      "slug": "extras",
+      "name": "기타",
+      "subtitle": "코딩 테스트와 토익",
+      "group": "design-extras",
+      "grade": "C",
+      "description": "코딩 테스트 핵심 알고리즘 유형 8개와 토익 시험 구성 및 파트별 학습 전략을 정리한다.",
+      "coverageNote": "교재 2권의 차례를 기준으로 범위를 구성했으며, 원문 문장이나 문제를 옮기지 않고 독창적인 예제와 전략으로 작성한다.",
+      "chapters": [
+        { "slug": "01-ct-complexity", "order": 1, "title": "코딩 테스트: 복잡도" },
+        { "slug": "02-ct-greedy", "order": 2, "title": "코딩 테스트: 그리디" },
+        { "slug": "03-ct-implementation", "order": 3, "title": "코딩 테스트: 구현" },
+        { "slug": "04-ct-dfs-bfs", "order": 4, "title": "코딩 테스트: DFS/BFS" },
+        { "slug": "05-ct-sorting", "order": 5, "title": "코딩 테스트: 정렬" },
+        { "slug": "06-ct-binary-search", "order": 6, "title": "코딩 테스트: 이진 탐색" },
+        { "slug": "07-ct-dp", "order": 7, "title": "코딩 테스트: DP" },
+        { "slug": "08-ct-graph-shortest-path", "order": 8, "title": "코딩 테스트: 그래프와 최단 경로" },
+        { "slug": "09-toeic-overview", "order": 9, "title": "토익: 시험 구성과 준비" },
+        { "slug": "10-toeic-part-strategies", "order": 10, "title": "토익: 파트별 학습 전략" }
+      ]
+    }
+  ]
+}

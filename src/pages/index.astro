@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import subjectsData from '../data/subjects.json';
+import { chapterUrl } from '../lib/url.ts';
+
+const totalSubjects = subjectsData.subjects.length;
+const totalChapters = subjectsData.subjects.reduce(
+  (sum, subject) => sum + subject.chapters.length,
+  0,
+);
+
+const groupedSubjects = subjectsData.groups.map((group) => ({
+  ...group,
+  items: subjectsData.subjects.filter((subject) => subject.group === group.id),
+}));
+
+const sampleHref = chapterUrl('deep-learning', '01-intro');
+---
+
+<Base title="과목별 학습 노트">
+  <main id="main-content" class="prose">
+    <header class="intro-header">
+      <h1>과목별 학습 노트</h1>
+      <p class="text-muted">
+        총 {totalSubjects}개 과목, {totalChapters}개 단원 구성. 현재 스캐폴드 검증 단계이며,
+        아래 시험 단원에서 수식(KaTeX)과 코드 강조(Shiki) 렌더링을 확인할 수 있다.
+      </p>
+      <p>
+        <a class="btn btn-primary" href={sampleHref}>시험 단원 열기: 딥러닝입문 L01 소개</a>
+      </p>
+    </header>
+
+    <section aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">과목 목차 ({totalSubjects}개 탭)</h2>
+      {groupedSubjects.map((group) => (
+        <div class="subject-group">
+          <h3>{group.label}</h3>
+          <ul class="list-divided">
+            {group.items.map((subject) => (
+              <li class="subject-row">
+                <div>
+                  <strong>{subject.name}</strong>
+                  {'subtitle' in subject && subject.subtitle && (
+                    <span class="text-muted"> ({subject.subtitle})</span>
+                  )}
+                </div>
+                <span class="text-muted">
+                  등급 {subject.grade} / {subject.chapters.length}단원
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  </main>
+</Base>
+
+<style>
+  .intro-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .subject-group {
+    margin-top: 1.5rem;
+  }
+
+  .subject-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.65rem 0;
+  }
+</style>

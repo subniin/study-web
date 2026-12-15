@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "description": "원본 자료 ID와 개인정보를 제거한 표시 이름 목록. P2-2에서 전체 과목 자료로 확장한다.",
+  "sources": {
+    "dl-01": {
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L01 소개 교안",
+      "kind": "slides"
+    }
+  }
+}

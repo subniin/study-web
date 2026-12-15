@@ -1,0 +1,61 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { chapterUrl, subjectUrl, withBase } from '../../src/lib/url.ts';
+
+const EXCLUDED_D_GRADE_SLUGS = [
+  'engineering-ethics',
+  'ip-startup',
+  'fiction-writing',
+  'adventure-design',
+  'meditation',
+];
+
+describe('url helpers', () => {
+  it('handles root base URL cleanly', () => {
+    assert.equal(withBase('', '/'), '/');
+    assert.equal(withBase('/deep-learning/01-intro/', '/'), '/deep-learning/01-intro/');
+    assert.equal(subjectUrl('deep-learning', '/'), '/deep-learning/');
+    assert.equal(chapterUrl('deep-learning', '01-intro', '/'), '/deep-learning/01-intro/');
+  });
+
+  it('handles subpath base URL for public static hosting', () => {
+    assert.equal(withBase('', '/study_web'), '/study_web/');
+    assert.equal(withBase('/assets/fig.svg', '/study_web/'), '/study_web/assets/fig.svg');
+    assert.equal(
+      chapterUrl('deep-learning', '01-intro', '/study_web'),
+      '/study_web/deep-learning/01-intro/',
+    );
+  });
+});
+
+describe('subjects.json invariants', () => {
+  it('contains exactly 20 active subjects and 204 chapters without D-grade subjects', async () => {
+    const raw = await readFile(path.join(process.cwd(), 'src', 'data', 'subjects.json'), 'utf8');
+    const data = JSON.parse(raw) as {
+      subjects: Array<{
+        slug: string;
+        name: string;
+        subtitle?: string;
+        grade: string;
+        chapters: Array<{ slug: string; order: number; title: string }>;
+      }>;
+    };
+
+    assert.equal(data.subjects.length, 20);
+
+    const slugs = new Set(data.subjects.map((s) => s.slug));
+    assert.equal(slugs.size, 20);
+    for (const excluded of EXCLUDED_D_GRADE_SLUGS) {
+      assert.equal(slugs.has(excluded), false, `D-grade subject ${excluded} must be excluded`);
+    }
+
+    const totalChapters = data.subjects.reduce((sum, s) => sum + s.chapters.length, 0);
+    assert.equal(totalChapters, 204);
+
+    const graphics = data.subjects.find((s) => s.slug === 'computer-graphics');
+    assert.ok(graphics);
+    assert.equal(graphics.subtitle, '이미지 분류와 CNN');
+  });
+});
