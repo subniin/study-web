@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-02-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "길이 3,000 km 링크에서 전파 속도가 2×10^8 m/s일 때 전파 지연은?",
+      "choices": [
+        "1.5 ms",
+        "15 ms",
+        "150 ms",
+        "3 ms"
+      ],
+      "answer": 1,
+      "explanation": "3×10^6 / 2×10^8 = 0.015초 = 15 ms다."
+    },
+    {
+      "id": "cn-02-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "트래픽 강도 La/R이 1보다 크면 큐잉 지연의 평균은 유한한 값에 수렴한다.",
+      "answer": false,
+      "explanation": "도착이 서비스보다 빠르므로 큐가 계속 늘어난다."
+    },
+    {
+      "id": "cn-02-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "종단 경로의 세 링크 전송률이 20, 5, 12 Mbps일 때 단독 흐름의 처리량은?",
+      "choices": [
+        "12 Mbps",
+        "20 Mbps",
+        "5 Mbps",
+        "37 Mbps"
+      ],
+      "answer": 2,
+      "explanation": "병목 링크의 전송률인 5 Mbps가 처리량이다."
+    },
+    {
+      "id": "cn-02-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "송신 쪽에서 상위 계층의 데이터에 각 계층이 자기 헤더를 덧붙이는 과정을 무엇이라 하는가?",
+      "answer": "캡슐화",
+      "explanation": "계층을 내려가며 헤더를 붙이는 것이 캡슐화이고 수신 쪽은 역으로 벗긴다."
+    },
+    {
+      "id": "cn-02-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "전송 계층의 데이터 단위 이름은?",
+      "choices": [
+        "segment",
+        "datagram",
+        "frame",
+        "message"
+      ],
+      "answer": 0,
+      "explanation": "전송 계층은 segment, 네트워크 계층은 datagram, 링크 계층은 frame이다."
+    },
+    {
+      "id": "cn-02-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "패킷 크기를 두 배로 하면 전송 지연과 전파 지연이 모두 두 배가 된다.",
+      "answer": false,
+      "explanation": "전송 지연은 두 배가 되지만 전파 지연은 거리와 속도에만 달려 변하지 않는다."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "DASH에서 비트율을 선택하는 주체는?",
+      "choices": [
+        "클라이언트",
+        "서버",
+        "라우터",
+        "DNS 서버"
+      ],
+      "answer": 0,
+      "explanation": "서버는 여러 비트율의 조각을 두고 클라이언트가 측정 처리량으로 고른다."
+    },
+    {
+      "id": "cn-05-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "TCP 서버의 accept 호출은 연결마다 새로운 소켓을 만들어 돌려준다.",
+      "answer": true,
+      "explanation": "환영 소켓은 계속 대기하고 연결 소켓으로 데이터를 주고받는다."
+    },
+    {
+      "id": "cn-05-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "UDP 클라이언트가 데이터를 보낼 때 호출하는 함수는?",
+      "choices": [
+        "connect",
+        "sendto",
+        "listen",
+        "accept"
+      ],
+      "answer": 1,
+      "explanation": "UDP는 연결이 없어 sendto로 목적지를 매번 지정한다."
+    },
+    {
+      "id": "cn-05-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "영상을 여러 지역의 서버에 사본으로 두어 사용자에게 가까운 곳에서 응답하게 하는 구조를 무엇이라 하는가?",
+      "answer": "CDN",
+      "explanation": "Content Delivery Network의 약자다."
+    },
+    {
+      "id": "cn-05-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "TCP 서버 호출 순서로 옳은 것은?",
+      "choices": [
+        "socket, accept, bind, listen",
+        "listen, socket, bind, accept",
+        "socket, bind, listen, accept",
+        "bind, socket, accept, listen"
+      ],
+      "answer": 2,
+      "explanation": "socket, bind, listen, accept로 연결을 받는다."
+    },
+    {
+      "id": "cn-05-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "TCP는 바이트 스트림이므로 send 한 번이 recv 한 번과 항상 대응한다.",
+      "answer": false,
+      "explanation": "스트림에는 메시지 경계가 없어 한 번의 send가 여러 recv로 나뉘거나 합쳐질 수 있다."
+    }
+  ]
+}

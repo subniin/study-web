@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "cn-06-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "TCP 소켓을 식별하는 값의 조합은?",
+      "choices": [
+        "목적지 포트만",
+        "목적지 IP와 포트",
+        "출발지 포트와 목적지 포트",
+        "출발지 IP와 포트, 목적지 IP와 포트"
+      ],
+      "answer": 3,
+      "explanation": "출발지 IP와 포트, 목적지 IP와 포트의 4-튜플이다."
+    },
+    {
+      "id": "cn-06-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "UDP 서버의 한 소켓에는 서로 다른 호스트가 보낸 데이터그램이 함께 도착할 수 있다.",
+      "answer": true,
+      "explanation": "UDP는 목적지 IP와 포트만 보고 역다중화한다."
+    },
+    {
+      "id": "cn-06-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "서버 포트 80에 호스트 A가 출발지 포트 7000으로, 호스트 B가 같은 출발지 포트 7000으로 접속하면 TCP 소켓은 몇 개 생기는가?",
+      "choices": [
+        "1개",
+        "2개",
+        "3개",
+        "0개"
+      ],
+      "answer": 1,
+      "explanation": "출발지 IP가 달라 4-튜플이 다르므로 소켓이 2개다."
+    },
+    {
+      "id": "cn-06-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "HTTP 서버가 기본으로 쓰는 well-known 포트 번호를 쓰라.",
+      "answer": "80",
+      "explanation": "HTTPS는 443, DNS는 53이다."
+    },
+    {
+      "id": "cn-06-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "다중화는 수신 호스트가 헤더를 보고 알맞은 소켓에 전달하는 동작이다.",
+      "answer": false,
+      "explanation": "수신 쪽 동작은 역다중화이고 다중화는 송신 쪽에서 헤더를 붙여 내려보내는 일이다."
+    }
+  ]
+}

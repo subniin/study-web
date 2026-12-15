@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "UDP 헤더의 크기는?",
+      "choices": [
+        "8바이트",
+        "4바이트",
+        "16바이트",
+        "20바이트"
+      ],
+      "answer": 0,
+      "explanation": "출발지 포트, 목적지 포트, 길이, 체크섬이 각각 2바이트이므로 8바이트다."
+    },
+    {
+      "id": "cn-07-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "링크 2 Gbps, RTT 50 ms, 패킷 10,000비트인 정지 대기 프로토콜의 이용률에 가장 가까운 값은? (전송 시간 5 μs)",
+      "choices": [
+        "0.001",
+        "0.0001",
+        "0.01",
+        "0.1"
+      ],
+      "answer": 1,
+      "explanation": "U = 0.005 / (50 + 0.005) ≈ 0.0001이다."
+    },
+    {
+      "id": "cn-07-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Go-Back-N 수신자는 순서가 어긋나 도착한 패킷을 버퍼에 저장해 둔다.",
+      "answer": false,
+      "explanation": "GBN은 순서에 맞지 않는 패킷을 버리고 직전 ACK를 다시 보낸다. 버퍼링은 SR이다."
+    },
+    {
+      "id": "cn-07-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "Selective Repeat에서 순서 번호 공간이 이것의 두 배 이상이어야 중복 구분이 된다. 무엇인가?",
+      "answer": "윈도 크기",
+      "explanation": "번호 공간이 작으면 재전송된 옛 패킷과 새 패킷을 구분할 수 없다."
+    },
+    {
+      "id": "cn-07-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "GBN에서 윈도 4로 0, 1, 2, 3을 보냈고 패킷 2가 손실됐다. 타임아웃 후 다시 보내는 패킷은?",
+      "choices": [
+        "2만",
+        "3만",
+        "2와 3",
+        "0부터 3까지"
+      ],
+      "answer": 2,
+      "explanation": "가장 오래된 미확인 패킷 2부터 윈도 안의 모두인 2와 3을 재전송한다."
+    },
+    {
+      "id": "cn-07-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "인터넷 체크섬을 포함한 모든 16비트 단어의 합(올림 되돌림)이 전부 1이면 오류가 없다고 본다.",
+      "answer": true,
+      "explanation": "수신 쪽은 합이 1111...1이면 정상으로 판정한다."
+    }
+  ]
+}

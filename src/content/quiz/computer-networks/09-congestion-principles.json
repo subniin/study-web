@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-09-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "링크 용량 R을 두 송신자가 나눠 쓰고 무한 버퍼인 시나리오 1에서 송신자당 처리량의 상한은?",
+      "choices": [
+        "R",
+        "R/2",
+        "R/4",
+        "2R"
+      ],
+      "answer": 1,
+      "explanation": "두 흐름이 공평하게 나누므로 송신자당 R/2이다."
+    },
+    {
+      "id": "cn-09-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "흐름 제어는 한 송신자가 한 수신자를 압도하지 않게 하는 일이고, 혼잡 제어는 망 전체의 과부하를 막는 일이다.",
+      "answer": true,
+      "explanation": "두 개념은 대상이 다르며 TCP에서는 rwnd와 cwnd로 따로 구현된다."
+    },
+    {
+      "id": "cn-09-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "타임아웃이 너무 짧아 손실되지 않은 패킷까지 재전송할 때 생기는 비용으로 옳은 것은?",
+      "choices": [
+        "큐잉 지연이 사라진다",
+        "수신자 버퍼가 커진다",
+        "불필요한 사본이 링크 용량을 낭비한다",
+        "패킷이 암호화된다"
+      ],
+      "answer": 2,
+      "explanation": "같은 패킷의 사본이 링크를 낭비해 유효 처리량(goodput)이 줄어든다."
+    },
+    {
+      "id": "cn-09-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "라우터가 혼잡 표시나 허용 전송률을 송신자에게 알려 주는 혼잡 제어 접근을 무엇이라 하는가?",
+      "answer": "망 지원(network-assisted) 방식",
+      "explanation": "종단 간 방식은 망의 신호 없이 종단이 손실과 지연으로 추정한다."
+    },
+    {
+      "id": "cn-09-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "패킷 8,000비트, 링크 4 Mbps, 초당 400패킷 도착일 때 트래픽 강도 La/R은?",
+      "choices": [
+        "0.2",
+        "0.4",
+        "0.64",
+        "0.8"
+      ],
+      "answer": 3,
+      "explanation": "8,000 × 400 / 4,000,000 = 0.8이다."
+    },
+    {
+      "id": "cn-09-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "송신 전송률을 계속 올리면 다중 홉 혼잡 시나리오에서도 처리량은 계속 늘어난다.",
+      "answer": false,
+      "explanation": "뒤 홉에서 버려지는 패킷 때문에 앞 홉의 용량이 낭비되어 처리량이 오히려 0에 가까워질 수 있다."
+    }
+  ]
+}

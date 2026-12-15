@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-11-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "한 라우터가 목적지를 보고 출력 포트를 정하는 기능의 이름은?",
+      "choices": [
+        "라우팅",
+        "프로비저닝",
+        "멀티플렉싱",
+        "포워딩"
+      ],
+      "answer": 3,
+      "explanation": "포워딩은 데이터 평면, 라우팅은 경로를 정하는 제어 평면이다."
+    },
+    {
+      "id": "cn-11-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "접두어 10.4.0.0/16은 포트 1, 10.4.128.0/17은 포트 2일 때 목적지 10.4.200.3의 출력은?",
+      "choices": [
+        "포트 1",
+        "포트 2",
+        "기본 경로",
+        "버려진다"
+      ],
+      "answer": 1,
+      "explanation": "200은 128 이상이라 /17에 속하며 더 긴 접두어인 /17이 우선해 포트 2다."
+    },
+    {
+      "id": "cn-11-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "포워딩 테이블에서 일치하는 항목이 여러 개이면 테이블의 맨 위 항목이 선택된다.",
+      "answer": false,
+      "explanation": "순서가 아니라 접두어 길이가 가장 긴 항목이 선택된다."
+    },
+    {
+      "id": "cn-11-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "입력 큐의 선두 패킷이 막혀 뒤의 패킷이 다른 빈 출력으로도 못 가는 현상을 무엇이라 하는가?",
+      "answer": "HOL(head-of-the-line) 차단",
+      "explanation": "선두 패킷이 출력 경합에서 지면 뒤 패킷도 기다린다."
+    },
+    {
+      "id": "cn-11-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "스위칭 구조 중 서로 다른 출력으로 가는 패킷을 병렬로 전달할 수 있는 것은?",
+      "choices": [
+        "메모리 방식",
+        "공유 버스",
+        "크로스바",
+        "CPU 포워딩"
+      ],
+      "answer": 2,
+      "explanation": "크로스바는 교차점마다 독립 경로를 만들어 병렬 전달한다."
+    },
+    {
+      "id": "cn-11-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "출력 포트에서 도착이 전송보다 빠르면 버퍼에 쌓이고 버퍼가 차면 패킷이 손실된다.",
+      "answer": true,
+      "explanation": "이것이 출력 큐잉 지연과 손실의 원인이다."
+    }
+  ]
+}

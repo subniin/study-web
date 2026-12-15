@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-16-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "BGP 경로 선택에서 가장 먼저 비교하는 속성은? (정책이 설정된 경우)",
+      "choices": [
+        "NEXT-HOP까지의 내부 비용",
+        "AS-PATH 길이",
+        "광고된 시각",
+        "local preference"
+      ],
+      "answer": 3,
+      "explanation": "local preference가 가장 앞서고 그다음 AS-PATH 길이, 내부 비용 순이다."
+    },
+    {
+      "id": "cn-16-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "OSPF는 링크 상태 방식이고 BGP는 AS 사이 정책 중심 프로토콜이다.",
+      "answer": true,
+      "explanation": "OSPF는 AS 내부, BGP는 AS 간 라우팅이다."
+    },
+    {
+      "id": "cn-16-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "local preference가 같고 AS-PATH 길이도 같다. NEXT-HOP까지 내부 비용이 각각 6, 11, 4인 세 경로 중 hot potato로 선택되는 것은?",
+      "choices": [
+        "비용 6 경로",
+        "비용 11 경로",
+        "비용 4 경로",
+        "셋 모두"
+      ],
+      "answer": 2,
+      "explanation": "내부 비용이 가장 작은 4를 가진 경로가 선택된다."
+    },
+    {
+      "id": "cn-16-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "BGP에서 같은 AS 안의 라우터끼리 맺는 세션 이름은?",
+      "answer": "iBGP",
+      "explanation": "인접 AS 사이는 eBGP다."
+    },
+    {
+      "id": "cn-16-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "AS-PATH에 자기 AS 번호가 이미 들어 있는 광고는 루프 방지를 위해 거부한다.",
+      "answer": true,
+      "explanation": "AS-PATH는 루프 검출에도 쓰인다."
+    },
+    {
+      "id": "cn-16-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "OSPF에서 큰 AS를 영역으로 나누는 주된 이유는?",
+      "choices": [
+        "암호화 강화",
+        "방송 범위와 DB 크기 감소",
+        "TCP 연결 감소",
+        "BGP 대체"
+      ],
+      "answer": 1,
+      "explanation": "링크 상태 데이터베이스와 방송 범위를 줄여 확장성을 높인다."
+    }
+  ]
+}

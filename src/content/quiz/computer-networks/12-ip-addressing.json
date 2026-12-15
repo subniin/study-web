@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "cn-12-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "/26 서브넷에서 사용 가능한 호스트 수는?",
+      "choices": [
+        "64",
+        "62",
+        "30",
+        "126"
+      ],
+      "answer": 1,
+      "explanation": "2^6 - 2 = 62이다."
+    },
+    {
+      "id": "cn-12-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "호스트 172.16.45.9/20의 네트워크 주소는?",
+      "choices": [
+        "172.16.32.0",
+        "172.16.40.0",
+        "172.16.0.0",
+        "172.16.45.0"
+      ],
+      "answer": 0,
+      "explanation": "20비트 마스크에서 세 번째 바이트의 블록은 16이며 45는 32부터 47에 속하므로 172.16.32.0이다."
+    },
+    {
+      "id": "cn-12-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "서브넷 설계에서 작은 블록부터 먼저 배치하는 것이 빈틈이 적어 유리하다.",
+      "answer": false,
+      "explanation": "큰 블록부터 배치해야 경계 정렬이 맞아 빈틈이 적다."
+    },
+    {
+      "id": "cn-12-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "DHCP 네 단계를 순서대로 쓰라.",
+      "answer": "discover, offer, request, ack",
+      "explanation": "클라이언트가 서버를 찾고, 서버가 제안하고, 클라이언트가 요청하고, 서버가 확정한다."
+    },
+    {
+      "id": "cn-12-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "데이터 3,000바이트(헤더 제외)를 MTU 1,500의 링크로 보낼 때 필요한 조각 수는? (헤더 20바이트)",
+      "choices": [
+        "2조각",
+        "4조각",
+        "3조각",
+        "1조각"
+      ],
+      "answer": 2,
+      "explanation": "조각마다 데이터 1,480바이트이므로 1,480, 1,480, 40으로 3조각이다."
+    },
+    {
+      "id": "cn-12-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "단편화된 조각은 중간 라우터가 합쳐서 전달한다.",
+      "answer": false,
+      "explanation": "재조립은 최종 목적지 호스트만 한다."
+    }
+  ]
+}
