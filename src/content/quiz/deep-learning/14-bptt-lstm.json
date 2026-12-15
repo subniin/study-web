@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "dl-14-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "선형 RNN $h_t=0.8\\,h_{t-1}$에서 $\\partial h_{10}/\\partial h_0$는?",
+      "choices": [
+        "약 0.107",
+        "약 0.8",
+        "약 8",
+        "약 0.5"
+      ],
+      "answer": 0,
+      "explanation": "$0.8^{10}\\approx0.107$로 열 시점 만에 10% 수준으로 줄어든다."
+    },
+    {
+      "id": "dl-14-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "기울기 벡터 $(3, 4)$를 노름 임계값 $2.5$로 클리핑한 결과는?",
+      "choices": [
+        "(1.5, 2)",
+        "(3, 4)",
+        "(2.5, 2.5)",
+        "(0.6, 0.8)"
+      ],
+      "answer": 0,
+      "explanation": "노름이 5이므로 $2.5/5 = 0.5$배 하면 $(1.5, 2)$이다. 방향은 유지된다."
+    },
+    {
+      "id": "dl-14-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "LSTM 한 시점에서 $f=0.5$, $i=0.4$, $g=-0.5$, $c_{t-1}=2$일 때 $c_t$는?",
+      "choices": [
+        "0.8",
+        "1.2",
+        "1.0",
+        "0.2"
+      ],
+      "answer": 0,
+      "explanation": "$c_t = 0.5\\cdot2 + 0.4\\cdot(-0.5) = 1 - 0.2 = 0.8$이다."
+    },
+    {
+      "id": "dl-14-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "LSTM은 기울기 소실 문제를 완전히 제거한다.",
+      "answer": false,
+      "explanation": "덧셈 경로로 크게 완화하지만 곱해지는 게이트 값이 0에 가까우면 소실이 일어날 수 있다."
+    },
+    {
+      "id": "dl-14-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "LSTM의 셀 상태가 먼 과거의 기울기를 잘 전달하는 이유를 쓰라.",
+      "answer": "셀 상태가 곱이 아니라 덧셈($\\mathbf{c}_t=\\mathbf{f}\\odot\\mathbf{c}_{t-1}+\\mathbf{i}\\odot\\mathbf{g}$)으로 갱신되어 매 시점 가중치 행렬을 곱하지 않고 게이트 값만 곱해지기 때문이다.",
+      "explanation": "망각 게이트가 1에 가까우면 기울기가 거의 줄지 않는다."
+    },
+    {
+      "id": "dl-14-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "입력 3, 은닉 4인 LSTM의 파라미터 수(게이트당 편향 1개)는?",
+      "choices": [
+        "128",
+        "112",
+        "64",
+        "96"
+      ],
+      "answer": 0,
+      "explanation": "$4\\cdot[4\\cdot(4+3)+4] = 4\\cdot32 = 128$이다."
+    },
+    {
+      "id": "dl-14-07",
+      "type": "ox",
+      "origin": "authored",
+      "question": "기울기 클리핑은 기울기 폭발을 완화하는 방법이다.",
+      "answer": true,
+      "explanation": "노름이 임계값을 넘으면 방향은 두고 크기만 줄여 학습이 발산하는 것을 막는다."
+    }
+  ]
+}

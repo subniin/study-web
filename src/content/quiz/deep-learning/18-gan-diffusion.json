@@ -1,0 +1,98 @@
+{
+  "items": [
+    {
+      "id": "dl-18-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "어떤 점에서 $p_{\\text{data}}=0.3$, $p_g=0.6$일 때 최적 판별자 $D^\\star$는?",
+      "choices": [
+        "1/3",
+        "2/3",
+        "1/2",
+        "0.9"
+      ],
+      "answer": 0,
+      "explanation": "$D^\\star = 0.3/(0.3+0.6) = 1/3$이다."
+    },
+    {
+      "id": "dl-18-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "생성자가 진짜 분포와 같아지는 균형에서 최적 판별자는 모든 입력에 $1/2$를 출력한다.",
+      "answer": true,
+      "explanation": "$p_g=p_{\\text{data}}$이면 $D^\\star = p/(p+p) = 1/2$이다."
+    },
+    {
+      "id": "dl-18-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "초기 학습에서 생성자에 비포화 손실 $-\\log D(G(z))$를 쓰는 이유는?",
+      "choices": [
+        "$D(G(z))\\approx0$일 때 min-max 손실의 기울기가 거의 0이기 때문",
+        "판별자를 학습하지 않기 위해",
+        "모드 붕괴를 수학적으로 제거하기 위해",
+        "손실을 음수로 만들기 위해"
+      ],
+      "answer": 0,
+      "explanation": "$\\log(1-D)$는 $D\\approx0$ 근처에서 평평하지만 $-\\log D$는 큰 기울기를 낸다."
+    },
+    {
+      "id": "dl-18-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "GAN의 모드 붕괴(mode collapse)를 한 문장으로 설명하라.",
+      "answer": "생성자가 판별자를 속이는 몇 가지 출력만 반복해 만들고 실제 데이터의 다양한 모드를 덮지 못하는 현상이다.",
+      "explanation": "판별자가 그 출력을 거절하면 생성자가 다른 몇 개로 옮겨 다니는 순환이 생기기도 한다."
+    },
+    {
+      "id": "dl-18-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "상수 $\\beta_t=0.2$일 때 $\\bar\\alpha_2$는?",
+      "choices": [
+        "0.64",
+        "0.96",
+        "0.36",
+        "0.8"
+      ],
+      "answer": 0,
+      "explanation": "$\\alpha=0.8$이고 $\\bar\\alpha_2 = 0.8^2 = 0.64$이다."
+    },
+    {
+      "id": "dl-18-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$\\bar\\alpha_2=0.64$, $x_0=5$, $\\epsilon=1$일 때 $x_2=\\sqrt{\\bar\\alpha_2}x_0+\\sqrt{1-\\bar\\alpha_2}\\epsilon$은?",
+      "choices": [
+        "4.6",
+        "5.6",
+        "3.2",
+        "4.0"
+      ],
+      "answer": 0,
+      "explanation": "$0.8\\cdot5 + 0.6\\cdot1 = 4.6$이다."
+    },
+    {
+      "id": "dl-18-07",
+      "type": "ox",
+      "origin": "authored",
+      "question": "확산 모델은 학습 한 번에 신경망을 한 번만 평가하지만, 샘플링에는 보통 신경망을 여러 번 평가해야 한다.",
+      "answer": true,
+      "explanation": "학습은 임의 단계 $t$ 하나만 뽑아 노이즈를 예측하면 되고 생성은 $T$번 반복하므로 샘플링이 비싸다."
+    },
+    {
+      "id": "dl-18-08",
+      "type": "choice",
+      "origin": "authored",
+      "question": "DDPM에서 신경망 $\\epsilon_\\theta(x_t,t)$가 예측하는 대상은?",
+      "choices": [
+        "더해진 노이즈 $\\epsilon$",
+        "원본 이미지의 레이블",
+        "판별자 점수",
+        "잠재 변수 $z$의 분산"
+      ],
+      "answer": 0,
+      "explanation": "손실은 $\\|\\epsilon-\\epsilon_\\theta(x_t,t)\\|^2$이다."
+    }
+  ]
+}

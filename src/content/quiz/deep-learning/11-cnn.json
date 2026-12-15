@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "dl-11-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "입력 길이 32, 커널 5, 패딩 0, 보폭 1일 때 출력 길이는?",
+      "choices": [
+        "28",
+        "27",
+        "32",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "$\\lfloor(32-5)/1\\rfloor+1 = 28$이다."
+    },
+    {
+      "id": "dl-11-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "입력 64, 커널 3, 패딩 1, 보폭 2일 때 출력 길이는?",
+      "choices": [
+        "32",
+        "31",
+        "33",
+        "64"
+      ],
+      "answer": 0,
+      "explanation": "$\\lfloor(64+2-2-1)/2\\rfloor+1 = \\lfloor63/2\\rfloor+1 = 31+1 = 32$이다."
+    },
+    {
+      "id": "dl-11-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "입력 8채널, 출력 32채널, $3\\times3$ 합성곱 층의 파라미터 수(편향 포함)는?",
+      "choices": [
+        "2336",
+        "2304",
+        "2592",
+        "73"
+      ],
+      "answer": 0,
+      "explanation": "$(3\\cdot3\\cdot8+1)\\cdot32 = 73\\cdot32 = 2336$이다."
+    },
+    {
+      "id": "dl-11-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "최대 풀링 층은 학습 가능한 파라미터를 가진다.",
+      "answer": false,
+      "explanation": "풀링은 정해진 영역에서 최댓값을 고르는 연산이라 학습 파라미터가 없다."
+    },
+    {
+      "id": "dl-11-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "커널 3, 보폭 1인 합성곱 층 3개를 쌓았을 때 마지막 층 한 유닛의 수용 영역 크기는?",
+      "answer": "7",
+      "explanation": "층마다 $k-1=2$씩 늘어 $1+2+2+2 = 7$이다."
+    },
+    {
+      "id": "dl-11-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "입력 $[2, 1, 0, 3]$, 커널 $[1, -1]$, 패딩 없음, 보폭 1의 상호상관 결과는?",
+      "choices": [
+        "[1, 1, -3]",
+        "[3, 1, 3]",
+        "[1, -1, 3]",
+        "[-1, -1, 3]"
+      ],
+      "answer": 0,
+      "explanation": "$2-1=1$, $1-0=1$, $0-3=-3$이다."
+    },
+    {
+      "id": "dl-11-07",
+      "type": "ox",
+      "origin": "authored",
+      "question": "$3\\times3$ 합성곱 두 층은 $5\\times5$ 한 층과 같은 수용 영역을 가지면서 파라미터는 더 적다.",
+      "answer": true,
+      "explanation": "채널 수 $C$에서 $18C^2$ 대 $25C^2$이며 ReLU가 두 번 들어가 비선형성도 크다."
+    }
+  ]
+}

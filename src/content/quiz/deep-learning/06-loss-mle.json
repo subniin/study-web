@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "dl-06-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "결과 a, b, c의 확률이 $P(a)=q$, $P(b)=q$, $P(c)=1-2q$이고 a가 3번, b가 1번, c가 4번 관측되었다. 최대 우도 추정 $\\hat{q}$는?",
+      "choices": [
+        "1/4",
+        "1/8",
+        "1/3",
+        "3/8"
+      ],
+      "answer": 0,
+      "explanation": "$L = q^4(1-2q)^4$, $\\ell' = 4/q - 8/(1-2q) = 0 \\Rightarrow 4(1-2q) = 8q \\Rightarrow q = 1/4$이다. $0<q<0.5$ 범위 안이다."
+    },
+    {
+      "id": "dl-06-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "로짓 $(1, 0)$에 소프트맥스를 적용하고 정답이 둘째 클래스일 때 교차 엔트로피 손실에 가장 가까운 값은?",
+      "choices": [
+        "1.31",
+        "0.31",
+        "0.73",
+        "2.72"
+      ],
+      "answer": 0,
+      "explanation": "둘째 클래스 확률은 $1/(e+1)\\approx0.269$이고 $-\\ln0.269\\approx1.313$이다."
+    },
+    {
+      "id": "dl-06-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "분산을 상수로 고정한 가우시안 모델의 음의 로그 우도를 최소화하는 것은 MSE를 최소화하는 것과 같다.",
+      "answer": true,
+      "explanation": "NLL에서 $\\boldsymbol{\\phi}$와 무관한 상수항을 빼면 $\\sum(y_i-\\mu_i)^2$에 비례하는 항만 남는다."
+    },
+    {
+      "id": "dl-06-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "소프트맥스의 모든 로짓에 같은 상수를 더하면 출력 확률이 바뀐다.",
+      "answer": false,
+      "explanation": "분자와 분모에 같은 지수 인자가 곱해져 약분되므로 출력은 변하지 않는다."
+    },
+    {
+      "id": "dl-06-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "우도에 로그를 취하는 이유 두 가지를 쓰라.",
+      "answer": "곱을 합으로 바꿔 미분과 계산이 쉬워지고, 작은 확률의 곱에서 생기는 수치 언더플로를 막는다(로그는 단조 증가라 최대점은 그대로이다).",
+      "explanation": "로그는 단조 증가 함수라 최대화 지점이 바뀌지 않는다."
+    },
+    {
+      "id": "dl-06-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "소프트맥스 확률이 $(0.5, 0.3, 0.2)$이고 정답이 첫째 클래스일 때 로짓에 대한 손실의 기울기는?",
+      "choices": [
+        "(-0.5, 0.3, 0.2)",
+        "(0.5, -0.3, -0.2)",
+        "(0.5, 0.3, 0.2)",
+        "(-0.5, -0.3, -0.2)"
+      ],
+      "answer": 0,
+      "explanation": "기울기는 $\\mathbf{p} - \\text{onehot} = (0.5-1,\\ 0.3,\\ 0.2)$이다. 합이 0이다."
+    }
+  ]
+}

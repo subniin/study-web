@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "dl-16-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$d_k=16$일 때 스케일 내적 어텐션에서 점수를 나누는 값은?",
+      "choices": [
+        "4",
+        "16",
+        "256",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "$\\sqrt{d_k} = \\sqrt{16} = 4$이다."
+    },
+    {
+      "id": "dl-16-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "인과 마스크는 소프트맥스를 계산한 뒤 미래 위치의 가중치를 0으로 만들어 적용한다.",
+      "answer": false,
+      "explanation": "소프트맥스 전에 미래 위치의 점수를 $-\\infty$로 바꾸어야 가중치 합이 1로 유지된다."
+    },
+    {
+      "id": "dl-16-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "한 행의 점수가 $(1, 1, 1)$이고 값 벡터가 $(3,0)$, $(0,3)$, $(3,3)$일 때 어텐션 출력은?",
+      "choices": [
+        "(2, 2)",
+        "(3, 3)",
+        "(1, 1)",
+        "(0, 0)"
+      ],
+      "answer": 0,
+      "explanation": "가중치가 각각 $1/3$이므로 평균 $(2, 2)$이다."
+    },
+    {
+      "id": "dl-16-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$d_{\\text{model}}=64$, 헤드 4개인 멀티헤드 어텐션의 투영 행렬 파라미터 수(편향 제외, $\\mathbf{W}_Q,\\mathbf{W}_K,\\mathbf{W}_V,\\mathbf{W}_O$ 합계)는?",
+      "choices": [
+        "16384",
+        "4096",
+        "8192",
+        "65536"
+      ],
+      "answer": 0,
+      "explanation": "각 행렬이 $64\\times64$이므로 $4\\cdot4096 = 16384$이다. 헤드 수와 무관하다."
+    },
+    {
+      "id": "dl-16-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "셀프 어텐션에 위치 인코딩을 더해야 하는 이유를 쓰라.",
+      "answer": "셀프 어텐션은 입력 순서를 바꿔도 같은 결과(순열 등변성)를 내므로 단어 순서 정보를 따로 넣어 주지 않으면 순서를 구분하지 못하기 때문이다.",
+      "explanation": "사인 코사인 위치 인코딩이나 학습되는 위치 임베딩을 임베딩에 더한다."
+    },
+    {
+      "id": "dl-16-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "마스크 언어 모델(문장 일부를 가리고 맞히기)로 사전 학습하는 모델은?",
+      "choices": [
+        "BERT",
+        "GPT",
+        "ResNet",
+        "U-Net"
+      ],
+      "answer": 0,
+      "explanation": "BERT는 인코더 전용 양방향 모델이며 약 15%의 토큰을 가리고 맞히도록 학습한다. GPT는 다음 토큰 예측이다."
+    },
+    {
+      "id": "dl-16-07",
+      "type": "ox",
+      "origin": "authored",
+      "question": "트랜스포머 디코더는 학습할 때 시간 방향으로 병렬 계산이 가능하다.",
+      "answer": true,
+      "explanation": "목표 문장 전체를 주고 마스크로 미래를 가리면 모든 위치를 한 번에 계산한다. 생성은 한 토큰씩 순차적이다."
+    }
+  ]
+}

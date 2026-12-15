@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "dl-09-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$f(w)=w^2$에서 $w_0 = 2$, 학습률 $0.1$인 SGD 한 걸음 후의 $w$는?",
+      "choices": [
+        "1.6",
+        "1.8",
+        "0.2",
+        "2.4"
+      ],
+      "answer": 0,
+      "explanation": "기울기는 $2w = 4$이고 $w - 0.1\\cdot4 = 1.6$이다."
+    },
+    {
+      "id": "dl-09-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "같은 $f(w)=w^2$, $w_0=2$에서 모멘텀($v\\leftarrow\\gamma v+\\eta g$, $\\gamma=0.9$, $\\eta=0.1$) 두 걸음 후의 $w$는?",
+      "choices": [
+        "0.92",
+        "1.28",
+        "1.36",
+        "0.64"
+      ],
+      "answer": 0,
+      "explanation": "1단계 $g=4$, $v=0.4$, $w=1.6$. 2단계 $g=3.2$, $v=0.9\\cdot0.4+0.32=0.68$, $w=1.6-0.68=0.92$이다."
+    },
+    {
+      "id": "dl-09-03",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "Adam의 첫 번째 갱신(편향 보정 포함)에서 파라미터가 움직이는 크기는 대략 얼마인가?",
+      "choices": [
+        "학습률 $\\eta$ 정도",
+        "기울기 크기와 비례",
+        "항상 0",
+        "$\\eta^2$ 정도"
+      ],
+      "answer": 0,
+      "explanation": "$t=1$에서 $\\hat{m}=g$, $\\hat{v}=g^2$이므로 걸음은 $\\eta\\,g/|g| = \\eta$로 기울기 크기와 무관하다."
+    },
+    {
+      "id": "dl-09-04",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "Adam은 항상 전역 최소에 수렴함을 보장한다.",
+      "answer": false,
+      "explanation": "어떤 최적화기도 비볼록 손실의 전역 최소를 보장하지 않는다. 보장, 항상 같은 단정적 표현은 거짓일 가능성이 높다."
+    },
+    {
+      "id": "dl-09-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "Adam에서 $\\hat{m}_t = m_t/(1-\\beta_1^t)$로 편향 보정을 하는 이유를 쓰라.",
+      "answer": "$m_0=0$으로 초기화해 초반 값이 0쪽으로 치우쳐 있으므로 이를 바로잡아 초기 걸음이 지나치게 작아지지 않게 한다.",
+      "explanation": "$v_t$도 같은 이유로 $1-\\beta_2^t$로 나눈다."
+    },
+    {
+      "id": "dl-09-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "AdamW가 Adam과 다른 점은?",
+      "choices": [
+        "가중치 감쇠를 기울기와 분리해 갱신식에 직접 적용한다",
+        "학습률을 사용하지 않는다",
+        "1차 모멘트를 쓰지 않는다",
+        "배치 정규화를 대체한다"
+      ],
+      "answer": 0,
+      "explanation": "Adam에서 L2 항이 기울기에 섞이면 적응형 크기 조절 때문에 감쇠가 파라미터마다 왜곡된다. AdamW는 이를 분리한다."
+    },
+    {
+      "id": "dl-09-07",
+      "type": "ox",
+      "origin": "authored",
+      "question": "$f(w)=w^2$에 학습률 $1.1$의 경사 하강을 적용하면 발산한다.",
+      "answer": true,
+      "explanation": "갱신은 $w\\leftarrow(1-2\\eta)w = -1.2w$이고 $|{-1.2}|>1$이라 크기가 커진다."
+    }
+  ]
+}

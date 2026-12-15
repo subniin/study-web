@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "dl-03-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "로지스틱 회귀에서 BCE 손실의 표본별 기울기는? (모델 $\\hat{y}=\\sigma(\\theta^\\top\\mathbf{x})$)",
+      "choices": [
+        "식 1: $(\\hat{y}-y)\\mathbf{x}$",
+        "식 2: $(y-\\hat{y})\\mathbf{x}^2$",
+        "식 3: $\\hat{y}(1-\\hat{y})\\mathbf{x}$",
+        "식 4: $2(\\hat{y}-y)$"
+      ],
+      "answer": 0,
+      "explanation": "연쇄 법칙에서 $\\sigma'(z) = \\hat{y}(1-\\hat{y})$가 분모와 약분되어 $(\\hat{y}-y)\\mathbf{x}$만 남는다."
+    },
+    {
+      "id": "dl-03-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "학습 데이터가 1200개이고 미니배치 크기가 40일 때 한 에폭 동안의 파라미터 갱신 횟수는?",
+      "choices": [
+        "30",
+        "40",
+        "1200",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "$1200/40 = 30$번이다. 배치 GD는 1번, SGD는 1200번 갱신한다."
+    },
+    {
+      "id": "dl-03-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "로지스틱 회귀의 결정 경계는 $\\theta^\\top\\mathbf{x} = 0$이다.",
+      "answer": true,
+      "explanation": "$\\sigma(0) = 0.5$이므로 로짓이 0인 지점이 확률 0.5의 경계이다."
+    },
+    {
+      "id": "dl-03-04",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "데이터 $(0,1), (1,3)$, 모델 $\\hat{y} = \\theta_0 + \\theta_1 x$, 초기 $\\theta = (0, 1)$, MSE $L=\\frac{1}{N}\\sum(\\hat{y}-y)^2$, $\\eta = 0.1$로 한 걸음 갱신한 $\\theta$는?",
+      "choices": [
+        "(0.3, 1.2)",
+        "(0.1, 1.1)",
+        "(-0.3, 0.8)",
+        "(0.6, 1.4)"
+      ],
+      "answer": 0,
+      "explanation": "예측 $(0, 1)$, 오차 $(-1, -2)$. $\\partial L/\\partial\\theta_0 = \\frac{2}{2}(-3) = -3$, $\\partial L/\\partial\\theta_1 = \\frac{2}{2}(-1\\cdot0 + -2\\cdot1) = -2$. 갱신은 $(0 + 0.3,\\ 1 + 0.2) = (0.3, 1.2)$이다."
+    },
+    {
+      "id": "dl-03-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "훈련 오차는 매우 작은데 시험 오차는 큰 현상을 무엇이라 하는가?",
+      "answer": "과적합(overfitting)",
+      "explanation": "모델이 훈련 데이터의 잡음까지 외워 일반화 간격이 커진 상태이다."
+    },
+    {
+      "id": "dl-03-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "선형 회귀의 출력은 그대로 클래스 확률로 해석해도 된다.",
+      "answer": false,
+      "explanation": "선형 출력은 $(-\\infty,\\infty)$ 범위라 확률이 아니다. 시그모이드로 $(0,1)$에 사상해야 한다."
+    }
+  ]
+}

@@ -46,10 +46,11 @@ test('all 20 subject tabs open with their sub tabs', async ({ page }) => {
 });
 
 test('chapter navigation, TOC and planned chapters', async ({ page }) => {
+  await page.goto('/data-comm/');
+  await expect(page.getByText('준비 중').first()).toBeVisible();
   await page.goto('/');
   await page.getByRole('link', { name: '딥러닝입문', exact: true }).first().click();
   await expect(page).toHaveURL(/\/deep-learning\/$/);
-  await expect(page.getByText('준비 중').first()).toBeVisible();
   await page.getByRole('link', { name: /L01 소개/ }).click();
   await expect(page).toHaveURL(new RegExp(`${CHAPTER}$`));
   await expect(page.getByRole('heading', { level: 1, name: 'L01 소개' })).toBeVisible();
@@ -80,7 +81,7 @@ test('progress persists across reload and shows on home', async ({ page }) => {
   await expect(page.locator('#continue-anchor')).toHaveText(/딥러닝입문: L01 소개/);
 
   await page.goto('/deep-learning/');
-  await expect(page.locator('.done-mark')).toBeVisible();
+  await expect(page.locator('.done-mark:not([hidden])')).toHaveCount(1);
 });
 
 test('visiting and scrolling does not mark complete', async ({ page }) => {
@@ -119,7 +120,7 @@ test('quiz grading for choice, ox and short, wrong-only mode', async ({ page }) 
   await expect(page.locator('#quiz-status')).toContainText('2개');
 
   await page.getByRole('button', { name: '무작위 10문항' }).click();
-  await expect(page.locator('[data-quiz-item]:visible')).toHaveCount(5);
+  await expect(page.locator('[data-quiz-item]:visible')).toHaveCount(10);
 
   // Answering a wrong item correctly removes it from the wrong list.
   await page.getByRole('button', { name: '틀린 문제만 보기' }).click();

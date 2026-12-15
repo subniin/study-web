@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "dl-02-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$\\mathbf{u} = (2, -1, 3)^\\top$, $\\mathbf{v} = (1, 4, 2)^\\top$의 내적 $\\mathbf{u}^\\top\\mathbf{v}$는?",
+      "choices": [
+        "4",
+        "0",
+        "8",
+        "-4"
+      ],
+      "answer": 0,
+      "explanation": "$2\\cdot1 + (-1)\\cdot4 + 3\\cdot2 = 2 - 4 + 6 = 4$이다."
+    },
+    {
+      "id": "dl-02-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "기울기(gradient) 벡터는 함수 값이 가장 가파르게 감소하는 방향을 가리킨다.",
+      "answer": false,
+      "explanation": "기울기는 가장 가파르게 증가하는 방향이다. 손실을 줄이려면 기울기의 반대 방향으로 움직인다."
+    },
+    {
+      "id": "dl-02-03",
+      "type": "choice",
+      "origin": "assignment",
+      "question": "$f(x_1,x_2) = 3x_1^2 + x_2^2$에서 $(1, 2)$에서 학습률 $0.1$로 경사 하강 한 걸음을 하면 새 점은?",
+      "choices": [
+        "(0.4, 1.6)",
+        "(0.7, 1.8)",
+        "(1.6, 2.4)",
+        "(0.6, 1.2)"
+      ],
+      "answer": 0,
+      "explanation": "기울기는 $(6x_1, 2x_2) = (6, 4)$이다. 새 점은 $(1 - 0.6,\\ 2 - 0.4) = (0.4, 1.6)$이다."
+    },
+    {
+      "id": "dl-02-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "유병률 10%인 질환에서 검사의 민감도가 80%, 정상인의 양성 판정 확률이 10%일 때 양성 판정을 받은 사람이 실제 환자일 확률에 가장 가까운 값은?",
+      "choices": [
+        "0.47",
+        "0.80",
+        "0.08",
+        "0.17"
+      ],
+      "answer": 0,
+      "explanation": "$P(+) = 0.8\\cdot0.1 + 0.1\\cdot0.9 = 0.17$이고 $P(\\text{환자}\\mid+) = 0.08/0.17 \\approx 0.47$이다."
+    },
+    {
+      "id": "dl-02-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "$\\mathbf{A}\\in\\mathbb{R}^{3\\times4}$, $\\mathbf{B}\\in\\mathbb{R}^{4\\times2}$일 때 $\\mathbf{A}\\mathbf{B}$의 크기를 쓰라.",
+      "answer": "$3\\times2$",
+      "explanation": "안쪽 차원 4가 같아 곱이 정의되고 결과는 바깥 차원인 $3\\times2$이다."
+    },
+    {
+      "id": "dl-02-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "$f:\\mathbb{R}^M\\to\\mathbb{R}$의 기울기 $\\nabla f$는 $\\mathbb{R}^M\\to\\mathbb{R}^M$ 함수이다.",
+      "answer": true,
+      "explanation": "기울기는 각 변수에 대한 편미분을 모은 $M$차원 벡터이므로 입력과 같은 차원의 벡터를 낸다."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "dl-07-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$\\hat{y} = wx$, $\\ell = (\\hat{y}-y)^2$, $x=3$, $w=1$, $y=4$일 때 $\\partial\\ell/\\partial w$는?",
+      "choices": [
+        "-6",
+        "6",
+        "-2",
+        "-1"
+      ],
+      "answer": 0,
+      "explanation": "$\\hat{y}=3$, $\\partial\\ell/\\partial\\hat{y} = 2(3-4) = -2$, $\\partial\\hat{y}/\\partial w = x = 3$이므로 $-6$이다."
+    },
+    {
+      "id": "dl-07-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "역전파는 입력층에서 출력층 방향으로 기울기를 계산한다.",
+      "answer": false,
+      "explanation": "순전파가 입력에서 출력으로, 역전파는 출력층에서 입력층 방향으로 기울기를 전달한다."
+    },
+    {
+      "id": "dl-07-03",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "역전파 유도에서 ReLU를 ELU로 바꿀 때 달라지는 항은?",
+      "choices": [
+        "활성화 함수의 도함수 항",
+        "가중치 행렬의 전치",
+        "순전파의 선형 결합",
+        "손실 함수 전체"
+      ],
+      "answer": 0,
+      "explanation": "층별 역전파 식에서 활성화의 도함수 $a'[\\mathbf{f}]$만 바뀌고 나머지 구조는 같다."
+    },
+    {
+      "id": "dl-07-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Leaky ReLU(음수 기울기 0.1)에서 $z<0$인 유닛 위쪽에서 오는 기울기가 $-3$일 때 $z$에 대한 기울기는?",
+      "choices": [
+        "-0.3",
+        "0",
+        "-3",
+        "0.3"
+      ],
+      "answer": 0,
+      "explanation": "음수 영역의 도함수가 0.1이므로 $-3\\cdot0.1 = -0.3$이다. ReLU였다면 0이다."
+    },
+    {
+      "id": "dl-07-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "순전파에서 중간 활성값을 저장해 두는 이유를 쓰라.",
+      "answer": "역전파에서 가중치 기울기(이전 층 활성값 필요)와 활성화 도함수를 계산할 때 그 값들이 필요하기 때문이다.",
+      "explanation": "저장하지 않으면 역전파 때 순전파를 다시 계산해야 한다."
+    },
+    {
+      "id": "dl-07-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "시그모이드 층을 10개 쌓으면 활성화 도함수의 곱만으로도 기울기가 크게 소실될 수 있다.",
+      "answer": true,
+      "explanation": "시그모이드 도함수의 최댓값이 0.25라 $0.25^{10}\\approx10^{-6}$ 이하로 줄어든다."
+    }
+  ]
+}

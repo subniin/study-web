@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "dl-05-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "입력 6, 은닉 10, 은닉 10, 출력 4인 완전 연결 망의 파라미터 수는?",
+      "choices": [
+        "224",
+        "200",
+        "240",
+        "264"
+      ],
+      "answer": 0,
+      "explanation": "$(6+1)\\cdot10 + (10+1)\\cdot10 + (10+1)\\cdot4 = 70 + 110 + 44 = 224$이다."
+    },
+    {
+      "id": "dl-05-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "활성화 함수 없이 선형 층 세 개를 쌓은 망은 선형 층 하나와 표현력이 같다.",
+      "answer": true,
+      "explanation": "선형 변환의 합성은 하나의 행렬 곱으로 합쳐지므로 깊이가 의미를 잃는다."
+    },
+    {
+      "id": "dl-05-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "층 $k$의 입력 차원이 5, 출력 차원이 3일 때 가중치 행렬 $\\boldsymbol{\\Omega}_k$의 크기는?",
+      "choices": [
+        "$3\\times5$ 행렬",
+        "$5\\times3$ 행렬",
+        "$3\\times3$ 행렬",
+        "$5\\times5$ 행렬"
+      ],
+      "answer": 0,
+      "explanation": "$\\boldsymbol{\\Omega}_k\\in\\mathbb{R}^{D_{k+1}\\times D_k}$이므로 $3\\times5$이다."
+    },
+    {
+      "id": "dl-05-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "보편 근사 정리가 보장하지 않는 것 한 가지를 쓰라.",
+      "answer": "학습 알고리즘이 그 근사 파라미터를 실제로 찾아 준다는 것(또는 필요한 은닉 유닛 수)",
+      "explanation": "정리는 충분히 넓은 망이 존재한다는 것만 말하며 학습 가능성이나 필요한 크기는 알려 주지 않는다."
+    },
+    {
+      "id": "dl-05-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "1입력 1출력 얕은 망에서 은닉 유닛이 $D$개일 때 파라미터 수는 $3D+1$이다. $D=50$이면?",
+      "choices": [
+        "151",
+        "150",
+        "101",
+        "201"
+      ],
+      "answer": 0,
+      "explanation": "$(1+1)\\cdot50 + (50+1)\\cdot1 = 100 + 51 = 151$이다."
+    },
+    {
+      "id": "dl-05-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "얕은 망과 깊은 망은 표현할 수 있는 함수의 범위(보편 근사)가 서로 다르다.",
+      "answer": false,
+      "explanation": "둘 다 보편 근사 정리를 만족한다. 차이는 같은 함수를 표현하는 데 필요한 크기(효율)이다."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "dl-08-01",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "L2 규제의 효과로 가장 알맞은 것은?",
+      "choices": [
+        "가중치의 크기를 작게 유도한다",
+        "활성값의 평균을 0으로 맞춘다",
+        "편향을 제거한다",
+        "학습률을 자동으로 조절한다"
+      ],
+      "answer": 0,
+      "explanation": "손실에 $\\frac{\\lambda}{2}\\|\\mathbf{w}\\|^2$을 더해 큰 가중치를 벌점으로 억제한다."
+    },
+    {
+      "id": "dl-08-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "한 점에서 편향의 제곱이 0.09, 분산이 0.04, 잡음이 0.02일 때 기대 제곱 오차는?",
+      "choices": [
+        "0.15",
+        "0.13",
+        "0.11",
+        "0.06"
+      ],
+      "answer": 0,
+      "explanation": "세 항을 더하면 $0.09 + 0.04 + 0.02 = 0.15$이다."
+    },
+    {
+      "id": "dl-08-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "훈련 데이터를 더 모으면 편향이 크게 줄어든다.",
+      "answer": false,
+      "explanation": "데이터를 늘리면 주로 분산이 줄어든다. 편향은 모델이 너무 단순해서 생기므로 모델 용량을 키워야 줄어든다."
+    },
+    {
+      "id": "dl-08-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$w=3$, 데이터 기울기 $g=1$, $\\eta=0.2$, L2 강도 $\\lambda=0.5$ (손실에 $\\frac{\\lambda}{2}w^2$)일 때 한 걸음 후 $w$는?",
+      "choices": [
+        "2.5",
+        "2.8",
+        "2.0",
+        "3.2"
+      ],
+      "answer": 0,
+      "explanation": "$w - \\eta(g+\\lambda w) = 3 - 0.2(1 + 1.5) = 2.5$이다."
+    },
+    {
+      "id": "dl-08-05",
+      "type": "short",
+      "origin": "past-exam",
+      "question": "훈련 오차 1%, 검증 오차 20%인 모델은 편향과 분산 중 어느 쪽 문제인가?",
+      "answer": "분산이 큰 과적합 문제이다.",
+      "explanation": "격차가 커서 훈련 데이터의 잡음까지 외운 상태이고 규제, 증강, 데이터 확대가 처방이다."
+    },
+    {
+      "id": "dl-08-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "L1 규제는 일부 가중치를 정확히 0으로 만들어 희소성을 유도한다.",
+      "answer": true,
+      "explanation": "벌점의 기울기 크기가 가중치 크기와 무관하게 일정해 작은 가중치가 0까지 내려간다."
+    },
+    {
+      "id": "dl-08-07",
+      "type": "choice",
+      "origin": "authored",
+      "question": "드롭아웃 확률 $p=0.25$의 inverted dropout에서 켜진 유닛에 곱하는 배율은?",
+      "choices": [
+        "4/3",
+        "1/4",
+        "3/4",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "기댓값을 맞추려고 $1/(1-p) = 1/0.75 = 4/3$배 한다."
+    }
+  ]
+}

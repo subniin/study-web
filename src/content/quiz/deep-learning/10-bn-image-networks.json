@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "id": "dl-10-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "한 특징의 미니배치 값이 $(0, 2, 4, 6)$이다. 배치 정규화($\\varepsilon$ 무시) 후 $\\gamma=2$, $\\beta=-1$을 적용하면 값 6의 출력은?",
+      "choices": [
+        "약 1.68",
+        "약 2.68",
+        "약 0.34",
+        "약 -1.68"
+      ],
+      "answer": 0,
+      "explanation": "$\\mu=3$, $\\sigma^2=5$, $\\hat{x}=3/\\sqrt5\\approx1.342$이고 $y = 2\\cdot1.342 - 1\\approx1.68$이다."
+    },
+    {
+      "id": "dl-10-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "추론 시에는 입력 배치의 평균과 분산을 매번 새로 계산해 정규화한다.",
+      "answer": false,
+      "explanation": "추론에서는 학습 중 쌓은 이동 평균 통계를 고정해 쓴다. 단일 표본에는 배치 통계가 없다."
+    },
+    {
+      "id": "dl-10-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "ReLU 활성화를 쓰는 입력 차원 200의 층에서 He 초기화의 표준편차는?",
+      "choices": [
+        "0.1",
+        "0.01",
+        "0.2",
+        "0.05"
+      ],
+      "answer": 0,
+      "explanation": "$\\sqrt{2/200} = \\sqrt{0.01} = 0.1$이다."
+    },
+    {
+      "id": "dl-10-04",
+      "type": "choice",
+      "origin": "authored",
+      "question": "$100\\times100$ 흑백 이미지를 펴서 은닉 500개의 완전 연결 층에 넣을 때 파라미터 수는?",
+      "choices": [
+        "5,000,500",
+        "500,000",
+        "10,500",
+        "5,000,000"
+      ],
+      "answer": 0,
+      "explanation": "$10{,}000\\cdot500 + 500 = 5{,}000{,}500$이다."
+    },
+    {
+      "id": "dl-10-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "배치 정규화에서 $\\gamma$와 $\\beta$를 두는 이유를 쓰라.",
+      "answer": "표준화만 하면 표현력이 제한되므로, 필요하면 원래 분포로 되돌리거나 원하는 크기와 이동을 학습할 수 있게 하기 위해서이다.",
+      "explanation": "$\\gamma$는 크기, $\\beta$는 이동을 학습한다."
+    },
+    {
+      "id": "dl-10-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "채널이 32개인 합성곱 출력에 배치 정규화를 붙일 때 학습 가능한 파라미터 수는?",
+      "choices": [
+        "64",
+        "32",
+        "96",
+        "128"
+      ],
+      "answer": 0,
+      "explanation": "채널마다 $\\gamma$와 $\\beta$가 하나씩이므로 $2\\cdot32 = 64$이다. 이동 평균은 학습 파라미터가 아니다."
+    }
+  ]
+}
