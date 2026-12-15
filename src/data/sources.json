@@ -1,11 +1,2694 @@
 {
   "version": 1,
-  "description": "원본 자료 ID와 개인정보를 제거한 표시 이름 목록. P2-2에서 전체 과목 자료로 확장한다.",
+  "description": "원본 자료 ID와 개인정보를 제거한 표시 이름 목록 (20개 활성 과목).",
   "sources": {
-    "dl-01": {
+    "la-01": {
+      "id": "la-01",
+      "subject": "linear-algebra",
+      "label": "공학선형대수학 공선대 교재 pdf",
+      "kind": "textbook",
+      "pages": 368
+    },
+    "ext-01": {
+      "id": "ext-01",
+      "subject": "extras",
+      "label": "기타 이것이 취업을 위한 코딩 테스트다 교재",
+      "kind": "textbook",
+      "pages": 605
+    },
+    "ext-02": {
+      "id": "ext-02",
+      "subject": "extras",
+      "label": "기타 해커스 한권토익 6789 교재",
+      "kind": "textbook",
+      "pages": 208
+    },
+    "db-01": {
+      "id": "db-01",
+      "subject": "databases",
+      "label": "데이터베이스 01 데이터베이스 기본 개념 교안",
+      "kind": "slides",
+      "pages": 26
+    },
+    "db-02": {
+      "id": "db-02",
+      "subject": "databases",
+      "label": "데이터베이스 02 데이터베이스 관리 시스템 교안",
+      "kind": "slides",
+      "pages": 25
+    },
+    "db-03": {
+      "id": "db-03",
+      "subject": "databases",
+      "label": "데이터베이스 03 데이터베이스 시스템 교안",
+      "kind": "slides",
+      "pages": 33
+    },
+    "db-04": {
+      "id": "db-04",
+      "subject": "databases",
+      "label": "데이터베이스 04 데이터 모델링 교안",
+      "kind": "slides",
+      "pages": 45
+    },
+    "db-05": {
+      "id": "db-05",
+      "subject": "databases",
+      "label": "데이터베이스 05 관계 데이터 모델 교안",
+      "kind": "slides",
+      "pages": 36
+    },
+    "db-06": {
+      "id": "db-06",
+      "subject": "databases",
+      "label": "데이터베이스 06 관계 데이터 연산 교안",
+      "kind": "slides",
+      "pages": 63
+    },
+    "db-07": {
+      "id": "db-07",
+      "subject": "databases",
+      "label": "데이터베이스 07 데이터베이스 언어 SQL 교안",
+      "kind": "slides",
+      "pages": 139
+    },
+    "db-08": {
+      "id": "db-08",
+      "subject": "databases",
+      "label": "데이터베이스 08 데이터베이스 설계 교안",
+      "kind": "slides",
+      "pages": 73
+    },
+    "db-09": {
+      "id": "db-09",
+      "subject": "databases",
+      "label": "데이터베이스 09 정규화 교안",
+      "kind": "slides",
+      "pages": 67
+    },
+    "db-10": {
+      "id": "db-10",
+      "subject": "databases",
+      "label": "데이터베이스 09 정규화 보조자료 함수종속 교안",
+      "kind": "slides",
+      "pages": 17
+    },
+    "db-11": {
+      "id": "db-11",
+      "subject": "databases",
+      "label": "데이터베이스 10 회복과 병행 제어 교안",
+      "kind": "slides",
+      "pages": 82
+    },
+    "db-12": {
+      "id": "db-12",
+      "subject": "databases",
+      "label": "데이터베이스 11 보안과 권한 관리 교안",
+      "kind": "slides",
+      "pages": 31
+    },
+    "db-13": {
+      "id": "db-13",
+      "subject": "databases",
+      "label": "데이터베이스 12 데이터베이스 응용 기술 교안",
+      "kind": "slides",
+      "pages": 60
+    },
+    "db-14": {
+      "id": "db-14",
+      "subject": "databases",
+      "label": "데이터베이스 09 정규화 보조자료 정규화 실습 예제 교안",
+      "kind": "slides",
+      "pages": 13
+    },
+    "dc-00": {
+      "id": "dc-00",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L00 overview 교안",
+      "kind": "slides",
+      "pages": 17
+    },
+    "dc-01": {
+      "id": "dc-01",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L01 intro-network 교안",
+      "kind": "slides",
+      "pages": 34
+    },
+    "dc-02": {
+      "id": "dc-02",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L02 intro-protocol 교안",
+      "kind": "slides",
+      "pages": 52
+    },
+    "dc-03": {
+      "id": "dc-03",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L03 Fourier 교안",
+      "kind": "slides",
+      "pages": 28
+    },
+    "dc-04": {
+      "id": "dc-04",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L04 max-data-rate 교안",
+      "kind": "slides",
+      "pages": 33
+    },
+    "dc-05": {
+      "id": "dc-05",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L05 digital trans 교안",
+      "kind": "slides",
+      "pages": 35
+    },
+    "dc-06": {
+      "id": "dc-06",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L06 analog trans 교안",
+      "kind": "slides",
+      "pages": 27
+    },
+    "dc-07": {
+      "id": "dc-07",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L07 multiplexing 교안",
+      "kind": "slides",
+      "pages": 45
+    },
+    "dc-08": {
+      "id": "dc-08",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L08 trans media 교안",
+      "kind": "slides",
+      "pages": 45
+    },
+    "dc-09": {
+      "id": "dc-09",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L09 framing 교안",
+      "kind": "slides",
+      "pages": 29
+    },
+    "dc-10": {
+      "id": "dc-10",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L10 error control 교안",
+      "kind": "slides",
+      "pages": 43
+    },
+    "dc-11": {
+      "id": "dc-11",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L11 basic datalink protocols 교안",
+      "kind": "slides",
+      "pages": 49
+    },
+    "dc-12": {
+      "id": "dc-12",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L12 GBN SR 교안",
+      "kind": "slides",
+      "pages": 43
+    },
+    "dc-13": {
+      "id": "dc-13",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L13 MAC ALOHA 교안",
+      "kind": "slides",
+      "pages": 25
+    },
+    "dc-14": {
+      "id": "dc-14",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L14 CSMA 교안",
+      "kind": "slides",
+      "pages": 29
+    },
+    "dc-15": {
+      "id": "dc-15",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L15 Ethernet 교안",
+      "kind": "slides",
+      "pages": 34
+    },
+    "dc-16": {
+      "id": "dc-16",
+      "subject": "data-comm",
+      "label": "데이터통신입문 L16 WLAN 교안",
+      "kind": "slides",
+      "pages": 36
+    },
+    "dc-17": {
+      "id": "dc-17",
+      "subject": "data-comm",
+      "label": "데이터통신입문 computer-networking-8th-edition compressed 교재",
+      "kind": "textbook",
+      "pages": 792
+    },
+    "dc-18": {
+      "id": "dc-18",
+      "subject": "data-comm",
+      "label": "데이터통신입문 computer-networks-tanenbaum-5th-edition 교재",
+      "kind": "textbook",
+      "pages": 962
+    },
+    "dc-19": {
+      "id": "dc-19",
+      "subject": "data-comm",
+      "label": "데이터통신입문 기출 문제 기출/족보",
+      "kind": "past-exam",
+      "pages": 7
+    },
+    "dc-20": {
+      "id": "dc-20",
+      "subject": "data-comm",
+      "label": "데이터통신입문 HW#1 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "dc-21": {
+      "id": "dc-21",
+      "subject": "data-comm",
+      "label": "데이터통신입문 HW#1 sol 과제",
+      "kind": "assignment",
+      "pages": 4
+    },
+    "dc-22": {
+      "id": "dc-22",
+      "subject": "data-comm",
+      "label": "데이터통신입문 HW1 DC 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "dc-23": {
+      "id": "dc-23",
+      "subject": "data-comm",
+      "label": "데이터통신입문 HW#2 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "dc-24": {
+      "id": "dc-24",
+      "subject": "data-comm",
+      "label": "데이터통신입문 HW#2 sol 과제",
+      "kind": "assignment",
+      "pages": 6
+    },
+    "dc-25": {
+      "id": "dc-25",
+      "subject": "data-comm",
+      "label": "데이터통신입문 HW2 DC 과제",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "dc-26": {
+      "id": "dc-26",
+      "subject": "data-comm",
+      "label": "데이터통신입문 Homework-CRC 과제",
+      "kind": "assignment",
+      "pages": 10
+    },
+    "dc-27": {
+      "id": "dc-27",
+      "subject": "data-comm",
+      "label": "데이터통신입문 HW#4 과제",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "dc-28": {
+      "id": "dc-28",
+      "subject": "data-comm",
+      "label": "데이터통신입문 HW4 풀이 과제",
+      "kind": "assignment"
+    },
+    "dc-29": {
+      "id": "dc-29",
+      "subject": "data-comm",
+      "label": "데이터통신입문 01 CRC 실습 코드",
+      "kind": "code"
+    },
+    "dc-30": {
+      "id": "dc-30",
+      "subject": "data-comm",
+      "label": "데이터통신입문 02 LFSR 실습 코드",
+      "kind": "code"
+    },
+    "dl-00": {
+      "id": "dl-00",
       "subject": "deep-learning",
-      "label": "딥러닝입문 L01 소개 교안",
-      "kind": "slides"
+      "label": "딥러닝입문 L00 overview 교안",
+      "kind": "slides",
+      "pages": 13
+    },
+    "dl-01": {
+      "id": "dl-01",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L01 intro 교안",
+      "kind": "slides",
+      "pages": 29
+    },
+    "dl-02": {
+      "id": "dl-02",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L02 math4AI 교안",
+      "kind": "slides",
+      "pages": 22
+    },
+    "dl-03": {
+      "id": "dl-03",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L03 MLreview 교안",
+      "kind": "slides",
+      "pages": 25
+    },
+    "dl-04": {
+      "id": "dl-04",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L04 perceptron shallowNN 교안",
+      "kind": "slides",
+      "pages": 32
+    },
+    "dl-05": {
+      "id": "dl-05",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L05 deepNN 교안",
+      "kind": "slides",
+      "pages": 28
+    },
+    "dl-06": {
+      "id": "dl-06",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L06 loss MLE 교안",
+      "kind": "slides",
+      "pages": 30
+    },
+    "dl-07": {
+      "id": "dl-07",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L07 backprop 교안",
+      "kind": "slides",
+      "pages": 30
+    },
+    "dl-08": {
+      "id": "dl-08",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L08 regularization 교안",
+      "kind": "slides",
+      "pages": 29
+    },
+    "dl-09": {
+      "id": "dl-09",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L09 optimizer 교안",
+      "kind": "slides",
+      "pages": 18
+    },
+    "dl-10": {
+      "id": "dl-10",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L10 BN Net4Img 교안",
+      "kind": "slides",
+      "pages": 31
+    },
+    "dl-11": {
+      "id": "dl-11",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L11 CNN 교안",
+      "kind": "slides",
+      "pages": 38
+    },
+    "dl-12": {
+      "id": "dl-12",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L12 CNN applications 교안",
+      "kind": "slides",
+      "pages": 36
+    },
+    "dl-13": {
+      "id": "dl-13",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L13 RNN 교안",
+      "kind": "slides",
+      "pages": 24
+    },
+    "dl-14": {
+      "id": "dl-14",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L14 BPTT LSTM 교안",
+      "kind": "slides",
+      "pages": 20
+    },
+    "dl-15": {
+      "id": "dl-15",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L15 Seq2Seq 교안",
+      "kind": "slides",
+      "pages": 12
+    },
+    "dl-16": {
+      "id": "dl-16",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L16 Transformer 교안",
+      "kind": "slides",
+      "pages": 32
+    },
+    "dl-17": {
+      "id": "dl-17",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L17 VAE 교안",
+      "kind": "slides",
+      "pages": 22
+    },
+    "dl-18": {
+      "id": "dl-18",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 L18 GAN DM 교안",
+      "kind": "slides",
+      "pages": 27
+    },
+    "dl-19": {
+      "id": "dl-19",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 deep 기출/족보",
+      "kind": "past-exam",
+      "pages": 7
+    },
+    "dl-20": {
+      "id": "dl-20",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 족보 복원문제 기출/족보",
+      "kind": "past-exam",
+      "pages": 6
+    },
+    "dl-21": {
+      "id": "dl-21",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 족보 시험분석 기출/족보",
+      "kind": "past-exam"
+    },
+    "dl-22": {
+      "id": "dl-22",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 DL HW1 Math and ML basics 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "dl-23": {
+      "id": "dl-23",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 HW1 과제",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "dl-24": {
+      "id": "dl-24",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 DL HW1 Math and ML basics Solution 과제",
+      "kind": "assignment",
+      "pages": 8
+    },
+    "dl-25": {
+      "id": "dl-25",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 DL HW2 Perceptron and Gradient Descent 실습 코드",
+      "kind": "code"
+    },
+    "dl-26": {
+      "id": "dl-26",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 HW2 실습 코드",
+      "kind": "code"
+    },
+    "dl-27": {
+      "id": "dl-27",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 DL HW3 Loss Function and Backpropagation 실습 코드",
+      "kind": "code"
+    },
+    "dl-28": {
+      "id": "dl-28",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 HW3 실습 코드",
+      "kind": "code"
+    },
+    "dl-29": {
+      "id": "dl-29",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 DL HW4 Convolution and CNN 실습 코드",
+      "kind": "code"
+    },
+    "dl-30": {
+      "id": "dl-30",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 HW4 실습 코드",
+      "kind": "code"
+    },
+    "dl-31": {
+      "id": "dl-31",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 DL HW5 Attention and Transformer 실습 코드",
+      "kind": "code"
+    },
+    "dl-32": {
+      "id": "dl-32",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 HW5 실습 코드",
+      "kind": "code"
+    },
+    "dl-33": {
+      "id": "dl-33",
+      "subject": "deep-learning",
+      "label": "딥러닝입문 DL HW2 Perceptron and Gradient Descent Solution 실습 코드",
+      "kind": "code"
+    },
+    "ml-01": {
+      "id": "ml-01",
+      "subject": "machine-learning",
+      "label": "머신러닝 1. Python and Libraries 교안",
+      "kind": "slides",
+      "pages": 66
+    },
+    "ml-02": {
+      "id": "ml-02",
+      "subject": "machine-learning",
+      "label": "머신러닝 2. Machine Learning Concepts 교안",
+      "kind": "slides",
+      "pages": 50
+    },
+    "ml-03": {
+      "id": "ml-03",
+      "subject": "machine-learning",
+      "label": "머신러닝 3. Gradient Descent 교안",
+      "kind": "slides",
+      "pages": 36
+    },
+    "ml-04": {
+      "id": "ml-04",
+      "subject": "machine-learning",
+      "label": "머신러닝 4. Logistic Regression 교안",
+      "kind": "slides",
+      "pages": 39
+    },
+    "ml-05": {
+      "id": "ml-05",
+      "subject": "machine-learning",
+      "label": "머신러닝 5. DT kNN SVM 교안",
+      "kind": "slides",
+      "pages": 39
+    },
+    "ml-06": {
+      "id": "ml-06",
+      "subject": "machine-learning",
+      "label": "머신러닝 6. Data Preprocessing 교안",
+      "kind": "slides",
+      "pages": 39
+    },
+    "ml-07": {
+      "id": "ml-07",
+      "subject": "machine-learning",
+      "label": "머신러닝 7. Performance Evaluation and Ensemble 교안",
+      "kind": "slides",
+      "pages": 36
+    },
+    "ml-08": {
+      "id": "ml-08",
+      "subject": "machine-learning",
+      "label": "머신러닝 9. Unsupervised Learning 교안",
+      "kind": "slides",
+      "pages": 39
+    },
+    "ml-09": {
+      "id": "ml-09",
+      "subject": "machine-learning",
+      "label": "머신러닝 10. Learning from Text Data 교안",
+      "kind": "slides",
+      "pages": 40
+    },
+    "ml-10": {
+      "id": "ml-10",
+      "subject": "machine-learning",
+      "label": "머신러닝 11. Multilayer Perceptron 교안",
+      "kind": "slides",
+      "pages": 41
+    },
+    "ml-11": {
+      "id": "ml-11",
+      "subject": "machine-learning",
+      "label": "머신러닝 12. Deep Learning and TensorFlow 교안",
+      "kind": "slides",
+      "pages": 46
+    },
+    "ml-12": {
+      "id": "ml-12",
+      "subject": "machine-learning",
+      "label": "머신러닝 13. CNN and RNN 교안",
+      "kind": "slides",
+      "pages": 36
+    },
+    "ml-13": {
+      "id": "ml-13",
+      "subject": "machine-learning",
+      "label": "머신러닝 14. GAN and Transformer 교안",
+      "kind": "slides",
+      "pages": 44
+    },
+    "ml-14": {
+      "id": "ml-14",
+      "subject": "machine-learning",
+      "label": "머신러닝 15. Reinforcement Learning 교안",
+      "kind": "slides",
+      "pages": 41
+    },
+    "ml-15": {
+      "id": "ml-15",
+      "subject": "machine-learning",
+      "label": "머신러닝 Introduction to Programming Environment 교안",
+      "kind": "slides",
+      "pages": 36
+    },
+    "ml-16": {
+      "id": "ml-16",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week01 solution 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-17": {
+      "id": "ml-17",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week02 solution 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-18": {
+      "id": "ml-18",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week03 solution 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-19": {
+      "id": "ml-19",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week04 solution 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-20": {
+      "id": "ml-20",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week05 solution 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-21": {
+      "id": "ml-21",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week06 solution 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-22": {
+      "id": "ml-22",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week07 solution 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-23": {
+      "id": "ml-23",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week01 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-24": {
+      "id": "ml-24",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week02 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-25": {
+      "id": "ml-25",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week03 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-26": {
+      "id": "ml-26",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week04 given code 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-27": {
+      "id": "ml-27",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week05 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-28": {
+      "id": "ml-28",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week06 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-29": {
+      "id": "ml-29",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week07 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-30": {
+      "id": "ml-30",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week07 given code (2) 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-31": {
+      "id": "ml-31",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week09 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-32": {
+      "id": "ml-32",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week10 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-33": {
+      "id": "ml-33",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week11 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-34": {
+      "id": "ml-34",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week11 given code-Copy1 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-35": {
+      "id": "ml-35",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week12 given code 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-36": {
+      "id": "ml-36",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week13 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-37": {
+      "id": "ml-37",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week13 given code 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-38": {
+      "id": "ml-38",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week14 given code 실습 노트북",
+      "kind": "lab"
+    },
+    "ml-39": {
+      "id": "ml-39",
+      "subject": "machine-learning",
+      "label": "머신러닝 21년도 중간 기출/족보",
+      "kind": "past-exam",
+      "pages": 3
+    },
+    "ml-40": {
+      "id": "ml-40",
+      "subject": "machine-learning",
+      "label": "머신러닝 머러 중간 기출/족보",
+      "kind": "past-exam"
+    },
+    "ml-41": {
+      "id": "ml-41",
+      "subject": "machine-learning",
+      "label": "머신러닝 2026 homework 4 과제",
+      "kind": "assignment"
+    },
+    "ml-42": {
+      "id": "ml-42",
+      "subject": "machine-learning",
+      "label": "머신러닝 hw3 과제",
+      "kind": "assignment",
+      "pages": 15
+    },
+    "ml-43": {
+      "id": "ml-43",
+      "subject": "machine-learning",
+      "label": "머신러닝 2026 homework 1 Solution 과제",
+      "kind": "assignment",
+      "pages": 13
+    },
+    "ml-44": {
+      "id": "ml-44",
+      "subject": "machine-learning",
+      "label": "머신러닝 2026 homework 2 solution 과제",
+      "kind": "assignment",
+      "pages": 10
+    },
+    "ml-45": {
+      "id": "ml-45",
+      "subject": "machine-learning",
+      "label": "머신러닝 p5 1 실습 코드",
+      "kind": "code"
+    },
+    "ml-46": {
+      "id": "ml-46",
+      "subject": "machine-learning",
+      "label": "머신러닝 p5 2 실습 코드",
+      "kind": "code"
+    },
+    "ml-47": {
+      "id": "ml-47",
+      "subject": "machine-learning",
+      "label": "머신러닝 p5 3 실습 코드",
+      "kind": "code"
+    },
+    "ml-48": {
+      "id": "ml-48",
+      "subject": "machine-learning",
+      "label": "머신러닝 p5 4 실습 코드",
+      "kind": "code"
+    },
+    "ml-49": {
+      "id": "ml-49",
+      "subject": "machine-learning",
+      "label": "머신러닝 p6 실습 코드",
+      "kind": "code"
+    },
+    "ml-50": {
+      "id": "ml-50",
+      "subject": "machine-learning",
+      "label": "머신러닝 p5 실습 코드",
+      "kind": "code"
+    },
+    "ml-51": {
+      "id": "ml-51",
+      "subject": "machine-learning",
+      "label": "머신러닝 p6 실습 코드",
+      "kind": "code"
+    },
+    "ml-52": {
+      "id": "ml-52",
+      "subject": "machine-learning",
+      "label": "머신러닝 hw3 Untitled 실습 코드",
+      "kind": "code"
+    },
+    "ml-53": {
+      "id": "ml-53",
+      "subject": "machine-learning",
+      "label": "머신러닝 Week04 실습 코드",
+      "kind": "code"
+    },
+    "bud-01": {
+      "id": "bud-01",
+      "subject": "buddhism",
+      "label": "불교와인간 1-3 종교란 무엇인가 교안",
+      "kind": "slides",
+      "pages": 4
+    },
+    "bud-02": {
+      "id": "bud-02",
+      "subject": "buddhism",
+      "label": "불교와인간 2-3 부처당시의 인도사회 교안",
+      "kind": "slides",
+      "pages": 3
+    },
+    "bud-03": {
+      "id": "bud-03",
+      "subject": "buddhism",
+      "label": "불교와인간 3-3. 부처의 일생 교안",
+      "kind": "slides",
+      "pages": 2
+    },
+    "bud-04": {
+      "id": "bud-04",
+      "subject": "buddhism",
+      "label": "불교와인간 4-3. 제4강 사성제 교안",
+      "kind": "slides",
+      "pages": 3
+    },
+    "bud-05": {
+      "id": "bud-05",
+      "subject": "buddhism",
+      "label": "불교와인간 5-3. 제5장 오온. 12처, 18계 교안",
+      "kind": "slides",
+      "pages": 2
+    },
+    "bud-06": {
+      "id": "bud-06",
+      "subject": "buddhism",
+      "label": "불교와인간 빈칸채우기 모의고사 5회분 기출/족보",
+      "kind": "past-exam",
+      "pages": 10
+    },
+    "bud-07": {
+      "id": "bud-07",
+      "subject": "buddhism",
+      "label": "불교와인간 예상모의고사 3회분 기출/족보",
+      "kind": "past-exam",
+      "pages": 15
+    },
+    "bud-08": {
+      "id": "bud-08",
+      "subject": "buddhism",
+      "label": "불교와인간 족보 기출/족보",
+      "kind": "past-exam"
+    },
+    "psy-01": {
+      "id": "psy-01",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 01. 심리학의 역사와 관점 교안",
+      "kind": "slides",
+      "pages": 75
+    },
+    "psy-02": {
+      "id": "psy-02",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 02. 마음과 행동의 생물학적 기초 교안",
+      "kind": "slides",
+      "pages": 90
+    },
+    "psy-03": {
+      "id": "psy-03",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 03. 동기 교안",
+      "kind": "slides",
+      "pages": 68
+    },
+    "psy-04": {
+      "id": "psy-04",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 04. 정서 교안",
+      "kind": "slides",
+      "pages": 84
+    },
+    "psy-05": {
+      "id": "psy-05",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 05. 공감 교안",
+      "kind": "slides",
+      "pages": 97
+    },
+    "psy-06": {
+      "id": "psy-06",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 06. 공감의 부재 교안",
+      "kind": "slides",
+      "pages": 100
+    },
+    "psy-07": {
+      "id": "psy-07",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 07. 진화심리학 인간 본성의 탄성 교안",
+      "kind": "slides",
+      "pages": 55
+    },
+    "psy-08": {
+      "id": "psy-08",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 09. 생존 교안",
+      "kind": "slides",
+      "pages": 99
+    },
+    "psy-09": {
+      "id": "psy-09",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 10. 공격성 교안",
+      "kind": "slides",
+      "pages": 96
+    },
+    "psy-10": {
+      "id": "psy-10",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 11. 성격 교안",
+      "kind": "slides",
+      "pages": 110
+    },
+    "psy-11": {
+      "id": "psy-11",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 12. 학습 교안",
+      "kind": "slides",
+      "pages": 91
+    },
+    "psy-12": {
+      "id": "psy-12",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 13. 사회적 영향 교안",
+      "kind": "slides",
+      "pages": 93
+    },
+    "psy-13": {
+      "id": "psy-13",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 14. 중독 교안",
+      "kind": "slides",
+      "pages": 127
+    },
+    "psy-14": {
+      "id": "psy-14",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 00 목차 및 유의사항 정리",
+      "kind": "notes"
+    },
+    "psy-15": {
+      "id": "psy-15",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 01 심리학의 역사와 관점 정리",
+      "kind": "notes"
+    },
+    "psy-16": {
+      "id": "psy-16",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 02 마음과 행동의 생물학적 기초 정리",
+      "kind": "notes"
+    },
+    "psy-17": {
+      "id": "psy-17",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 03 동기 정리",
+      "kind": "notes"
+    },
+    "psy-18": {
+      "id": "psy-18",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 04 정서 정리",
+      "kind": "notes"
+    },
+    "psy-19": {
+      "id": "psy-19",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 05 공감 정리",
+      "kind": "notes"
+    },
+    "psy-20": {
+      "id": "psy-20",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 06 공감의 부재 정리",
+      "kind": "notes"
+    },
+    "psy-21": {
+      "id": "psy-21",
+      "subject": "psychology",
+      "label": "사람의 마음 알기 07 진화심리학 인간 본성의 탄생 정리",
+      "kind": "notes"
+    },
+    "ss-01": {
+      "id": "ss-01",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 실습1 과제",
+      "kind": "assignment",
+      "pages": 7
+    },
+    "ss-02": {
+      "id": "ss-02",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 기말텀프로젝트 과제",
+      "kind": "assignment",
+      "pages": 9
+    },
+    "ss-03": {
+      "id": "ss-03",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 실습2 과제",
+      "kind": "assignment",
+      "pages": 7
+    },
+    "ss-04": {
+      "id": "ss-04",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 실습4 과제",
+      "kind": "assignment",
+      "pages": 10
+    },
+    "ss-05": {
+      "id": "ss-05",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 시스템 소프트웨어 5주차 실습 보고서 과제",
+      "kind": "assignment",
+      "pages": 9
+    },
+    "ss-06": {
+      "id": "ss-06",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 실습3(수업) 과제",
+      "kind": "assignment"
+    },
+    "ss-07": {
+      "id": "ss-07",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 시스템 소프트웨어 1주차 실습 보고서 과제",
+      "kind": "assignment"
+    },
+    "ss-08": {
+      "id": "ss-08",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 시스템 소프트웨어 2주차 실습 보고서 과제",
+      "kind": "assignment"
+    },
+    "ss-09": {
+      "id": "ss-09",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 시스템 소프트웨어 3주차 실습 보고서 과제",
+      "kind": "assignment"
+    },
+    "ss-10": {
+      "id": "ss-10",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 시스템 소프트웨어 4주차 실습 보고서 과제",
+      "kind": "assignment"
+    },
+    "ss-11": {
+      "id": "ss-11",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 시스템 소프트웨어 5주차 실습 보고서 과제",
+      "kind": "assignment"
+    },
+    "ss-12": {
+      "id": "ss-12",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 cpu sim 실습 코드",
+      "kind": "code"
+    },
+    "ss-13": {
+      "id": "ss-13",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 p3 실습 코드",
+      "kind": "code"
+    },
+    "ss-14": {
+      "id": "ss-14",
+      "subject": "system-software",
+      "label": "시스템소프트웨어 p5 실습 코드",
+      "kind": "code"
+    },
+    "ap-01": {
+      "id": "ap-01",
+      "subject": "advanced-programming",
+      "label": "심화프로그래밍 13주차레포트 과제",
+      "kind": "assignment"
+    },
+    "ap-02": {
+      "id": "ap-02",
+      "subject": "advanced-programming",
+      "label": "심화프로그래밍 13주차레포트 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "ap-03": {
+      "id": "ap-03",
+      "subject": "advanced-programming",
+      "label": "심화프로그래밍 9주차레포트 과제",
+      "kind": "assignment"
+    },
+    "ap-04": {
+      "id": "ap-04",
+      "subject": "advanced-programming",
+      "label": "심화프로그래밍 레포트 4주차 과제",
+      "kind": "assignment"
+    },
+    "ap-05": {
+      "id": "ap-05",
+      "subject": "advanced-programming",
+      "label": "심화프로그래밍 레포트 4주차 과제",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "ap-06": {
+      "id": "ap-06",
+      "subject": "advanced-programming",
+      "label": "심화프로그래밍 레포트 6주차 과제",
+      "kind": "assignment"
+    },
+    "ap-07": {
+      "id": "ap-07",
+      "subject": "advanced-programming",
+      "label": "심화프로그래밍 레포트 6주차 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "ap-08": {
+      "id": "ap-08",
+      "subject": "advanced-programming",
+      "label": "심화프로그래밍 레포트 과제",
+      "kind": "assignment"
+    },
+    "algo-00": {
+      "id": "algo-00",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec0 강의소개 교안",
+      "kind": "slides",
+      "pages": 9
+    },
+    "algo-01": {
+      "id": "algo-01",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec1 알고리즘,시간복잡도 교안",
+      "kind": "slides",
+      "pages": 46
+    },
+    "algo-02": {
+      "id": "algo-02",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec2 정렬알고리즘1(선택,버블,삽입,쉘,퀵) 교안",
+      "kind": "slides",
+      "pages": 54
+    },
+    "algo-03": {
+      "id": "algo-03",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec3 정렬알고리즘2(합병,힙,계수,기수,버킷) 교안",
+      "kind": "slides",
+      "pages": 60
+    },
+    "algo-04": {
+      "id": "algo-04",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec4 정렬알고리즘3(특정순서,외부정렬, Dynamic, Greedy) 교안",
+      "kind": "slides",
+      "pages": 68
+    },
+    "algo-05": {
+      "id": "algo-05",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec4 정렬알고리즘3 추가 동적프로그래밍 교안",
+      "kind": "slides",
+      "pages": 21
+    },
+    "algo-06": {
+      "id": "algo-06",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec5 탐색알고리즘1 교안",
+      "kind": "slides",
+      "pages": 48
+    },
+    "algo-07": {
+      "id": "algo-07",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec6 탐색알고리즘2 교안",
+      "kind": "slides",
+      "pages": 62
+    },
+    "algo-08": {
+      "id": "algo-08",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec７ 문자열탐색알고리즘 교안",
+      "kind": "slides",
+      "pages": 88
+    },
+    "algo-09": {
+      "id": "algo-09",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec8 기하 교안",
+      "kind": "slides",
+      "pages": 18
+    },
+    "algo-10": {
+      "id": "algo-10",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec9 그래프,Hamiltonian, Euler 교안",
+      "kind": "slides",
+      "pages": 48
+    },
+    "algo-11": {
+      "id": "algo-11",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec10 BWT 교안",
+      "kind": "slides",
+      "pages": 34
+    },
+    "algo-12": {
+      "id": "algo-12",
+      "subject": "algorithms",
+      "label": "알고리즘 그래프 전사원문 정리",
+      "kind": "notes"
+    },
+    "algo-13": {
+      "id": "algo-13",
+      "subject": "algorithms",
+      "label": "알고리즘 그래프 정리",
+      "kind": "notes"
+    },
+    "algo-14": {
+      "id": "algo-14",
+      "subject": "algorithms",
+      "label": "알고리즘 초고속스트링매칭 전사원문 정리",
+      "kind": "notes"
+    },
+    "algo-15": {
+      "id": "algo-15",
+      "subject": "algorithms",
+      "label": "알고리즘 초고속스트링매칭 정리",
+      "kind": "notes"
+    },
+    "algo-16": {
+      "id": "algo-16",
+      "subject": "algorithms",
+      "label": "알고리즘 프로젝트 족보 기출/족보",
+      "kind": "past-exam",
+      "pages": 76
+    },
+    "algo-17": {
+      "id": "algo-17",
+      "subject": "algorithms",
+      "label": "알고리즘 2026-11-14-denovo-resequencing 과제",
+      "kind": "assignment"
+    },
+    "algo-18": {
+      "id": "algo-18",
+      "subject": "algorithms",
+      "label": "알고리즘 2026-11-15-pdf-design-project 과제",
+      "kind": "assignment"
+    },
+    "algo-19": {
+      "id": "algo-19",
+      "subject": "algorithms",
+      "label": "알고리즘 README 과제",
+      "kind": "assignment"
+    },
+    "algo-20": {
+      "id": "algo-20",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec1-2 과제",
+      "kind": "assignment",
+      "pages": 13
+    },
+    "algo-21": {
+      "id": "algo-21",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec1-2 실습 과제",
+      "kind": "assignment",
+      "pages": 23
+    },
+    "algo-22": {
+      "id": "algo-22",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec3-4 과제",
+      "kind": "assignment",
+      "pages": 19
+    },
+    "algo-23": {
+      "id": "algo-23",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec3-4 실습 과제",
+      "kind": "assignment",
+      "pages": 33
+    },
+    "algo-24": {
+      "id": "algo-24",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec5-6 과제",
+      "kind": "assignment",
+      "pages": 8
+    },
+    "algo-25": {
+      "id": "algo-25",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec5-6 실습 과제",
+      "kind": "assignment",
+      "pages": 15
+    },
+    "algo-26": {
+      "id": "algo-26",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec7-8 과제",
+      "kind": "assignment",
+      "pages": 5
+    },
+    "algo-27": {
+      "id": "algo-27",
+      "subject": "algorithms",
+      "label": "알고리즘 Lec7-8 실습 (1) 과제",
+      "kind": "assignment",
+      "pages": 8
+    },
+    "algo-28": {
+      "id": "algo-28",
+      "subject": "algorithms",
+      "label": "알고리즘 보고서 초안 과제",
+      "kind": "assignment"
+    },
+    "algo-29": {
+      "id": "algo-29",
+      "subject": "algorithms",
+      "label": "알고리즘 프로젝트준비 보고서 과제",
+      "kind": "assignment",
+      "pages": 5
+    },
+    "algo-30": {
+      "id": "algo-30",
+      "subject": "algorithms",
+      "label": "알고리즘 1029실습 프로젝트준비 과제",
+      "kind": "assignment",
+      "pages": 7
+    },
+    "algo-31": {
+      "id": "algo-31",
+      "subject": "algorithms",
+      "label": "알고리즘 bowtie 과제",
+      "kind": "assignment",
+      "pages": 10
+    },
+    "algo-32": {
+      "id": "algo-32",
+      "subject": "algorithms",
+      "label": "알고리즘 Eulerian 과제",
+      "kind": "assignment",
+      "pages": 6
+    },
+    "algo-33": {
+      "id": "algo-33",
+      "subject": "algorithms",
+      "label": "알고리즘 문제 설계 초안 과제",
+      "kind": "assignment"
+    },
+    "algo-34": {
+      "id": "algo-34",
+      "subject": "algorithms",
+      "label": "알고리즘 문제 정의 denovo 과제",
+      "kind": "assignment"
+    },
+    "algo-35": {
+      "id": "algo-35",
+      "subject": "algorithms",
+      "label": "알고리즘 팀1 O1 알고리즘 프로젝트 보고서 과제",
+      "kind": "assignment"
+    },
+    "algo-36": {
+      "id": "algo-36",
+      "subject": "algorithms",
+      "label": "알고리즘 성능비교 표 과제",
+      "kind": "assignment"
+    },
+    "algo-37": {
+      "id": "algo-37",
+      "subject": "algorithms",
+      "label": "알고리즘 성능비교 표 과제",
+      "kind": "assignment",
+      "pages": 4
+    },
+    "algo-38": {
+      "id": "algo-38",
+      "subject": "algorithms",
+      "label": "알고리즘 응용 설계 과제",
+      "kind": "assignment",
+      "pages": 64
+    },
+    "algo-39": {
+      "id": "algo-39",
+      "subject": "algorithms",
+      "label": "알고리즘 팀1 O1 발표 v16 과제",
+      "kind": "assignment"
+    },
+    "algo-40": {
+      "id": "algo-40",
+      "subject": "algorithms",
+      "label": "알고리즘 팀1 O1 발표 v17 과제",
+      "kind": "assignment"
+    },
+    "algo-41": {
+      "id": "algo-41",
+      "subject": "algorithms",
+      "label": "알고리즘 팀1 O1 발표 v18 과제",
+      "kind": "assignment"
+    },
+    "algo-42": {
+      "id": "algo-42",
+      "subject": "algorithms",
+      "label": "알고리즘 팀1 O1 발표 대본 과제",
+      "kind": "assignment"
+    },
+    "algo-43": {
+      "id": "algo-43",
+      "subject": "algorithms",
+      "label": "알고리즘 bwt sw 실습 코드",
+      "kind": "code"
+    },
+    "algo-44": {
+      "id": "algo-44",
+      "subject": "algorithms",
+      "label": "알고리즘 cgr exact 실습 코드",
+      "kind": "code"
+    },
+    "algo-45": {
+      "id": "algo-45",
+      "subject": "algorithms",
+      "label": "알고리즘 common 실습 코드",
+      "kind": "code"
+    },
+    "algo-46": {
+      "id": "algo-46",
+      "subject": "algorithms",
+      "label": "알고리즘 evaluate 실습 코드",
+      "kind": "code"
+    },
+    "algo-47": {
+      "id": "algo-47",
+      "subject": "algorithms",
+      "label": "알고리즘 gen reads 실습 코드",
+      "kind": "code"
+    },
+    "algo-48": {
+      "id": "algo-48",
+      "subject": "algorithms",
+      "label": "알고리즘 gen reference 실습 코드",
+      "kind": "code"
+    },
+    "algo-49": {
+      "id": "algo-49",
+      "subject": "algorithms",
+      "label": "알고리즘 greedy overlap 실습 코드",
+      "kind": "code"
+    },
+    "algo-50": {
+      "id": "algo-50",
+      "subject": "algorithms",
+      "label": "알고리즘 ssake 실습 코드",
+      "kind": "code"
+    },
+    "algo-51": {
+      "id": "algo-51",
+      "subject": "algorithms",
+      "label": "알고리즘 check eval k 실습 코드",
+      "kind": "code"
+    },
+    "algo-52": {
+      "id": "algo-52",
+      "subject": "algorithms",
+      "label": "알고리즘 plot 실습 코드",
+      "kind": "code"
+    },
+    "algo-53": {
+      "id": "algo-53",
+      "subject": "algorithms",
+      "label": "알고리즘 plot followup 실습 코드",
+      "kind": "code"
+    },
+    "algo-54": {
+      "id": "algo-54",
+      "subject": "algorithms",
+      "label": "알고리즘 run experiments 실습 코드",
+      "kind": "code"
+    },
+    "algo-55": {
+      "id": "algo-55",
+      "subject": "algorithms",
+      "label": "알고리즘 run followup 실습 코드",
+      "kind": "code"
+    },
+    "algo-56": {
+      "id": "algo-56",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec1-2 9번 실습 코드",
+      "kind": "code"
+    },
+    "algo-57": {
+      "id": "algo-57",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec1-2 10-1번 실습 코드",
+      "kind": "code"
+    },
+    "algo-58": {
+      "id": "algo-58",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec1-2 10-2번 실습 코드",
+      "kind": "code"
+    },
+    "algo-59": {
+      "id": "algo-59",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec3-4 2-1번 실습 코드",
+      "kind": "code"
+    },
+    "algo-60": {
+      "id": "algo-60",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec3-4 2-2번 실습 코드",
+      "kind": "code"
+    },
+    "algo-61": {
+      "id": "algo-61",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec3-4 3-1번 실습 코드",
+      "kind": "code"
+    },
+    "algo-62": {
+      "id": "algo-62",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec3-4 3-2번 실습 코드",
+      "kind": "code"
+    },
+    "algo-63": {
+      "id": "algo-63",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec3-4 4-1번 실습 코드",
+      "kind": "code"
+    },
+    "algo-64": {
+      "id": "algo-64",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec3-4 4-2번 실습 코드",
+      "kind": "code"
+    },
+    "algo-65": {
+      "id": "algo-65",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec3-4 5번 실습 코드",
+      "kind": "code"
+    },
+    "algo-66": {
+      "id": "algo-66",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec5-6 1번 실습 코드",
+      "kind": "code"
+    },
+    "algo-67": {
+      "id": "algo-67",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec7-8 1번 실습 코드",
+      "kind": "code"
+    },
+    "algo-68": {
+      "id": "algo-68",
+      "subject": "algorithms",
+      "label": "알고리즘 4분반 Lec7-8 2번 실습 코드",
+      "kind": "code"
+    },
+    "algo-69": {
+      "id": "algo-69",
+      "subject": "algorithms",
+      "label": "알고리즘 그래프 실습 코드",
+      "kind": "code"
+    },
+    "algo-70": {
+      "id": "algo-70",
+      "subject": "algorithms",
+      "label": "알고리즘 프로젝트준비 1번 실습 코드",
+      "kind": "code"
+    },
+    "algo-71": {
+      "id": "algo-71",
+      "subject": "algorithms",
+      "label": "알고리즘 프로젝트준비 2번 실습 코드",
+      "kind": "code"
+    },
+    "algo-72": {
+      "id": "algo-72",
+      "subject": "algorithms",
+      "label": "알고리즘 build report 실습 코드",
+      "kind": "code"
+    },
+    "os-01": {
+      "id": "os-01",
+      "subject": "operating-systems",
+      "label": "운영체제 1-2. os background 교안",
+      "kind": "slides",
+      "pages": 33
+    },
+    "os-02": {
+      "id": "os-02",
+      "subject": "operating-systems",
+      "label": "운영체제 2-1. process creation 교안",
+      "kind": "slides",
+      "pages": 35
+    },
+    "os-03": {
+      "id": "os-03",
+      "subject": "operating-systems",
+      "label": "운영체제 2-2. process api 교안",
+      "kind": "slides",
+      "pages": 43
+    },
+    "os-04": {
+      "id": "os-04",
+      "subject": "operating-systems",
+      "label": "운영체제 3-1. process api advanced 교안",
+      "kind": "slides",
+      "pages": 41
+    },
+    "os-05": {
+      "id": "os-05",
+      "subject": "operating-systems",
+      "label": "운영체제 3-2. thread 교안",
+      "kind": "slides",
+      "pages": 34
+    },
+    "os-06": {
+      "id": "os-06",
+      "subject": "operating-systems",
+      "label": "운영체제 4. scheduling 교안",
+      "kind": "slides",
+      "pages": 48
+    },
+    "os-07": {
+      "id": "os-07",
+      "subject": "operating-systems",
+      "label": "운영체제 5. synchronization 교안",
+      "kind": "slides",
+      "pages": 129
+    },
+    "os-08": {
+      "id": "os-08",
+      "subject": "operating-systems",
+      "label": "운영체제 6. patterns and bugs 교안",
+      "kind": "slides",
+      "pages": 83
+    },
+    "os-09": {
+      "id": "os-09",
+      "subject": "operating-systems",
+      "label": "운영체제 7. main memory 교안",
+      "kind": "slides",
+      "pages": 68
+    },
+    "os-10": {
+      "id": "os-10",
+      "subject": "operating-systems",
+      "label": "운영체제 8. virtual memory 교안",
+      "kind": "slides",
+      "pages": 70
+    },
+    "os-11": {
+      "id": "os-11",
+      "subject": "operating-systems",
+      "label": "운영체제 pintos ex1 slides 교안",
+      "kind": "slides",
+      "pages": 43
+    },
+    "os-12": {
+      "id": "os-12",
+      "subject": "operating-systems",
+      "label": "운영체제 trap context switch 정리 교안",
+      "kind": "slides",
+      "pages": 15
+    },
+    "os-13": {
+      "id": "os-13",
+      "subject": "operating-systems",
+      "label": "운영체제 과제1",
+      "kind": "assignment"
+    },
+    "os-14": {
+      "id": "os-14",
+      "subject": "operating-systems",
+      "label": "운영체제 과제1",
+      "kind": "assignment",
+      "pages": 6
+    },
+    "os-15": {
+      "id": "os-15",
+      "subject": "operating-systems",
+      "label": "운영체제 과제2",
+      "kind": "assignment"
+    },
+    "os-16": {
+      "id": "os-16",
+      "subject": "operating-systems",
+      "label": "운영체제 과제2",
+      "kind": "assignment",
+      "pages": 5
+    },
+    "os-17": {
+      "id": "os-17",
+      "subject": "operating-systems",
+      "label": "운영체제 과제3",
+      "kind": "assignment"
+    },
+    "os-18": {
+      "id": "os-18",
+      "subject": "operating-systems",
+      "label": "운영체제 과제3",
+      "kind": "assignment",
+      "pages": 8
+    },
+    "os-19": {
+      "id": "os-19",
+      "subject": "operating-systems",
+      "label": "운영체제 과제4",
+      "kind": "assignment"
+    },
+    "os-20": {
+      "id": "os-20",
+      "subject": "operating-systems",
+      "label": "운영체제 hw1 과제",
+      "kind": "assignment",
+      "pages": 8
+    },
+    "os-21": {
+      "id": "os-21",
+      "subject": "operating-systems",
+      "label": "운영체제 hw2 과제",
+      "kind": "assignment",
+      "pages": 8
+    },
+    "os-22": {
+      "id": "os-22",
+      "subject": "operating-systems",
+      "label": "운영체제 hw3 과제",
+      "kind": "assignment",
+      "pages": 9
+    },
+    "os-23": {
+      "id": "os-23",
+      "subject": "operating-systems",
+      "label": "운영체제 hw4 과제",
+      "kind": "assignment",
+      "pages": 16
+    },
+    "os-24": {
+      "id": "os-24",
+      "subject": "operating-systems",
+      "label": "운영체제 hw4 과제",
+      "kind": "assignment",
+      "pages": 10
+    },
+    "os-25": {
+      "id": "os-25",
+      "subject": "operating-systems",
+      "label": "운영체제 PinsOS실습2 과제",
+      "kind": "assignment",
+      "pages": 16
+    },
+    "os-26": {
+      "id": "os-26",
+      "subject": "operating-systems",
+      "label": "운영체제 PintOS2 Report 과제",
+      "kind": "assignment"
+    },
+    "os-27": {
+      "id": "os-27",
+      "subject": "operating-systems",
+      "label": "운영체제 PintOS Alarm Clock Report 과제",
+      "kind": "assignment"
+    },
+    "os-28": {
+      "id": "os-28",
+      "subject": "operating-systems",
+      "label": "운영체제 PintOS실습1 과제",
+      "kind": "assignment",
+      "pages": 8
+    },
+    "os-29": {
+      "id": "os-29",
+      "subject": "operating-systems",
+      "label": "운영체제 보고서 초안 과제",
+      "kind": "assignment"
+    },
+    "os-30": {
+      "id": "os-30",
+      "subject": "operating-systems",
+      "label": "운영체제 capture child output 실습 코드",
+      "kind": "code"
+    },
+    "os-31": {
+      "id": "os-31",
+      "subject": "operating-systems",
+      "label": "운영체제 fork exec 실습 코드",
+      "kind": "code"
+    },
+    "os-32": {
+      "id": "os-32",
+      "subject": "operating-systems",
+      "label": "운영체제 fork memory 실습 코드",
+      "kind": "code"
+    },
+    "os-33": {
+      "id": "os-33",
+      "subject": "operating-systems",
+      "label": "운영체제 mini pipeline 실습 코드",
+      "kind": "code"
+    },
+    "os-34": {
+      "id": "os-34",
+      "subject": "operating-systems",
+      "label": "운영체제 race test 실습 코드",
+      "kind": "code"
+    },
+    "os-35": {
+      "id": "os-35",
+      "subject": "operating-systems",
+      "label": "운영체제 shm prodcon 실습 코드",
+      "kind": "code"
+    },
+    "os-36": {
+      "id": "os-36",
+      "subject": "operating-systems",
+      "label": "운영체제 signal test 실습 코드",
+      "kind": "code"
+    },
+    "os-37": {
+      "id": "os-37",
+      "subject": "operating-systems",
+      "label": "운영체제 syscall asm 실습 코드",
+      "kind": "code"
+    },
+    "os-38": {
+      "id": "os-38",
+      "subject": "operating-systems",
+      "label": "운영체제 thread speedup 실습 코드",
+      "kind": "code"
+    },
+    "os-39": {
+      "id": "os-39",
+      "subject": "operating-systems",
+      "label": "운영체제 two pipe rpc 실습 코드",
+      "kind": "code"
+    },
+    "os-40": {
+      "id": "os-40",
+      "subject": "operating-systems",
+      "label": "운영체제 wait status 실습 코드",
+      "kind": "code"
+    },
+    "dm-01": {
+      "id": "dm-01",
+      "subject": "discrete-math",
+      "label": "이산수학 2 수의 표현과 연산 교안",
+      "kind": "slides",
+      "pages": 93
+    },
+    "dm-02": {
+      "id": "dm-02",
+      "subject": "discrete-math",
+      "label": "이산수학 3 명제와 논리 교안",
+      "kind": "slides",
+      "pages": 83
+    },
+    "dm-03": {
+      "id": "dm-03",
+      "subject": "discrete-math",
+      "label": "이산수학 4 증명 교안",
+      "kind": "slides",
+      "pages": 66
+    },
+    "dm-04": {
+      "id": "dm-04",
+      "subject": "discrete-math",
+      "label": "이산수학 4 집합 교안",
+      "kind": "slides",
+      "pages": 78
+    },
+    "dm-05": {
+      "id": "dm-05",
+      "subject": "discrete-math",
+      "label": "이산수학 5 6 행렬 교안",
+      "kind": "slides",
+      "pages": 129
+    },
+    "dm-06": {
+      "id": "dm-06",
+      "subject": "discrete-math",
+      "label": "이산수학 8 관계 교안",
+      "kind": "slides",
+      "pages": 129
+    },
+    "dm-07": {
+      "id": "dm-07",
+      "subject": "discrete-math",
+      "label": "이산수학 9 함수 교안",
+      "kind": "slides",
+      "pages": 77
+    },
+    "dm-08": {
+      "id": "dm-08",
+      "subject": "discrete-math",
+      "label": "이산수학 10~11 그래프 교안",
+      "kind": "slides",
+      "pages": 107
+    },
+    "dm-09": {
+      "id": "dm-09",
+      "subject": "discrete-math",
+      "label": "이산수학 11 12 트리 교안",
+      "kind": "slides",
+      "pages": 135
+    },
+    "dm-10": {
+      "id": "dm-10",
+      "subject": "discrete-math",
+      "label": "이산수학 관계 교재",
+      "kind": "textbook",
+      "pages": 4
+    },
+    "dm-11": {
+      "id": "dm-11",
+      "subject": "discrete-math",
+      "label": "이산수학 그래프 교재",
+      "kind": "textbook",
+      "pages": 4
+    },
+    "dm-12": {
+      "id": "dm-12",
+      "subject": "discrete-math",
+      "label": "이산수학 트리 교재",
+      "kind": "textbook",
+      "pages": 5
+    },
+    "dm-13": {
+      "id": "dm-13",
+      "subject": "discrete-math",
+      "label": "이산수학 함수 교재",
+      "kind": "textbook",
+      "pages": 2
+    },
+    "ds-01": {
+      "id": "ds-01",
+      "subject": "data-structures",
+      "label": "자료구조 assignment1 과제",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "ds-02": {
+      "id": "ds-02",
+      "subject": "data-structures",
+      "label": "자료구조 요약문2 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "at-01": {
+      "id": "at-01",
+      "subject": "autonomous-things",
+      "label": "자율사물입문 기말고사 기출/족보",
+      "kind": "past-exam",
+      "pages": 11
+    },
+    "co-01": {
+      "id": "co-01",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 Chap1-1 교안",
+      "kind": "slides",
+      "pages": 18
+    },
+    "co-02": {
+      "id": "co-02",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 Chap1-2 교안",
+      "kind": "slides",
+      "pages": 14
+    },
+    "co-03": {
+      "id": "co-03",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 chap1-3 교안",
+      "kind": "slides",
+      "pages": 30
+    },
+    "co-04": {
+      "id": "co-04",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 chap2-1 교안",
+      "kind": "slides",
+      "pages": 19
+    },
+    "co-05": {
+      "id": "co-05",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 chap2-2 교안",
+      "kind": "slides",
+      "pages": 23
+    },
+    "co-06": {
+      "id": "co-06",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 Chap3 교안",
+      "kind": "slides",
+      "pages": 24
+    },
+    "co-07": {
+      "id": "co-07",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 Chap4 교안",
+      "kind": "slides",
+      "pages": 31
+    },
+    "co-08": {
+      "id": "co-08",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 chap5-1 교안",
+      "kind": "slides",
+      "pages": 28
+    },
+    "co-09": {
+      "id": "co-09",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 Chap5 2 교안",
+      "kind": "slides",
+      "pages": 23
+    },
+    "co-10": {
+      "id": "co-10",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 chap8 교안",
+      "kind": "slides",
+      "pages": 35
+    },
+    "co-11": {
+      "id": "co-11",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 chap9 교안",
+      "kind": "slides",
+      "pages": 30
+    },
+    "co-12": {
+      "id": "co-12",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습1 교안",
+      "kind": "slides",
+      "pages": 22
+    },
+    "co-13": {
+      "id": "co-13",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습3 교안",
+      "kind": "slides",
+      "pages": 23
+    },
+    "co-14": {
+      "id": "co-14",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습4 교안",
+      "kind": "slides",
+      "pages": 36
+    },
+    "co-15": {
+      "id": "co-15",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습5 교안",
+      "kind": "slides",
+      "pages": 12
+    },
+    "co-16": {
+      "id": "co-16",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습6 교안",
+      "kind": "slides",
+      "pages": 13
+    },
+    "co-17": {
+      "id": "co-17",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습7 교안",
+      "kind": "slides",
+      "pages": 11
+    },
+    "co-18": {
+      "id": "co-18",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습8 교안",
+      "kind": "slides",
+      "pages": 12
+    },
+    "co-19": {
+      "id": "co-19",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습9 교안",
+      "kind": "slides",
+      "pages": 14
+    },
+    "co-20": {
+      "id": "co-20",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 실습10 교안",
+      "kind": "slides",
+      "pages": 12
+    },
+    "co-21": {
+      "id": "co-21",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 2026 1 중간 컴구 기출/족보",
+      "kind": "past-exam"
+    },
+    "co-22": {
+      "id": "co-22",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제3",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "co-23": {
+      "id": "co-23",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제4",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "co-24": {
+      "id": "co-24",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제5",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "co-25": {
+      "id": "co-25",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제6",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "co-26": {
+      "id": "co-26",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제11",
+      "kind": "assignment"
+    },
+    "co-27": {
+      "id": "co-27",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제7",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "co-28": {
+      "id": "co-28",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제8",
+      "kind": "assignment",
+      "pages": 5
+    },
+    "co-29": {
+      "id": "co-29",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제9",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "co-30": {
+      "id": "co-30",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제10",
+      "kind": "assignment",
+      "pages": 4
+    },
+    "co-31": {
+      "id": "co-31",
+      "subject": "computer-organization",
+      "label": "컴퓨터구성 과제11",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "cg-01": {
+      "id": "cg-01",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 1강 교안",
+      "kind": "slides",
+      "pages": 31
+    },
+    "cg-02": {
+      "id": "cg-02",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 2강 교안",
+      "kind": "slides",
+      "pages": 21
+    },
+    "cg-03": {
+      "id": "cg-03",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 3강 교안",
+      "kind": "slides",
+      "pages": 47
+    },
+    "cg-04": {
+      "id": "cg-04",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 4강 교안",
+      "kind": "slides",
+      "pages": 49
+    },
+    "cg-05": {
+      "id": "cg-05",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 그래픽스 기말 교안",
+      "kind": "slides",
+      "pages": 2
+    },
+    "cg-06": {
+      "id": "cg-06",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 1강 과제",
+      "kind": "assignment"
+    },
+    "cg-07": {
+      "id": "cg-07",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 KNN Assignment report 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "cg-08": {
+      "id": "cg-08",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 Linear Classification report 과제",
+      "kind": "assignment",
+      "pages": 4
+    },
+    "cg-09": {
+      "id": "cg-09",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 linearCLassification report 과제",
+      "kind": "assignment"
+    },
+    "cg-10": {
+      "id": "cg-10",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 simpleCNN report 과제",
+      "kind": "assignment"
+    },
+    "cg-11": {
+      "id": "cg-11",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 simpleCNN report 과제",
+      "kind": "assignment",
+      "pages": 3
+    },
+    "cg-12": {
+      "id": "cg-12",
+      "subject": "computer-graphics",
+      "label": "컴퓨터그래픽스 linear classification 실습 코드",
+      "kind": "code"
+    },
+    "cn-01": {
+      "id": "cn-01",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L01 network edge core 교안",
+      "kind": "slides",
+      "pages": 51
+    },
+    "cn-02": {
+      "id": "cn-02",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L02 performance layers 교안",
+      "kind": "slides",
+      "pages": 39
+    },
+    "cn-03": {
+      "id": "cn-03",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L03 web email 교안",
+      "kind": "slides",
+      "pages": 67
+    },
+    "cn-04": {
+      "id": "cn-04",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L04 DNS 교안",
+      "kind": "slides",
+      "pages": 22
+    },
+    "cn-05": {
+      "id": "cn-05",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L05 streaming 교안",
+      "kind": "slides",
+      "pages": 32
+    },
+    "cn-06": {
+      "id": "cn-06",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L06 multiplexing 교안",
+      "kind": "slides",
+      "pages": 28
+    },
+    "cn-07": {
+      "id": "cn-07",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L07 UDP rdt 교안",
+      "kind": "slides",
+      "pages": 58
+    },
+    "cn-08": {
+      "id": "cn-08",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L08 TCP connection 교안",
+      "kind": "slides",
+      "pages": 30
+    },
+    "cn-09": {
+      "id": "cn-09",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L09 congestion control 교안",
+      "kind": "slides",
+      "pages": 17
+    },
+    "cn-10": {
+      "id": "cn-10",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L10 TCP congestion 교안",
+      "kind": "slides",
+      "pages": 26
+    },
+    "cn-11": {
+      "id": "cn-11",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L11 network router 교안",
+      "kind": "slides",
+      "pages": 45
+    },
+    "cn-12": {
+      "id": "cn-12",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L12 IP address 교안",
+      "kind": "slides",
+      "pages": 25
+    },
+    "cn-13": {
+      "id": "cn-13",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L13 NAT IPv6 교안",
+      "kind": "slides",
+      "pages": 17
+    },
+    "cn-14": {
+      "id": "cn-14",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L14 Gforward 교안",
+      "kind": "slides",
+      "pages": 24
+    },
+    "cn-15": {
+      "id": "cn-15",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L15 routing LSDV 교안",
+      "kind": "slides",
+      "pages": 54
+    },
+    "cn-16": {
+      "id": "cn-16",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L16 OSPF BGP 교안",
+      "kind": "slides",
+      "pages": 26
+    },
+    "cn-17": {
+      "id": "cn-17",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 L17 SDN mng 교안",
+      "kind": "slides",
+      "pages": 45
+    },
+    "cn-18": {
+      "id": "cn-18",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 HW3 과제",
+      "kind": "assignment",
+      "pages": 5
+    },
+    "cn-19": {
+      "id": "cn-19",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 HW 1 sol 과제",
+      "kind": "assignment",
+      "pages": 4
+    },
+    "cn-20": {
+      "id": "cn-20",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 HW 2 과제",
+      "kind": "assignment",
+      "pages": 4
+    },
+    "cn-21": {
+      "id": "cn-21",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 HW 4 과제",
+      "kind": "assignment",
+      "pages": 4
+    },
+    "cn-22": {
+      "id": "cn-22",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 hw2 과제",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "cn-23": {
+      "id": "cn-23",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 실습과제1",
+      "kind": "assignment"
+    },
+    "cn-24": {
+      "id": "cn-24",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 실습과제1",
+      "kind": "assignment",
+      "pages": 2
+    },
+    "cn-25": {
+      "id": "cn-25",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 attack homework 실습 코드",
+      "kind": "code"
+    },
+    "cn-26": {
+      "id": "cn-26",
+      "subject": "computer-networks",
+      "label": "컴퓨터네트워크 socket connection homework 실습 코드",
+      "kind": "code"
+    },
+    "pl-01": {
+      "id": "pl-01",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment5 과제",
+      "kind": "assignment"
+    },
+    "pl-02": {
+      "id": "pl-02",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment1 과제",
+      "kind": "assignment"
+    },
+    "pl-03": {
+      "id": "pl-03",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment2 과제",
+      "kind": "assignment"
+    },
+    "pl-04": {
+      "id": "pl-04",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment2 Report 과제",
+      "kind": "assignment",
+      "pages": 9
+    },
+    "pl-05": {
+      "id": "pl-05",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment3 과제",
+      "kind": "assignment"
+    },
+    "pl-06": {
+      "id": "pl-06",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment3 Report 과제",
+      "kind": "assignment",
+      "pages": 9
+    },
+    "pl-07": {
+      "id": "pl-07",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment4 과제",
+      "kind": "assignment"
+    },
+    "pl-08": {
+      "id": "pl-08",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment4 Report 과제",
+      "kind": "assignment",
+      "pages": 8
+    },
+    "pl-09": {
+      "id": "pl-09",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 assignment5 Report 과제",
+      "kind": "assignment",
+      "pages": 9
+    },
+    "pl-10": {
+      "id": "pl-10",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 AST 실습 코드",
+      "kind": "code"
+    },
+    "pl-11": {
+      "id": "pl-11",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 Lexer 실습 코드",
+      "kind": "code"
+    },
+    "pl-12": {
+      "id": "pl-12",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 Parser 실습 코드",
+      "kind": "code"
+    },
+    "pl-13": {
+      "id": "pl-13",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 Sint 실습 코드",
+      "kind": "code"
+    },
+    "pl-14": {
+      "id": "pl-14",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 State 실습 코드",
+      "kind": "code"
+    },
+    "pl-15": {
+      "id": "pl-15",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 q1 실습 코드",
+      "kind": "code"
+    },
+    "pl-16": {
+      "id": "pl-16",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 q2 실습 코드",
+      "kind": "code"
+    },
+    "pl-17": {
+      "id": "pl-17",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 q3 실습 코드",
+      "kind": "code"
+    },
+    "pl-18": {
+      "id": "pl-18",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 q4 실습 코드",
+      "kind": "code"
+    },
+    "pl-19": {
+      "id": "pl-19",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 q5 실습 코드",
+      "kind": "code"
+    },
+    "pl-20": {
+      "id": "pl-20",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 Token 실습 코드",
+      "kind": "code"
+    },
+    "pl-21": {
+      "id": "pl-21",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 TypeChecker 실습 코드",
+      "kind": "code"
+    },
+    "pl-22": {
+      "id": "pl-22",
+      "subject": "programming-languages",
+      "label": "프로그래밍언어론 TypeEnv 실습 코드",
+      "kind": "code"
+    },
+    "stat-01": {
+      "id": "stat-01",
+      "subject": "statistics",
+      "label": "확률및통계학입문 확률및통계학 입문 교재",
+      "kind": "textbook",
+      "pages": 417
     }
   }
 }
