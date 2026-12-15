@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "alg-03-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "합병 정렬의 시간 복잡도는?",
+      "choices": [
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "answer": 1,
+      "explanation": "최선과 최악 모두 O(n log n)이다."
+    },
+    {
+      "id": "alg-03-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "힙 정렬은 안정 정렬이다.",
+      "answer": false,
+      "explanation": "힙 연산 중 같은 값의 순서가 바뀔 수 있어 안정적이지 않다."
+    },
+    {
+      "id": "alg-03-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "값이 0부터 5인 배열의 계수 정렬에서 누적합 배열은 [2, 2, 4, 7, 7, 8]이다. 값 3이 차지하는 위치 범위(1부터)는?",
+      "choices": [
+        "3번째부터 4번째",
+        "4번째부터 6번째",
+        "5번째부터 7번째",
+        "7번째만"
+      ],
+      "answer": 2,
+      "explanation": "값 2까지 4개가 있으므로 값 3은 5번째부터 7번째이다."
+    },
+    {
+      "id": "alg-03-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "기수 정렬의 각 자리 정렬이 가져야 하는 성질을 쓰라.",
+      "answer": "안정성(stable)",
+      "explanation": "앞 자리까지의 순서가 같은 자릿값에서 보존되어야 한다."
+    },
+    {
+      "id": "alg-03-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "비교 기반 정렬의 최악 시간 하한은?",
+      "choices": [
+        "Ω(n log n)",
+        "Ω(n)",
+        "Ω(n^2)",
+        "Ω(log n)"
+      ],
+      "answer": 0,
+      "explanation": "결정 트리의 높이가 log(n!)이므로 Ω(n log n)이다."
+    },
+    {
+      "id": "alg-03-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "계수 정렬은 값의 범위 k가 매우 커도 항상 선형 시간이다.",
+      "answer": false,
+      "explanation": "시간은 O(n + k)이므로 k가 크면 느려진다."
+    }
+  ]
+}

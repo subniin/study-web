@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "alg-10-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "허용 불일치가 2개일 때 read를 몇 조각으로 나누면 적어도 한 조각이 완전 일치하는가?",
+      "choices": [
+        "2조각",
+        "4조각",
+        "3조각",
+        "1조각"
+      ],
+      "answer": 2,
+      "explanation": "D + 1 = 3조각이면 비둘기집 원리로 보장된다."
+    },
+    {
+      "id": "alg-10-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "단순 매핑 시간 N·M·L·t에는 허용 불일치 D가 곱해진다.",
+      "answer": false,
+      "explanation": "위치마다 L번 비교하는 비용이며 D는 곱해지지 않는다."
+    },
+    {
+      "id": "alg-10-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "DNA 참조 길이 N, 길이 k인 k-mer 인덱스에서 항목당 평균 위치 수는?",
+      "choices": [
+        "N × 4^k",
+        "N / 4^k",
+        "4^k / N",
+        "N"
+      ],
+      "answer": 1,
+      "explanation": "4^k종류에 N개의 위치가 퍼지므로 N / 4^k이다."
+    },
+    {
+      "id": "alg-10-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "banana$의 BWT 결과 문자열을 쓰라.",
+      "answer": "annb$aa",
+      "explanation": "회전을 사전순으로 정렬한 표의 마지막 열이다."
+    },
+    {
+      "id": "alg-10-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "인덱스는 read마다 새로 만들어야 한다.",
+      "answer": false,
+      "explanation": "참조 서열에 대해 한 번 만들어 모든 read에 재사용한다."
+    },
+    {
+      "id": "alg-10-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "수업에서 안내된 Lec10의 중간고사 범위는 어디까지인가?",
+      "choices": [
+        "Lec10 전체",
+        "Lec9까지",
+        "BWT 전체",
+        "Lec10 17쪽 부근까지"
+      ],
+      "answer": 3,
+      "explanation": "녹음 정리에 따르면 인덱싱 알고리즘이 나오는 17쪽 부근까지이며 BWT는 범위 밖이다."
+    }
+  ]
+}

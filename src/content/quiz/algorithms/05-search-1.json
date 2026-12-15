@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "alg-05-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "정렬된 원소 16개에 대한 이진 탐색의 최악 비교 횟수는?",
+      "choices": [
+        "4번",
+        "16번",
+        "5번",
+        "8번"
+      ],
+      "answer": 2,
+      "explanation": "floor(log2 16) + 1 = 5번이다."
+    },
+    {
+      "id": "alg-05-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "이진 탐색은 정렬되지 않은 배열에서도 올바르게 동작한다.",
+      "answer": false,
+      "explanation": "정렬을 전제로 가운데 값 비교로 범위를 줄인다."
+    },
+    {
+      "id": "alg-05-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "BST에서 자식이 둘인 노드를 삭제할 때 그 자리에 대신 올리는 값은?",
+      "choices": [
+        "루트의 값",
+        "왼쪽 자식의 값",
+        "오른쪽 자식의 값",
+        "오른쪽 서브트리의 최솟값"
+      ],
+      "answer": 3,
+      "explanation": "오른쪽 서브트리의 최솟값(후속자)이나 왼쪽 서브트리의 최댓값을 올린다."
+    },
+    {
+      "id": "alg-05-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "정렬된 순서로 키를 삽입한 BST의 탐색 최악 시간을 쓰라.",
+      "answer": "O(n)",
+      "explanation": "한쪽으로 늘어진 리스트 모양이 되어 높이가 n이 된다."
+    },
+    {
+      "id": "alg-05-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "BST를 중위 순회하면 키가 오름차순으로 나온다.",
+      "answer": true,
+      "explanation": "왼쪽, 자신, 오른쪽 순서가 키의 오름차순이다."
+    }
+  ]
+}

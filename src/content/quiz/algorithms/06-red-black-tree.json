@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "alg-06-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "Red-Black Tree에서 새로 삽입하는 노드의 색은?",
+      "choices": [
+        "검정",
+        "빨강",
+        "부모와 같은 색",
+        "삼촌과 같은 색"
+      ],
+      "answer": 1,
+      "explanation": "검정 높이를 해치지 않기 위해 항상 빨강으로 넣는다."
+    },
+    {
+      "id": "alg-06-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "삼촌이 빨강이면 부모와 삼촌을 검정으로, 할아버지를 빨강으로 바꾼다.",
+      "answer": true,
+      "explanation": "삽입의 recolor 경우이며 이후 할아버지를 새 노드처럼 위로 이어서 검사한다."
+    },
+    {
+      "id": "alg-06-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "삽입 후 부모는 빨강, 삼촌은 검정이고 새 노드가 바깥쪽 자식일 때 수행하는 동작은?",
+      "choices": [
+        "할아버지 기준 회전 후 색 변경",
+        "부모만 검정으로 변경",
+        "삼촌을 빨강으로 변경",
+        "아무 동작 없음"
+      ],
+      "answer": 0,
+      "explanation": "할아버지를 기준으로 한 번 회전하고 부모를 검정, 할아버지를 빨강으로 바꾼다."
+    },
+    {
+      "id": "alg-06-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "어떤 노드에서 후손 잎까지 모든 경로에 있는 검정 노드 수가 같다는 성질에서 이 수를 무엇이라 부르는가?",
+      "answer": "검정 높이(black height)",
+      "explanation": "이 성질과 빨강 연속 금지로 높이가 O(log n)이 된다."
+    },
+    {
+      "id": "alg-06-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "삭제에서 이중 흑색 노드의 형제가 검정이고 그 두 자식이 모두 검정일 때의 처리는?",
+      "choices": [
+        "부모를 회전한다",
+        "형제를 검정으로 유지한 채 종료한다",
+        "형제를 빨강으로 바꾸고 이중 흑색을 부모로 올린다",
+        "루트를 삭제한다"
+      ],
+      "answer": 2,
+      "explanation": "형제를 빨강으로 바꾸고 이중 흑색을 부모로 올린다."
+    },
+    {
+      "id": "alg-06-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "Red-Black Tree에서 빨간 노드의 자식은 빨강일 수 있다.",
+      "answer": false,
+      "explanation": "빨강이 연속되면 4번 성질이 깨진다. 자식은 모두 검정이어야 한다."
+    }
+  ]
+}
