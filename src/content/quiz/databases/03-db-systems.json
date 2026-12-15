@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "db-03-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "스키마에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "특정 시점의 저장된 값의 집합",
+        "구조와 제약 조건의 기술",
+        "사용자 권한 목록",
+        "인덱스의 크기"
+      ],
+      "answer": 1,
+      "explanation": "스키마는 구조와 제약 조건의 기술로 자주 바뀌지 않는다."
+    },
+    {
+      "id": "db-03-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "외부 스키마와 개념 스키마 사이의 사상이 보장하는 것은?",
+      "choices": [
+        "논리적 독립성",
+        "물리적 독립성",
+        "동시성 제어",
+        "무결성 제약"
+      ],
+      "answer": 0,
+      "explanation": "논리적 독립성이다. 개념과 내부 사이의 사상은 물리적 독립성을 보장한다."
+    },
+    {
+      "id": "db-03-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "DROP TABLE은 데이터를 지우는 명령이므로 DML에 속한다.",
+      "answer": false,
+      "explanation": "표 구조를 없애는 명령이라 DDL이다. 행 삭제는 DML의 DELETE다."
+    },
+    {
+      "id": "db-03-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "GRANT와 REVOKE가 속하는 데이터 언어의 종류를 쓰라.",
+      "answer": "DCL(데이터 제어어)",
+      "explanation": "권한 부여와 회수는 제어어에 속한다."
+    },
+    {
+      "id": "db-03-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "하나의 데이터베이스에는 외부 스키마가 여러 개 있을 수 있다.",
+      "answer": true,
+      "explanation": "사용자 집단마다 다른 외부 스키마를 둘 수 있다. 개념 스키마와 내부 스키마는 하나다."
+    },
+    {
+      "id": "db-03-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "UPDATE Emp SET salary = salary + 100은 어느 언어의 명령인가?",
+      "choices": [
+        "DDL",
+        "DCL",
+        "DML",
+        "TCL"
+      ],
+      "answer": 2,
+      "explanation": "값을 바꾸는 명령이므로 DML이다."
+    }
+  ]
+}

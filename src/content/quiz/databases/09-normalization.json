@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "db-09-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "R(A, B, C), F = { A → B, B → C }에서 후보키는?",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "BC"
+      ],
+      "answer": 0,
+      "explanation": "A+ = {A, B, C}이고 A는 어떤 FD의 오른쪽에도 없으므로 키에 포함된다. 후보키는 A이다."
+    },
+    {
+      "id": "db-09-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "후보키의 일부만이 비주속성을 결정하는 종속을 무엇이라 하는가?",
+      "choices": [
+        "이행 종속",
+        "다치 종속",
+        "부분 종속",
+        "조인 종속"
+      ],
+      "answer": 2,
+      "explanation": "부분 함수 종속이며 2NF에서 제거 대상이다."
+    },
+    {
+      "id": "db-09-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "모든 함수 종속에서 결정자가 슈퍼키이면 그 릴레이션은 BCNF이다.",
+      "answer": true,
+      "explanation": "BCNF의 정의다."
+    },
+    {
+      "id": "db-09-04",
+      "type": "ox",
+      "origin": "authored",
+      "question": "3NF를 만족하면 항상 BCNF도 만족한다.",
+      "answer": false,
+      "explanation": "오른쪽이 주속성인 경우 3NF는 통과하지만 결정자가 슈퍼키가 아니므로 BCNF는 아닐 수 있다."
+    },
+    {
+      "id": "db-09-05",
+      "type": "short",
+      "origin": "authored",
+      "question": "F = { A → B, BC → D, D → E }에서 {A, C}의 폐포에 들어가는 속성을 모두 쓰라. (R은 A부터 E)",
+      "answer": "A, B, C, D, E",
+      "explanation": "A로 B, BC로 D, D로 E가 차례로 추가되어 전체가 된다."
+    },
+    {
+      "id": "db-09-06",
+      "type": "choice",
+      "origin": "authored",
+      "question": "R(Student, Course, Prof), F = { (Student, Course) → Prof, Prof → Course }는 어느 정규형까지 만족하는가?",
+      "choices": [
+        "2NF까지",
+        "3NF까지(BCNF 아님)",
+        "BCNF",
+        "1NF도 아님"
+      ],
+      "answer": 1,
+      "explanation": "Prof → Course에서 Course가 주속성이라 3NF이지만 Prof는 슈퍼키가 아니라 BCNF는 아니다."
+    }
+  ]
+}

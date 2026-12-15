@@ -40,8 +40,8 @@
       "id": "alg-10-04",
       "type": "short",
       "origin": "authored",
-      "question": "banana$의 BWT 결과 문자열을 쓰라.",
-      "answer": "annb$aa",
+      "question": "banana#의 BWT 결과 문자열을 쓰라.",
+      "answer": "annb#aa",
       "explanation": "회전을 사전순으로 정렬한 표의 마지막 열이다."
     },
     {

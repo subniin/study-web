@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "db-04-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "주소를 시, 구, 상세로 나눌 수 있는 속성의 종류는?",
+      "choices": [
+        "단순 속성",
+        "다치 속성",
+        "유도 속성",
+        "복합 속성"
+      ],
+      "answer": 3,
+      "explanation": "부분으로 나뉘는 값은 복합 속성이다."
+    },
+    {
+      "id": "db-04-02",
+      "type": "choice",
+      "origin": "authored",
+      "question": "생년월일에서 계산할 수 있는 나이 속성은?",
+      "choices": [
+        "다치 속성",
+        "유도 속성",
+        "복합 속성",
+        "키 속성"
+      ],
+      "answer": 1,
+      "explanation": "다른 속성에서 계산되는 값이므로 유도 속성이다."
+    },
+    {
+      "id": "db-04-03",
+      "type": "ox",
+      "origin": "authored",
+      "question": "약한 개체는 자신의 속성만으로 완전히 식별할 수 있다.",
+      "answer": false,
+      "explanation": "소유 개체의 키와 자신의 부분 키를 합쳐야 식별된다."
+    },
+    {
+      "id": "db-04-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "한 의사가 여러 진료를 맡고 각 진료는 한 명의 의사만 맡는다. 의사와 진료의 관계 대응 수를 쓰라.",
+      "answer": "1:N",
+      "explanation": "의사 하나에 진료 여럿이고 진료 하나에 의사 하나이므로 1:N이다."
+    },
+    {
+      "id": "db-04-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "E-R 모델에서 관계도 속성을 가질 수 있다.",
+      "answer": true,
+      "explanation": "수강 관계의 성적처럼 관계에 붙는 속성이 있을 수 있다."
+    }
+  ]
+}

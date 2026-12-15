@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "db-12-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "고객 릴레이션을 지역에 따라 행으로 나누는 방식은?",
+      "choices": [
+        "수직 단편화",
+        "수평 단편화",
+        "완전 중복",
+        "부분 중복"
+      ],
+      "answer": 1,
+      "explanation": "행을 나누므로 수평 단편화다."
+    },
+    {
+      "id": "db-12-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "수직 단편화에서는 단편을 재구성하기 위해 기본키를 모든 단편에 포함해야 한다.",
+      "answer": true,
+      "explanation": "기본키로 조인해야 원래 릴레이션을 되돌릴 수 있다."
+    },
+    {
+      "id": "db-12-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "분산 데이터베이스에서 복제의 단점은?",
+      "choices": [
+        "읽기 속도 저하",
+        "가용성 저하",
+        "갱신 시 사본 일관성 유지 비용",
+        "단편화 불가능"
+      ],
+      "answer": 2,
+      "explanation": "갱신이 있으면 모든 사본의 일관성을 맞춰야 하는 비용이 든다."
+    },
+    {
+      "id": "db-12-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "여러 운영 시스템의 데이터를 의사 결정 지원용으로 통합해 저장하는 대규모 저장소는 무엇인가?",
+      "answer": "데이터 웨어하우스",
+      "explanation": "주제 지향, 통합, 시간 변이, 비휘발성이 특징이다."
+    },
+    {
+      "id": "db-12-05",
+      "type": "choice",
+      "origin": "authored",
+      "question": "멀티미디어 데이터베이스의 질의 결과 정렬 기준으로 가장 적절한 것은?",
+      "choices": [
+        "유사도(랭킹)",
+        "입력한 순서",
+        "파일 이름순",
+        "크기순"
+      ],
+      "answer": 0,
+      "explanation": "값 일치가 아니라 내용 유사도 순위로 정렬한다."
+    },
+    {
+      "id": "db-12-06",
+      "type": "ox",
+      "origin": "authored",
+      "question": "데이터 웨어하우스는 운영 DB처럼 수시로 수정되는 비휘발성이 아닌 저장소다.",
+      "answer": false,
+      "explanation": "웨어하우스는 비휘발성이어서 주기적으로 적재하고 이력을 보존한다."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "db-01-01",
+      "type": "choice",
+      "origin": "authored",
+      "question": "데이터베이스 정의에서 \"운영 데이터\"가 뜻하는 것은?",
+      "choices": [
+        "임시로 쓰고 버리는 데이터",
+        "개인 메모",
+        "조직 업무 수행에 필요한 데이터",
+        "백업용 복사본"
+      ],
+      "answer": 2,
+      "explanation": "조직의 업무 수행에 반드시 필요한 데이터를 뜻한다."
+    },
+    {
+      "id": "db-01-02",
+      "type": "ox",
+      "origin": "authored",
+      "question": "정보는 항상 데이터보다 상위 개념이라서 정보가 다시 데이터가 될 수 없다.",
+      "answer": false,
+      "explanation": "정보도 다른 처리의 입력이 되면 데이터 역할을 한다."
+    },
+    {
+      "id": "db-01-03",
+      "type": "choice",
+      "origin": "authored",
+      "question": "같은 정보가 여러 파일에 중복 저장되어 한쪽만 수정되면 생기는 문제는?",
+      "choices": [
+        "종속성",
+        "불일치",
+        "동시성",
+        "무결성"
+      ],
+      "answer": 1,
+      "explanation": "중복된 값이 서로 달라지는 일을 불일치라 한다."
+    },
+    {
+      "id": "db-01-04",
+      "type": "short",
+      "origin": "authored",
+      "question": "데이터베이스의 특징 중 위치(주소)가 아니라 값으로 데이터를 찾는 성질을 무엇이라 하는가?",
+      "answer": "내용 기반 참조(내용 참조)",
+      "explanation": "레코드의 위치가 아니라 내용을 조건으로 접근한다."
+    },
+    {
+      "id": "db-01-05",
+      "type": "ox",
+      "origin": "authored",
+      "question": "데이터베이스 방식에서는 데이터 중복이 전혀 없어야 한다.",
+      "answer": false,
+      "explanation": "중복을 최소화하고 통제할 뿐 완전히 없애는 것은 아니다."
+    }
+  ]
+}

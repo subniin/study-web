@@ -60,11 +60,11 @@ L = 12 read를 D = 2로 3조각(각 4글자)으로 나눈다. 불일치가 위�
 
 ### 예제 3: BWT 변환
 
-문자열 banana$($는 사전순에서 가장 앞).
+문자열 banana#(#는 사전순에서 가장 앞).
 
-1. 모든 회전: banana$, anana$b, nana$ba, ana$ban, na$bana, a$banan, $banana.
-2. 사전순 정렬: $banana, a$banan, ana$ban, anana$b, banana$, na$bana, nana$ba.
-3. 마지막 열을 위에서 아래로 읽으면 a, n, n, b, $, a, a이므로 BWT는 annb$aa이다. 같은 글자 n과 a가 모여 있다.
+1. 모든 회전: banana#, anana#b, nana#ba, ana#ban, na#bana, a#banan, #banana.
+2. 사전순 정렬: #banana, a#banan, ana#ban, anana#b, banana#, na#bana, nana#ba.
+3. 마지막 열을 위에서 아래로 읽으면 a, n, n, b, #, a, a이므로 BWT는 annb#aa이다. 같은 글자 n과 a가 모여 있다.
 
 <p class="source">근거: algo-11, algo-15, 매핑과 BWT 구간. 수치와 문자열은 새로 설정</p>
 
