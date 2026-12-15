@@ -1,0 +1,130 @@
+---
+import { groups } from '../lib/subjects.ts';
+import { subjectUrl } from '../lib/url.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+---
+
+<div class="subject-nav-wrap">
+  <div class="subject-mobile-bar">
+    <button type="button" class="btn" id="subject-open" aria-haspopup="dialog">
+      <Icon name="list" /> 과목
+    </button>
+  </div>
+
+  <aside class="subject-aside">
+    <nav aria-label="과목 탭">
+      {groups.map((g) => (
+        <div class="nav-group">
+          <p class="nav-group-label">{g.label}</p>
+          <ul>
+            {g.items.map((s) => (
+              <li>
+                <a href={subjectUrl(s.slug)} aria-current={s.slug === current ? 'page' : undefined}>{s.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </aside>
+
+  <dialog id="subject-dialog" aria-label="과목 선택">
+    <div class="dialog-head">
+      <strong>과목</strong>
+      <button type="button" class="btn" id="subject-close"><Icon name="close" /> 닫기</button>
+    </div>
+    <nav aria-label="과목 목록">
+      {groups.map((g) => (
+        <div class="nav-group">
+          <p class="nav-group-label">{g.label}</p>
+          <ul>
+            {g.items.map((s) => (
+              <li>
+                <a href={subjectUrl(s.slug)} aria-current={s.slug === current ? 'page' : undefined}>{s.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </dialog>
+</div>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#subject-dialog');
+  document.querySelector('#subject-open')?.addEventListener('click', () => dialog?.showModal());
+  document.querySelector('#subject-close')?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  .subject-mobile-bar {
+    margin-bottom: 0.5rem;
+  }
+  .subject-aside {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .subject-mobile-bar {
+      display: none;
+    }
+    .subject-aside {
+      display: block;
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+    }
+  }
+  .nav-group + .nav-group {
+    margin-top: 1rem;
+  }
+  .nav-group-label {
+    margin: 0 0 0.25rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding: 0 0.75rem;
+    border-radius: var(--radius-control);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.94rem;
+  }
+  li a:hover {
+    background-color: var(--surface);
+  }
+  li a[aria-current='page'] {
+    background-color: var(--surface);
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  dialog {
+    width: min(92vw, 28rem);
+    max-height: 85dvh;
+    padding: 1rem;
+  }
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+</style>

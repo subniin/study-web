@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChapterNav from '../../components/ChapterNav.astro';
+import { subjects } from '../../lib/subjects.ts';
+import { chapterUrl } from '../../lib/url.ts';
+import { extractExam } from '../../lib/exam.ts';
+import { writtenChapters, subjectQuizzes, chapterSlug } from '../../lib/content.ts';
+
+export function getStaticPaths() {
+  return subjects.map((subject) => ({ params: { subject: subject.slug }, props: { subject } }));
+}
+
+const { subject } = Astro.props;
+const chapters = await writtenChapters(subject.slug);
+const quizCounts = new Map((await subjectQuizzes(subject.slug)).map((q) => [q.id, q.data.items.length]));
+const rows = chapters.map((c) => ({
+  key: c.id,
+  slug: chapterSlug(c.id),
+  title: c.data.title,
+  quizCount: quizCounts.get(c.id) ?? 0,
+  ...extractExam(c.body ?? ''),
+}));
+---
+
+<Base title={`시험 대비 - ${subject.name}`} description={`${subject.name} 핵심 요약과 점검표`} subject={subject.slug}>
+  <main id="main-content" class="prose">
+    <h1>{subject.name}</h1>
+    <ChapterNav subject={subject.slug} variant="tabs" active="exam" />
+
+    {rows.length === 0 ? (
+      <section aria-labelledby="empty-heading">
+        <h2 id="empty-heading">시험 대비</h2>
+        <p>이 과목은 아직 작성된 단원이 없다. 단원이 작성되면 핵심 요약, 공식, 용어, 점검표가 여기에 모인다.</p>
+      </section>
+    ) : (
+      <>
+        <section aria-labelledby="check-heading">
+          <h2 id="check-heading">학습 점검표</h2>
+          <ul class="list-divided" id="checklist">
+            {rows.map((r) => (
+              <li class="check-row" data-chapter={r.key}>
+                <a href={chapterUrl(subject.slug, r.slug)}>{r.title}</a>
+                <span class="text-muted">
+                  퀴즈 {r.quizCount}문항, <span class="done-text">미완료</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="summary-heading">
+          <h2 id="summary-heading">단원별 핵심</h2>
+          {rows.map((r) => (
+            <div class="chapter-block">
+              <h3><a href={chapterUrl(subject.slug, r.slug)}>{r.title}</a></h3>
+              {r.summary.length > 0 && (
+                <>
+                  <h4>핵심 요약</h4>
+                  <ul>{r.summary.map((s) => <li set:html={s} />)}</ul>
+                </>
+              )}
+              {r.formulas.length > 0 && (
+                <>
+                  <h4>공식</h4>
+                  {r.formulas.map((f) => <div class="formula" set:html={f} />)}
+                </>
+              )}
+              {r.terms.length > 0 && (
+                <>
+                  <h4>용어</h4>
+                  <p>{r.terms.join(', ')}</p>
+                </>
+              )}
+            </div>
+          ))}
+        </section>
+      </>
+    )}
+  </main>
+</Base>
+
+<script>
+  import { openStore } from '../../lib/progress.ts';
+
+  const done = openStore().progress.completed;
+  document.querySelectorAll<HTMLElement>('#checklist [data-chapter]').forEach((li) => {
+    if (li.dataset.chapter! in done) li.querySelector('.done-text')!.textContent = '학습 완료';
+  });
+</script>
+
+<style>
+  .check-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    min-height: var(--touch-min);
+    padding: 0.4rem 0.25rem;
+  }
+  h4 {
+    margin: 1rem 0 0.35rem;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+  .chapter-block {
+    margin-bottom: 1.5rem;
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import { subjectUrl, withBase } from '../lib/url.ts';
+import Icon from './Icon.astro';
+
+interface Link {
+  href: string;
+  title: string;
+}
+interface Props {
+  subject: string;
+  variant: 'tabs' | 'pager';
+  active?: 'study' | 'quiz' | 'exam';
+  prev?: Link | null;
+  next?: Link | null;
+}
+const { subject, variant, active, prev, next } = Astro.props;
+const tabs = [
+  { id: 'study', label: '학습', href: subjectUrl(subject) },
+  { id: 'quiz', label: '문제', href: withBase(`${subject}/quiz/`) },
+  { id: 'exam', label: '시험 대비', href: withBase(`${subject}/exam/`) },
+];
+---
+
+{variant === 'tabs' && (
+  <nav aria-label="과목 내 메뉴" class="tabs">
+    {tabs.map((t) => (
+      <a href={t.href} aria-current={t.id === active ? 'page' : undefined}>{t.label}</a>
+    ))}
+  </nav>
+)}
+
+{variant === 'pager' && (
+  <nav aria-label="단원 이동" class="pager">
+    {prev ? <a href={prev.href} rel="prev"><Icon name="caret-left" /> 이전: {prev.title}</a> : <span />}
+    {next ? <a href={next.href} rel="next">다음: {next.title} <Icon name="caret-right" /></a> : <span />}
+  </nav>
+)}
+
+<style>
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0.5rem 0 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    overflow-x: auto;
+  }
+  .tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding: 0 1rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+  }
+  .tabs a:hover {
+    color: var(--text);
+  }
+  .tabs a[aria-current='page'] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .pager a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: var(--touch-min);
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>

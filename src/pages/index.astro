@@ -1,77 +1,181 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import subjectsData from '../data/subjects.json';
-import { chapterUrl } from '../lib/url.ts';
+import Icon from '../components/Icon.astro';
+import { groups, subjects } from '../lib/subjects.ts';
+import { chapterUrl, subjectUrl } from '../lib/url.ts';
+import { chapterSlug } from '../lib/content.ts';
 
-const totalSubjects = subjectsData.subjects.length;
-const totalChapters = subjectsData.subjects.reduce(
-  (sum, subject) => sum + subject.chapters.length,
-  0,
+const totalChapters = subjects.reduce((n, s) => n + s.chapters.length, 0);
+const written = await getCollection('chapters');
+// key -> display info for "이어서 학습"
+const chapterIndex = Object.fromEntries(
+  written.map((c) => [
+    c.id,
+    {
+      title: c.data.title,
+      subject: subjects.find((s) => s.slug === c.data.subject)?.name ?? c.data.subject,
+      href: chapterUrl(c.data.subject, chapterSlug(c.id)),
+    },
+  ]),
 );
-
-const groupedSubjects = subjectsData.groups.map((group) => ({
-  ...group,
-  items: subjectsData.subjects.filter((subject) => subject.group === group.id),
-}));
-
-const sampleHref = chapterUrl('deep-learning', '01-intro');
 ---
 
 <Base title="과목별 학습 노트">
   <main id="main-content" class="prose">
-    <header class="intro-header">
-      <h1>과목별 학습 노트</h1>
-      <p class="text-muted">
-        총 {totalSubjects}개 과목, {totalChapters}개 단원 구성. 현재 스캐폴드 검증 단계이며,
-        아래 시험 단원에서 수식(KaTeX)과 코드 강조(Shiki) 렌더링을 확인할 수 있다.
+    <h1>과목별 학습 노트</h1>
+    <p class="text-muted">{subjects.length}개 과목, 계획된 {totalChapters}개 단원. 진도는 이 브라우저에만 저장된다.</p>
+
+    <section aria-labelledby="continue-heading">
+      <h2 id="continue-heading">이어서 학습</h2>
+      <p id="continue-empty" class="text-muted">아직 학습 기록이 없다. 아래에서 과목을 골라 시작한다.</p>
+      <p id="continue-link" hidden>
+        <a class="btn btn-primary" id="continue-anchor" href="#"></a>
       </p>
-      <p>
-        <a class="btn btn-primary" href={sampleHref}>시험 단원 열기: 딥러닝입문 L01 소개</a>
-      </p>
-    </header>
+    </section>
 
     <section aria-labelledby="catalog-heading">
-      <h2 id="catalog-heading">과목 목차 ({totalSubjects}개 탭)</h2>
-      {groupedSubjects.map((group) => (
+      <h2 id="catalog-heading">과목</h2>
+      {groups.map((g) => (
         <div class="subject-group">
-          <h3>{group.label}</h3>
+          <h3>{g.label}</h3>
           <ul class="list-divided">
-            {group.items.map((subject) => (
-              <li class="subject-row">
-                <div>
-                  <strong>{subject.name}</strong>
-                  {'subtitle' in subject && subject.subtitle && (
-                    <span class="text-muted"> ({subject.subtitle})</span>
-                  )}
+            {g.items.map((s) => (
+              <li class="subject-row" data-subject={s.slug} data-total={s.chapters.length}>
+                <div class="subject-main">
+                  <a href={subjectUrl(s.slug)}>{s.name}</a>
+                  {s.subtitle && <span class="text-muted"> ({s.subtitle})</span>}
                 </div>
-                <span class="text-muted">
-                  등급 {subject.grade} / {subject.chapters.length}단원
-                </span>
+                <div class="subject-progress">
+                  <progress max={s.chapters.length} value="0" aria-label={`${s.name} 학습 진도`}></progress>
+                  <span class="text-muted count">0 / {s.chapters.length}단원</span>
+                </div>
               </li>
             ))}
           </ul>
         </div>
       ))}
     </section>
+
+    <section aria-labelledby="backup-heading">
+      <h2 id="backup-heading">진도 백업</h2>
+      <p class="text-muted">진도와 틀린 문제를 JSON 파일로 저장하거나 불러온다. 가져오면 현재 진도가 교체된다.</p>
+      <div class="backup-actions">
+        <button type="button" class="btn" id="export-btn"><Icon name="download" /> 진도 내보내기</button>
+        <label class="btn" for="import-file"><Icon name="upload" /> 진도 가져오기</label>
+        <input type="file" id="import-file" accept="application/json,.json" class="visually-file" />
+      </div>
+      <p id="backup-status" role="status" class="backup-status"></p>
+    </section>
+
+    <script type="application/json" id="chapter-index" set:html={JSON.stringify(chapterIndex)} />
   </main>
 </Base>
 
+<script>
+  import { openStore, parseImport, exportJson, countCompleted } from '../lib/progress.ts';
+
+  const store = openStore();
+  const index: Record<string, { title: string; subject: string; href: string }> = JSON.parse(
+    document.querySelector('#chapter-index')!.textContent!,
+  );
+
+  function refresh() {
+    const p = store.progress;
+    document.querySelectorAll<HTMLElement>('[data-subject]').forEach((row) => {
+      const n = countCompleted(p, row.dataset.subject!);
+      row.querySelector('progress')!.value = n;
+      row.querySelector('.count')!.textContent = `${n} / ${row.dataset.total}단원`;
+    });
+    const last = p.last && index[p.last];
+    document.querySelector<HTMLElement>('#continue-empty')!.hidden = !!last;
+    document.querySelector<HTMLElement>('#continue-link')!.hidden = !last;
+    if (last) {
+      const a = document.querySelector<HTMLAnchorElement>('#continue-anchor')!;
+      a.href = last.href;
+      a.textContent = `${last.subject}: ${last.title}`;
+    }
+  }
+  refresh();
+
+  const status = document.querySelector<HTMLElement>('#backup-status')!;
+
+  document.querySelector('#export-btn')!.addEventListener('click', () => {
+    const blob = new Blob([exportJson(store.progress)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'study-progress.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    status.className = 'backup-status';
+    status.textContent = '진도 파일을 내보냈다.';
+  });
+
+  document.querySelector<HTMLInputElement>('#import-file')!.addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    const result = parseImport(await file.text());
+    if (result.ok) {
+      store.replace(result.progress);
+      refresh();
+      status.className = 'backup-status';
+      status.textContent = '진도를 가져왔다.';
+    } else {
+      status.className = 'backup-status status-error';
+      status.textContent = `가져오기에 실패했다. 기존 진도는 그대로다. ${result.error}`;
+    }
+    input.value = '';
+  });
+</script>
+
 <style>
-  .intro-header {
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
   .subject-group {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
-
   .subject-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding: 0.65rem 0;
+    gap: 0.25rem 1rem;
+    padding: 0.4rem 0;
+  }
+  .subject-main a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 600;
+  }
+  .subject-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+  }
+  progress {
+    width: 7rem;
+    height: 0.5rem;
+    accent-color: var(--accent);
+  }
+  .backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .visually-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+  }
+  label.btn:has(+ .visually-file:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .backup-status {
+    margin-top: 0.75rem;
+    min-height: 1.5rem;
   }
 </style>

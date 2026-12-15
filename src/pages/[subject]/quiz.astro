@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChapterNav from '../../components/ChapterNav.astro';
+import Quiz from '../../components/Quiz.astro';
+import type { QuizItemData } from '../../components/Quiz.astro';
+import { subjects } from '../../lib/subjects.ts';
+import { subjectQuizzes } from '../../lib/content.ts';
+
+export function getStaticPaths() {
+  return subjects.map((subject) => ({ params: { subject: subject.slug }, props: { subject } }));
+}
+
+const { subject } = Astro.props;
+const quizzes = new Map((await subjectQuizzes(subject.slug)).map((q) => [q.id.split('/')[1], q.data]));
+const items: QuizItemData[] = [];
+const chapterOptions: { slug: string; title: string }[] = [];
+for (const c of subject.chapters) {
+  const data = quizzes.get(c.slug);
+  if (!data) continue;
+  chapterOptions.push({ slug: c.slug, title: c.title });
+  for (const item of data.items) items.push({ ...item, chapter: c.slug, chapterTitle: c.title });
+}
+---
+
+<Base title={`문제 - ${subject.name}`} description={`${subject.name} 단원별 퀴즈`} subject={subject.slug}>
+  <main id="main-content" class="prose">
+    <h1>{subject.name}</h1>
+    <ChapterNav subject={subject.slug} variant="tabs" active="quiz" />
+
+    {items.length === 0 ? (
+      <section aria-labelledby="empty-heading">
+        <h2 id="empty-heading">문제</h2>
+        <p>이 과목에는 아직 등록된 문제가 없다. 단원이 작성되면 단원별 퀴즈가 여기에 모인다.</p>
+      </section>
+    ) : (
+      <>
+        <section aria-labelledby="controls-heading" class="controls">
+          <h2 id="controls-heading">문제 고르기</h2>
+          <div class="control-row">
+            <label for="chapter-select">단원</label>
+            <select id="chapter-select">
+              <option value="">전체 단원</option>
+              {chapterOptions.map((c) => <option value={c.slug}>{c.title}</option>)}
+            </select>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn" data-mode="all">선택 단원 전체</button>
+            <button type="button" class="btn" data-mode="random">무작위 10문항</button>
+            <button type="button" class="btn" data-mode="wrong">틀린 문제만 보기</button>
+          </div>
+          <p id="quiz-status" role="status" class="text-muted"></p>
+        </section>
+        <section aria-labelledby="items-heading">
+          <h2 id="items-heading">문항</h2>
+          <Quiz items={items} />
+        </section>
+      </>
+    )}
+  </main>
+</Base>
+
+<script>
+  import { openStore } from '../../lib/progress.ts';
+  import { pickRandom } from '../../lib/quiz.ts';
+
+  const select = document.querySelector<HTMLSelectElement>('#chapter-select');
+  if (select) {
+    const store = openStore();
+    const items = [...document.querySelectorAll<HTMLElement>('[data-quiz-item]')];
+    const status = document.querySelector<HTMLElement>('#quiz-status')!;
+
+    const inScope = () => items.filter((el) => !select.value || el.dataset.chapter === select.value);
+
+    function show(list: HTMLElement[], message: string) {
+      for (const el of items) {
+        el.hidden = !list.includes(el);
+        el.dispatchEvent(new CustomEvent('quiz-reset', { bubbles: true }));
+      }
+      status.textContent = message;
+    }
+
+    function run(mode: string) {
+      const scope = inScope();
+      if (mode === 'random') {
+        const picked = pickRandom(scope, 10);
+        show(picked, `무작위 ${picked.length}문항을 골랐다.`);
+      } else if (mode === 'wrong') {
+        const wrong = new Set(store.progress.wrong);
+        const picked = scope.filter((el) => wrong.has(el.dataset.id!));
+        show(
+          picked,
+          picked.length
+            ? `틀린 문제 ${picked.length}개를 보여 준다.`
+            : '틀린 문제가 없다. 문제를 풀다 틀리면 여기에 모인다.',
+        );
+      } else {
+        show(scope, `${scope.length}문항을 보여 준다.`);
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>
+      b.addEventListener('click', () => run(b.dataset.mode!)),
+    );
+    select.addEventListener('change', () => run('all'));
+    run('all');
+  }
+</script>
+
+<style>
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  select {
+    min-height: var(--touch-min);
+    padding: 0 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--bg);
+    max-width: 100%;
+  }
+</style>

@@ -1,0 +1,19 @@
+import { renderInline } from './math.ts';
+
+export interface ExamExtract {
+  summary: string[];
+  formulas: string[];
+  terms: string[];
+}
+
+/** Pulls exam material out of a chapter's raw Markdown body (rendered HTML strings). */
+export function extractExam(body: string): ExamExtract {
+  const noCode = body.replace(/```[\s\S]*?```/g, '');
+  const section = noCode.match(/^##\s+핵심 요약\s*\n([\s\S]*?)(?=^##\s|(?![\s\S]))/m)?.[1] ?? '';
+  const summary = [...section.matchAll(/^\s*(?:[-*]|\d+\.)\s+(.+)$/gm)].map((m) => renderInline(m[1].trim()));
+  const formulas = [...noCode.matchAll(/\$\$([\s\S]+?)\$\$/g)].map((m) => renderInline(`$$${m[1].trim()}$$`));
+  const terms = [...new Set([...noCode.matchAll(/\*\*([^*\n]{2,40})\*\*/g)].map((m) => m[1].trim()))].filter(
+    (t) => !t.endsWith('.'),
+  );
+  return { summary, formulas, terms };
+}

@@ -240,6 +240,57 @@ textarea {
   }
 }
 
+/* Site header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.theme-ico[hidden] {
+  display: none;
+}
+
+.theme-ico {
+  display: inline-flex;
+}
+
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--error);
+  border-radius: var(--radius-control);
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+.icon {
+  flex: none;
+  fill: currentColor;
+}
+
 /* Reading column */
 .prose {
   max-width: var(--measure);
@@ -308,19 +359,19 @@ pre.astro-code code {
 
 .astro-code,
 .astro-code span {
-  color: var(--shiki-light);
+  color: color-mix(in srgb, var(--shiki-light) 75%, var(--text));
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .astro-code,
   :root:not([data-theme='light']) .astro-code span {
-    color: var(--shiki-dark);
+    color: color-mix(in srgb, var(--shiki-dark) 75%, var(--text));
   }
 }
 
 :root[data-theme='dark'] .astro-code,
 :root[data-theme='dark'] .astro-code span {
-  color: var(--shiki-dark);
+  color: color-mix(in srgb, var(--shiki-dark) 75%, var(--text));
 }
 
 .prose table {

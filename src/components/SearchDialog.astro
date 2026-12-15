@@ -1,0 +1,158 @@
+---
+import { withBase } from '../lib/url.ts';
+import Icon from './Icon.astro';
+---
+
+<button type="button" class="btn" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/">
+  <Icon name="search" /> 검색
+</button>
+
+<dialog id="search-dialog" aria-label="검색" data-index-url={withBase('search-index.json')}>
+  <div class="dialog-head">
+    <label for="search-input"><strong>검색</strong></label>
+    <button type="button" class="btn" id="search-close"><Icon name="close" /> 닫기</button>
+  </div>
+  <input id="search-input" type="search" autocomplete="off" placeholder="과목, 단원, 소제목, 본문" />
+  <p id="search-status" role="status" class="text-muted">검색어를 입력한다.</p>
+  <button type="button" class="btn" id="search-retry" hidden>다시 시도</button>
+  <ul id="search-results" class="list-divided"></ul>
+</dialog>
+
+<script>
+  import { loadIndex, runSearch } from '../lib/search.ts';
+  import type MiniSearch from 'minisearch';
+  import type { SearchDoc } from '../lib/search.ts';
+
+  const dialog = document.querySelector<HTMLDialogElement>('#search-dialog')!;
+  const input = document.querySelector<HTMLInputElement>('#search-input')!;
+  const status = document.querySelector<HTMLElement>('#search-status')!;
+  const retry = document.querySelector<HTMLButtonElement>('#search-retry')!;
+  const list = document.querySelector<HTMLUListElement>('#search-results')!;
+
+  let index: MiniSearch<SearchDoc> | null = null;
+  let loading: Promise<void> | null = null;
+
+  async function ensureIndex() {
+    if (index) return;
+    loading ??= (async () => {
+      status.textContent = '검색 색인을 불러오는 중이다.';
+      try {
+        const res = await fetch(dialog.dataset.indexUrl!);
+        if (!res.ok) throw new Error(String(res.status));
+        index = loadIndex(await res.text());
+        retry.hidden = true;
+      } catch {
+        status.textContent = '검색 색인을 불러오지 못했다. 네트워크를 확인한 뒤 다시 시도한다.';
+        retry.hidden = false;
+      }
+    })().finally(() => (loading = null));
+    await loading;
+  }
+
+  function render() {
+    list.replaceChildren();
+    if (!index) return; // loading or failed: ensureIndex owns the status text
+    const q = input.value;
+    if (!q.trim()) {
+      status.textContent = '검색어를 입력한다.';
+      return;
+    }
+    const hits = runSearch(index, q);
+    status.textContent = hits.length ? `${hits.length}개 결과` : '결과가 없다. 다른 검색어를 입력한다.';
+    for (const h of hits) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = h.href;
+      a.className = 'hit';
+      const strong = document.createElement('strong');
+      strong.textContent = h.title;
+      const sub = document.createElement('span');
+      sub.className = 'text-muted';
+      sub.textContent = h.subjectName;
+      a.append(strong, sub);
+      li.append(a);
+      list.append(li);
+    }
+  }
+
+  async function open() {
+    if (!dialog.open) dialog.showModal();
+    input.focus();
+    await ensureIndex();
+    render();
+  }
+
+  document.querySelector('#search-open')!.addEventListener('click', open);
+  document.querySelector('#search-close')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  retry.addEventListener('click', async () => {
+    await ensureIndex();
+    render();
+  });
+  input.addEventListener('input', render);
+
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    const typing = t.closest('input, textarea, select, [contenteditable]') !== null;
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !dialog.open) {
+      e.preventDefault();
+      open();
+    }
+  });
+
+  dialog.addEventListener('keydown', (e) => {
+    const links = [...list.querySelectorAll<HTMLAnchorElement>('a')];
+    if (!links.length || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    e.preventDefault();
+    const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'ArrowDown') links[Math.min(i + 1, links.length - 1)].focus();
+    else if (i <= 0) input.focus();
+    else links[i - 1].focus();
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') list.querySelector<HTMLAnchorElement>('a')?.click();
+  });
+</script>
+
+<style>
+  dialog {
+    width: min(92vw, 36rem);
+    max-height: 85dvh;
+    padding: 1rem;
+  }
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+  input[type='search'] {
+    width: 100%;
+    min-height: var(--touch-min);
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--bg);
+  }
+  ul {
+    max-height: 50dvh;
+    overflow-y: auto;
+  }
+  .hit {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--touch-min);
+    padding: 0.4rem 0.25rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .hit:hover {
+    background-color: var(--surface);
+  }
+  .hit span {
+    font-size: 0.85rem;
+  }
+</style>

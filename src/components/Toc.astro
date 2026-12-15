@@ -1,0 +1,87 @@
+---
+interface Props {
+  variant: 'aside' | 'details';
+  headings: { slug: string; text: string }[];
+}
+const { variant, headings } = Astro.props;
+---
+
+{variant === 'aside' && (
+  <aside class="toc-aside">
+    <nav aria-label="이 페이지">
+      <p class="toc-title">이 페이지</p>
+      <ul>
+        {headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ul>
+    </nav>
+  </aside>
+)}
+
+{variant === 'details' && (
+  <details class="toc-details">
+    <summary>이 페이지</summary>
+    <nav aria-label="이 페이지 목차">
+      <ul>
+        {headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ul>
+    </nav>
+  </details>
+)}
+
+<style>
+  .toc-aside,
+  .toc-details {
+    display: none;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  li a:hover {
+    color: var(--accent);
+  }
+  .toc-title {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .toc-details {
+    margin-bottom: 1.25rem;
+    padding: 0 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+  }
+  @media (min-width: 768px) {
+    .toc-details {
+      display: block;
+    }
+  }
+  @media (min-width: 1200px) {
+    .toc-details {
+      display: none;
+    }
+    .toc-aside {
+      display: block;
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+    }
+  }
+</style>

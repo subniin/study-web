@@ -1,0 +1,259 @@
+---
+import { renderInline } from '../lib/math.ts';
+import Icon from './Icon.astro';
+
+export interface QuizItemData {
+  id: string;
+  type: 'choice' | 'ox' | 'short';
+  question: string;
+  choices?: string[];
+  answer: number | boolean | string;
+  explanation: string;
+  /** chapter slug and title, used by the subject quiz page filters */
+  chapter?: string;
+  chapterTitle?: string;
+}
+interface Props {
+  items: QuizItemData[];
+}
+const { items } = Astro.props;
+---
+
+<div class="quiz-list">
+  {items.map((item) => (
+    <fieldset
+      class="quiz-item"
+      data-quiz-item
+      data-id={item.id}
+      data-type={item.type}
+      data-chapter={item.chapter}
+      data-answer={item.type === 'short' ? '' : JSON.stringify(item.answer)}
+    >
+      <legend>
+        {item.chapterTitle && <span class="q-chapter">{item.chapterTitle}</span>}
+        <span class="q-text" set:html={renderInline(item.question)} />
+      </legend>
+
+      {item.type === 'choice' && (
+        <div class="opts">
+          {item.choices?.map((c, i) => (
+            <label class="opt">
+              <input type="radio" name={`q-${item.id}`} value={String(i)} />
+              <span set:html={renderInline(c)} />
+            </label>
+          ))}
+        </div>
+      )}
+      {item.type === 'ox' && (
+        <div class="opts">
+          <label class="opt"><input type="radio" name={`q-${item.id}`} value="true" /><span>O (참)</span></label>
+          <label class="opt"><input type="radio" name={`q-${item.id}`} value="false" /><span>X (거짓)</span></label>
+        </div>
+      )}
+      {item.type === 'short' && (
+        <label class="short-input">
+          <span class="text-muted">내 답안 (선택, 채점에는 쓰지 않는다)</span>
+          <textarea rows="3" />
+        </label>
+      )}
+
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-primary" data-action="check">
+          {item.type === 'short' ? '모범 답안 보기' : '채점'}
+        </button>
+      </div>
+
+      <div class="quiz-result" aria-live="polite">
+        <span class="ico ico-ok" hidden><Icon name="check-circle" /></span>
+        <span class="ico ico-bad" hidden><Icon name="x-circle" /></span>
+        <span class="res-text" />
+      </div>
+
+      <div class="quiz-explain" hidden>
+        {item.type === 'short' && (
+          <>
+            <p><strong>모범 답안.</strong> <span set:html={renderInline(String(item.answer))} /></p>
+            <div class="self-grade">
+              <span>내 답안은?</span>
+              <button type="button" class="btn" data-action="self-right">맞게 썼다</button>
+              <button type="button" class="btn" data-action="self-wrong">틀렸다</button>
+            </div>
+          </>
+        )}
+        <p><strong>해설.</strong> <span set:html={renderInline(item.explanation)} /></p>
+        <button type="button" class="btn" data-action="reset">다시 풀기</button>
+      </div>
+    </fieldset>
+  ))}
+</div>
+
+<script>
+  import { grade, type QuizItem } from '../lib/quiz.ts';
+  import { openStore, setWrong } from '../lib/progress.ts';
+
+  const store = openStore();
+
+  function parseItem(el: HTMLElement): QuizItem {
+    const type = el.dataset.type as QuizItem['type'];
+    if (type === 'short') return { type, answer: '' };
+    return { type, answer: JSON.parse(el.dataset.answer ?? 'null') } as QuizItem;
+  }
+
+  function finish(el: HTMLElement, correct: boolean) {
+    const id = el.dataset.id ?? '';
+    store.update((p) => setWrong(p, id, !correct));
+    el.dataset.state = correct ? 'correct' : 'wrong';
+    el.querySelector<HTMLElement>('.ico-ok')!.hidden = !correct;
+    el.querySelector<HTMLElement>('.ico-bad')!.hidden = correct;
+    el.querySelector('.res-text')!.textContent = correct ? '정답이다.' : '오답이다.';
+    el.querySelector<HTMLElement>('.quiz-explain')!.hidden = false;
+    el.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, [data-action="check"], [data-action^="self-"]').forEach(
+      (c) => (c.disabled = true),
+    );
+  }
+
+  function reset(el: HTMLElement) {
+    delete el.dataset.state;
+    el.querySelectorAll<HTMLInputElement>('input').forEach((i) => {
+      i.checked = false;
+      i.disabled = false;
+    });
+    el.querySelectorAll<HTMLButtonElement>('button').forEach((b) => (b.disabled = false));
+    const ta = el.querySelector('textarea');
+    if (ta) ta.value = '';
+    el.querySelector<HTMLElement>('.ico-ok')!.hidden = true;
+    el.querySelector<HTMLElement>('.ico-bad')!.hidden = true;
+    el.querySelector('.res-text')!.textContent = '';
+    el.querySelector<HTMLElement>('.quiz-explain')!.hidden = true;
+  }
+
+  document.addEventListener('quiz-reset', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-quiz-item]');
+    if (el) reset(el);
+  });
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-action]');
+    const el = btn?.closest<HTMLElement>('[data-quiz-item]');
+    if (!btn || !el) return;
+    const action = btn.dataset.action;
+    if (action === 'reset') return reset(el);
+    const item = parseItem(el);
+    if (action === 'check') {
+      if (item.type === 'short') {
+        el.querySelector<HTMLElement>('.quiz-explain')!.hidden = false;
+        btn.disabled = true;
+        return;
+      }
+      const picked = el.querySelector<HTMLInputElement>('input:checked');
+      if (!picked) {
+        el.querySelector('.res-text')!.textContent = '답을 고른 뒤 채점한다.';
+        return;
+      }
+      const response = item.type === 'choice' ? Number(picked.value) : picked.value === 'true';
+      finish(el, grade(item, response));
+    } else if (action === 'self-right' || action === 'self-wrong') {
+      finish(el, grade(item, action === 'self-right'));
+    }
+  });
+</script>
+
+<style>
+  .quiz-item {
+    margin: 0 0 1.25rem;
+    padding: 1rem 0 1rem 1rem;
+    border: 0;
+    border-left: 3px solid var(--border-subtle);
+  }
+  .quiz-item[data-state='correct'] {
+    border-left-color: var(--accent);
+  }
+  .quiz-item[data-state='wrong'] {
+    border-left-color: var(--error);
+  }
+  legend {
+    padding: 0;
+    font-weight: 600;
+    max-width: 100%;
+  }
+  .q-chapter {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .opts {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: var(--touch-min);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+  .opt:hover {
+    background-color: var(--surface);
+  }
+  .opt input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--accent);
+  }
+  .short-input {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+  textarea {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--bg);
+    resize: vertical;
+  }
+  .quiz-actions {
+    margin-top: 0.75rem;
+  }
+  .quiz-result {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 1.5rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+  }
+  [data-state='correct'] .quiz-result {
+    color: var(--accent);
+  }
+  [data-state='wrong'] .quiz-result {
+    color: var(--error);
+  }
+  .ico {
+    display: inline-flex;
+  }
+  .ico[hidden] {
+    display: none;
+  }
+  .quiz-explain {
+    margin-top: 0.5rem;
+    font-size: 0.94rem;
+  }
+  .self-grade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+</style>

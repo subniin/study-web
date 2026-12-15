@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChapterNav from '../../components/ChapterNav.astro';
+import Icon from '../../components/Icon.astro';
+import { subjects, GRADE_LABEL } from '../../lib/subjects.ts';
+import { chapterUrl } from '../../lib/url.ts';
+import { writtenChapters, chapterSlug } from '../../lib/content.ts';
+
+export function getStaticPaths() {
+  return subjects.map((subject) => ({ params: { subject: subject.slug }, props: { subject } }));
+}
+
+const { subject } = Astro.props;
+const written = new Map((await writtenChapters(subject.slug)).map((c) => [chapterSlug(c.id), c]));
+const writtenCount = [...written.keys()].filter((slug) => subject.chapters.some((c) => c.slug === slug)).length;
+---
+
+<Base title={subject.name} description={subject.description} subject={subject.slug}>
+  <main id="main-content" class="prose" data-subject={subject.slug} data-total={subject.chapters.length}>
+    <h1>{subject.name}</h1>
+    {subject.subtitle && <p class="text-muted subtitle">{subject.subtitle}</p>}
+    <ChapterNav subject={subject.slug} variant="tabs" active="study" />
+
+    <p>{subject.description}</p>
+
+    <section aria-labelledby="coverage-heading" class="coverage">
+      <h2 id="coverage-heading">자료 범위</h2>
+      <p><strong>{GRADE_LABEL[subject.grade]}</strong></p>
+      <p>{subject.coverageNote}</p>
+      <p class="text-muted">작성된 단원 {writtenCount}개 / 계획된 단원 {subject.chapters.length}개</p>
+    </section>
+
+    <section aria-labelledby="chapters-heading">
+      <h2 id="chapters-heading">단원 목록</h2>
+      <p class="text-muted">
+        학습 완료 <span id="done-count">0</span> / {subject.chapters.length}단원
+        <progress id="done-progress" max={subject.chapters.length} value="0" aria-label="과목 학습 진도"></progress>
+      </p>
+      <ol class="list-divided chapter-list">
+        {subject.chapters.map((c) => {
+          const entry = written.get(c.slug);
+          return (
+            <li data-chapter={`${subject.slug}/${c.slug}`}>
+              {entry ? (
+                <a class="chapter-row" href={chapterUrl(subject.slug, c.slug)}>
+                  <span class="chapter-title">{c.title}</span>
+                  <span class="text-muted chapter-summary">{entry.data.summary}</span>
+                  <span class="done-mark" hidden><Icon name="check-circle" /> 학습 완료</span>
+                </a>
+              ) : (
+                <div class="chapter-row planned">
+                  <span class="chapter-title">{c.title}</span>
+                  <span class="text-muted">준비 중</span>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </main>
+</Base>
+
+<script>
+  import { openStore } from '../../lib/progress.ts';
+
+  const main = document.querySelector<HTMLElement>('main[data-subject]')!;
+  const done = openStore().progress.completed;
+  let n = 0;
+  main.querySelectorAll<HTMLElement>('li[data-chapter]').forEach((li) => {
+    if (li.dataset.chapter! in done) {
+      n++;
+      li.querySelector<HTMLElement>('.done-mark')?.removeAttribute('hidden');
+    }
+  });
+  main.querySelector('#done-count')!.textContent = String(n);
+  main.querySelector<HTMLProgressElement>('#done-progress')!.value = n;
+</script>
+
+<style>
+  .subtitle {
+    margin-top: -0.5rem;
+  }
+  .chapter-list {
+    padding: 0;
+  }
+  .chapter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 1rem;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding: 0.6rem 0.25rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  a.chapter-row:hover {
+    background-color: var(--surface);
+  }
+  .chapter-title {
+    font-weight: 600;
+  }
+  .chapter-summary {
+    grid-column: 1;
+    font-size: 0.88rem;
+  }
+  .done-mark {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--accent);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .done-mark[hidden] {
+    display: none;
+  }
+  .planned {
+    color: var(--text-muted);
+  }
+  progress {
+    width: 7rem;
+    height: 0.5rem;
+    margin-left: 0.5rem;
+    accent-color: var(--accent);
+  }
+</style>

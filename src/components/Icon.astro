@@ -1,0 +1,28 @@
+---
+// Phosphor "regular" SVGs from @phosphor-icons/core, inlined at build time.
+import list from '@phosphor-icons/core/assets/regular/list.svg?raw';
+import search from '@phosphor-icons/core/assets/regular/magnifying-glass.svg?raw';
+import sun from '@phosphor-icons/core/assets/regular/sun.svg?raw';
+import moon from '@phosphor-icons/core/assets/regular/moon.svg?raw';
+import checkCircle from '@phosphor-icons/core/assets/regular/check-circle.svg?raw';
+import xCircle from '@phosphor-icons/core/assets/regular/x-circle.svg?raw';
+import warning from '@phosphor-icons/core/assets/regular/warning.svg?raw';
+import download from '@phosphor-icons/core/assets/regular/download-simple.svg?raw';
+import upload from '@phosphor-icons/core/assets/regular/upload-simple.svg?raw';
+import caretLeft from '@phosphor-icons/core/assets/regular/caret-left.svg?raw';
+import caretRight from '@phosphor-icons/core/assets/regular/caret-right.svg?raw';
+import close from '@phosphor-icons/core/assets/regular/x.svg?raw';
+
+const icons = {
+  list, search, sun, moon, 'check-circle': checkCircle, 'x-circle': xCircle, warning, download, upload,
+  'caret-left': caretLeft, 'caret-right': caretRight, close,
+};
+
+interface Props {
+  name: keyof typeof icons;
+}
+const { name } = Astro.props;
+const svg = icons[name].replace('<svg ', '<svg aria-hidden="true" focusable="false" width="20" height="20" class="icon" ');
+---
+
+<Fragment set:html={svg} />

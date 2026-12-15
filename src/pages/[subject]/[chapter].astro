@@ -1,82 +1,104 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import subjectsData from '../../data/subjects.json';
-import { withBase } from '../../lib/url.ts';
+import ChapterNav from '../../components/ChapterNav.astro';
+import Toc from '../../components/Toc.astro';
+import Quiz from '../../components/Quiz.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { getSubject } from '../../lib/subjects.ts';
+import { chapterUrl } from '../../lib/url.ts';
+import { writtenChapters, chapterSlug } from '../../lib/content.ts';
 
 export async function getStaticPaths() {
   const chapters = await getCollection('chapters');
-  const quizzes = await getCollection('quiz');
-  const quizById = new Map(quizzes.map((entry) => [entry.id, entry.data]));
-
-  return chapters.map((entry) => {
-    const [subjectSlug, chapterSlug] = entry.id.split('/');
-    const subjectMeta = subjectsData.subjects.find((s) => s.slug === subjectSlug);
-    return {
-      params: { subject: subjectSlug, chapter: chapterSlug },
-      props: {
-        entry,
-        subjectName: subjectMeta?.name ?? subjectSlug,
-        quizData: quizById.get(entry.id) ?? null,
-      },
-    };
-  });
+  const quizzes = new Map((await getCollection('quiz')).map((q) => [q.id, q.data]));
+  return chapters.map((entry) => ({
+    params: { subject: entry.data.subject, chapter: chapterSlug(entry.id) },
+    props: { entry, quizData: quizzes.get(entry.id) ?? null },
+  }));
 }
 
-const { entry, subjectName, quizData } = Astro.props;
-const { Content } = await render(entry);
-const homeHref = withBase('');
+const { entry, quizData } = Astro.props;
+const subject = getSubject(entry.data.subject);
+const { Content, headings } = await render(entry);
+
+const siblings = await writtenChapters(subject.slug);
+const at = siblings.findIndex((c) => c.id === entry.id);
+const link = (c?: (typeof siblings)[number]) =>
+  c ? { href: chapterUrl(subject.slug, chapterSlug(c.id)), title: c.data.title } : null;
+
+const tocHeadings = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
+if (quizData) tocHeadings.push({ slug: 'quiz', text: '퀴즈' });
+
+const quizItems = quizData?.items ?? [];
 ---
 
-<Base title={`${entry.data.title} - ${subjectName}`} description={entry.data.summary}>
-  <main id="main-content" class="prose">
-    <nav aria-label="위치">
-      <a href={homeHref}>전체 과목으로 돌아가기</a>
-    </nav>
+<Base title={`${entry.data.title} - ${subject.name}`} description={entry.data.summary} subject={subject.slug} toc>
+  <main id="main-content" class="prose" data-chapter-key={entry.id}>
+    <p class="text-muted chapter-subject">{subject.name}</p>
+    <ChapterNav subject={subject.slug} variant="tabs" active="study" />
+    <Toc variant="details" headings={tocHeadings} />
 
     <header class="chapter-header">
-      <p class="text-muted chapter-subject">{subjectName}</p>
       <h1>{entry.data.title}</h1>
       <p>{entry.data.summary}</p>
+      <p>
+        <button type="button" class="btn" id="complete-btn" aria-pressed="false">
+          <Icon name="check-circle" /> <span id="complete-label">학습 완료로 표시</span>
+        </button>
+      </p>
     </header>
 
     <article>
       <Content />
     </article>
 
-    {quizData && (
-      <section aria-labelledby="quiz-preview-heading" class="quiz-preview">
-        <h2 id="quiz-preview-heading">단원 퀴즈 ({quizData.items.length}문항)</h2>
-        <p class="text-muted">
-          대화형 채점 UI는 P2-4에서 연결된다. 현재는 스키마 검증과 문항 로드 확인용 미리보기다.
-        </p>
-        <ol>
-          {quizData.items.map((item) => (
-            <li>
-              <span>{item.question}</span>
-              <span class="text-muted"> ({item.type})</span>
-            </li>
-          ))}
-        </ol>
+    {quizItems.length > 0 && (
+      <section aria-labelledby="quiz">
+        <h2 id="quiz">퀴즈</h2>
+        <Quiz items={quizItems} />
       </section>
     )}
+
+    <ChapterNav subject={subject.slug} variant="pager" prev={link(siblings[at - 1])} next={link(siblings[at + 1])} />
   </main>
+  <Toc slot="toc" variant="aside" headings={tocHeadings} />
 </Base>
 
-<style>
-  .chapter-header {
-    margin-top: 1rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
+<script>
+  import { openStore, toggleComplete, visit } from '../../lib/progress.ts';
 
+  const key = document.querySelector<HTMLElement>('main[data-chapter-key]')!.dataset.chapterKey!;
+  const store = openStore();
+  const btn = document.querySelector<HTMLButtonElement>('#complete-btn')!;
+  const label = document.querySelector<HTMLElement>('#complete-label')!;
+
+  function sync() {
+    const done = key in store.progress.completed;
+    btn.setAttribute('aria-pressed', String(done));
+    label.textContent = done ? '학습 완료됨 (누르면 취소)' : '학습 완료로 표시';
+  }
+  store.update((p) => visit(p, key));
+  sync();
+  btn.addEventListener('click', () => {
+    store.update((p) => toggleComplete(p, key));
+    sync();
+  });
+</script>
+
+<style>
   .chapter-subject {
-    margin-bottom: 0.25rem;
+    margin: 0;
     font-size: 0.94rem;
     font-weight: 600;
   }
-
-  .quiz-preview {
-    margin-top: 2.5rem;
+  .chapter-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  #complete-btn[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 </style>
