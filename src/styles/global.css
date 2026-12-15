@@ -400,6 +400,7 @@ pre.astro-code code {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.35rem 0;
+  border-radius: var(--radius-control);
 }
 
 /* Native dialog shadow (only element allowed elevation shadow) */

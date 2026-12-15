@@ -18,7 +18,7 @@ const rows = chapters.map((c) => ({
   slug: chapterSlug(c.id),
   title: c.data.title,
   quizCount: quizCounts.get(c.id) ?? 0,
-  ...extractExam(c.body ?? ''),
+  ...extractExam(c.body ?? '', c.data.title),
 }));
 ---
 

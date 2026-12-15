@@ -160,6 +160,8 @@ const { items } = Astro.props;
 
 <style>
   .quiz-item {
+    min-width: 0;
+    max-width: 100%;
     margin: 0 0 1.25rem;
     padding: 1rem 0 1rem 1rem;
     border: 0;
@@ -184,6 +186,7 @@ const { items } = Astro.props;
   }
   .opts {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
     margin-top: 0.5rem;
   }
@@ -191,15 +194,21 @@ const { items } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    min-width: 0;
     min-height: var(--touch-min);
     padding: 0.25rem 0.5rem;
     border-radius: var(--radius-control);
     cursor: pointer;
   }
+  .opt > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .opt:hover {
     background-color: var(--surface);
   }
   .opt input {
+    flex: none;
     width: 1.15rem;
     height: 1.15rem;
     accent-color: var(--accent);

@@ -41,4 +41,12 @@ describe('renderInline', () => {
     assert.ok(html.includes('&lt;img'));
     assert.ok(html.includes('katex'));
   });
+
+  it('adds focusable region attributes to display KaTeX containers', () => {
+    const html = renderInline('$$\\sum_{i=1}^n x_i$$', '수식 1');
+    assert.ok(html.includes('class="katex-display"'));
+    assert.ok(html.includes('tabindex="0"'));
+    assert.ok(html.includes('role="region"'));
+    assert.ok(html.includes('aria-label="수식 1"'));
+  });
 });

@@ -3,10 +3,31 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 
 const data = JSON.parse(readFileSync('src/data/subjects.json', 'utf8')) as {
-  subjects: { slug: string; name: string }[];
+  subjects: { slug: string; name: string; chapters: { slug: string; title: string }[] }[];
 };
 const CHAPTER = '/deep-learning/01-intro/';
-const KEY_VIEWS = ['/', '/deep-learning/', CHAPTER, '/deep-learning/quiz/', '/deep-learning/exam/'];
+const KEY_VIEWS = [
+  '/',
+  '/deep-learning/',
+  CHAPTER,
+  '/deep-learning/03-ml-review/',
+  '/deep-learning/quiz/',
+  '/deep-learning/exam/',
+];
+const SAMPLE_CHAPTERS = [
+  '/deep-learning/03-ml-review/', // A, math-heavy
+  '/data-comm/03-fourier/', // A, math-heavy
+  '/operating-systems/07-cpu-scheduling/', // A, systems/code
+  '/algorithms/06-red-black-tree/', // A, code-heavy
+  '/databases/07-sql/', // A, code/table-heavy
+  '/discrete-math/06-relations/', // B, math-heavy
+  '/computer-graphics/03-cnn-basics/', // B, code/math
+  '/buddhism/04-four-noble-truths/', // B, humanities
+  '/linear-algebra/05-eigenvalues-eigenvectors/', // C, math-heavy
+  '/statistics/10-hypothesis-testing/', // C, math-heavy
+  '/advanced-programming/07-template-stl/', // C, code-heavy
+  '/programming-languages/03-syntactic-sugar-interpreter/', // C, code-heavy
+];
 
 // Every test fails on console errors or uncaught page errors.
 const test = base.extend<{ errors: string[] }>({
@@ -32,12 +53,17 @@ async function seriousViolations(page: Page) {
     .map((v) => `${v.id}: ${v.nodes[0]?.html}`);
 }
 
-test('all 20 subject tabs open with their sub tabs', async ({ page }) => {
+test('all 20 subject tabs open with all 204 chapters authored and sub tabs working', async ({ page }) => {
   expect(data.subjects).toHaveLength(20);
+  const totalChapters = data.subjects.reduce((n, s) => n + s.chapters.length, 0);
+  expect(totalChapters).toBe(204);
+
   for (const s of data.subjects) {
     await page.goto(`/${s.slug}/`);
     await expect(page.getByRole('heading', { level: 1, name: s.name })).toBeVisible();
     await expect(page.getByRole('navigation', { name: '과목 탭' }).locator('[aria-current="page"]')).toHaveText(s.name);
+    await expect(page.locator('.chapter-row.planned')).toHaveCount(0);
+    await expect(page.getByText(`작성된 단원 ${s.chapters.length}개 / 계획된 단원 ${s.chapters.length}개`)).toBeVisible();
     for (const sub of ['quiz', 'exam']) {
       const res = await page.goto(`/${s.slug}/${sub}/`);
       expect(res?.status(), `${s.slug}/${sub}`).toBe(200);
@@ -45,9 +71,7 @@ test('all 20 subject tabs open with their sub tabs', async ({ page }) => {
   }
 });
 
-test('chapter navigation, TOC and planned chapters', async ({ page }) => {
-  await page.goto('/data-comm/');
-  await expect(page.getByText('준비 중').first()).toBeVisible();
+test('chapter navigation, TOC, cross-links, and focusable display math', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: '딥러닝입문', exact: true }).first().click();
   await expect(page).toHaveURL(/\/deep-learning\/$/);
@@ -55,9 +79,23 @@ test('chapter navigation, TOC and planned chapters', async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(`${CHAPTER}$`));
   await expect(page.getByRole('heading', { level: 1, name: 'L01 소개' })).toBeVisible();
   await expect(page.locator('.katex').first()).toBeVisible();
+  const displayMath = page.locator('.katex-display').first();
+  await expect(displayMath).toHaveAttribute('tabindex', '0');
+  await expect(displayMath).toHaveAttribute('role', 'region');
   await expect(page.getByRole('navigation', { name: '이 페이지' })).toBeVisible();
   await page.getByRole('navigation', { name: '과목 내 메뉴' }).getByRole('link', { name: '문제' }).click();
   await expect(page).toHaveURL(/\/deep-learning\/quiz\/$/);
+
+  // Bidirectional cross-links between machine-learning and deep-learning
+  await page.goto('/machine-learning/10-mlp/');
+  await page.getByRole('link', { name: /딥러닝입문 L04/ }).click();
+  await expect(page).toHaveURL(/\/deep-learning\/04-perceptron-shallow-nn\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+  await page.goto('/deep-learning/03-ml-review/');
+  await page.getByRole('link', { name: /머신러닝 3단원 경사하강/ }).click();
+  await expect(page).toHaveURL(/\/machine-learning\/03-gradient-descent\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
 test('TOC collapses into details at tablet width', async ({ page }) => {
@@ -132,11 +170,29 @@ test('quiz grading for choice, ox and short, wrong-only mode', async ({ page }) 
   await expect(page.locator('[data-quiz-item]:visible')).toHaveCount(1);
 });
 
-test('empty states for a subject without chapters', async ({ page }) => {
-  await page.goto('/data-comm/quiz/');
-  await expect(page.getByText('아직 등록된 문제가 없다')).toBeVisible();
-  await page.goto('/data-comm/exam/');
-  await expect(page.getByText('아직 작성된 단원이 없다')).toBeVisible();
+test('sample chapters across A/B/C grades, math and code open cleanly with quizzes', async ({ page }) => {
+  for (const path of SAMPLE_CHAPTERS) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await page.locator('[data-quiz-item]').count(), path).toBeGreaterThanOrEqual(5);
+  }
+});
+
+test('search finds chapters across newly authored A/B/C subjects', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('/');
+  const dialog = searchDialog(page);
+  await expect(dialog).toBeVisible();
+
+  await page.getByRole('searchbox').fill('스케줄링을');
+  await expect(dialog.getByRole('link', { name: /운영체제/ }).first()).toBeVisible();
+
+  await page.getByRole('searchbox').fill('고윳값을');
+  await expect(dialog.getByRole('link', { name: /공학선형대수학/ }).first()).toBeVisible();
+
+  await page.getByRole('searchbox').fill('사성제를');
+  await expect(dialog.getByRole('link', { name: /불교와인간/ }).first()).toBeVisible();
 });
 
 test('exam tab derives summary and formulas from chapters', async ({ page }) => {
@@ -165,11 +221,14 @@ test('search loads lazily, finds Korean with particles and navigates by keyboard
   await expect(page.locator('#search-status')).toContainText('결과가 없다');
 
   await page.getByRole('searchbox').fill('표현 학습을');
-  await expect(dialog.getByRole('link').first()).toBeVisible();
+  const firstHit = dialog.getByRole('link').first();
+  await expect(firstHit).toBeVisible();
+  const expectedHref = await firstHit.getAttribute('href');
+  expect(expectedHref).toBeTruthy();
   await page.keyboard.press('ArrowDown');
-  await expect(dialog.getByRole('link').first()).toBeFocused();
+  await expect(firstHit).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/deep-learning\//);
+  await expect(page).toHaveURL(new RegExp(`${expectedHref!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
 });
 
 test('search shows an error state when the index cannot load, then retries', async ({ page, errors }) => {
@@ -204,13 +263,36 @@ test('keyboard: skip link, toggle completion, escape closes search, slash ignore
 test.describe('mobile 375px', () => {
   test.use({ viewport: { width: 375, height: 800 } });
 
-  for (const path of ['/', '/deep-learning/', CHAPTER, '/deep-learning/quiz/', '/deep-learning/exam/', '/computer-graphics/']) {
+  for (const path of [
+    '/',
+    '/deep-learning/',
+    CHAPTER,
+    '/deep-learning/quiz/',
+    '/deep-learning/exam/',
+    '/computer-graphics/',
+    ...SAMPLE_CHAPTERS,
+  ]) {
     test(`no horizontal overflow on ${path}`, async ({ page }) => {
       await page.goto(path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`axe: math-heavy and code-heavy chapters pass at 375px (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      for (const path of [
+        '/deep-learning/03-ml-review/',
+        '/linear-algebra/05-eigenvalues-eigenvectors/',
+        '/databases/07-sql/',
+        '/advanced-programming/07-template-stl/',
+      ]) {
+        await page.goto(path);
+        expect(await seriousViolations(page), `${path} (${scheme})`).toEqual([]);
+      }
     });
   }
 
