@@ -108,7 +108,7 @@ $h_t = \tanh(w\,h_{t-1} + x_t)$, $w = 0.5$, $h_0 = 0$, $x = (1, -1, 2)$, 손실�
 
 <aside class="supplement">
 
-**보충 설명.** BPTT 예제의 $L = h_3$은 식을 단순하게 보이기 위해 정한 손실이다. 실제로는 손실이 $h_3$의 함수이므로 $\partial L/\partial h_3$가 전체에 곱해질 뿐 구조는 같다. 기말 연습으로는 "펼친 그림을 그리고 $\partial L/\partial \mathbf{W}_{hh}$의 합 항을 쓰라"가 전형적이다.
+**보충 설명.** BPTT 예제의 $L = h_3$은 식을 단순하게 보이기 위해 정한 손실이다. 실제로는 손실이 $h_3$의 함수이므로 $\partial L/\partial h_3$가 전체에 곱해질 뿐 구조는 같다. 연습 포인트: 펼친 그림을 그리고 $\partial L/\partial \mathbf{W}_{hh}$의 시점별 합 항을 직접 써 본다.
 
 </aside>
 

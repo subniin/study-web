@@ -6,7 +6,7 @@ summary: 순전파로 중간값을 저장하고 역전파로 연쇄 법칙을 �
 coverage: mixed
 sources:
   - { id: dl-07, pages: "1-30" }
-  - { id: dl-27, pages: "1" }
+  - { id: dl-27 }
   - { id: dl-19, pages: "1-7" }
 ---
 
@@ -105,7 +105,7 @@ print(w1.grad.item(), w2.grad.item())  # -6.3 -1.05
 
 시그모이드의 도함수는 $\sigma(1-\sigma) \le 0.25$이다. 층 10개를 지나며 활성화 도함수만 곱해도 $0.25^{10} \approx 9.5\times 10^{-7}$ 이하로 줄어, 입력에 가까운 층은 거의 갱신되지 않는다.
 
-<p class="source">근거: dl-07, 작은 예제로 보는 역전파 구간. dl-19, 활성화 함수를 바꾸는 역전파 유도 유형을 새 값으로 재구성</p>
+<p class="source">근거: dl-07, 작은 예제로 보는 역전파 구간. dl-19, 2025-2학기 중간고사의 활성화 함수를 바꾸는 역전파 유도 유형을 새 값으로 재구성</p>
 
 <aside class="supplement">
 

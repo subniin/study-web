@@ -6,7 +6,7 @@ summary: AlexNet, VGG, ResNet의 설계 원리와 인코더 디코더 분할 구
 coverage: mixed
 sources:
   - { id: dl-12, pages: "1-36" }
-  - { id: dl-30, pages: "1" }
+  - { id: dl-30 }
 ---
 
 ## 이 단원에서 배울 것
@@ -100,7 +100,7 @@ net.fc = torch.nn.Linear(net.fc.in_features, 5)  # 새 5클래스 헤드만 학�
 
 <aside class="supplement">
 
-**보충 설명.** 예제 2는 스칼라 단순화한 직관용 계산이며 실제 야코비안은 행렬이다. 기말 연습으로는 "잔차 블록의 $\partial\mathbf{y}/\partial\mathbf{x}$를 쓰고 왜 기울기가 소실되지 않는지 두 줄로 서술하라"가 전형적이다.
+**보충 설명.** 예제 2는 스칼라 단순화한 직관용 계산이며 실제 야코비안은 행렬이다. 연습 포인트: "잔차 블록의 $\partial\mathbf{y}/\partial\mathbf{x}$를 쓰고 왜 기울기가 소실되지 않는지 두 줄로 서술하라"를 스스로 풀어 본다.
 
 </aside>
 

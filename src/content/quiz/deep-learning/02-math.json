@@ -16,11 +16,17 @@
     },
     {
       "id": "dl-02-02",
-      "type": "ox",
-      "origin": "authored",
-      "question": "기울기(gradient) 벡터는 함수 값이 가장 가파르게 감소하는 방향을 가리킨다.",
-      "answer": false,
-      "explanation": "기울기는 가장 가파르게 증가하는 방향이다. 손실을 줄이려면 기울기의 반대 방향으로 움직인다."
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "경사 하강법에서 $f(\\mathbf{x})$의 값을 줄이려면 현재 점에서 어느 방향으로 움직여야 하는가?",
+      "choices": [
+        "$-\\nabla f(\\mathbf{x})$ 방향",
+        "$+\\nabla f(\\mathbf{x})$ 방향",
+        "$\\nabla f(\\mathbf{x})$에 직교하는 방향",
+        "임의의 방향"
+      ],
+      "answer": 0,
+      "explanation": "기울기는 함수가 가장 가파르게 증가하는 방향이므로 값을 줄이려면 반대 방향으로 움직인다."
     },
     {
       "id": "dl-02-03",
@@ -60,11 +66,17 @@
     },
     {
       "id": "dl-02-06",
-      "type": "ox",
-      "origin": "authored",
-      "question": "$f:\\mathbb{R}^M\\to\\mathbb{R}$의 기울기 $\\nabla f$는 $\\mathbb{R}^M\\to\\mathbb{R}^M$ 함수이다.",
-      "answer": true,
-      "explanation": "기울기는 각 변수에 대한 편미분을 모은 $M$차원 벡터이므로 입력과 같은 차원의 벡터를 낸다."
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "$f:\\mathbb{R}^5\\to\\mathbb{R}$일 때 한 점에서의 기울기 $\\nabla f(\\mathbf{x})$는 몇 차원 벡터인가?",
+      "choices": [
+        "5차원",
+        "1차원",
+        "25차원",
+        "10차원"
+      ],
+      "answer": 0,
+      "explanation": "기울기는 변수 5개에 대한 편미분을 모은 벡터이므로 입력과 같은 5차원이다."
     }
   ]
 }
