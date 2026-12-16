@@ -7,9 +7,9 @@
       "question": "인코더 출력이 $\\mu=1$, $\\sigma^2=1$인 1차원일 때 $D_{\\mathrm{KL}}(\\mathcal{N}(\\mu,\\sigma^2)\\,\\|\\,\\mathcal{N}(0,1))$은?",
       "choices": [
         "0.5",
-        "0",
         "1",
-        "1.5"
+        "1.5",
+        "0"
       ],
       "answer": 0,
       "explanation": "$\\frac12(\\mu^2+\\sigma^2-\\ln\\sigma^2-1) = \\frac12(1+1-0-1) = 0.5$이다."
@@ -28,12 +28,12 @@
       "origin": "authored",
       "question": "재매개변수화에서 $\\mu=2$, $\\sigma=0.5$, $\\epsilon=-1$일 때 $z=\\mu+\\sigma\\epsilon$은?",
       "choices": [
-        "1.5",
-        "2.5",
         "1.0",
-        "-1"
+        "2.5",
+        "-1",
+        "1.5"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "$z = 2 + 0.5\\cdot(-1) = 1.5$이다."
     },
     {
@@ -50,12 +50,12 @@
       "origin": "authored",
       "question": "VAE 손실(ELBO의 음수)을 구성하는 두 항은?",
       "choices": [
-        "재구성 손실과 KL 발산",
-        "교차 엔트로피와 L2 규제",
         "판별자 손실과 생성자 손실",
+        "교차 엔트로피와 L2 규제",
+        "재구성 손실과 KL 발산",
         "MSE와 MAE"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "$-\\mathbb{E}_q[\\log p_\\theta(x\\mid z)] + D_{\\mathrm{KL}}(q_\\phi(z\\mid x)\\,\\|\\,p(z))$이다."
     },
     {
@@ -64,12 +64,12 @@
       "origin": "authored",
       "question": "$\\mu=0$, $\\sigma^2=4$인 1차원 인코더의 표준 정규 분포에 대한 KL은?",
       "choices": [
-        "약 0.81",
-        "약 1.50",
+        "약 1.39",
         "약 0.35",
-        "약 1.39"
+        "약 1.50",
+        "약 0.81"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "$\\frac12(0+4-\\ln4-1) = \\frac12(3-1.386)\\approx0.807$이다."
     },
     {

@@ -6,12 +6,12 @@
       "origin": "past-exam",
       "question": "입력 6, 은닉 10, 은닉 10, 출력 4인 완전 연결 망의 파라미터 수는?",
       "choices": [
-        "224",
+        "264",
         "200",
-        "240",
-        "264"
+        "224",
+        "240"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "$(6+1)\\cdot10 + (10+1)\\cdot10 + (10+1)\\cdot4 = 70 + 110 + 44 = 224$이다."
     },
     {
@@ -28,12 +28,12 @@
       "origin": "authored",
       "question": "층 $k$의 입력 차원이 5, 출력 차원이 3일 때 가중치 행렬 $\\boldsymbol{\\Omega}_k$의 크기는?",
       "choices": [
-        "$3\\times5$ 행렬",
         "$5\\times3$ 행렬",
-        "$3\\times3$ 행렬",
-        "$5\\times5$ 행렬"
+        "$3\\times5$ 행렬",
+        "$5\\times5$ 행렬",
+        "$3\\times3$ 행렬"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "$\\boldsymbol{\\Omega}_k\\in\\mathbb{R}^{D_{k+1}\\times D_k}$이므로 $3\\times5$이다."
     },
     {
@@ -50,12 +50,12 @@
       "origin": "authored",
       "question": "1입력 1출력 얕은 망에서 은닉 유닛이 $D$개일 때 파라미터 수는 $3D+1$이다. $D=50$이면?",
       "choices": [
-        "151",
-        "150",
         "101",
+        "150",
+        "151",
         "201"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "$(1+1)\\cdot50 + (50+1)\\cdot1 = 100 + 51 = 151$이다."
     },
     {

@@ -6,12 +6,12 @@
       "origin": "assignment",
       "question": "`int area(int w, int h)`와 `double area(double r)`가 함께 정의되어 있을 때 `area(5, 4)`가 호출하는 함수는?",
       "choices": [
-        "`int area(int w, int h)`",
         "`double area(double r)`",
-        "둘 다 호출된다",
-        "컴파일 오류"
+        "`int area(int w, int h)`",
+        "컴파일 오류",
+        "둘 다 호출된다"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "인자 개수가 둘이라 정수 두 개를 받는 함수가 정확히 일치한다."
     },
     {
@@ -30,8 +30,8 @@
       "choices": [
         "모호한 호출로 컴파일 오류",
         "첫 번째 함수 호출",
-        "두 번째 함수 호출",
-        "런타임 오류"
+        "런타임 오류",
+        "두 번째 함수 호출"
       ],
       "answer": 0,
       "explanation": "두 함수 모두 변환이 한 번씩 필요해 우열이 없으므로 모호하다."

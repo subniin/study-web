@@ -44,12 +44,12 @@
       "origin": "authored",
       "question": "RC 75분을 배분할 때 가장 많은 시간을 쓰는 것이 합리적인 파트는?",
       "choices": [
+        "Part 2",
         "Part 7",
-        "Part 5",
         "Part 6",
-        "Part 2"
+        "Part 5"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Part 7은 지문이 길고 54문항이라 시간 부족이 흔하므로 Part 5, 6에서 시간을 아껴 확보한다. Part 2는 LC이다."
     },
     {

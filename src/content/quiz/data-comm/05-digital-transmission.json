@@ -5,8 +5,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "비트율 $N$일 때 최소 대역폭이 $N$으로 가장 넓은 부호화 방식은?",
-      "choices": ["Manchester", "NRZ-I", "AMI", "단극 NRZ"],
-      "answer": 0,
+      "choices": ["AMI", "Manchester", "NRZ-I", "단극 NRZ"],
+      "answer": 1,
       "explanation": "비트마다 전이가 필요한 RZ와 Manchester는 $B=N$이고 나머지는 $N/2$이다."
     },
     {
@@ -14,7 +14,7 @@
       "type": "choice",
       "origin": "authored",
       "question": "AMI로 비트열 $1\\,0\\,1\\,1$을 보낼 때 첫 1을 $+V$로 시작한다. 이어지는 파형은?",
-      "choices": ["+V, 0, -V, +V", "+V, 0, +V, -V", "+V, -V, +V, -V", "0, +V, 0, -V"],
+      "choices": ["+V, 0, -V, +V", "+V, 0, +V, -V", "0, +V, 0, -V", "+V, -V, +V, -V"],
       "answer": 0,
       "explanation": "0은 0이고 1은 $+V$와 $-V$를 교대하므로 $+V, 0, -V, +V$이다."
     },
@@ -23,8 +23,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "3 Mbps 신호를 4B/5B와 NRZ-I로 보낼 때 최소 대역폭은?",
-      "choices": ["1.875 MHz", "1.5 MHz", "3 MHz", "3.75 MHz"],
-      "answer": 0,
+      "choices": ["3 MHz", "1.5 MHz", "3.75 MHz", "1.875 MHz"],
+      "answer": 3,
       "explanation": "신호율은 $3\\times5/4 = 3.75$ Mbaud, 대역폭은 그 절반인 $1.875$ MHz이다."
     },
     {
@@ -32,8 +32,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "최고 주파수 6 kHz인 신호를 64 레벨로 PCM 한다. 비트율은?",
-      "choices": ["72 kbps", "36 kbps", "48 kbps", "96 kbps"],
-      "answer": 0,
+      "choices": ["36 kbps", "48 kbps", "72 kbps", "96 kbps"],
+      "answer": 2,
       "explanation": "$f_s = 12$ kHz, $n_b = \\log_2 64 = 6$이므로 $12000\\times6 = 72000$ bps이다."
     },
     {

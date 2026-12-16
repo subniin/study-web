@@ -44,12 +44,12 @@
       "origin": "authored",
       "question": "`fact(3)`을 재귀로 호출할 때 호출 스택의 최대 깊이는(본문 호출 `fact(3)`을 1로 센다)?",
       "choices": [
-        "3",
+        "6",
         "1",
         "2",
-        "6"
+        "3"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "fact(3), fact(2), fact(1)이 동시에 스택에 존재하는 순간이 최대이다."
     },
     {

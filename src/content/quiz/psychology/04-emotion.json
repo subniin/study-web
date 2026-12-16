@@ -5,8 +5,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "\"심장이 뛰니까 무서운 것을 안다\"는 순서를 주장한 이론은?",
-      "choices": ["James-Lange 이론", "Cannon-Bard 이론", "Schachter-Singer 이론", "Zajonc의 정서우선성 가설"],
-      "answer": 0,
+      "choices": ["Zajonc의 정서우선성 가설", "James-Lange 이론", "Cannon-Bard 이론", "Schachter-Singer 이론"],
+      "answer": 1,
       "explanation": "James-Lange 이론은 신체 변화가 먼저 일어나고 뇌가 이를 정서로 해석한다고 본다."
     },
     {
@@ -14,8 +14,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "시상이 활성화되어 신체 변화와 정서 경험이 동시에 일어난다고 설명한 이론은?",
-      "choices": ["Cannon-Bard 이론", "James-Lange 이론", "인지평가이론", "학습된 무기력 이론"],
-      "answer": 0,
+      "choices": ["인지평가이론", "James-Lange 이론", "Cannon-Bard 이론", "학습된 무기력 이론"],
+      "answer": 2,
       "explanation": "Cannon-Bard 이론은 생리적 각성과 정서 경험이 시상에서 나온 같은 신경 자극에서 동시에 발생한다고 가정한다."
     },
     {
@@ -32,8 +32,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "최근 3주 동안 거의 매일 우울한 기분, 흥미 감소, 불면, 피로, 집중력 저하를 겪고 있다. 주요우울장애의 증상 기준에 대한 설명으로 알맞은 것은?",
-      "choices": ["증상 5개이고 기간과 핵심 증상 조건을 충족한다", "증상이 5개 미만이라 충족하지 않는다", "기간이 2주 미만이라 충족하지 않는다", "핵심 증상이 없어 충족하지 않는다"],
-      "answer": 0,
+      "choices": ["증상이 5개 미만이라 충족하지 않는다", "증상 5개이고 기간과 핵심 증상 조건을 충족한다", "핵심 증상이 없어 충족하지 않는다", "기간이 2주 미만이라 충족하지 않는다"],
+      "answer": 1,
       "explanation": "9개 중 5개 이상, 2주 이상, 그중 하나는 우울한 기분 또는 흥미 상실이어야 한다. 제시된 증상은 이를 충족한다. 실제 진단은 전문가가 한다."
     },
     {

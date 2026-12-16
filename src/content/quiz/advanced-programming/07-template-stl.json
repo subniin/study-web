@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "`template<typename T> T add(T a, T b)`가 있을 때 오류가 나는 호출은?",
       "choices": [
-        "`add(1, 2.0)`",
-        "`add(1, 2)`",
         "`add(1.5, 2.0)`",
-        "`add<double>(1, 2.0)`"
+        "`add(1, 2)`",
+        "`add<double>(1, 2.0)`",
+        "`add(1, 2.0)`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "인자가 int와 double이라 T를 하나로 정할 수 없다. 나머지는 자료형이 일치하거나 명시했다."
     },
     {

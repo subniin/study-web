@@ -12,7 +12,7 @@
         "중복성"
       ],
       "answer": 3,
-      "explanation": "기밀성, 무결성, 가용성이 세 목표다."
+      "explanation": "기밀성, 무결성, 가용성이 세 목표다. 중복성은 보안 목표가 아니라 오히려 이상을 만드는 데이터 중복 문제와 관련된다."
     },
     {
       "id": "db-11-02",
@@ -20,7 +20,7 @@
       "origin": "authored",
       "question": "WITH GRANT OPTION을 받은 사용자는 그 권한을 다른 사용자에게 다시 부여할 수 있다.",
       "answer": true,
-      "explanation": "받은 권한 범위 안에서 재부여가 가능하다."
+      "explanation": "받은 권한 범위 안에서 재부여가 가능하다. WITH GRANT OPTION이 없으면 권한을 쓸 수만 있고 다른 사용자에게 줄 수는 없다."
     },
     {
       "id": "db-11-03",

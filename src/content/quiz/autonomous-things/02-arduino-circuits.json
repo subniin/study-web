@@ -22,12 +22,12 @@
       "origin": "past-exam",
       "question": "`analogWrite(10, 64)`의 PWM 듀티 사이클에 가장 가까운 값은?",
       "choices": [
+        "10%",
         "25%",
-        "50%",
         "64%",
-        "10%"
+        "50%"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "듀티는 값/255이므로 64/255 = 약 25%이다."
     },
     {
@@ -44,12 +44,12 @@
       "origin": "past-exam",
       "question": "입력 핀을 풀업 저항으로 5V에 이어 둔 스위치를 눌러 핀이 접지와 연결되었을 때 핀의 전압은?",
       "choices": [
-        "0V",
         "5V",
-        "2.5V",
-        "10V"
+        "10V",
+        "0V",
+        "2.5V"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "누르면 핀이 GND와 연결되어 LOW(0V)가 읽힌다. 안 눌렀을 때가 5V(HIGH)이다."
     },
     {

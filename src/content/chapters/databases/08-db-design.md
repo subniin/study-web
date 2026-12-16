@@ -26,6 +26,16 @@ sources:
 
 개체는 하나의 릴레이션이 되고 단순 속성은 열, 식별자는 기본키다. 복합 속성은 구성 요소를 각각의 열로 펼친다. 다치 속성은 (개체의 키, 속성값)을 열로 갖는 별도 릴레이션으로 분리한다. 1:N 관계는 N쪽 릴레이션에 1쪽의 기본키를 외래키로 넣는다. N:M 관계는 두 개체의 기본키를 외래키로 가진 새 릴레이션을 만들고 관계의 속성을 그 열에 넣으며 기본키는 두 외래키의 조합이다. 1:1 관계는 한쪽에 외래키를 넣되 전체 참여인 쪽에 두면 널을 줄인다. 약한 개체는 소유 개체의 기본키를 외래키로 포함하고 그 외래키와 부분 키를 합쳐 기본키로 삼는다.
 
+| E-R 요소 | 릴레이션 결과 | 키 |
+|---|---|---|
+| 개체 | 릴레이션 하나 | 식별자가 기본키 |
+| 단순 속성, 복합 속성 | 열 (복합 속성은 구성 요소마다 열) | - |
+| 다치 속성 | 별도 릴레이션 | (개체의 키, 속성값)의 조합이 기본키 |
+| 1:N 관계 | N쪽 릴레이션에 외래키 열 추가 | 외래키는 1쪽의 기본키를 참조 |
+| N:M 관계 | 새 릴레이션 | 두 외래키의 조합(필요하면 날짜 추가) |
+| 1:1 관계 | 한쪽에 외래키 열 추가 | 외래키에 UNIQUE, 전체 참여 쪽에 둔다 |
+| 약한 개체 | 소유 개체의 키를 포함한 릴레이션 | (소유 개체의 키, 부분 키)의 조합 |
+
 ![데이터베이스 설계 5단계와 E-R 다이어그램에서 관계 릴레이션(1:1, 1:N, N:M, 약한 개체) 변환 규칙](../../../assets/chapters/databases/08-db-design.svg)
 
 <p class="source">근거: db-08, 논리적 설계의 변환 규칙 구간</p>
@@ -54,6 +64,50 @@ E-R 모델: 회원(회원번호, 이름, 연락처 여러 개), 도서(도서번
 1. 직원(직원번호 PK, 이름, 부서번호 FK): N쪽에 외래키를 둔다.
 2. 가족(직원번호 FK, 가족이름, 관계): 기본키는 (직원번호, 가족이름).
 3. 직원이 삭제되면 해당 가족 행도 사라지도록 외래키에 CASCADE를 지정하는 것이 의미에 맞다.
+
+### 예제 3: 예제 1의 결과 SQL
+
+예제 1의 릴레이션 4개를 `CREATE TABLE`로 쓴다.
+
+```sql
+CREATE TABLE member (
+  member_id INT PRIMARY KEY,
+  name      VARCHAR(30) NOT NULL
+);
+CREATE TABLE member_phone (          -- 다치 속성 연락처
+  member_id INT REFERENCES member(member_id) ON DELETE CASCADE,
+  phone     VARCHAR(20),
+  PRIMARY KEY (member_id, phone)
+);
+CREATE TABLE book (
+  book_id INT PRIMARY KEY,
+  title   VARCHAR(100) NOT NULL,
+  price   INT
+);
+CREATE TABLE rental (                -- N:M 관계 대여
+  member_id   INT REFERENCES member(member_id),
+  book_id     INT REFERENCES book(book_id),
+  rental_date DATE,
+  return_date DATE,                  -- 반납 전에는 널
+  PRIMARY KEY (member_id, book_id, rental_date)
+);
+```
+
+1. 다치 속성 테이블과 N:M 테이블의 기본키는 모두 두 개 이상의 열을 묶은 복합키다.
+2. `rental`의 두 외래키는 각각 `member`와 `book`을 참조해 존재하지 않는 회원이나 도서의 대여를 막는다.
+
+### 예제 4: 1:1 관계에서 외래키의 위치
+
+직원 1,000명 중 50명만 주차권을 가지고, 주차권 50장은 모두 한 직원에게 발급된다. 직원과 주차권은 1:1이다. 주차권은 전체 참여이고 직원은 부분 참여다.
+
+| 설계 | 외래키의 위치 | 널이 생기는 행 |
+|---|---|---|
+| A | 직원 릴레이션에 `pass_no` | 주차권이 없는 직원 1,000 - 50 = 950행 |
+| B | 주차권 릴레이션에 `emp_id`(UNIQUE, NOT NULL) | 0행 |
+
+1. 설계 A는 직원의 95%에서 `pass_no`가 널이다.
+2. 설계 B는 모든 주차권이 직원을 가리키므로 널이 없다. 전체 참여 쪽에 외래키를 두는 이유가 이것이다.
+3. 외래키에 UNIQUE를 걸어야 한 직원에게 주차권 두 장이 연결되지 않아 1:1이 유지된다.
 
 <p class="source">근거: db-08, 변환 규칙 구간. 예시는 새로 작성</p>
 

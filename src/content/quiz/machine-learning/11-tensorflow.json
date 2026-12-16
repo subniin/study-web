@@ -7,11 +7,11 @@
       "question": "TensorFlow에서 학습 중 옵티마이저가 값을 갱신하고 tf.GradientTape이 기본적으로 자동 추적하는 텐서 객체는?",
       "choices": [
         "tf.constant",
-        "tf.Variable",
         "Python tuple",
+        "tf.Variable",
         "NumPy int64 스칼라"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "tf.Variable은 가변 상태를 저장하는 파라미터용 텐서이며 GradientTape이 별도의 watch() 호출 없이 자동으로 기울기를 추적한다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "Keras에서 두 개의 서로 다른 입력을 받아 중간에 특징을 합치거나 잔차 연결(skip connection)을 구현할 때 사용해야 하는 API는?",
       "choices": [
-        "Sequential API",
         "Functional API",
-        "CountVectorizer API",
-        "SimpleImputer API"
+        "Sequential API",
+        "SimpleImputer API",
+        "CountVectorizer API"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "Sequential API는 단일 입력-단일 출력의 직선형 구조만 지원하므로 분기, 병합, 다중 입력/출력은 Functional API(또는 Model 서브클래싱)로 구성해야 한다."
     },
     {
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "계산 그래프 f(x, y) = (x + 2) * y에서 x = 3, y = 4일 때 편미분 (df/dx, df/dy)의 값은?",
       "choices": [
-        "편미분 결과 (4, 5)이다",
-        "편미분 결과 (5, 4)이다",
+        "편미분 결과 (1, 20)이다",
         "편미분 결과 (3, 4)이다",
-        "편미분 결과 (1, 20)이다"
+        "편미분 결과 (4, 5)이다",
+        "편미분 결과 (5, 4)이다"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "중간 노드 q = x + 2 = 5이고 f = q * y이므로 df/dq = y = 4, df/dy = q = 5이며, 덧셈 게이트를 거치면 df/dx = df/dq * 1 = 4이다."
     },
     {

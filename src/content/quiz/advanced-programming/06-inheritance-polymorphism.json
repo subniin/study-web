@@ -14,12 +14,12 @@
       "origin": "authored",
       "question": "`Base *p = new Derived; delete p;`에서 파생 소멸자까지 호출되게 하려면?",
       "choices": [
-        "Base의 소멸자를 `virtual`로 선언한다",
         "Derived의 소멸자를 `private`로 한다",
-        "`delete[]`를 쓴다",
-        "p를 `const`로 선언한다"
+        "Base의 소멸자를 `virtual`로 선언한다",
+        "p를 `const`로 선언한다",
+        "`delete[]`를 쓴다"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "기반 소멸자가 가상이어야 실제 객체 형식의 소멸자가 호출된다."
     },
     {
@@ -44,12 +44,12 @@
       "origin": "authored",
       "question": "다음 중 오버라이딩에 해당하는 것은?",
       "choices": [
-        "파생 클래스에서 기반의 가상 함수를 같은 시그니처로 다시 정의",
         "같은 클래스에 이름이 같고 인자가 다른 함수를 추가",
         "기반 클래스의 `private` 멤버에 직접 접근",
-        "객체를 값으로 복사"
+        "객체를 값으로 복사",
+        "파생 클래스에서 기반의 가상 함수를 같은 시그니처로 다시 정의"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "오버라이딩은 상속 관계에서 같은 시그니처를 재정의하는 것이고 인자가 다르면 오버로딩이다."
     },
     {

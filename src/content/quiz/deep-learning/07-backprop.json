@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "$\\hat{y} = wx$, $\\ell = (\\hat{y}-y)^2$, $x=3$, $w=1$, $y=4$일 때 $\\partial\\ell/\\partial w$는?",
       "choices": [
-        "-6",
+        "-1",
         "6",
         "-2",
-        "-1"
+        "-6"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "$\\hat{y}=3$, $\\partial\\ell/\\partial\\hat{y} = 2(3-4) = -2$, $\\partial\\hat{y}/\\partial w = x = 3$이므로 $-6$이다."
     },
     {
@@ -28,12 +28,12 @@
       "origin": "past-exam",
       "question": "역전파 유도에서 ReLU를 ELU로 바꿀 때 달라지는 항은?",
       "choices": [
+        "순전파의 선형 결합",
         "활성화 함수의 도함수 항",
         "가중치 행렬의 전치",
-        "순전파의 선형 결합",
         "손실 함수 전체"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "층별 역전파 식에서 활성화의 도함수 $a'[\\mathbf{f}]$만 바뀌고 나머지 구조는 같다."
     },
     {
@@ -43,8 +43,8 @@
       "question": "Leaky ReLU(음수 기울기 0.1)에서 $z<0$인 유닛 위쪽에서 오는 기울기가 $-3$일 때 $z$에 대한 기울기는?",
       "choices": [
         "-0.3",
-        "0",
         "-3",
+        "0",
         "0.3"
       ],
       "answer": 0,

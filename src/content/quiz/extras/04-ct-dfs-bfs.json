@@ -22,12 +22,12 @@
       "origin": "authored",
       "question": "가중치 없는 그래프에서 시작점으로부터 각 노드까지의 최단 간선 수를 구하는 데 알맞은 탐색은?",
       "choices": [
-        "BFS",
-        "DFS",
         "이진 탐색",
+        "DFS",
+        "BFS",
         "정렬"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "BFS가 가까운 노드부터 방문하므로 처음 도달한 거리가 최소이다."
     },
     {

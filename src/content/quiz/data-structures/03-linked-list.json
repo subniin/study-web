@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "단일 연결 리스트에서 노드 `prev` 뒤에 새 노드 `n`을 넣는 올바른 순서는?",
       "choices": [
-        "n->next = prev->next; prev->next = n;",
+        "n->next = prev; prev->next = n->next;",
         "prev->next = n; n->next = prev->next;",
-        "prev->next = NULL; n->next = prev;",
-        "n->next = prev; prev->next = n->next;"
+        "n->next = prev->next; prev->next = n;",
+        "prev->next = NULL; n->next = prev;"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "새 노드가 먼저 뒤쪽 노드를 가리킨 뒤 prev가 새 노드를 가리켜야 뒤쪽 리스트를 잃지 않는다."
     },
     {
@@ -36,12 +36,12 @@
       "origin": "authored",
       "question": "꼬리 포인터 하나만 유지하는 원형 연결 리스트에서 `O(1)`로 접근할 수 있는 노드는?",
       "choices": [
-        "머리와 꼬리 모두",
-        "꼬리만",
         "머리만",
-        "가운데 노드"
+        "가운데 노드",
+        "꼬리만",
+        "머리와 꼬리 모두"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "꼬리의 next가 머리이므로 두 끝 모두 상수 시간에 접근한다."
     },
     {

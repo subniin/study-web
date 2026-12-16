@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "대역폭 6 kHz인 잡음 없는 채널에서 신호 레벨이 4일 때 Nyquist 최대 비트율은?",
       "choices": [
+        "6 kbps",
         "24 kbps",
         "12 kbps",
-        "48 kbps",
-        "6 kbps"
+        "48 kbps"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "$C = 2\\cdot6000\\cdot\\log_2 4 = 12000\\cdot2 = 24000$ bps이다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "대역폭 1 MHz, SNR 20 dB인 채널의 Shannon 용량에 가장 가까운 값은?",
       "choices": [
-        "6.66 Mbps",
-        "20 Mbps",
+        "13.3 Mbps",
         "2 Mbps",
-        "13.3 Mbps"
+        "20 Mbps",
+        "6.66 Mbps"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "$S/N = 10^{2} = 100$이므로 $C = 10^6\\log_2 101 \\approx 6.66\\times10^6$ bps이다."
     },
     {
@@ -34,12 +34,12 @@
       "origin": "authored",
       "question": "대역폭 10 kHz인 잡음 없는 채널에서 100 kbps를 내려면 필요한 신호 레벨 수는?",
       "choices": [
-        "32",
-        "16",
         "8",
+        "16",
+        "32",
         "64"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "$100000 = 2\\cdot10000\\cdot\\log_2 V$에서 $\\log_2 V = 5$이므로 $V = 32$이다."
     },
     {
@@ -74,8 +74,8 @@
       "choices": [
         "2.4 Mbps (Nyquist가 병목)",
         "3.16 Mbps (Shannon이 병목)",
-        "5.56 Mbps (둘의 합)",
-        "1.6 Mbps"
+        "1.6 Mbps",
+        "5.56 Mbps (둘의 합)"
       ],
       "answer": 0,
       "explanation": "Nyquist 상한은 $2\\times400000\\times3 = 2.4$ Mbps이고 Shannon 상한 3.16 Mbps보다 작으므로 작은 값인 2.4 Mbps이다."

@@ -12,7 +12,7 @@
         "O(log n)"
       ],
       "answer": 1,
-      "explanation": "최선과 최악 모두 O(n log n)이다."
+      "explanation": "최선과 최악 모두 O(n log n)이다. 절반씩 나누는 깊이가 log n이고 각 깊이에서 병합에 O(n)이 들기 때문이다. O(n^2)은 퀵 정렬의 최악이다."
     },
     {
       "id": "alg-03-02",

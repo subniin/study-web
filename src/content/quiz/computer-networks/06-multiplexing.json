@@ -42,7 +42,7 @@
       "origin": "authored",
       "question": "HTTP 서버가 기본으로 쓰는 well-known 포트 번호를 쓰라.",
       "answer": "80",
-      "explanation": "HTTPS는 443, DNS는 53이다."
+      "explanation": "HTTP는 80번 포트를 쓴다. HTTPS는 443, DNS는 53이다. 서버가 잘 알려진 번호를 쓰므로 클라이언트가 접속 대상을 찾을 수 있다."
     },
     {
       "id": "cn-06-05",

@@ -5,8 +5,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "접속망과 콘텐츠 제공자가 직접 연결되어 있지 않을 때 둘 사이의 트래픽을 대신 운반해 주는 망은?",
-      "choices": ["전송망(transit network)", "PAN", "기업망", "홈 네트워크"],
-      "answer": 0,
+      "choices": ["홈 네트워크", "기업망", "PAN", "전송망(transit network)"],
+      "answer": 3,
       "explanation": "전송망은 백본이라고도 부르며, 접속망과 콘텐츠 제공자 사이를 잇는 중간 운반 역할을 한다."
     },
     {
@@ -14,8 +14,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "범위가 가장 작은 것부터 큰 것 순으로 바르게 나열한 것은?",
-      "choices": ["PAN, LAN, MAN, WAN", "LAN, PAN, WAN, MAN", "PAN, MAN, LAN, WAN", "WAN, MAN, LAN, PAN"],
-      "answer": 0,
+      "choices": ["PAN, MAN, LAN, WAN", "WAN, MAN, LAN, PAN", "PAN, LAN, MAN, WAN", "LAN, PAN, WAN, MAN"],
+      "answer": 2,
       "explanation": "몇 m인 PAN, 건물과 캠퍼스인 LAN, 도시인 MAN, 국가와 대륙인 WAN 순이다."
     },
     {
@@ -31,8 +31,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "장치 6대를 모두 서로 점대점으로 직접 연결하려면 필요한 링크 수는?",
-      "choices": ["15개", "12개", "30개", "6개"],
-      "answer": 0,
+      "choices": ["6개", "15개", "30개", "12개"],
+      "answer": 1,
       "explanation": "쌍의 수는 $\\binom{6}{2} = 6\\cdot5/2 = 15$이다."
     },
     {

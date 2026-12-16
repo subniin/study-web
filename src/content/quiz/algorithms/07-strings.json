@@ -64,7 +64,7 @@
       "origin": "authored",
       "question": "KMP의 전체 시간은 전처리와 매칭을 합쳐 O(n + m)이다.",
       "answer": true,
-      "explanation": "전처리 O(m)과 매칭 O(n)의 합이다."
+      "explanation": "전처리 O(m)과 매칭 O(n)의 합이다. 실패 함수 덕분에 텍스트 포인터가 뒤로 가지 않아 비교가 n번을 넘지 않는다. 순진한 방식은 O(nm)이다."
     }
   ]
 }

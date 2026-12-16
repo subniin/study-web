@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "Q-Learning에서 현재 Q(s, a) = 2.0, 학습률 alpha = 0.5, 할인율 gamma = 0.8이고, 전이 (s, a, r=4, s')에서 max_{a'} Q(s', a') = 5.0일 때 갱신된 Q(s, a) 값은?",
       "choices": [
-        "갱신값 4.0이다",
         "갱신값 5.0이다",
+        "갱신값 8.0이다",
         "갱신값 6.0이다",
-        "갱신값 8.0이다"
+        "갱신값 4.0이다"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "새 목표값은 r + gamma * max Q(s', a') = 4 + 0.8 * 5.0 = 8.0이다. 따라서 Q_new = (1 - 0.5)*2.0 + 0.5*8.0 = 1.0 + 4.0 = 5.0이다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "Value Iteration과 비교한 Q-Learning의 가장 큰 장점으로 옳은 것은?",
       "choices": [
+        "할인율 gamma를 항상 2 이상으로 설정할 수 있다",
         "환경의 전이 확률 P와 보상 함수 R을 미리 알지 못해도 시행착오 전이 데이터만으로 학습하는 모델 프리 방식이다",
-        "탐험을 전혀 하지 않아도 항상 1회 에피소드 만에 전역 최적 정책을 보장한다",
         "연속 행동 공간에서도 최대값 연산을 해석적으로 한 번에 계산할 수 있다",
-        "할인율 gamma를 항상 2 이상으로 설정할 수 있다"
+        "탐험을 전혀 하지 않아도 항상 1회 에피소드 만에 전역 최적 정책을 보장한다"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "Value Iteration은 MDP의 전이 확률과 보상 모델을 모두 알아야 하지만, Q-Learning은 관측된 전이 (s, a, r, s')만으로 Q를 추정하는 모델 프리 기법이다."
     },
     {
@@ -43,8 +43,8 @@
       "question": "로봇 제어처럼 행동 공간이 연속적이거나 매우 클 때 DQN 대신 주로 사용하는 강화학습 접근법은?",
       "choices": [
         "Policy Gradient (예: REINFORCE)",
-        "K-means 군집화",
         "Bag-of-Words",
+        "K-means 군집화",
         "Min-Max 스케일링"
       ],
       "answer": 0,

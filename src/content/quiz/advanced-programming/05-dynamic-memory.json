@@ -7,9 +7,9 @@
       "question": "`int *a = new int[10];`로 할당한 배열을 올바르게 해제하는 문장은?",
       "choices": [
         "`delete[] a;`",
-        "`delete a;`",
+        "`a = nullptr;`",
         "`free(a);`",
-        "`a = nullptr;`"
+        "`delete a;`"
       ],
       "answer": 0,
       "explanation": "`new[]`로 만든 것은 `delete[]`로 해제해야 한다. 포인터를 `nullptr`로 바꾸는 것만으로는 메모리가 반환되지 않는다."
@@ -28,12 +28,12 @@
       "origin": "authored",
       "question": "`delete p;`를 두 번 연달아 실행했을 때 안전한 경우는?",
       "choices": [
-        "첫 `delete` 직후 `p = nullptr;`을 했을 때",
-        "p가 배열을 가리킬 때",
+        "항상 안전하다",
         "p가 지역 변수일 때",
-        "항상 안전하다"
+        "첫 `delete` 직후 `p = nullptr;`을 했을 때",
+        "p가 배열을 가리킬 때"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "`nullptr`에 대한 `delete`는 아무 일도 하지 않지만 이미 해제된 주소의 두 번째 `delete`는 정의되지 않은 동작이다."
     },
     {
