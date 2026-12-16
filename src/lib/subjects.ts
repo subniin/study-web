@@ -18,10 +18,25 @@ export interface Subject {
 }
 
 export const subjects = data.subjects as Subject[];
+/** One color block per subject group, shared by home, subject and chapter headers. */
+const GROUP_BLOCK: Record<string, string> = {
+  'systems-networks': 'lilac',
+  'programming-theory': 'cream',
+  'ai-data': 'navy',
+  math: 'mint',
+  humanities: 'pink',
+  'design-extras': 'coral',
+};
+
 export const groups = data.groups.map((g) => ({
   ...g,
+  block: GROUP_BLOCK[g.id],
   items: subjects.filter((s) => s.group === g.id),
 }));
+
+export function getGroup(subject: Subject) {
+  return groups.find((g) => g.id === subject.group)!;
+}
 
 export const GRADE_LABEL: Record<Subject['grade'], string> = {
   A: 'A등급: 교안과 과제 중심으로 충실하게 정리한다.',

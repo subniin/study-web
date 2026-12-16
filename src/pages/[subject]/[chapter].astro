@@ -6,7 +6,7 @@ import Toc from '../../components/Toc.astro';
 import Quiz from '../../components/Quiz.astro';
 import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
-import { getSubject } from '../../lib/subjects.ts';
+import { getGroup, getSubject } from '../../lib/subjects.ts';
 import { chapterUrl } from '../../lib/url.ts';
 import { writtenChapters, chapterSlug } from '../../lib/content.ts';
 
@@ -36,19 +36,18 @@ const quizItems = quizData?.items ?? [];
 
 <Base title={`${entry.data.title} - ${subject.name}`} description={entry.data.summary} subject={subject.slug} toc>
   <main id="main-content" class="prose" data-chapter-key={entry.id}>
-    <p class="text-muted chapter-subject">{subject.name}</p>
-    <ChapterNav subject={subject.slug} variant="tabs" active="study" />
-    <Toc variant="details" headings={tocHeadings} />
-
-    <header class="chapter-header">
+    <header class:list={['block', `block--${getGroup(subject).block}`]}>
+      <p class="eyebrow">{subject.name}</p>
       <h1>{entry.data.title}</h1>
-      <p>{entry.data.summary}</p>
-      <p>
+      <p class="lead">{entry.data.summary}</p>
+      <p class="complete">
         <button type="button" class="btn" id="complete-btn" aria-pressed="false">
           <Icon name="check-circle" /> <span id="complete-label">학습 완료로 표시</span>
         </button>
       </p>
     </header>
+    <ChapterNav subject={subject.slug} variant="tabs" active="study" />
+    <Toc variant="details" headings={tocHeadings} />
 
     <article>
       <Content />
@@ -88,17 +87,10 @@ const quizItems = quizData?.items ?? [];
 </script>
 
 <style>
-  .chapter-subject {
-    margin: 0;
-    font-size: 0.94rem;
-    font-weight: 600;
+  h1 {
+    font-size: clamp(34px, 4.4vw, 52px);
   }
-  .chapter-header {
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  #complete-btn[aria-pressed='true'] {
-    border-color: var(--accent);
-    color: var(--accent);
+  .complete {
+    margin: 1.75rem 0 0;
   }
 </style>

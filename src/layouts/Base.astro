@@ -5,6 +5,7 @@ import '../styles/global.css';
 import SubjectNav from '../components/SubjectNav.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import Icon from '../components/Icon.astro';
+import { subjects } from '../lib/subjects.ts';
 import { withBase } from '../lib/url.ts';
 
 interface Props {
@@ -23,6 +24,7 @@ const {
   toc = false,
 } = Astro.props;
 
+const chapterCount = subjects.reduce((n, s) => n + s.chapters.length, 0);
 const pageTitle = title.includes('학습 노트') ? title : `${title} | 학습 노트`;
 ---
 
@@ -48,18 +50,20 @@ const pageTitle = title.includes('학습 노트') ? title : `${title} | 학습 �
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 바로가기</a>
-    <div class="site-shell">
-      <header class="site-header">
+    <header class="site-header">
+      <div class="site-header-inner">
         <a class="brand" href={withBase('')}>학습 노트</a>
         <div class="header-actions">
           <SearchDialog />
-          <button type="button" class="btn" id="theme-toggle">
+          <button type="button" class="btn btn-icon" id="theme-toggle">
             <span class="theme-ico theme-ico-sun" hidden><Icon name="sun" /></span>
             <span class="theme-ico theme-ico-moon"><Icon name="moon" /></span>
-            <span id="theme-label">테마 전환</span>
+            <span id="theme-label" class="visually-hidden">테마 전환</span>
           </button>
         </div>
-      </header>
+      </div>
+    </header>
+    <div class="site-shell">
       <p id="storage-notice" class="notice status-error" role="status" hidden></p>
       <div class:list={['study-layout', subject && 'study-layout--with-nav', toc && 'study-layout--with-toc']}>
         {subject && <SubjectNav current={subject} />}
@@ -67,6 +71,12 @@ const pageTitle = title.includes('학습 노트') ? title : `${title} | 학습 �
         <slot name="toc" />
       </div>
     </div>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p class="footer-mark">학습 노트</p>
+        <p class="eyebrow">{subjects.length}개 과목 / {chapterCount}개 단원</p>
+      </div>
+    </footer>
     <script>
       import { openStore } from '../lib/progress.ts';
 

@@ -307,6 +307,37 @@ test.describe('mobile 375px', () => {
   });
 });
 
+for (const scheme of ['light', 'dark'] as const) {
+  test(`chapter images and figures stay framed, fluid and on white (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(CHAPTER);
+    const result = await page.evaluate(async () => {
+      const src = `data:image/svg+xml,${encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420"/>',
+      )}`;
+      const img = `<img src="${src}" width="840" height="420" alt="">`;
+      const article = document.querySelector('article')!;
+      article.insertAdjacentHTML('afterbegin', `<p>${img}</p><figure>${img}<figcaption>설명</figcaption></figure>`);
+      const imgs = [...article.querySelectorAll('img')].slice(0, 2);
+      await Promise.all(imgs.map((i) => i.decode()));
+      return imgs.map((i) => ({
+        fits: i.getBoundingClientRect().width <= article.getBoundingClientRect().width,
+        ratio: i.clientWidth / i.clientHeight,
+        background: getComputedStyle(i).backgroundColor,
+        radius: getComputedStyle(i).borderRadius,
+      }));
+    });
+    expect(result).toHaveLength(2);
+    for (const r of result) {
+      expect(r.fits).toBe(true);
+      expect(r.ratio).toBeCloseTo(2, 1);
+      expect(r.background).toBe('rgb(255, 255, 255)');
+      expect(r.radius).toBe('8px');
+    }
+  });
+}
+
 test('theme toggle switches and persists', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');

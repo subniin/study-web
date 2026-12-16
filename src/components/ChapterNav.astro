@@ -31,8 +31,8 @@ const tabs = [
 
 {variant === 'pager' && (
   <nav aria-label="단원 이동" class="pager">
-    {prev ? <a href={prev.href} rel="prev"><Icon name="caret-left" /> 이전: {prev.title}</a> : <span />}
-    {next ? <a href={next.href} rel="next">다음: {next.title} <Icon name="caret-right" /></a> : <span />}
+    {prev ? <a href={prev.href} rel="prev"><Icon name="caret-left" /> <span>이전: {prev.title}</span></a> : <span />}
+    {next ? <a href={next.href} rel="next"><span>다음: {next.title}</span> <Icon name="caret-right" /></a> : <span />}
   </nav>
 )}
 
@@ -40,43 +40,51 @@ const tabs = [
   .tabs {
     display: flex;
     gap: 0.25rem;
-    margin: 0.5rem 0 1.5rem;
-    border-bottom: 1px solid var(--border-subtle);
+    margin: 1.25rem 0;
+    padding: 2px;
     overflow-x: auto;
   }
   .tabs a {
     display: inline-flex;
     align-items: center;
     min-height: var(--touch-min);
-    padding: 0 1rem;
-    color: var(--text-muted);
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 540;
+    line-height: 1.4;
     text-decoration: none;
-    font-weight: 600;
     white-space: nowrap;
-    border-bottom: 3px solid transparent;
   }
   .tabs a:hover {
-    color: var(--text);
+    background-color: var(--surface);
   }
   .tabs a[aria-current='page'] {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--accent-fg);
   }
   .pager {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-subtle);
+    margin-top: var(--section);
   }
   .pager a {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-height: var(--touch-min);
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 10px 20px;
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.4;
     text-decoration: none;
-    font-weight: 600;
+  }
+  .pager a:hover {
+    text-decoration: underline;
   }
 </style>

@@ -67,7 +67,7 @@ import Icon from './Icon.astro';
       const strong = document.createElement('strong');
       strong.textContent = h.title;
       const sub = document.createElement('span');
-      sub.className = 'text-muted';
+      sub.className = 'hit-subject';
       sub.textContent = h.subjectName;
       a.append(strong, sub);
       li.append(a);
@@ -118,41 +118,43 @@ import Icon from './Icon.astro';
 
 <style>
   dialog {
-    width: min(92vw, 36rem);
+    width: min(92vw, 40rem);
     max-height: 85dvh;
-    padding: 1rem;
-  }
-  .dialog-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.75rem;
+    padding: 24px;
   }
   input[type='search'] {
     width: 100%;
-    min-height: var(--touch-min);
-    padding: 0 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--bg);
+    min-height: 48px;
+  }
+  #search-status {
+    margin: 0.75rem 0;
+    font-size: 14px;
   }
   ul {
     max-height: 50dvh;
     overflow-y: auto;
   }
-  .hit {
+  /* Result rows are created by script, so they carry no scoped attribute. */
+  ul :global(.hit) {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: var(--touch-min);
-    padding: 0.4rem 0.25rem;
+    min-height: 56px;
+    padding: 10px 12px;
     color: var(--text);
+    line-height: 1.45;
     text-decoration: none;
   }
-  .hit:hover {
+  ul :global(.hit:hover),
+  ul :global(.hit:focus-visible) {
     background-color: var(--surface);
+    outline-offset: -2px;
   }
-  .hit span {
-    font-size: 0.85rem;
+  ul :global(.hit strong) {
+    font-weight: 600;
+  }
+  ul :global(.hit-subject) {
+    font-size: 14px;
+    font-weight: 400;
   }
 </style>
