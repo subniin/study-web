@@ -26,6 +26,18 @@ sources:
 
 복소수 벡터 $\mathbf{u} = (u_1, \dots, u_n)^T$, $\mathbf{v} = (v_1, \dots, v_n)^T \in \mathbb{C}^n$에서 표준 **복소 내적(에르미트 내적)**은 한쪽 벡터에 켤레복소수를 취해 정의한다(그래야 노름 제곱 $\|\mathbf{u}\|^2 = \langle \mathbf{u}, \mathbf{u} \rangle = \sum |u_j|^2 \ge 0$이 항상 음이 아닌 실수가 된다).
 
+**왜 복소수로 넘어가는가.** 실수 행렬이라도 고윳값이 복소수가 될 수 있다. 평면 $90^\circ$ 회전 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$는 특성방정식 $\lambda^2 + 1 = 0$에서 고윳값 $\pm i$를 갖고, 이 행렬은 실수 범위에서 대각화할 수 없지만 복소수에서는 대각화된다. 고윳값 $i$의 고유벡터는 $(1, -i)^T$이고 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ -i \end{pmatrix} = \begin{pmatrix} i \\ 1 \end{pmatrix} = i\begin{pmatrix} 1 \\ -i \end{pmatrix}$이다. 또 신호 처리의 푸리에 변환과 양자역학의 상태는 본질적으로 복소 벡터이다. 복소수로 확장할 때 내적을 그냥 $\sum u_j v_j$로 두면 $(i, 0)^T$의 "길이 제곱"이 $i^2 = -1$이 되어 길이가 음수가 되는 문제가 생긴다. 한쪽에 켤레를 취하는 것은 이 문제를 해결해 $\lvert z \rvert^2 = z\bar{z} \ge 0$이 되게 하는 장치이다.
+
+켤레전치의 기본 규칙은 실수 전치와 비슷하지만 켤레가 붙는다.
+
+| 규칙 | 식 |
+|------|-----|
+| 이중 켤레전치 | $(A^*)^* = A$ |
+| 합 | $(A + B)^* = A^* + B^*$ |
+| 스칼라배 | $(cA)^* = \bar{c}A^*$ |
+| 곱 (순서 반대) | $(AB)^* = B^*A^*$ |
+| 실수 행렬일 때 | $A^* = A^T$ |
+
 $$
 \langle \mathbf{u}, \mathbf{v} \rangle = \sum_{j=1}^{n} u_j \overline{v_j} = \mathbf{v}^* \mathbf{u}
 $$
@@ -35,6 +47,10 @@ $$
 ### 에르미트 행렬과 유니터리 행렬
 
 실수 공간의 대칭행렬과 직교행렬을 복소 공간으로 확장한 개념이다.
+
+에르미트 행렬의 고윳값이 실수인 이유는 짧게 증명된다. $A\mathbf{v} = \lambda\mathbf{v}$ ($\mathbf{v} \ne \mathbf{0}$)의 양변에 왼쪽에서 $\mathbf{v}^*$를 곱하면 $\mathbf{v}^*A\mathbf{v} = \lambda\mathbf{v}^*\mathbf{v} = \lambda\lVert\mathbf{v}\rVert^2$이다. 한편 $(\mathbf{v}^*A\mathbf{v})^* = \mathbf{v}^*A^*\mathbf{v} = \mathbf{v}^*A\mathbf{v}$이므로 이 수는 자기 켤레와 같은 실수이다. $\lVert\mathbf{v}\rVert^2 > 0$이므로 $\lambda$도 실수이다. 유니터리 행렬에서는 $U\mathbf{v} = \lambda\mathbf{v}$일 때 $\lVert U\mathbf{v} \rVert = \lVert \mathbf{v} \rVert$이므로 $\lvert\lambda\rvert\lVert\mathbf{v}\rVert = \lVert\mathbf{v}\rVert$, 곧 $\lvert\lambda\rvert = 1$이다.
+
+유니터리 행렬의 예로 $U = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}$를 보자. $U^* = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix}$이고 $U^*U = \dfrac{1}{2}\begin{pmatrix} 1 + (-i)(i) & i - i \\ -i + i & (-i)(i) + 1 \end{pmatrix} = \dfrac{1}{2}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = I$이다($(-i)(i) = -i^2 = 1$). 실수에서 직교행렬이 항상 유니터리이므로 회전 행렬 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$의 고윳값 $\pm i$도 $\lvert\lambda\rvert = 1$을 만족한다.
 
 ![실수 벡터공간 vs 복소 벡터공간(켤레 전치 A*, 에르미트, 유니터리 행렬) 및 조르당 표준형 비교](../../../assets/chapters/linear-algebra/06-complex-vector-spaces.svg)
 
@@ -58,6 +74,18 @@ $$
 - 해당 고윳값의 **모든 조르당 블록 크기의 합** = 대수적 중복도.
 - 가장 큰 블록의 크기는 $(A - \lambda I)^k$의 계수 감소를 추적해 결정하며, 일반화 고유벡터 사슬 $(A - \lambda I)\mathbf{v}_k = \mathbf{v}_{k-1}$로 변환행렬 $P$를 구성한다.
 
+블록 구조를 결정하는 요령을 표로 정리한다. 대수적 중복도가 $4$인 고윳값 $\lambda$에 대해 $N = A - \lambda I$라 하면 가능한 조르당 블록 구성과 $N$의 거듭제곱 계수는 다음과 같다.
+
+| 블록 크기 구성 | 블록 수 (기하적 중복도) | $\operatorname{rank}(N)$ | $\operatorname{rank}(N^2)$ | $\operatorname{rank}(N^3)$ |
+|------------------|--------------------------|---------------------------|-----------------------------|-----------------------------|
+| $(1, 1, 1, 1)$ | 4 | 0 | 0 | 0 |
+| $(2, 1, 1)$ | 3 | 1 | 0 | 0 |
+| $(2, 2)$ | 2 | 2 | 0 | 0 |
+| $(3, 1)$ | 2 | 2 | 1 | 0 |
+| $(4)$ | 1 | 3 | 2 | 1 |
+
+$(2, 2)$와 $(3, 1)$은 기하적 중복도가 같아 $\operatorname{rank}(N)$만으로는 구별되지 않고 $\operatorname{rank}(N^2)$로 가려진다. 조르당 블록의 거듭제곱은 이항계수가 나타나는 모양이다. $J_2(\lambda)^k = \begin{pmatrix} \lambda^k & k\lambda^{k-1} \\ 0 & \lambda^k \end{pmatrix}$이므로 행렬 거듭제곱과 미분방정식의 해에 $k\lambda^{k-1}$ 또는 $te^{\lambda t}$ 항이 나타나는 것이 대각화 불가능한 행렬의 특징이다.
+
 <p class="source">근거: la-01, 차례 6.1~6.4절(복소벡터공간 기본개념, Unitary 공간, Hermitian/Unitary 행렬, Jordan 표준형)</p>
 
 ## 풀이 예제
@@ -71,6 +99,24 @@ $$
    - $H^* = \begin{pmatrix} \overline{2} & \overline{1+i} \\ \overline{1-i} & \overline{3} \end{pmatrix} = \begin{pmatrix} 2 & 1-i \\ 1+i & 3 \end{pmatrix} = H$ (에르미트 행렬!).
    - 특성방정식: $(2-\lambda)(3-\lambda) - (1-i)(1+i) = \lambda^2 - 5\lambda + 6 - 2 = \lambda^2 - 5\lambda + 4 = (\lambda - 4)(\lambda - 1) = 0$.
    - 고윳값 $\lambda_1 = 4, \lambda_2 = 1$이 모두 실수임을 확인했다.
+
+### 예제 3: 에르미트 행렬의 유니터리 대각화
+
+예제 1의 $H = \begin{pmatrix} 2 & 1 - i \\ 1 + i & 3 \end{pmatrix}$의 고유벡터를 구해 서로 직교함을 확인하자.
+
+1. $\lambda = 4$: $H - 4I = \begin{pmatrix} -2 & 1 - i \\ 1 + i & -1 \end{pmatrix}$. 첫 행에서 $-2a + (1 - i)b = 0$이므로 $b = 2$로 잡으면 $a = 1 - i$. 고유벡터 $\mathbf{v}_1 = (1 - i,\ 2)^T$. 둘째 행 검산: $(1 + i)(1 - i) - 2 = 2 - 2 = 0$.
+2. $\lambda = 1$: $H - I = \begin{pmatrix} 1 & 1 - i \\ 1 + i & 2 \end{pmatrix}$. 첫 행에서 $a = -(1 - i)b$이므로 $b = 1$일 때 $\mathbf{v}_2 = (-1 + i,\ 1)^T$. 둘째 행 검산: $(1 + i)(-1 + i) + 2 = (-1 + i - i + i^2) + 2 = -2 + 2 = 0$.
+3. 복소 내적: $\langle \mathbf{v}_1, \mathbf{v}_2 \rangle = (1 - i)\overline{(-1 + i)} + 2 \cdot \bar{1} = (1 - i)(-1 - i) + 2 = (-1 - i + i + i^2) + 2 = -2 + 2 = 0$. 서로 다른 고윳값의 고유벡터가 직교한다.
+4. 정규화: $\lVert\mathbf{v}_1\rVert^2 = 2 + 4 = 6$, $\lVert\mathbf{v}_2\rVert^2 = 2 + 1 = 3$이므로 $U = \begin{pmatrix} \tfrac{\mathbf{v}_1}{\sqrt{6}} & \tfrac{\mathbf{v}_2}{\sqrt{3}} \end{pmatrix}$이면 $U^*HU = \operatorname{diag}(4, 1)$.
+
+### 예제 4: 조르당 사슬로 변환행렬 구하기
+
+$A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$의 조르당 표준형과 변환행렬 $P$를 구하자.
+
+1. 특성방정식 $\lambda^2 - 4\lambda + 4 = (\lambda - 2)^2$이므로 $\lambda = 2$가 중근(대수적 중복도 $2$).
+2. $A - 2I = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$의 계수가 $1$이므로 기하적 중복도 $1$이고, 조르당 블록은 크기 $2$인 하나 $J_2(2)$이다.
+3. 고유벡터 $\mathbf{v} = (1, -1)^T$ ($(A - 2I)\mathbf{v} = \mathbf{0}$ 확인). 일반화 고유벡터 $\mathbf{w}$는 $(A - 2I)\mathbf{w} = \mathbf{v}$를 만족해야 한다. $\mathbf{w} = (1, 0)^T$이면 $(A - 2I)\mathbf{w} = (1, -1)^T = \mathbf{v}$.
+4. $P = \begin{pmatrix} \mathbf{v} & \mathbf{w} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$이면 $A\mathbf{v} = 2\mathbf{v}$, $A\mathbf{w} = \mathbf{v} + 2\mathbf{w}$이므로 $P^{-1}AP = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$이다.
 
 ### 예제 2: $3 \times 3$ 행렬의 조르당 표준형 결정
 
@@ -94,6 +140,9 @@ $$
 - **에르미트 행렬의 대각성분**: $A^* = A$이면 주대각선 성분은 $\overline{a_{ii}} = a_{ii}$여야 하므로 **대각성분은 반드시 실수**다. 대각선에 허수가 있으면 에르미트 행렬이 아니다.
 - **유니터리 행렬의 역행렬**: $U^{-1} = U^T$가 아니라 **$U^{-1} = U^* = \overline{U}^T$**다.
 - **조르당 블록의 1 위치**: `1`은 주대각선 바로 아래가 아니라 **바로 위(초대각선)**에 놓이며(하삼각 규약을 쓰는 예외적 문헌을 제외하고 표준 표기는 상삼각), 블록 개수는 기하적 중복도와 같다.
+- **복소 고유벡터의 정규화에서 절댓값 대신 제곱**: 노름 제곱은 각 성분의 $\lvert z \rvert^2 = a^2 + b^2$의 합이다. $z^2$을 쓰면 허수가 섞여 틀린다.
+- **정규행렬과 에르미트의 구분**: 모든 에르미트 행렬은 정규행렬이지만 역은 아니다. 유니터리 행렬도 정규행렬이지만 고윳값이 실수일 필요는 없다.
+- **일반화 고유벡터의 선택**: $(A - \lambda I)\mathbf{w} = \mathbf{v}$의 해는 $\mathbf{v}$의 배수만큼 자유로이 다를 수 있으나, 일반화 고유벡터가 $\mathbf{v}$와 일차독립이 되도록 골라야 $P$가 가역이 된다.
 
 <aside class="supplement">
 
