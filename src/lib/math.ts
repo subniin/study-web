@@ -25,7 +25,7 @@ export function renderInline(text: string, displayLabel?: string): string {
     if (m[1] !== undefined) out.push(tex(m[1], true, displayLabel));
     else if (m[2] !== undefined) out.push(tex(m[2], false));
     else if (m[3] !== undefined) out.push(`<code>${escapeHtml(m[3])}</code>`);
-    else out.push(`<strong>${escapeHtml(m[4])}</strong>`);
+    else out.push(`<strong>${renderInline(m[4])}</strong>`);
     last = m.index + m[0].length;
   }
   out.push(escapeHtml(text.slice(last)));

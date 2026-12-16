@@ -16,7 +16,7 @@ const { current } = Astro.props;
     </button>
   </div>
 
-  <aside class="subject-aside">
+  <div class="subject-aside">
     <nav aria-label="과목 탭">
       {groups.map((g) => (
         <div class="nav-group">
@@ -31,7 +31,7 @@ const { current } = Astro.props;
         </div>
       ))}
     </nav>
-  </aside>
+  </div>
 
   <dialog id="subject-dialog" aria-label="과목 선택">
     <div class="dialog-head">
@@ -59,6 +59,13 @@ const { current } = Astro.props;
   const dialog = document.querySelector<HTMLDialogElement>('#subject-dialog');
   document.querySelector('#subject-open')?.addEventListener('click', () => dialog?.showModal());
   document.querySelector('#subject-close')?.addEventListener('click', () => dialog?.close());
+  const aside = document.querySelector<HTMLElement>('.subject-aside');
+  const cur = aside?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (aside && cur) {
+    const a = aside.getBoundingClientRect();
+    const c = cur.getBoundingClientRect();
+    if (c.bottom > a.bottom || c.top < a.top) aside.scrollTop += c.top - a.top - (a.height - c.height) / 2;
+  }
   dialog?.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });

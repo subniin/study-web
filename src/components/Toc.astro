@@ -7,14 +7,14 @@ const { variant, headings } = Astro.props;
 ---
 
 {variant === 'aside' && (
-  <aside class="toc-aside">
+  <div class="toc-aside">
     <nav aria-label="이 페이지">
       <p class="toc-title">이 페이지</p>
       <ul>
         {headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
       </ul>
     </nav>
-  </aside>
+  </div>
 )}
 
 {variant === 'details' && (
@@ -29,8 +29,7 @@ const { variant, headings } = Astro.props;
 )}
 
 <style>
-  .toc-aside,
-  .toc-details {
+  .toc-aside {
     display: none;
   }
   ul {
@@ -76,11 +75,6 @@ const { variant, headings } = Astro.props;
   }
   .toc-details[open] {
     padding-bottom: 16px;
-  }
-  @media (min-width: 768px) {
-    .toc-details {
-      display: block;
-    }
   }
   @media (min-width: 1200px) {
     .toc-details {

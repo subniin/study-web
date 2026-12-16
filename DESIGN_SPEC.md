@@ -391,6 +391,8 @@ sources:
 
 - `.prose` 안의 `img`, `figure`, `figcaption`에 공통으로 적용한다. Markdown 이미지와 `<figure>`를 모두 지원한다.
 - `max-width: 100%`, `height: auto`, 1px 구분선, 모서리 8px.
+- Markdown 이미지만 든 문단은 `<figure tabindex="0" role="region">`으로 바뀐다. SVG가 자체 테두리를 그리므로 figure 안의 `img`에는 CSS 테두리를 두지 않는다.
+- 768px 미만에서는 figure 안의 `img`를 760px 폭으로 두고 figure 안에서만 가로로 움직인다. 글자가 4px대로 줄어드는 것을 막는다.
 - 도해는 검은 선으로 그리므로 다크 모드에서도 틀의 배경을 흰색으로 유지한다. 색을 반전하지 않는다.
 
 ### 글자와 배치
@@ -412,7 +414,7 @@ sources:
 - 본문 최대 폭 약 42em. `word-break: keep-all`과 `overflow-wrap: anywhere`를 함께 쓴다.
 - 1200px 이상: 과목 탭 220px, 본문, 페이지 목차 200px. 전체 폭은 1280px다.
 - 768~1199px: 과목 탭과 본문. 페이지 목차는 본문 위의 `details`로 바꾼다.
-- 768px 미만: 한 열. 표, 코드, 긴 수식은 자기 영역 안에서만 가로로 움직인다.
+- 768px 미만: 한 열. 페이지 목차는 본문 위의 `details`로 같이 보인다. 표, 코드, 긴 수식은 자기 영역 안에서만 가로로 움직인다.
 - 원본의 marquee, 장식 사진, scroll animation은 학습 도구에 필요하지 않아 적용하지 않는다.
 
 ```text

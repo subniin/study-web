@@ -12,7 +12,6 @@ export function getStaticPaths() {
 
 const { subject } = Astro.props;
 const written = new Map((await writtenChapters(subject.slug)).map((c) => [chapterSlug(c.id), c]));
-const writtenCount = [...written.keys()].filter((slug) => subject.chapters.some((c) => c.slug === slug)).length;
 ---
 
 <Base title={subject.name} description={subject.description} subject={subject.slug}>
@@ -23,7 +22,7 @@ const writtenCount = [...written.keys()].filter((slug) => subject.chapters.some(
       <h2 id="coverage-heading">자료 범위</h2>
       <p><strong>{GRADE_LABEL[subject.grade]}</strong></p>
       <p>{subject.coverageNote}</p>
-      <p class="text-muted">작성된 단원 {writtenCount}개 / 계획된 단원 {subject.chapters.length}개</p>
+      <p class="text-muted">{subject.chapters.length}개 단원</p>
     </section>
 
     <section aria-labelledby="chapters-heading">

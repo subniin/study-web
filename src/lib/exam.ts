@@ -14,8 +14,9 @@ export function extractExam(body: string, labelPrefix = ''): ExamExtract {
   const formulas = [...noCode.matchAll(/\$\$([\s\S]+?)\$\$/g)].map((m, i) =>
     renderInline(`$$${m[1].trim()}$$`, labelPrefix ? `${labelPrefix} 수식 ${i + 1}` : `수식 ${i + 1}`),
   );
-  const terms = [...new Set([...noCode.matchAll(/\*\*([^*\n]{2,40})\*\*/g)].map((m) => m[1].trim()))].filter(
-    (t) => !t.endsWith('.'),
-  );
+  const concepts = noCode.match(/^##\s+핵심 개념[^\n]*\n([\s\S]*?)(?=^##\s|(?![\s\S]))/m)?.[1] ?? '';
+  const terms = [...new Set([...concepts.matchAll(/\*\*([^*\n]{2,40})\*\*/g)].map((m) => m[1].trim()))]
+    .filter((t) => !t.endsWith('.'))
+    .map((t) => renderInline(t));
   return { summary, formulas, terms };
 }

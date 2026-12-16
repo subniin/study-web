@@ -78,7 +78,9 @@ for (const c of subject.chapters) {
       status.textContent = message;
     }
 
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
     function run(mode: string) {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
       const scope = inScope();
       if (mode === 'random') {
         const picked = pickRandom(scope, 10);
@@ -97,11 +99,9 @@ for (const c of subject.chapters) {
       }
     }
 
-    document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) =>
-      b.addEventListener('click', () => run(b.dataset.mode!)),
-    );
+    buttons.forEach((b) => b.addEventListener('click', () => run(b.dataset.mode!)));
     select.addEventListener('change', () => run('all'));
-    run('all');
+    run('random');
   }
 </script>
 
@@ -115,6 +115,10 @@ for (const c of subject.chapters) {
   }
   .control-row label {
     font-weight: 540;
+  }
+  [data-mode][aria-pressed='true'] {
+    background-color: var(--accent);
+    color: var(--accent-fg);
   }
   select {
     min-height: 48px;

@@ -39,9 +39,9 @@ export function getGroup(subject: Subject) {
 }
 
 export const GRADE_LABEL: Record<Subject['grade'], string> = {
-  A: 'A등급: 교안과 과제 중심으로 충실하게 정리한다.',
-  B: 'B등급: 자료는 있으나 쪽 이미지 확인과 설명 보충이 필요하다.',
-  C: 'C등급: 교재 차례나 과제로 범위를 추정하고 개념은 새로 서술한다.',
+  A: '출처: 교안과 과제를 바탕으로 충실하게 정리했다.',
+  B: '출처: 교안을 바탕으로 하되 일부 설명을 새로 보충했다.',
+  C: '출처: 교재 차례와 과제로 범위를 잡고 개념은 새로 서술했다.',
 };
 
 export function getSubject(slug: string): Subject {

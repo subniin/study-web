@@ -489,6 +489,17 @@ export async function validateContent(options = {}) {
       errors.push(`Forbidden em-dash or separator en-dash found in ${rel}`);
     }
 
+    // GFM splits cells on every unescaped pipe, even inside $math$, so ragged rows silently lose content
+    const cells = (line) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).length;
+    let header = null;
+    let inMath = false;
+    for (const line of strippedForDash.split(/\r?\n/)) {
+      if (line.split('$$').length % 2 === 0) inMath = !inMath;
+      if (inMath || !line.trim().startsWith('|')) header = null;
+      else if (!header) header = cells(line);
+      else if (cells(line) !== header) errors.push(`${rel}: table row has ${cells(line)} cells, expected ${header}: ${line.slice(0, 60)}`);
+    }
+
     const { data, body, error: fmError } = parseFrontmatter(raw);
     if (fmError || !data) {
       errors.push(`${rel}: ${fmError ?? 'invalid frontmatter'}`);

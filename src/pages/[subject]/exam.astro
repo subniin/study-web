@@ -67,7 +67,7 @@ const rows = chapters.map((c) => ({
               {r.terms.length > 0 && (
                 <>
                   <h4>용어</h4>
-                  <p>{r.terms.join(', ')}</p>
+                  <p set:html={r.terms.join(', ')} />
                 </>
               )}
             </div>

@@ -171,6 +171,13 @@ const { items } = Astro.props;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
   }
+  .quiz-item :global(.katex) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
   /* Long inline math cannot wrap, so narrow screens give it the padding back. */
   @media (max-width: 559px) {
     .quiz-item {

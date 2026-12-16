@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
+import remarkGfm from 'remark-gfm';
+import remarkCjkFriendly from 'remark-cjk-friendly';
 import rehypeKatex from 'rehype-katex';
 
 const site = process.env.ASTRO_SITE || undefined;
@@ -12,6 +14,13 @@ function rehypeAccessibleScrollables() {
     const visit = (node) => {
       if (!node || typeof node !== 'object') return;
       if (node.type === 'element') {
+        const kids = (node.children ?? []).filter((c) => !(c.type === 'text' && !c.value.trim()));
+        if (node.tagName === 'p' && kids.length === 1 && kids[0].tagName === 'img') {
+          node.tagName = 'figure';
+          node.properties = { tabIndex: 0, role: 'region', ariaLabel: '도해, 가로로 움직여 볼 수 있음' };
+          node.children = kids;
+          return;
+        }
         const cls = node.properties?.className;
         const classes = Array.isArray(cls)
           ? cls
@@ -47,9 +56,9 @@ export default defineConfig({
   base,
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath],
+      remarkPlugins: [[remarkGfm, { singleTilde: false }], remarkMath, remarkCjkFriendly],
       rehypePlugins: [rehypeKatex, rehypeAccessibleScrollables],
-      gfm: true,
+      gfm: false,
       smartypants: false,
     }),
     syntaxHighlight: {

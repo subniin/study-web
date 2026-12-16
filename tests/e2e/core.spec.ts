@@ -63,7 +63,7 @@ test('all 20 subject tabs open with all 204 chapters authored and sub tabs worki
     await expect(page.getByRole('heading', { level: 1, name: s.name })).toBeVisible();
     await expect(page.getByRole('navigation', { name: '과목 탭' }).locator('[aria-current="page"]')).toHaveText(s.name);
     await expect(page.locator('.chapter-row.planned')).toHaveCount(0);
-    await expect(page.getByText(`작성된 단원 ${s.chapters.length}개 / 계획된 단원 ${s.chapters.length}개`)).toBeVisible();
+    await expect(page.getByText(`${s.chapters.length}개 단원`, { exact: true })).toBeVisible();
     for (const sub of ['quiz', 'exam']) {
       const res = await page.goto(`/${s.slug}/${sub}/`);
       expect(res?.status(), `${s.slug}/${sub}`).toBe(200);
@@ -102,7 +102,7 @@ test('TOC collapses into details at tablet width', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 800 });
   await page.goto(CHAPTER);
   await expect(page.locator('details.toc-details')).toBeVisible();
-  await expect(page.locator('aside.toc-aside')).toBeHidden();
+  await expect(page.locator('.toc-aside')).toBeHidden();
 });
 
 test('progress persists across reload and shows on home', async ({ page }) => {
@@ -323,18 +323,25 @@ for (const scheme of ['light', 'dark'] as const) {
       await Promise.all(imgs.map((i) => i.decode()));
       return imgs.map((i) => ({
         fits: i.getBoundingClientRect().width <= article.getBoundingClientRect().width,
+        width: i.clientWidth,
+        scrolls: !!i.parentElement && i.parentElement.scrollWidth > i.parentElement.clientWidth,
+        border: getComputedStyle(i).borderTopWidth,
         ratio: i.clientWidth / i.clientHeight,
         background: getComputedStyle(i).backgroundColor,
         radius: getComputedStyle(i).borderRadius,
       }));
     });
     expect(result).toHaveLength(2);
-    for (const r of result) {
-      expect(r.fits).toBe(true);
-      expect(r.ratio).toBeCloseTo(2, 1);
-      expect(r.background).toBe('rgb(255, 255, 255)');
-      expect(r.radius).toBe('8px');
-    }
+    const [plain, framed] = result;
+    expect(plain.fits).toBe(true);
+    expect(plain.ratio).toBeCloseTo(2, 1);
+    expect(plain.background).toBe('rgb(255, 255, 255)');
+    expect(plain.radius).toBe('8px');
+    // figure images scroll sideways inside the figure and rely on the SVG's own frame
+    expect(framed.width).toBe(760);
+    expect(framed.ratio).toBeCloseTo(2, 1);
+    expect(framed.scrolls).toBe(true);
+    expect(framed.border).toBe('0px');
   });
 }
 
@@ -417,4 +424,39 @@ test('axe: graded quiz and open search dialog (dark)', async ({ page }) => {
   await page.getByRole('searchbox').fill('손실');
   await expect(searchDialog(page).getByRole('link').first()).toBeVisible();
   expect(await seriousViolations(page)).toEqual([]);
+});
+
+test('chapter math uses KaTeX 0.19 sizing and no markdown leftovers', async ({ page }) => {
+  await page.goto('/statistics/10-hypothesis-testing/');
+  const sizes = await page.evaluate(() => {
+    const sub = document.querySelector('article .katex .msupsub .mtight');
+    const base = sub?.closest('.katex');
+    return { sub: sub ? parseFloat(getComputedStyle(sub).fontSize) : 0, base: base ? parseFloat(getComputedStyle(base).fontSize) : 0 };
+  });
+  expect(sizes.sub).toBeGreaterThan(0);
+  expect(sizes.sub).toBeLessThan(sizes.base);
+});
+
+const LEFTOVER_PAGES = [
+  ...SAMPLE_CHAPTERS,
+  '/data-comm/05-digital-transmission/',
+  '/data-comm/06-analog-transmission/',
+  '/linear-algebra/06-complex-vector-spaces/',
+  '/psychology/13-addiction/',
+  '/statistics/exam/',
+  '/machine-learning/exam/',
+  '/deep-learning/exam/',
+];
+
+test('no raw markdown markers or strikethrough leak into rendered pages', async ({ page }) => {
+  for (const url of LEFTOVER_PAGES) {
+    const res = await page.goto(url);
+    expect(res?.status(), url).toBe(200);
+    const leaked = await page.evaluate(() => {
+      const main = document.querySelector('main')!.cloneNode(true) as HTMLElement;
+      main.querySelectorAll('pre, code, .katex').forEach((n) => n.remove());
+      return { text: /\*\*|\$|`/.test(main.textContent ?? ''), del: main.querySelectorAll('article del').length };
+    });
+    expect(leaked, url).toEqual({ text: false, del: 0 });
+  }
 });

@@ -1,0 +1,30 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { extractExam } from '../../src/lib/exam.ts';
+
+const body = `## 핵심 개념: 예시
+
+**최소항($m_i$)**과 **최소항($m_i$)** 그리고 **\`STA\`**
+
+## 풀이 예제
+
+**4개**
+
+## 자주 틀리는 부분
+
+**편향 +1 누락**
+
+## 핵심 요약
+
+- 요약
+`;
+
+describe('extractExam terms', () => {
+  it('uses only the core-concepts section, deduplicated and rendered', () => {
+    const { terms } = extractExam(body);
+    assert.equal(terms.length, 2);
+    assert.ok(terms[0].includes('class="katex"'));
+    assert.ok(terms[1].includes('<code>STA</code>'));
+    assert.ok(terms.every((t) => !t.includes('$') && !t.includes('`')));
+  });
+});
