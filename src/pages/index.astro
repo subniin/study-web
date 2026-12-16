@@ -22,33 +22,38 @@ const chapterIndex = Object.fromEntries(
 ---
 
 <Base title="과목별 학습 노트">
-  <main id="main-content" class="prose">
-    <h1>과목별 학습 노트</h1>
-    <p class="text-muted">{subjects.length}개 과목, 계획된 {totalChapters}개 단원. 진도는 이 브라우저에만 저장된다.</p>
+  <main id="main-content">
+    <header class="hero">
+      <h1>과목별 학습 노트</h1>
+      <p class="lead">{subjects.length}개 과목, 계획된 {totalChapters}개 단원. 진도는 이 브라우저에만 저장된다.</p>
+    </header>
 
-    <section aria-labelledby="continue-heading">
+    <section aria-labelledby="continue-heading" class="block block--lime">
       <h2 id="continue-heading">이어서 학습</h2>
-      <p id="continue-empty" class="text-muted">아직 학습 기록이 없다. 아래에서 과목을 골라 시작한다.</p>
+      <p id="continue-empty" class="lead">아직 학습 기록이 없다. 아래에서 과목을 골라 시작한다.</p>
       <p id="continue-link" hidden>
         <a class="btn btn-primary" id="continue-anchor" href="#"></a>
       </p>
     </section>
 
-    <section aria-labelledby="catalog-heading">
-      <h2 id="catalog-heading">과목</h2>
+    <section aria-labelledby="catalog-heading" class="catalog">
+      <h2 id="catalog-heading" class="display">과목</h2>
       {groups.map((g) => (
-        <div class="subject-group">
-          <h3>{g.label}</h3>
+        <div class:list={['subject-group', 'block', `block--${g.block}`]}>
+          <div class="group-head">
+            <p class="eyebrow">{g.items.length}개 과목</p>
+            <h3>{g.label}</h3>
+          </div>
           <ul class="list-divided">
             {g.items.map((s) => (
               <li class="subject-row" data-subject={s.slug} data-total={s.chapters.length}>
                 <div class="subject-main">
                   <a href={subjectUrl(s.slug)}>{s.name}</a>
-                  {s.subtitle && <span class="text-muted"> ({s.subtitle})</span>}
+                  {s.subtitle && <span> ({s.subtitle})</span>}
                 </div>
                 <div class="subject-progress">
                   <progress max={s.chapters.length} value="0" aria-label={`${s.name} 학습 진도`}></progress>
-                  <span class="text-muted count">0 / {s.chapters.length}단원</span>
+                  <span class="count">0 / {s.chapters.length}단원</span>
                 </div>
               </li>
             ))}
@@ -57,9 +62,9 @@ const chapterIndex = Object.fromEntries(
       ))}
     </section>
 
-    <section aria-labelledby="backup-heading">
+    <section aria-labelledby="backup-heading" class="backup">
       <h2 id="backup-heading">진도 백업</h2>
-      <p class="text-muted">진도와 틀린 문제를 JSON 파일로 저장하거나 불러온다. 가져오면 현재 진도가 교체된다.</p>
+      <p>진도와 틀린 문제를 JSON 파일로 저장하거나 불러온다. 가져오면 현재 진도가 교체된다.</p>
       <div class="backup-actions">
         <button type="button" class="btn" id="export-btn"><Icon name="download" /> 진도 내보내기</button>
         <label class="btn" for="import-file"><Icon name="upload" /> 진도 가져오기</label>
@@ -130,33 +135,102 @@ const chapterIndex = Object.fromEntries(
 </script>
 
 <style>
-  .subject-group {
-    margin-top: 1.25rem;
+  .hero {
+    padding: clamp(40px, 8vw, 112px) 0 clamp(40px, 6vw, 80px);
+  }
+  .hero h1 {
+    max-width: 8em;
+    font-size: clamp(44px, 8vw, 86px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+  .hero .lead,
+  #continue-empty,
+  #continue-link {
+    margin-bottom: 0;
+  }
+  .block h2 {
+    margin-top: 0;
+  }
+  #continue-anchor {
+    max-width: 100%;
+    min-height: 48px;
+    white-space: normal;
+  }
+  .display,
+  .group-head h3 {
+    font-weight: 340;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .catalog,
+  .backup {
+    margin-top: var(--section);
+  }
+  .display {
+    margin: 0 0 2rem;
+    font-size: clamp(36px, 5.2vw, 64px);
+  }
+  .subject-group + .subject-group {
+    margin-top: var(--section);
+  }
+  .group-head h3 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(28px, 3.4vw, 40px);
+  }
+  @media (min-width: 960px) {
+    .subject-group {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 48px;
+    }
   }
   .subject-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.25rem 1rem;
-    padding: 0.4rem 0;
+    gap: 0.25rem 1.5rem;
+    padding: 0.75rem 0;
   }
   .subject-main a {
     display: inline-flex;
     align-items: center;
     min-height: var(--touch-min);
-    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    text-decoration-line: none;
+  }
+  .subject-main a:hover {
+    text-decoration-line: underline;
   }
   .subject-progress {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    font-size: 0.88rem;
+    gap: 0.75rem;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
   }
-  progress {
-    width: 7rem;
-    height: 0.5rem;
-    accent-color: var(--accent);
+  .count {
+    min-width: 5.5em;
+    text-align: right;
+  }
+  @media (max-width: 559px) {
+    .subject-progress {
+      width: 100%;
+      padding-bottom: 0.35rem;
+    }
+    .subject-progress progress {
+      flex: 1;
+    }
+  }
+  .backup {
+    padding: 24px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+  }
+  .backup h2 {
+    margin-top: 0;
   }
   .backup-actions {
     display: flex;
@@ -175,7 +249,7 @@ const chapterIndex = Object.fromEntries(
     outline-offset: 2px;
   }
   .backup-status {
-    margin-top: 0.75rem;
+    margin: 0.75rem 0 0;
     min-height: 1.5rem;
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ChapterNav from '../../components/ChapterNav.astro';
+import SubjectHero from '../../components/SubjectHero.astro';
 import Quiz from '../../components/Quiz.astro';
 import type { QuizItemData } from '../../components/Quiz.astro';
 import { subjects } from '../../lib/subjects.ts';
@@ -23,9 +23,8 @@ for (const c of subject.chapters) {
 ---
 
 <Base title={`문제 - ${subject.name}`} description={`${subject.name} 단원별 퀴즈`} subject={subject.slug}>
-  <main id="main-content" class="prose">
-    <h1>{subject.name}</h1>
-    <ChapterNav subject={subject.slug} variant="tabs" active="quiz" />
+  <main id="main-content" class="prose prose--wide">
+    <SubjectHero subject={subject} active="quiz" />
 
     {items.length === 0 ? (
       <section aria-labelledby="empty-heading">
@@ -114,12 +113,12 @@ for (const c of subject.chapters) {
     gap: 0.5rem;
     margin-bottom: 0.75rem;
   }
+  .control-row label {
+    font-weight: 540;
+  }
   select {
-    min-height: var(--touch-min);
-    padding: 0 0.6rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--bg);
+    min-height: 48px;
     max-width: 100%;
+    padding-block: 0;
   }
 </style>

@@ -1,0 +1,27 @@
+---
+import ChapterNav from './ChapterNav.astro';
+import { getGroup, type Subject } from '../lib/subjects.ts';
+
+interface Props {
+  subject: Subject;
+  active: 'study' | 'quiz' | 'exam';
+}
+const { subject, active } = Astro.props;
+const group = getGroup(subject);
+---
+
+<header class:list={['block', `block--${group.block}`]}>
+  <p class="eyebrow">{group.label}{subject.subtitle && ` / ${subject.subtitle}`}</p>
+  <h1>{subject.name}</h1>
+  <p class="lead">{subject.description}</p>
+</header>
+<ChapterNav subject={subject.slug} variant="tabs" active={active} />
+
+<style>
+  h1 {
+    margin-bottom: 1rem;
+  }
+  .lead {
+    margin-bottom: 0;
+  }
+</style>
