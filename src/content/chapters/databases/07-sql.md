@@ -16,23 +16,62 @@ sources:
 
 ## 핵심 개념
 
-### 정의와 제약
+### 데이터 정의(DDL)와 조작(DML): 테이블 생성부터 행 수정까지
 
-CREATE TABLE에서 열마다 자료형과 제약을 둔다. PRIMARY KEY는 기본키, NOT NULL은 널 금지, UNIQUE는 중복 금지, CHECK는 값 조건, FOREIGN KEY ... REFERENCES는 참조 무결성이다. ALTER TABLE로 열을 추가하거나 제약을 바꾸고 DROP TABLE로 표를 없앤다. 삽입은 INSERT INTO, 수정은 UPDATE ... SET ... WHERE, 삭제는 DELETE FROM ... WHERE이며 WHERE를 빼면 모든 행에 적용된다.
+SQL(Structured Query Language)은 관계형 데이터베이스와 대화하는 국제 표준 선언적 언어다. 5단원의 관계 모델과 무결성 제약 조건이 실제 코드로 어떻게 구현되는지 DDL과 DML 기본 구문으로 확인해 보자.
+
+**1. `CREATE TABLE`과 5대 무결성 제약 조건**
+테이블을 만들 때 각 열의 자료형(`INT`, `VARCHAR(n)`, `DATE`, `DECIMAL` 등)과 함께 데이터의 정확성을 지킬 제약을 선언한다.
+- **`PRIMARY KEY`**: 기본키 지정(`NOT NULL` + `UNIQUE` 자동 적용, 개체 무결성).
+- **`NOT NULL`**: 해당 열에 널(`NULL`) 입력 금지.
+- **`UNIQUE`**: 기본키는 아니지만 중복 값 금지(대체키 구현; `NULL` 허용 여부는 DBMS별 규칙 따름).
+- **`CHECK (조건)`**: 열 값이 특정 범위나 조건(예: `salary >= 0`, `grade IN ('A','B','C')`)을 만족하도록 강제.
+- **`FOREIGN KEY (...) REFERENCES 부모테이블(기본키)`**: 참조 무결성 선언(`ON DELETE RESTRICT / CASCADE / SET NULL` 옵션 병기).
+
+이미 만든 테이블 구조를 바꿀 때는 **`ALTER TABLE`**(열 추가·수정·삭제, 제약 추가), 테이블 자체를 없앨 때는 **`DROP TABLE`**을 쓴다.
+
+**2. 행 조작(DML: `INSERT`, `UPDATE`, `DELETE`)**
+- 삽입: `INSERT INTO 테이블(열목록) VALUES (값목록);`
+- 수정: `UPDATE 테이블 SET 열 = 새값 WHERE 조건;`
+- 삭제: `DELETE FROM 테이블 WHERE 조건;`
+- 실무에서 가장 무서운 실수가 `UPDATE`나 `DELETE`에서 **`WHERE` 절을 빼먹는 것**이다. `WHERE`가 없으면 테이블의 **모든 행**이 한꺼번에 수정되거나 삭제된다!
 
 <p class="source">근거: db-07, 데이터 정의와 조작 구간</p>
 
-### SELECT의 논리적 처리 순서
+### `SELECT`의 논리적 처리 순서: 작성 순서와 실행 순서는 다르다!
 
-SELECT 문은 쓰는 순서와 처리되는 순서가 다르다. 처리 순서는 FROM(표 결정과 조인), WHERE(행 필터), GROUP BY(그룹 만들기), HAVING(그룹 필터), SELECT(열 계산), ORDER BY(정렬)다. 그래서 WHERE에서는 집계 함수를 쓸 수 없고 그룹 조건은 HAVING에 쓴다. 집계 함수 COUNT, SUM, AVG, MAX, MIN은 널을 제외하고 계산하며 COUNT(*)만 널 행도 센다. 널 비교는 IS NULL을 쓴다.
+SQL에서 초보자가 겪는 문법 오류의 80%는 "SQL을 위에서 아래로 읽는 순서대로 실행된다"고 착각하는 데서 나온다. 예를 들어 `SELECT` 절에 만든 별칭(alias)을 `WHERE` 절에서 쓰면 오류가 나고, `WHERE AVG(salary) > 3000`을 쓰면 오류가 나는 이유는 모두 **논리적 실행 순서** 때문이다.
+
+| 실행 순서 | SQL 절 | 수행하는 일 | 주의할 규칙 |
+|---|---|---|---|
+| **1** | `FROM` (+ `JOIN`) | 대상 테이블을 결정하고 조인해 작업 집합 생성 | 테이블 별칭(`Emp e`)이 여기서 확정됨 |
+| **2** | `WHERE` | 개별 행 단위로 조건을 검사해 불필요한 행 제거 | 아직 그룹화 전이므로 **집계 함수 사용 불가**, `SELECT` 별칭 사용 불가 |
+| **3** | `GROUP BY` | 지정한 열 값이 같은 행끼리 그룹(묶음)으로 묶음 | 이후부터는 그룹당 1행만 출력 가능 |
+| **4** | `HAVING` | 만들어진 **그룹 단위**로 집계 조건을 필터링 | `COUNT`, `AVG` 등 **집계 함수 조건을 쓰는 자리** |
+| **5** | `SELECT` (+ `DISTINCT`) | 최종 출력할 열과 식을 계산하고 별칭(`AS`) 부여 | `GROUP BY`에 없는 비집계 열은 올 수 없음 |
+| **6** | `ORDER BY` | 최종 결과 행을 오름차순(`ASC`)·내림차순(`DESC`) 정렬 | `SELECT` 이후이므로 **`SELECT` 별칭 사용 가능!** |
+
+**집계 함수와 `NULL`의 중요한 규칙**
+- `COUNT(열)`, `SUM(열)`, `AVG(열)`, `MAX(열)`, `MIN(열)`은 모두 **`NULL` 값을 제외하고 계산**한다. 예를 들어 값이 `(100, 200, NULL)`이면 `AVG`는 $300 / 3 = 100$이 아니라 $300 / 2 = \mathbf{150}$이다!
+- 오직 **`COUNT(*)`**만 `NULL` 포함 여부와 상관없이 **그룹의 전체 행 개수**를 센다.
+- SQL은 3치 논리(`TRUE`, `FALSE`, `UNKNOWN`)를 쓰므로 `salary = NULL`이나 `salary != NULL`은 결과가 항상 `UNKNOWN`(거짓 취급)이다. 널 여부는 반드시 **`IS NULL`** 또는 **`IS NOT NULL`**로 검사해야 한다.
 
 ![SQL SELECT 구문의 실제 논리적 실행 순서(FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY)](../../../assets/chapters/databases/07-sql.svg)
 
 <p class="source">근거: db-07, SELECT 기본 구문과 그룹 질의 구간</p>
 
-### 조인, 부속 질의, 뷰
+### 조인, 부속 질의(Subquery), 뷰(View)
 
-내부 조인은 짝이 맞는 행만, LEFT JOIN은 왼쪽 표의 모든 행을 보존하며 짝이 없으면 오른쪽 열을 널로 채운다. 부속 질의는 다른 질의 안의 SELECT이며 IN, EXISTS, 비교 연산자와 함께 쓴다. 뷰는 저장된 SELECT에 이름을 붙인 가상 표로 복잡한 질의를 감추고 접근 권한을 제한하는 데 쓴다.
+1. **조인(JOIN)**:
+   - **`INNER JOIN`**: 양쪽 테이블에서 `ON` 조건을 만족해 짝이 맞는 행만 결과에 포함.
+   - **`LEFT [OUTER] JOIN`**: 왼쪽 테이블의 모든 행을 무조건 보존하고, 오른쪽 테이블에 짝이 없으면 오른쪽 열들을 `NULL`로 채운다. `RIGHT JOIN`과 `FULL OUTER JOIN`도 대칭적으로 동작한다.
+2. **부속 질의(Subquery)**:
+   - 하나의 SQL 문(`WHERE`, `FROM`, `SELECT` 절 등) 안에 괄호로 감싸 들어간 또 다른 `SELECT` 문이다.
+   - **비상관(독립) 부속 질의**: 안쪽 질의가 바깥 테이블을 참조하지 않아 딱 1번만 실행되고 그 결과를 바깥 질의가 받아 쓴다(`=`, `>`, `IN`, `ANY`, `ALL`과 결합).
+   - **상관 부속 질의(Correlated Subquery)**: 안쪽 질의의 `WHERE` 절이 바깥 질의의 현재 행 열을 참조한다. 개념적으로 바깥 질의의 **매 행마다** 안쪽 질의가 다시 평가된다(`EXISTS`와 자주 쓰임).
+3. **뷰(View)**:
+   - 실제 데이터를 별도로 복제해 저장하는 표가 아니라, 자주 쓰거나 복잡한 `SELECT` 문에 이름을 붙여 둔 **가상 테이블**이다(`CREATE VIEW 이름 AS SELECT ...`).
+   - 복잡한 조인·집계를 숨겨 질의를 단순화하고(외부 스키마), 민감한 열을 뺀 뷰에만 접근 권한을 주어 **보안**을 강화하며, 논리적 독립성을 실현한다.
 
 <aside class="supplement">
 
@@ -42,22 +81,31 @@ SELECT 문은 쓰는 순서와 처리되는 순서가 다르다. 처리 순서�
 
 ## 풀이 예제
 
-Emp(emp_id, name, dept_id, salary): (1, Ann, 10, 3000), (2, Bob, 10, 4000), (3, Cara, 20, 3500), (4, Dan, 30, 2800), (5, Eve, 20, 4500). Dept(dept_id, dname): (10, Sales), (20, Dev), (30, HR), (40, Legal).
+공통 예제 데이터:
+- `Emp(emp_id, name, dept_id, salary)`: `(1, Ann, 10, 3000)`, `(2, Bob, 10, 4000)`, `(3, Cara, 20, 3500)`, `(4, Dan, 30, 2800)`, `(5, Eve, 20, 4500)`
+- `Dept(dept_id, dname)`: `(10, Sales)`, `(20, Dev)`, `(30, HR)`, `(40, Legal)`
 
-### 예제 1: 그룹과 HAVING
+### 예제 1: `GROUP BY`와 `HAVING` 단계별 실행 추적
 
 ```sql
 SELECT dept_id, COUNT(*) AS cnt, AVG(salary) AS avg_sal
 FROM Emp
 GROUP BY dept_id
-HAVING AVG(salary) > 3200;
+HAVING AVG(salary) > 3200
+ORDER BY avg_sal DESC;
 ```
 
-1. 그룹별 계산: 10은 2명, 평균 3500. 20은 2명, 평균 4000. 30은 1명, 평균 2800.
-2. HAVING으로 평균이 3200 초과인 그룹만 남긴다. 30이 탈락한다.
-3. 결과는 (10, 2, 3500), (20, 2, 4000)이다.
+1. **`FROM Emp`**: 직원 5행 로드. (`WHERE` 없음)
+2. **`GROUP BY dept_id`**: 부서별로 3개 그룹 형성.
+   - 부서 `10`: `{Ann(3000), Bob(4000)}` $\to$ 인원 `2`, 평균 `3500`
+   - 부서 `20`: `{Cara(3500), Eve(4500)}` $\to$ 인원 `2`, 평균 `4000`
+   - 부서 `30`: `{Dan(2800)}` $\to$ 인원 `1`, 평균 `2800`
+3. **`HAVING AVG(salary) > 3200`**: 평균이 `2800`인 부서 `30` 탈락!
+4. **`SELECT` & `ORDER BY avg_sal DESC`**: 최종 결과는 `(20, 2, 4000)`, `(10, 2, 3500)` 순서로 출력된다(`ORDER BY`는 `SELECT` 뒤이므로 별칭 `avg_sal` 사용 가능).
 
-### 예제 2: LEFT JOIN으로 빈 그룹 세기
+### 예제 2: `LEFT JOIN`과 `COUNT(*)` vs `COUNT(열)`의 결정적 차이
+
+목표: "직원이 0명인 부서도 포함해 모든 부서의 이름과 직원 수를 출력하라."
 
 ```sql
 SELECT d.dname, COUNT(e.emp_id) AS cnt
@@ -65,29 +113,48 @@ FROM Dept d LEFT JOIN Emp e ON d.dept_id = e.dept_id
 GROUP BY d.dname;
 ```
 
-1. Legal에는 직원이 없어 LEFT JOIN 후 e.emp_id가 널인 행 하나가 생긴다.
-2. COUNT(e.emp_id)는 널을 제외하므로 Legal은 0이다. COUNT(*)를 썼다면 1이 되어 틀린다.
-3. 결과는 HR 1, Dev 2, Sales 2, Legal 0이다(출력 순서는 DBMS마다 다름).
+1. **`LEFT JOIN` 중간 결과(6행)**:
+   - `(10, Sales, 1, Ann, ...)`, `(10, Sales, 2, Bob, ...)`
+   - `(20, Dev, 3, Cara, ...)`, `(20, Dev, 5, Eve, ...)`
+   - `(30, HR, 4, Dan, ...)`
+   - `(40, Legal, NULL, NULL, NULL, NULL)` $\leftarrow$ 짝이 없어 오른쪽 열이 `NULL`로 보존됨!
+2. **`GROUP BY d.dname` & `COUNT(e.emp_id)`**:
+   - `Legal` 그룹에는 행이 1개 있지만 `e.emp_id`가 `NULL`이다.
+   - `COUNT(e.emp_id)`는 `NULL`을 세지 않으므로 `Legal`의 직원 수가 정확히 **`0`**이 된다!
+   - 만약 실수로 `COUNT(*)`를 썼다면 `NULL` 행도 1행으로 세어 `Legal: 1`이라는 치명적 오답이 나온다.
+3. **최종 결과**: `Sales: 2`, `Dev: 2`, `HR: 1`, `Legal: 0`.
 
-### 예제 3: 부속 질의
+### 예제 3: 비상관 부속 질의 vs 상관 부속 질의
 
+**1) 비상관 부속 질의: 전사 평균 급여보다 많이 받는 직원**
 ```sql
 SELECT name FROM Emp
 WHERE salary > (SELECT AVG(salary) FROM Emp);
 ```
+- 안쪽 질의를 딱 1번 계산: $(3000 + 4000 + 3500 + 2800 + 4500) / 5 = 17800 / 5 = \mathbf{3560}$.
+- 바깥 질의에서 `salary > 3560`인 행 필터링 $\to$ **`Bob`(4000), `Eve`(4500)**.
 
-1. 평균 = (3000 + 4000 + 3500 + 2800 + 4500) / 5 = 3560.
-2. 급여가 3560보다 큰 직원은 Bob(4000)과 Eve(4500)다.
-3. 같은 부서의 평균과 비교하려면 상관 부속 질의 salary > (SELECT AVG(salary) FROM Emp x WHERE x.dept_id = Emp.dept_id)를 쓴다. 이 경우 Bob(부서 10 평균 3500)과 Eve(부서 20 평균 4000)가 남는다.
+**2) 상관 부속 질의: 자기 소속 부서의 평균 급여보다 많이 받는 직원**
+```sql
+SELECT name FROM Emp e
+WHERE salary > (SELECT AVG(salary) FROM Emp x WHERE x.dept_id = e.dept_id);
+```
+- 각 행마다 `e.dept_id`에 해당하는 부서 평균과 비교한다:
+  - `Ann(10, 3000)` vs 부서 10 평균 `3500` (탈락)
+  - `Bob(10, 4000)` vs 부서 10 평균 `3500` (**합격**)
+  - `Cara(20, 3500)` vs 부서 20 평균 `4000` (탈락)
+  - `Dan(30, 2800)` vs 부서 30 평균 `2800` (동일하므로 탈락)
+  - `Eve(20, 4500)` vs 부서 20 평균 `4000` (**합격**)
+- 최종 결과: **`Bob`, `Eve`**.
 
 <p class="source">근거: db-07, GROUP BY, 조인, 부속 질의 구간. 표와 질의는 새로 작성</p>
 
 ## 자주 틀리는 부분
 
-- **WHERE에 집계 함수**: 집계는 그룹이 만들어진 뒤에 계산되므로 HAVING에 쓴다.
-- **GROUP BY 밖의 열을 SELECT**: 그룹당 하나의 값이 정해지지 않는 열은 SELECT에 둘 수 없다.
-- **널 비교**: salary = NULL은 항상 불명이다. IS NULL을 써야 한다.
-- **UPDATE와 DELETE의 WHERE 생략**: 모든 행에 적용된다.
+- **`WHERE` 절에 집계 함수 작성**: `WHERE COUNT(*) >= 2`는 문법 오류다. 개별 행 필터링(`WHERE`)은 그룹을 만들기 전에 실행되므로, 집계 조건은 반드시 **`HAVING`**에 써야 한다. 반대로 집계와 무관한 일반 행 조건(예: `dept_id = 10`)은 `HAVING`보다 `WHERE`에 미리 두는 편이 불필요한 그룹핑을 줄여 훨씬 효율적이다.
+- **`GROUP BY`에 없는 비집계 열을 `SELECT`에 나열**: `SELECT dept_id, name, AVG(salary) FROM Emp GROUP BY dept_id;`처럼 쓰면 부서 10에 `Ann`과 `Bob` 두 이름이 있어 어느 하나를 출력할지 모호하므로 표준 SQL에서 오류가 난다. `SELECT`에는 오직 `GROUP BY`에 적은 열과 집계 함수만 올 수 있다.
+- **`= NULL` 비교와 `NOT IN (NULL 포함 서브쿼리)` 함정**: `col = NULL`은 항상 `UNKNOWN`이므로 반드시 `col IS NULL`을 쓴다. 또한 `x NOT IN (10, 20, NULL)`은 `(x != 10) AND (x != 20) AND (x != NULL)`로 풀려 결과가 항상 `UNKNOWN`(0행 반환!)이 되므로 `NULL`이 섞일 수 있을 때는 `NOT EXISTS`를 쓰거나 서브쿼리에서 `IS NOT NULL`을 걸어야 한다.
+- **`UPDATE`/`DELETE`에서 `WHERE` 생략**: 실수로 `WHERE`를 빼먹으면 조건 없이 전체 행이 덮어쓰이거나 삭제된다.
 
 <aside class="supplement">
 
@@ -97,7 +164,6 @@ WHERE salary > (SELECT AVG(salary) FROM Emp);
 
 ## 핵심 요약
 
-- 제약 조건은 PRIMARY KEY, NOT NULL, UNIQUE, CHECK, FOREIGN KEY로 정한다.
-- 처리 순서는 FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY이다.
-- LEFT JOIN은 짝이 없는 행을 널로 보존하고 COUNT(열)은 널을 세지 않는다.
-
+- `CREATE TABLE`에서 `PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `CHECK`, `FOREIGN KEY`로 무결성을 강제하며, `UPDATE`/`DELETE`는 `WHERE` 절 누락에 각별히 주의한다.
+- `SELECT`의 논리적 실행 순서는 `FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY`이며, 행 조건은 `WHERE`, 그룹 집계 조건은 `HAVING`에 쓴다.
+- 집계 함수는 `NULL`을 제외하고 계산하며(`COUNT(*)`만 예외), `LEFT JOIN`에서 0건 그룹을 셀 때는 반드시 `COUNT(오른쪽_기본키)`를 사용한다.
