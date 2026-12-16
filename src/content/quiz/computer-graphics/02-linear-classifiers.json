@@ -20,12 +20,12 @@
       "origin": "assignment",
       "question": "3개 클래스의 점수가 $[4.0, 2.5, 3.8]$이고 정답이 인덱스 0(점수 4.0)일 때, 마진 1인 다중 클래스 SVM 힌지 손실은?",
       "choices": [
-        "손실 값: 0.0",
-        "손실 값: 0.2",
         "손실 값: 0.8",
+        "손실 값: 0.2",
+        "손실 값: 0.0",
         "손실 값: 1.8"
       ],
-      "answer": 2,
+      "answer": 0,
       "explanation": "$\\max(0, 2.5-4.0+1) + \\max(0, 3.8-4.0+1) = \\max(0, -0.5) + \\max(0, 0.8) = 0 + 0.8 = 0.8$이다."
     },
     {
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "클래스가 10개이고 초기 가중치가 0에 매우 가까워 모든 클래스 점수가 거의 0일 때, 초기 Softmax 손실과 SVM 손실(마진 1)의 기대값으로 가장 적절한 쌍은?",
       "choices": [
+        "Softmax 약 1, SVM 약 10",
         "Softmax 약 0, SVM 약 0",
         "Softmax 약 10, SVM 약 1",
-        "Softmax 약 $\\ln 10 \\approx 2.30$, SVM 약 9",
-        "Softmax 약 1, SVM 약 10"
+        "Softmax 약 $\\ln 10 \\approx 2.30$, SVM 약 9"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "모든 점수가 같으면 Softmax 확률은 $1/10$이므로 $-\\ln(1/10) \\approx 2.30$이고, SVM 손실은 오답 9개에 대해 각각 $\\max(0, 0-0+1)=1$이 더해져 9가 된다."
     },
     {

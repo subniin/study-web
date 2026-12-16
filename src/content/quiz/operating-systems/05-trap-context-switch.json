@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "read() 시스템 콜 호출 시 커널 버퍼에 이미 데이터가 준비되어 있어 즉시 복사 후 호출한 프로세스로 복귀했다. 이때 발생한 사건으로 옳은 것은?",
       "choices": [
-        "Trap과 Context Switch가 모두 발생했다",
-        "Trap(Mode Switch)은 발생했지만 Context Switch는 발생하지 않았다",
+        "Trap과 Context Switch 모두 발생하지 않았다",
         "Context Switch만 발생하고 Trap은 발생하지 않았다",
-        "Trap과 Context Switch 모두 발생하지 않았다"
+        "Trap(Mode Switch)은 발생했지만 Context Switch는 발생하지 않았다",
+        "Trap과 Context Switch가 모두 발생했다"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "시스템 콜은 커널 모드로 들어가야 하므로 Trap(Mode Switch)이 필수지만, 데이터가 이미 있어 대기하지 않고 같은 태스크로 돌아오면 Context Switch는 일어나지 않는다."
     },
     {
@@ -20,9 +20,9 @@
       "origin": "authored",
       "question": "Trap 진입 시 중단된 사용자 실행으로 정확히 복귀하기 위해 저장되는 Trap Frame의 저장 위치는?",
       "choices": [
-        "현재 태스크의 사용자 스택",
-        "현재 태스크의 커널 스택",
         "전역 힙 영역",
+        "현재 태스크의 커널 스택",
+        "현재 태스크의 사용자 스택",
         "디스크 스왑 영역"
       ],
       "answer": 1,
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "x86-64 Linux 시스템 콜 규약에서 시스템 콜 번호를 담는 레지스터와 4번째 인자를 담는 레지스터의 짝으로 옳은 것은?",
       "choices": [
+        "번호 r11, 4번째 인자 rdx",
         "번호 rax, 4번째 인자 r10",
-        "번호 eax, 4번째 인자 rcx",
         "번호 rdi, 4번째 인자 rsi",
-        "번호 r11, 4번째 인자 rdx"
+        "번호 eax, 4번째 인자 rcx"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "x86-64 syscall은 번호를 rax에 넣고 인자를 rdi, rsi, rdx, r10, r8, r9 순으로 전달한다. rcx는 하드웨어가 복귀 RIP를 저장하는 데 쓰므로 4번째 인자에 r10을 사용한다."
     },
     {

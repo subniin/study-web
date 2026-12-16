@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "부울 행렬 $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$에 대해 부울곱 $A \\odot A$의 $(1, 2)$ 성분은?",
       "choices": [
-        "성분 값: 0",
         "성분 값: 1",
         "성분 값: 2",
+        "성분 값: 0",
         "정의되지 않는다."
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "$(1\\land1) \\lor (1\\land1) = 1 \\lor 1 = 1$이다. 부울곱의 성분은 항상 0 또는 1이다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "행렬 $A = \\begin{pmatrix} 2 & 3 \\\\ 4 & 7 \\end{pmatrix}$의 행렬식 $\\det(A)$는?",
       "choices": [
-        "행렬식 값: $-2$",
         "행렬식 값: $2$",
         "행렬식 값: $26$",
+        "행렬식 값: $-2$",
         "행렬식 값: $0$"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "$\\det(A) = 2\\cdot7 - 3\\cdot4 = 14 - 12 = 2$이다."
     },
     {
@@ -43,9 +43,9 @@
       "question": "가우스-조단 소거법으로 역행렬을 구할 때 첨가행렬 $[A \\mid I_n]$을 기본행연산으로 어떤 형태로 변환하는가?",
       "choices": [
         "변환 결과: $[I_n \\mid A^{-1}]$",
-        "변환 결과: $[A^T \\mid I_n]$",
         "변환 결과: $[0 \\mid A^{-1}]$",
-        "변환 결과: $[I_n \\mid A]$"
+        "변환 결과: $[I_n \\mid A]$",
+        "변환 결과: $[A^T \\mid I_n]$"
       ],
       "answer": 0,
       "explanation": "왼쪽 블록 $A$를 단위행렬 $I_n$으로 만드는 동안 오른쪽 블록 $I_n$이 $A^{-1}$로 바뀐다."

@@ -7,11 +7,11 @@
       "question": "전체 프로그램 실행 시간의 20%가 I/O이고 80%가 CPU 연산일 때, CPU 연산 속도만 4배로 높이면 암달의 법칙에 따른 전체 성능 향상 배수는?",
       "choices": [
         "향상 배수: 2.0배",
-        "향상 배수: 2.5배",
         "향상 배수: 3.2배",
-        "향상 배수: 4.0배"
+        "향상 배수: 4.0배",
+        "향상 배수: 2.5배"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "$\\text{Speedup} = \\frac{1}{0.2 + 0.8/4} = \\frac{1}{0.2 + 0.2} = \\frac{1}{0.4} = 2.5$배이다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "DMA(Direct Memory Access)가 메인 메모리 버스를 직접 사용하기 위해 CPU와 주고받는 제어 신호 쌍은?",
       "choices": [
-        "신호 쌍: `PI`와 `PO`",
         "신호 쌍: `BR`(Bus Request)과 `BG`(Bus Grant)",
+        "신호 쌍: `S0`과 `S1`",
         "신호 쌍: `FGI`와 `FGO`",
-        "신호 쌍: `S0`과 `S1`"
+        "신호 쌍: `PI`와 `PO`"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "DMA 컨트롤러가 `BR`로 버스 사용을 요청하면 CPU가 버스를 고임피던스로 양보하고 `BG`로 승인한다."
     },
     {
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "고속 디스크에서 수십 KB의 데이터 블록을 메인 메모리로 전송할 때 CPU의 개입을 최소화하는 I/O 방식으로 가장 적절한 것은?",
       "choices": [
-        "프로그램 제어 I/O (폴링)",
         "바이트 단위 인터럽트 기반 I/O",
         "DMA (Direct Memory Access)",
+        "프로그램 제어 I/O (폴링)",
         "데이지 체인 폴링"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "DMA는 초기 설정과 완료 인터럽트 1회만 CPU가 처리하고 실제 블록 전송은 DMA가 직접 수행하므로 CPU 오버헤드가 극히 작다."
     },
     {

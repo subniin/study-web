@@ -6,12 +6,12 @@
       "origin": "assignment",
       "question": "세마포어(empty, full)와 뮤텍스(mutex)로 Bounded Buffer 생산자를 구현할 때 데드락을 피하기 위한 올바른 획득 순서는?",
       "choices": [
-        "sem_wait(empty)를 먼저 호출한 뒤 lock(mutex)을 호출한다",
         "lock(mutex)을 먼저 호출한 뒤 sem_wait(empty)를 호출한다",
-        "sem_wait(full)을 먼저 호출한 뒤 lock(mutex)을 호출한다",
-        "획득 순서는 데드락과 무관하다"
+        "sem_wait(empty)를 먼저 호출한 뒤 lock(mutex)을 호출한다",
+        "획득 순서는 데드락과 무관하다",
+        "sem_wait(full)을 먼저 호출한 뒤 lock(mutex)을 호출한다"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "lock(mutex)을 먼저 잡은 상태에서 버퍼가 가득 차 sem_wait(empty)에서 잠들면 소비자가 mutex를 얻을 수 없어 데드락이 발생한다. 반드시 sem_wait(empty) 후에 lock(mutex)을 잡아야 한다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "두 스레드가 계좌 이체 함수에서 항상 계좌 번호가 작은 락을 먼저 획득하고 큰 락을 나중에 획득하도록 강제했다. 이는 데드락의 4가지 필요조건 중 무엇을 깨는 예방 전략인가?",
       "choices": [
-        "상호 배제(Mutual Exclusion)",
-        "점유 대기(Hold and Wait)",
+        "순환 대기(Circular Wait)",
         "비선점(No Preemption)",
-        "순환 대기(Circular Wait)"
+        "상호 배제(Mutual Exclusion)",
+        "점유 대기(Hold and Wait)"
       ],
-      "answer": 3,
+      "answer": 0,
       "explanation": "모든 스레드가 전역적으로 정해진 번호 오름차순으로만 락을 획득하면 대기 그래프에 사이클이 생길 수 없으므로 순환 대기(Circular Wait) 조건이 원천 차단된다."
     },
     {
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "Banker's Algorithm에서 시스템이 Unsafe State에 들어갔을 때의 올바른 해석은?",
       "choices": [
+        "가용 자원(Available)이 모든 유형에서 0인 상태를 뜻한다",
         "이미 모든 스레드가 데드락에 빠져 실행이 중단된 상태이다",
         "안전 순서열을 보장할 수 없어 향후 요청 패턴에 따라 데드락이 발생할 가능성이 열린 상태이다",
-        "가용 자원(Available)이 모든 유형에서 0인 상태를 뜻한다",
         "어떤 스레드도 자원을 반납할 수 없는 상태이다"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Unsafe State는 데드락 그 자체가 아니라 안전 순서열을 보장하지 못해 데드락이 일어날 가능성이 생긴 상태다. 스레드들이 최대량보다 적게 요청하고 끝나면 데드락 없이 완료될 수도 있다."
     },
     {

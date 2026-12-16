@@ -6,10 +6,10 @@
       "origin": "authored",
       "question": "$4\\times7$ 행렬 $A$의 계수(rank)가 $3$일 때, 동차방정식 $A\\mathbf{x} = \\mathbf{0}$의 해공간(영공간)의 차원은?",
       "choices": [
-        "차원: 1",
+        "차원: 7",
         "차원: 3",
         "차원: 4",
-        "차원: 7"
+        "차원: 1"
       ],
       "answer": 2,
       "explanation": "계수-퇴화차수 정리에 의해 $\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n = 7$이므로 영공간 차원은 $7 - 3 = 4$다."
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "다음 $\\mathbb{R}^3$의 부분집합 중 벡터공간 $\\mathbb{R}^3$의 부분공간(subspace)이 되는 것은?",
       "choices": [
+        "집합 4: $\\{(x, y, z) \\mid x^2 + y^2 = z^2\\}$",
         "집합 1: $\\{(x, y, z) \\mid x + y + z = 1\\}$",
         "집합 2: $\\{(x, y, z) \\mid x \\ge 0, y \\ge 0, z \\ge 0\\}$",
-        "집합 3: $\\{(x, y, z) \\mid 2x - y + 3z = 0\\}$",
-        "집합 4: $\\{(x, y, z) \\mid x^2 + y^2 = z^2\\}$"
+        "집합 3: $\\{(x, y, z) \\mid 2x - y + 3z = 0\\}$"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "$2x - y + 3z = 0$은 원점을 지나고 덧셈과 스칼라곱에 닫혀 있는 동차 일차방정식의 해집합이므로 부분공간이다."
     },
     {
@@ -43,11 +43,11 @@
       "question": "열벡터들이 일차독립인 행렬 $A$에 대해 과결정 방정식 $A\\mathbf{x} = \\mathbf{b}$의 최소제곱해 $\\hat{\\mathbf{x}}$가 만족하는 정규방정식은?",
       "choices": [
         "방정식 1: $A A^T \\hat{\\mathbf{x}} = \\mathbf{b}$",
-        "방정식 2: $A^T A \\hat{\\mathbf{x}} = A^T \\mathbf{b}$",
         "방정식 3: $A^T \\hat{\\mathbf{x}} = A \\mathbf{b}$",
-        "방정식 4: $A \\hat{\\mathbf{x}} = A^T \\mathbf{b}$"
+        "방정식 4: $A \\hat{\\mathbf{x}} = A^T \\mathbf{b}$",
+        "방정식 2: $A^T A \\hat{\\mathbf{x}} = A^T \\mathbf{b}$"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "잔차 $\\mathbf{b} - A\\hat{\\mathbf{x}}$가 $\\operatorname{Col}(A)$에 직교해야 하므로 $A^T(\\mathbf{b} - A\\hat{\\mathbf{x}}) = \\mathbf{0}$, 즉 $A^T A \\hat{\\mathbf{x}} = A^T \\mathbf{b}$이다."
     },
     {

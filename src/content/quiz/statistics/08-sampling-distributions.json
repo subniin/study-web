@@ -7,11 +7,11 @@
       "question": "모평균 $\\mu = 50$, 모표준편차 $\\sigma = 12$인 모집단에서 크기 $n = 36$의 확률표본을 추출할 때 표본평균 $\\bar{X}$의 표준오차(SE)는?",
       "choices": [
         "표준오차: 12",
-        "표준오차: 6",
         "표준오차: 2",
+        "표준오차: 6",
         "표준오차: 0.33"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "$\\text{SE}(\\bar{X}) = \\sigma / \\sqrt{n} = 12 / \\sqrt{36} = 12 / 6 = 2$이다."
     },
     {
@@ -22,8 +22,8 @@
       "choices": [
         "단순무작위추출",
         "층화추출 (Stratified Sampling)",
-        "집락추출 (Cluster Sampling)",
-        "계통추출 (Systematic Sampling)"
+        "계통추출 (Systematic Sampling)",
+        "집락추출 (Cluster Sampling)"
       ],
       "answer": 1,
       "explanation": "모집단을 동질적인 층(학년)으로 나누어 모든 층에서 무작위 추출하는 방법은 층화추출이다."

@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "PyTorch에서 `torch.utils.data.Dataset`을 상속해 커스텀 데이터셋을 만들 때 반드시 구현해야 하는 세 메서드는?",
       "choices": [
-        "`__init__`, `__len__`, `__getitem__`",
-        "`__init__`, `forward`, `backward`",
         "`load`, `batch`, `shuffle`",
+        "`__init__`, `forward`, `backward`",
+        "`__init__`, `__len__`, `__getitem__`",
         "`__len__`, `train`, `eval`"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "커스텀 Dataset은 초기화(`__init__`), 전체 크기 반환(`__len__`), 단일 샘플 반환(`__getitem__`)을 구현해야 DataLoader와 연동된다."
     },
     {
@@ -42,10 +42,10 @@
       "origin": "authored",
       "question": "PyTorch 모델 평가 시 `model.eval()`과 `with torch.no_grad():`를 함께 사용하는 이유로 가장 정확한 것은?",
       "choices": [
-        "`model.eval()`은 가중치를 저장하고 `no_grad()`는 배치 크기를 1로 고정한다.",
-        "`model.eval()`은 Dropout과 BatchNorm을 평가 모드로 바꾸고, `no_grad()`는 기울기 추적을 꺼 메모리를 절약한다.",
         "둘 다 완전히 같은 기능이므로 가독성을 위해 중복 작성한다.",
-        "`model.eval()`은 학습률을 0으로 만들고 `no_grad()`는 손실 함수를 비활성화한다."
+        "`model.eval()`은 Dropout과 BatchNorm을 평가 모드로 바꾸고, `no_grad()`는 기울기 추적을 꺼 메모리를 절약한다.",
+        "`model.eval()`은 학습률을 0으로 만들고 `no_grad()`는 손실 함수를 비활성화한다.",
+        "`model.eval()`은 가중치를 저장하고 `no_grad()`는 배치 크기를 1로 고정한다."
       ],
       "answer": 1,
       "explanation": "`model.eval()`은 층의 동작 모드 전환을, `torch.no_grad()`는 자동 미분 그래프 비활성화를 각각 담당한다."

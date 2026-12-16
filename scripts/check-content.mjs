@@ -37,6 +37,8 @@ export const EXCLUDED_D_GRADE_SLUGS = [
 export const EXPECTED_SUBJECT_COUNT = 20;
 export const EXPECTED_CHAPTER_COUNT = 204;
 export const MIN_QUIZ_QUESTIONS = 5;
+export const MIN_CHOICE_ITEMS_FOR_BALANCE = 5;
+export const MAX_CHOICE_ANSWER_RATIO = 0.4;
 
 const VALID_GRADES = new Set(['A', 'B', 'C']);
 const VALID_COVERAGE = new Set(['source', 'mixed', 'supplement']);
@@ -549,8 +551,10 @@ export async function validateContent(options = {}) {
 
   // 6. Validate each quiz JSON file
   const globalQuizIds = new Map();
+  const subjectChoiceCounts = new Map();
   for (const file of quizFiles) {
     const rel = path.relative(root, file).replace(/\\/g, '/');
+    const subjectFromPath = path.relative(quizDir, file).replace(/\\/g, '/').split('/')[0];
     const raw = await readFile(file, 'utf8');
 
     scanPii(raw, rel, denylistTerms, errors);
@@ -579,7 +583,38 @@ export async function validateContent(options = {}) {
     }
 
     for (let i = 0; i < quizJson.items.length; i++) {
-      validateQuizItem(quizJson.items[i], i, rel, globalQuizIds, errors);
+      const item = quizJson.items[i];
+      validateQuizItem(item, i, rel, globalQuizIds, errors);
+      if (
+        item &&
+        item.type === 'choice' &&
+        Array.isArray(item.choices) &&
+        typeof item.answer === 'number' &&
+        Number.isInteger(item.answer) &&
+        item.answer >= 0 &&
+        item.answer < item.choices.length
+      ) {
+        let stats = subjectChoiceCounts.get(subjectFromPath);
+        if (!stats) {
+          stats = { total: 0, counts: new Map() };
+          subjectChoiceCounts.set(subjectFromPath, stats);
+        }
+        stats.total += 1;
+        stats.counts.set(item.answer, (stats.counts.get(item.answer) ?? 0) + 1);
+      }
+    }
+  }
+
+  for (const [subject, stats] of subjectChoiceCounts.entries()) {
+    if (stats.total < MIN_CHOICE_ITEMS_FOR_BALANCE) continue;
+    for (const [answerIdx, count] of stats.counts.entries()) {
+      const ratio = count / stats.total;
+      if (ratio > MAX_CHOICE_ANSWER_RATIO + 1e-12) {
+        const pct = (ratio * 100).toFixed(1);
+        errors.push(
+          `Quiz answer balance violation in ${subject}: choice answer index ${answerIdx} accounts for ${count}/${stats.total} (${pct}% > ${Math.round(MAX_CHOICE_ANSWER_RATIO * 100)}%)`,
+        );
+      }
     }
   }
 

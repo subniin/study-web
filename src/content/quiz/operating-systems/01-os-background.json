@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "다음 중 프로세스가 디스크 I/O 완료 인터럽트를 받았을 때 전이하는 상태로 옳은 것은?",
       "choices": [
-        "Waiting에서 Ready로 전이한다",
         "Waiting에서 Running으로 즉시 전이한다",
-        "New에서 Running으로 전이한다",
-        "Running에서 Terminated로 전이한다"
+        "Running에서 Terminated로 전이한다",
+        "Waiting에서 Ready로 전이한다",
+        "New에서 Running으로 전이한다"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "I/O가 완료되면 프로세스는 실행 가능한 상태가 되므로 Waiting에서 Ready 큐로 이동하며, 이후 스케줄러의 선택을 받아야 Running 상태가 된다."
     },
     {
@@ -20,8 +20,8 @@
       "origin": "authored",
       "question": "프로세스의 가상 주소 공간에서 동적 메모리 할당 함수 malloc()이 사용하는 영역은?",
       "choices": [
-        "코드(Text) 영역",
         "데이터(Data) 영역",
+        "코드(Text) 영역",
         "힙(Heap) 영역",
         "스택(Stack) 영역"
       ],
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "다음 중 CPU가 다음에 실행할 명령어의 메모리 주소를 보관하는 레지스터는?",
       "choices": [
-        "스택 포인터(SP)",
-        "프로그램 카운터(PC)",
         "상태 레지스터(RFLAGS)",
-        "기준 레지스터(Base Register)"
+        "스택 포인터(SP)",
+        "기준 레지스터(Base Register)",
+        "프로그램 카운터(PC)"
       ],
-      "answer": 1,
+      "answer": 3,
       "explanation": "프로그램 카운터(PC, x86-64의 RIP)는 다음에 인출할 명령어의 주소를 가리킨다."
     },
     {

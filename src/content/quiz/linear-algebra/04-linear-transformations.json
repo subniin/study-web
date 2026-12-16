@@ -7,11 +7,11 @@
       "question": "다음 함수 $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ 중 선형변환(linear transformation)이 아닌 것은?",
       "choices": [
         "함수 1: $T(x, y) = (2x - y,\\ 3y)$",
+        "함수 4: $T(x, y) = (0,\\ 0)$",
         "함수 2: $T(x, y) = (y,\\ -x)$",
-        "함수 3: $T(x, y) = (x + 1,\\ y)$",
-        "함수 4: $T(x, y) = (0,\\ 0)$"
+        "함수 3: $T(x, y) = (x + 1,\\ y)$"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "$T(0, 0) = (1, 0) \\neq (0, 0)$이므로 평행이동 $T(x, y) = (x+1, y)$는 선형변환이 아니다."
     },
     {
@@ -20,10 +20,10 @@
       "origin": "authored",
       "question": "선형변환 $T: \\mathbb{R}^5 \\to \\mathbb{R}^3$이 전사(onto)일 때, 핵 $\\ker(T)$의 차원은 얼마인가?",
       "choices": [
-        "차원: 0",
+        "차원: 5",
         "차원: 2",
-        "차원: 3",
-        "차원: 5"
+        "차원: 0",
+        "차원: 3"
       ],
       "answer": 1,
       "explanation": "전사이므로 $\\dim(\\operatorname{Im} T) = 3$이고, 차원 정리에 의해 $\\dim(\\ker T) = \\dim(\\mathbb{R}^5) - 3 = 5 - 3 = 2$다."
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "선형변환 $T(x, y) = (3x - y,\\ x + 2y,\\ -4y)$의 표준행렬의 크기는?",
       "choices": [
-        "크기 $2\\times3$ 행렬",
         "크기 $3\\times2$ 행렬",
         "크기 $3\\times3$ 행렬",
+        "크기 $2\\times3$ 행렬",
         "크기 $2\\times2$ 행렬"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "$\\mathbb{R}^2$에서 $\\mathbb{R}^3$으로 가는 선형변환의 표준행렬은 $(\\text{공역 차원}) \\times (\\text{정의역 차원}) = 3\\times2$ 크기다."
     },
     {

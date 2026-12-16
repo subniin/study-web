@@ -7,11 +7,11 @@
       "question": "복소벡터 $\\mathbf{u} = (2i,\\ 1 - i)^T \\in \\mathbb{C}^2$의 노름 $\\|\\mathbf{u}\\|$은 얼마인가?",
       "choices": [
         "노름: $\\sqrt{2}$",
-        "노름: $\\sqrt{4}$",
         "노름: $\\sqrt{6}$",
+        "노름: $\\sqrt{4}$",
         "노름: $\\sqrt{2i}$"
       ],
-      "answer": 2,
+      "answer": 1,
       "explanation": "$\\|\\mathbf{u}\\|^2 = |2i|^2 + |1-i|^2 = 4 + (1^2 + (-1)^2) = 4 + 2 = 6$이므로 $\\|\\mathbf{u}\\| = \\sqrt{6}$이다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "다음 복소행렬 중 에르미트(Hermitian) 행렬($A^* = A$)에 해당하는 것은?",
       "choices": [
-        "행렬 1: $\\begin{pmatrix} 2 & 3i \\\\ 3i & 5 \\end{pmatrix}$",
         "행렬 2: $\\begin{pmatrix} 2 & 1 - 3i \\\\ 1 + 3i & 5 \\end{pmatrix}$",
         "행렬 3: $\\begin{pmatrix} i & 1 \\\\ 1 & -i \\end{pmatrix}$",
+        "행렬 1: $\\begin{pmatrix} 2 & 3i \\\\ 3i & 5 \\end{pmatrix}$",
         "행렬 4: $\\begin{pmatrix} 1 & 2 + i \\\\ -2 + i & 1 \\end{pmatrix}$"
       ],
-      "answer": 1,
+      "answer": 0,
       "explanation": "에르미트 행렬은 대각성분이 실수이고 $a_{ji} = \\overline{a_{ij}}$여야 한다. 행렬 2는 대각선이 $2, 5$이고 $\\overline{1-3i} = 1+3i$이므로 에르미트 행렬이다."
     },
     {
@@ -42,10 +42,10 @@
       "origin": "authored",
       "question": "$4\\times4$ 행렬 $A$의 유일한 고윳값이 $\\lambda = 5$(대수적 중복도 4)이고 $\\operatorname{rank}(A - 5I) = 2$일 때, $A$의 조르당 표준형에 포함되는 조르당 블록의 총 개수는?",
       "choices": [
-        "블록 1개",
+        "블록 4개",
         "블록 2개",
         "블록 3개",
-        "블록 4개"
+        "블록 1개"
       ],
       "answer": 1,
       "explanation": "조르당 블록의 개수는 기하적 중복도 $\\dim\\ker(A - 5I) = 4 - \\operatorname{rank}(A - 5I) = 4 - 2 = 2$개다."

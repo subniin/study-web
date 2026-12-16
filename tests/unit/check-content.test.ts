@@ -319,6 +319,37 @@ describe('scripts/check-content.mjs', () => {
     }
   });
 
+  it('catches quiz answer position bias (>40% on one index for >=5 choice items) and allows balanced sets', async () => {
+    const makeChoiceQuiz = (answers: number[]) => ({
+      items: answers.map((answer, idx) => ({
+        id: `dl-bal-${idx + 1}`,
+        type: 'choice',
+        origin: 'authored',
+        question: `질문 ${idx + 1}`,
+        choices: ['보기 A', '보기 B', '보기 C', '보기 D'],
+        answer,
+        explanation: `해설 ${idx + 1}`,
+      })),
+    });
+
+    const biasedDir = await createFixtureRoot({ quizJson: makeChoiceQuiz([1, 1, 1, 0, 2]) });
+    try {
+      const res = (await validateContent({ root: biasedDir })) as ValidateResult;
+      assert.equal(res.ok, false);
+      assert.ok(res.errors.some((e) => e.includes('Quiz answer balance violation in deep-learning')));
+    } finally {
+      await rm(biasedDir, { recursive: true, force: true });
+    }
+
+    const balancedDir = await createFixtureRoot({ quizJson: makeChoiceQuiz([0, 0, 1, 2, 3]) });
+    try {
+      const res = (await validateContent({ root: balancedDir })) as ValidateResult;
+      assert.equal(res.ok, true, `Expected 40% boundary fixture to pass, got: ${res.errors.join('; ')}`);
+    } finally {
+      await rm(balancedDir, { recursive: true, force: true });
+    }
+  });
+
   it('catches excluded D-grade subject in subjects.json', async () => {
     const realSubjects = JSON.parse(
       await readFile(path.join(process.cwd(), 'src', 'data', 'subjects.json'), 'utf8'),

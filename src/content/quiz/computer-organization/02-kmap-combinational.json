@@ -6,12 +6,12 @@
       "origin": "past-exam",
       "question": "3변수 함수 $F(x, y, z) = x'z + xy$를 최소항 합($\\Sigma m$) 표기로 바르게 나타낸 것은?",
       "choices": [
-        "최소항 합: $\\Sigma m(1, 3, 6, 7)$",
+        "최소항 합: $\\Sigma m(1, 2, 6, 7)$",
         "최소항 합: $\\Sigma m(0, 2, 6, 7)$",
         "최소항 합: $\\Sigma m(1, 3, 4, 5)$",
-        "최소항 합: $\\Sigma m(1, 2, 6, 7)$"
+        "최소항 합: $\\Sigma m(1, 3, 6, 7)$"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "$x'z = x'y'z + x'yz = m_1 + m_3$이고 $xy = xyz' + xyz = m_6 + m_7$이므로 $\\Sigma m(1, 3, 6, 7)$이다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "past-exam",
       "question": "4변수 카르노 맵에서 한 묶음(group)이 8개의 `1` 칸을 덮고 있을 때, 그 묶음에 대응하는 곱항(product term)에 남는 리터럴의 개수는?",
       "choices": [
-        "리터럴 1개",
         "리터럴 2개",
         "리터럴 3개",
-        "리터럴 4개"
+        "리터럴 4개",
+        "리터럴 1개"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "$2^k$개 칸을 묶으면 $k$개 변수가 소거된다. $8 = 2^3$이므로 4변수 중 3변수가 소거되어 리터럴 1개만 남는다."
     },
     {
@@ -42,9 +42,9 @@
       "origin": "authored",
       "question": "전가산기(Full Adder)의 세 입력이 $x=1, y=0, C_{\\text{in}}=1$일 때 합($S$)과 출력 자리올림($C_{\\text{out}}$)은?",
       "choices": [
-        "합 $S=1$, 자리올림 $C_{\\text{out}}=0$",
-        "합 $S=0$, 자리올림 $C_{\\text{out}}=1$",
         "합 $S=1$, 자리올림 $C_{\\text{out}}=1$",
+        "합 $S=0$, 자리올림 $C_{\\text{out}}=1$",
+        "합 $S=1$, 자리올림 $C_{\\text{out}}=0$",
         "합 $S=0$, 자리올림 $C_{\\text{out}}=0$"
       ],
       "answer": 1,

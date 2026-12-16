@@ -8,10 +8,10 @@
       "choices": [
         "식 1: $p \\to \\neg q$",
         "식 2: $\\neg p \\to \\neg q$",
-        "식 3: $p \\land \\neg q$",
-        "식 4: $\\neg p \\lor q$"
+        "식 4: $\\neg p \\lor q$",
+        "식 3: $p \\land \\neg q$"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "$p \\to q \\equiv \\neg p \\lor q$이므로 드모르간 법칙으로 부정하면 $\\neg(\\neg p \\lor q) \\equiv p \\land \\neg q$이다."
     },
     {
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "한정자 명제 $\\forall x\\, (P(x) \\to Q(x))$의 올바른 부정은?",
       "choices": [
-        "부정 1: $\\exists x\\, (P(x) \\land \\neg Q(x))$",
-        "부정 2: $\\exists x\\, (\\neg P(x) \\to \\neg Q(x))$",
+        "부정 4: $\\exists x\\, (\\neg P(x) \\lor \\neg Q(x))$",
         "부정 3: $\\forall x\\, (P(x) \\land \\neg Q(x))$",
-        "부정 4: $\\exists x\\, (\\neg P(x) \\lor \\neg Q(x))$"
+        "부정 1: $\\exists x\\, (P(x) \\land \\neg Q(x))$",
+        "부정 2: $\\exists x\\, (\\neg P(x) \\to \\neg Q(x))$"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "$\\neg\\forall x\\,(P(x) \\to Q(x)) \\equiv \\exists x\\,\\neg(P(x) \\to Q(x)) \\equiv \\exists x\\,(P(x) \\land \\neg Q(x))$이다."
     },
     {
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "전제 $p \\to q$와 $\\neg q$로부터 결론 $\\neg p$를 도출하는 추론 법칙의 이름은?",
       "choices": [
-        "긍정논법 (Modus Ponens)",
-        "부정논법 (Modus Tollens)",
+        "단순화 (Simplification)",
         "선언 삼단논법 (Disjunctive Syllogism)",
-        "단순화 (Simplification)"
+        "부정논법 (Modus Tollens)",
+        "긍정논법 (Modus Ponens)"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "결론이 거짓($\\neg q$)이면 가정도 거짓($\\neg p$)임을 도출하는 규칙은 부정논법(Modus Tollens)이다."
     },
     {
