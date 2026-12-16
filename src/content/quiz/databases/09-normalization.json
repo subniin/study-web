@@ -34,7 +34,7 @@
       "origin": "authored",
       "question": "모든 함수 종속에서 결정자가 슈퍼키이면 그 릴레이션은 BCNF이다.",
       "answer": true,
-      "explanation": "BCNF의 정의다."
+      "explanation": "BCNF의 정의다. 모든 결정자가 슈퍼키이면 키가 아닌 결정자에서 생기는 이상이 없다. 3NF는 결정자가 키가 아니어도 종속 대상이 주 속성이면 허용한다는 점이 다르다."
     },
     {
       "id": "db-09-04",

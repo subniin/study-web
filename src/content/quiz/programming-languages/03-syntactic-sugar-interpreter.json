@@ -6,12 +6,12 @@
       "origin": "assignment",
       "question": "`for (init; C; step) S`를 기본 구문으로 변환한 것으로 알맞은 것은?",
       "choices": [
-        "`init; while (C) { S; step; }`",
-        "`while (C) { step; S; } init;`",
+        "`while (init) { S; }`",
         "`init; do S while (C);`",
-        "`while (init) { S; }`"
+        "`init; while (C) { S; step; }`",
+        "`while (C) { step; S; } init;`"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "초기식을 먼저 한 번 실행하고 조건이 참인 동안 본문 뒤에 증감식을 실행한다."
     },
     {
@@ -36,12 +36,12 @@
       "origin": "authored",
       "question": "상태를 변수와 값의 쌍으로 쌓은 스택으로 둘 때 `lookup`이 탐색하는 방향과 이유는?",
       "choices": [
+        "무작위",
         "스택 맨 위에서 아래로, 가장 최근에 선언된 변수를 먼저 찾기 위해",
         "맨 아래에서 위로, 가장 먼저 선언된 변수를 찾기 위해",
-        "무작위",
         "해시 값 순서"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "같은 이름이 여러 번 선언되면 가장 안쪽(최근) 선언이 가려 쓰여야 한다."
     },
     {

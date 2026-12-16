@@ -14,12 +14,12 @@
       "origin": "authored",
       "question": "라틴어 religio에서 파생한 religion의 어원 풀이로 알맞은 것은?",
       "choices": [
-        "re(다시) + ligare(묶다), 신과 인간의 재결합",
         "re(뒤로) + legere(읽다), 경전의 암송",
         "宗(근본 가르침) + 敎(교법)",
+        "re(다시) + ligare(묶다), 신과 인간의 재결합",
         "신(神) + 도(道)"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "서구에서는 re와 ligare를 결합해 신과 인간의 재결합으로 풀이했다. 宗敎의 구성은 동아시아의 풀이이다."
     },
     {

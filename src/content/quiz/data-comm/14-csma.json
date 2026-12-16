@@ -5,8 +5,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "10 Mbps 버스에서 편도 전파 시간이 15 $\\mu$s일 때 CSMA/CD의 최소 프레임 길이는?",
-      "choices": ["300비트", "150비트", "600비트", "75비트"],
-      "answer": 0,
+      "choices": ["150비트", "300비트", "75비트", "600비트"],
+      "answer": 1,
       "explanation": "$2\\tau = 30\\ \\mu$s이므로 최소 프레임은 $10^7\\times30\\times10^{-6} = 300$비트이다."
     },
     {
@@ -14,8 +14,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "BEB에서 4번째 충돌 후 대기 시간 계수 $R$을 뽑는 구간은?",
-      "choices": ["0부터 15까지", "0부터 7까지", "0부터 16까지", "1부터 4까지"],
-      "answer": 0,
+      "choices": ["0부터 7까지", "1부터 4까지", "0부터 16까지", "0부터 15까지"],
+      "answer": 3,
       "explanation": "$k$번째 충돌 후 $[0, 2^k - 1]$이므로 $k=4$이면 $[0, 15]$이다."
     },
     {
@@ -23,7 +23,7 @@
       "type": "choice",
       "origin": "authored",
       "question": "채널이 사용 중일 때 계속 감지하다가 비는 즉시 전송하는 방식은?",
-      "choices": ["1-persistent CSMA", "non-persistent CSMA", "p-persistent CSMA", "비트맵 프로토콜"],
+      "choices": ["1-persistent CSMA", "비트맵 프로토콜", "non-persistent CSMA", "p-persistent CSMA"],
       "answer": 0,
       "explanation": "1-persistent는 비는 즉시 확률 1로 전송한다. 같은 구간을 기다린 국들이 동시에 보내 충돌하기 쉽다."
     },

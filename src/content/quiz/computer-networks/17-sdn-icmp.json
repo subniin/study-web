@@ -56,7 +56,7 @@
         "DHCP"
       ],
       "answer": 1,
-      "explanation": "SNMP가 질의와 trap을 지원한다."
+      "explanation": "SNMP가 질의와 trap을 지원한다. 관리 서버가 장비 값을 묻고 장비가 장애를 스스로 알린다. ICMP는 오류 보고용이고 BGP는 경로 교환용이다."
     },
     {
       "id": "cn-17-06",

@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "정답 영역 12픽셀, 예측 영역 9픽셀, 겹치는 부분이 6픽셀일 때 IoU는?",
       "choices": [
+        "0.67",
         "0.4",
         "0.5",
-        "0.67",
         "0.25"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "합집합은 $12+9-6=15$이고 $6/15 = 0.4$이다."
     },
     {
@@ -30,8 +30,8 @@
       "choices": [
         "식 1: $\\mathbf{I} + \\partial g/\\partial\\mathbf{x}$",
         "식 2: $\\partial g/\\partial\\mathbf{x}$",
-        "식 3: $\\mathbf{I}\\cdot\\partial g/\\partial\\mathbf{x}$",
-        "식 4: $0$"
+        "식 4: $0$",
+        "식 3: $\\mathbf{I}\\cdot\\partial g/\\partial\\mathbf{x}$"
       ],
       "answer": 0,
       "explanation": "항등 항 $\\mathbf{I}$가 기울기를 그대로 앞으로 전달하는 지름길 역할을 한다."
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "데이터가 적고 사전 학습 도메인과 비슷할 때 가장 적절한 전이 학습 방식은?",
       "choices": [
-        "백본을 고정하고 새 분류기 헤드만 학습",
+        "백본의 모든 층을 큰 학습률로 학습",
         "처음부터 전체 학습",
-        "헤드를 제거하고 학습 안 함",
-        "백본의 모든 층을 큰 학습률로 학습"
+        "백본을 고정하고 새 분류기 헤드만 학습",
+        "헤드를 제거하고 학습 안 함"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "데이터가 적으면 많은 파라미터를 학습할 때 과적합하기 쉬워 범용 특징은 고정한다."
     },
     {
@@ -64,12 +64,12 @@
       "origin": "authored",
       "question": "AlexNet과 VGG의 파라미터 대부분이 위치한 곳은?",
       "choices": [
+        "소프트맥스 층",
         "완전 연결 층",
         "합성곱 층",
-        "풀링 층",
-        "소프트맥스 층"
+        "풀링 층"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "마지막 특징 지도를 펴서 연결하는 완전 연결 층에 파라미터가 집중된다."
     },
     {

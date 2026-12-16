@@ -14,12 +14,12 @@
       "origin": "authored",
       "question": "16비트 명령어를 한 번 인출한 뒤 PC가 증가하는 값은?",
       "choices": [
-        "2",
-        "1",
         "4",
+        "1",
+        "2",
         "16"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "명령어가 2바이트이므로 PC를 2씩 늘려 다음 명령어를 가리킨다."
     },
     {
@@ -52,12 +52,12 @@
       "origin": "authored",
       "question": "니모닉 `LDA`(opcode 0)와 operand `0x100`을 기계어로 만드는 식으로 알맞은 것은?",
       "choices": [
-        "`(opcode << 12) | (operand & 0x0FFF)`",
         "`(opcode >> 12) | operand`",
+        "`(opcode << 12) | (operand & 0x0FFF)`",
         "`opcode + operand`",
         "`opcode * 0x1000 - operand`"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "opcode를 상위 4비트 자리로 시프트하고 operand를 하위 12비트로 마스크해 합친다."
     }
   ]

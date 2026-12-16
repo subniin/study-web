@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "$d_k=16$일 때 스케일 내적 어텐션에서 점수를 나누는 값은?",
       "choices": [
-        "4",
-        "16",
         "256",
+        "16",
+        "4",
         "2"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "$\\sqrt{d_k} = \\sqrt{16} = 4$이다."
     },
     {
@@ -28,12 +28,12 @@
       "origin": "authored",
       "question": "한 행의 점수가 $(1, 1, 1)$이고 값 벡터가 $(3,0)$, $(0,3)$, $(3,3)$일 때 어텐션 출력은?",
       "choices": [
-        "(2, 2)",
+        "(0, 0)",
         "(3, 3)",
         "(1, 1)",
-        "(0, 0)"
+        "(2, 2)"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "가중치가 각각 $1/3$이므로 평균 $(2, 2)$이다."
     },
     {
@@ -42,12 +42,12 @@
       "origin": "authored",
       "question": "$d_{\\text{model}}=64$, 헤드 4개인 멀티헤드 어텐션의 투영 행렬 파라미터 수(편향 제외, $\\mathbf{W}_Q,\\mathbf{W}_K,\\mathbf{W}_V,\\mathbf{W}_O$ 합계)는?",
       "choices": [
-        "16384",
         "4096",
+        "16384",
         "8192",
         "65536"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "각 행렬이 $64\\times64$이므로 $4\\cdot4096 = 16384$이다. 헤드 수와 무관하다."
     },
     {
@@ -64,12 +64,12 @@
       "origin": "authored",
       "question": "마스크 언어 모델(문장 일부를 가리고 맞히기)로 사전 학습하는 모델은?",
       "choices": [
-        "BERT",
+        "U-Net",
         "GPT",
-        "ResNet",
-        "U-Net"
+        "BERT",
+        "ResNet"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "BERT는 인코더 전용 양방향 모델이며 약 15%의 토큰을 가리고 맞히도록 학습한다. GPT는 다음 토큰 예측이다."
     },
     {

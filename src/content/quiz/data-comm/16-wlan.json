@@ -5,8 +5,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "802.11의 IFS 중 우선순위가 가장 높아 ACK와 CTS에 쓰이는 것은?",
-      "choices": ["SIFS", "PIFS", "DIFS", "모두 같다"],
-      "answer": 0,
+      "choices": ["PIFS", "SIFS", "DIFS", "모두 같다"],
+      "answer": 1,
       "explanation": "SIFS(16 마이크로초)가 가장 짧아 우선순위가 가장 높다. 새 전송은 DIFS를 기다려야 해서 진행 중인 교환에 끼어들 수 없다."
     },
     {
@@ -14,8 +14,8 @@
       "type": "choice",
       "origin": "authored",
       "question": "서로의 범위 밖에 있는 두 국이 동시에 가운데 국에게 보내 충돌하는 문제는?",
-      "choices": ["은닉 국 문제", "노출 국 문제", "멀티패스 문제", "프레임 분할 문제"],
-      "answer": 0,
+      "choices": ["노출 국 문제", "멀티패스 문제", "은닉 국 문제", "프레임 분할 문제"],
+      "answer": 2,
       "explanation": "서로의 전송을 감지하지 못해 수신국에서 충돌이 난다. RTS/CTS와 NAV로 대부분 완화한다."
     },
     {
@@ -23,7 +23,7 @@
       "type": "choice",
       "origin": "authored",
       "question": "한 프레임에 DIFS 34, 백오프 평균 60, PHY 20, 데이터 300, SIFS 16, ACK 30 마이크로초가 걸리고 페이로드가 6000비트일 때 처리량에 가장 가까운 값은?",
-      "choices": ["약 13 Mbps", "약 20 Mbps", "약 6 Mbps", "약 30 Mbps"],
+      "choices": ["약 13 Mbps", "약 6 Mbps", "약 30 Mbps", "약 20 Mbps"],
       "answer": 0,
       "explanation": "합계는 $34+60+20+300+16+30 = 460\\ \\mu s$이고 처리량은 $6000/460 \\approx 13.0$ Mbps이다. 보기 중 가장 가까운 값은 약 13 Mbps이다."
     },

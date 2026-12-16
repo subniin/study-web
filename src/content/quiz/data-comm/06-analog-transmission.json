@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "보율 4 Mbaud인 64-QAM의 비트율은?",
       "choices": [
-        "24 Mbps",
-        "16 Mbps",
         "32 Mbps",
+        "16 Mbps",
+        "24 Mbps",
         "8 Mbps"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "$\\log_2 64 = 6$이므로 $4\\times6 = 24$ Mbps이다."
     },
     {
@@ -34,12 +34,12 @@
       "origin": "authored",
       "question": "I-Q 평면에서 점 $(3, 3)$의 위상은?",
       "choices": [
-        "45도",
         "30도",
         "60도",
-        "90도"
+        "90도",
+        "45도"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "위상은 $\\arctan(3/3) = 45^\\circ$이고 진폭은 $3\\sqrt2$이다."
     },
     {
@@ -72,12 +72,12 @@
       "origin": "assignment",
       "question": "성상도 위의 두 점 $(2, 0)$과 $(6, 0)$이 나타내는 변조 방식은?",
       "choices": [
-        "이진 ASK",
-        "BPSK",
         "QPSK",
-        "FSK"
+        "이진 ASK",
+        "FSK",
+        "BPSK"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "위상은 같고 진폭만 2와 6으로 달라 진폭을 바꾸는 이진 ASK이다."
     },
     {
@@ -86,12 +86,12 @@
       "origin": "assignment",
       "question": "심볼율 예산 30 Msymbol/s를 6개 채널에 균등 배분하고 채널당 15 Mbps 이상이 필요하다. 4, 16, 64, 256-QAM 중 최소로 충족하는 방식과 전체 비트율은?",
       "choices": [
-        "16-QAM, 120 Mbps",
-        "4-QAM, 60 Mbps",
         "64-QAM, 180 Mbps",
+        "4-QAM, 60 Mbps",
+        "16-QAM, 120 Mbps",
         "16-QAM, 20 Mbps"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "채널당 5 Msymbol/s이고 $5\\log_2 L \\ge 15$에서 $L \\ge 8$이므로 16-QAM이다. 채널당 20 Mbps, 전체 $6\\times20 = 120$ Mbps이다."
     }
   ]

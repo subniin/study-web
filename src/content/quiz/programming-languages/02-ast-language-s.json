@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "AST에 일반적으로 포함되지 않는 것은?",
       "choices": [
-        "괄호와 세미콜론 같은 문법 장식 토큰",
         "이항 연산자 노드",
         "변수 이름",
+        "괄호와 세미콜론 같은 문법 장식 토큰",
         "상수 값"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "AST는 의미에 필요한 정보만 남기므로 구조가 괄호를 대신하고 세미콜론은 노드가 아니다."
     },
     {
@@ -36,12 +36,12 @@
       "origin": "authored",
       "question": "AST를 들여쓰기로 출력하는 `display(int level)`에서 자식 노드를 출력할 때 올바른 호출은?",
       "choices": [
-        "`child.display(level + 1)`",
         "`child.display(level)`",
         "`child.display(0)`",
-        "`child.display(level - 1)`"
+        "`child.display(level - 1)`",
+        "`child.display(level + 1)`"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "자식은 한 단계 더 안쪽이므로 level을 하나 늘려 전달한다."
     },
     {

@@ -42,7 +42,7 @@
       "origin": "authored",
       "question": "BGP에서 같은 AS 안의 라우터끼리 맺는 세션 이름은?",
       "answer": "iBGP",
-      "explanation": "인접 AS 사이는 eBGP다."
+      "explanation": "같은 AS 안은 iBGP, 인접 AS 사이는 eBGP다. iBGP는 외부에서 배운 경로를 AS 내부 라우터에 전달하는 역할을 한다."
     },
     {
       "id": "cn-16-05",
@@ -50,7 +50,7 @@
       "origin": "authored",
       "question": "AS-PATH에 자기 AS 번호가 이미 들어 있는 광고는 루프 방지를 위해 거부한다.",
       "answer": true,
-      "explanation": "AS-PATH는 루프 검출에도 쓰인다."
+      "explanation": "AS-PATH는 루프 검출에도 쓰인다. 광고가 한 바퀴 돌아 자기 AS로 돌아오면 이미 거쳤다는 뜻이므로 거부해야 순환 경로가 생기지 않는다."
     },
     {
       "id": "cn-16-06",

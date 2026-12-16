@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "다음 코드의 시간 복잡도는? `for i in range(n): for j in range(n): cnt += 1` 다음에 `for k in range(n): cnt += 1`이 이어진다.",
       "choices": [
-        "O(N^2)",
-        "O(N)",
         "O(N^3)",
+        "O(N)",
+        "O(N^2)",
         "O(N log N)"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "N^2 + N에서 가장 큰 항 N^2만 남긴다."
     },
     {
@@ -28,12 +28,12 @@
       "origin": "authored",
       "question": "N이 최대 200,000일 때 시간 제한 안에 통과하기 어려운 알고리즘은?",
       "choices": [
+        "우선순위 큐를 이용한 처리",
         "모든 쌍을 비교하는 이중 반복",
-        "정렬 후 이진 탐색",
         "해시 집합을 이용한 한 번 훑기",
-        "우선순위 큐를 이용한 처리"
+        "정렬 후 이진 탐색"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "이중 반복은 약 4 x 10^10 연산이라 너무 크다. 나머지는 O(N) 또는 O(N log N)이다."
     },
     {

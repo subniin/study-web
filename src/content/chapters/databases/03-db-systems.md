@@ -60,6 +60,21 @@ Emp(emp_id, name, salary) 표에 처음에 행 3개가 있었고 하루 뒤 행 
 4. UPDATE Emp SET salary = salary + 100: DML.
 5. DROP TABLE Dept: DDL.
 
+### 예제 3: 하나의 표를 세 스키마로 보기
+
+Emp(emp_id, name, salary) 표를 세 단계에서 각각 다음 명령으로 정의한다.
+
+| 단계 | 대표 명령 | 하는 일 |
+|---|---|---|
+| 개념 스키마 | `CREATE TABLE Emp (emp_id INT PRIMARY KEY, name VARCHAR(30), salary INT);` | 조직 전체의 논리 구조 |
+| 외부 스키마 | `CREATE VIEW EmpPublic AS SELECT emp_id, name FROM Emp;` | 일반 사용자에게 급여를 감춘 부분 뷰 |
+| 내부 스키마 | `CREATE INDEX idx_emp_name ON Emp(name);` | 이름 검색을 빠르게 하는 저장 구조 |
+
+1. 일반 사용자는 `EmpPublic`만 조회하므로 `salary` 열이 있는 줄도 모른다.
+2. `idx_emp_name`을 지워도 `Emp`의 열 구조와 `EmpPublic`의 결과는 같다. 물리적 독립성의 예다.
+3. `Emp`에 열을 추가해도 `EmpPublic`의 정의가 그대로면 사용자가 보는 결과는 같다. 논리적 독립성의 예다.
+4. 셋 모두 구조를 정의하는 명령이라 DDL에 속한다. `CREATE INDEX` 같은 내부 스키마 명령은 DBMS마다 문법이 다르다.
+
 <p class="source">근거: db-03, 데이터 언어 구간. 예시는 새로 작성</p>
 
 ## 자주 틀리는 부분

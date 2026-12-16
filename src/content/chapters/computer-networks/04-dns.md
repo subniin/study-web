@@ -34,6 +34,21 @@ sources:
 
 레코드는 (name, value, type, ttl) 형태다. A는 이름에서 IPv4 주소, NS는 도메인을 맡은 권한 서버의 이름, CNAME은 별칭에서 정식 이름, MX는 메일 서버 이름이다. AAAA는 IPv6 주소를 준다.
 
+| type | name | value | 의미 |
+|---|---|---|---|
+| A | www.example.com | 203.0.113.10 | 이름에서 IPv4 주소 |
+| NS | example.com | ns1.example.com | 이 도메인을 맡은 권한 서버의 이름 |
+| A (glue) | ns1.example.com | 203.0.113.53 | 권한 서버 이름에서 주소 |
+| CNAME | web.example.com | www.example.com | 별칭에서 정식 이름 |
+| MX | example.com | mail.example.com | 메일 서버의 이름 |
+
+| 항목 | 반복 질의 | 재귀 질의 |
+|---|---|---|
+| 다음 서버에 묻는 주체 | 로컬 서버가 직접 | 질의받은 서버가 대신 |
+| 각 서버의 응답 | 다음에 물어볼 서버를 알려 준다 | 최종 답을 돌려준다 |
+| 상위 서버의 부담 | 작다 | 크다(대신 물어 주는 동안 상태를 유지) |
+| 질의 순서 | 로컬이 루트, TLD, 권한 서버에 차례로 묻는다 | 로컬에서 루트, TLD, 권한 서버로 전달되고 답이 역순으로 돌아온다 |
+
 <aside class="supplement">
 
 **보충 설명.** *authoritative*는 해당 도메인의 공식 답을 가진다는 뜻이다. DNS는 보통 UDP 53번 포트를 쓰고 응답이 클 때 TCP로 전환한다. 캐시된 답은 TTL이 지나면 폐기되므로 주소 변경이 즉시 전파되지 않을 수 있다.
@@ -56,6 +71,16 @@ sources:
 
 1. 루트 질의를 생략한다. 호스트와 로컬 5 ms, TLD 20 ms, 권한 25 ms.
 2. 합계 50 ms. 캐시가 없을 때의 80 ms보다 30 ms 줄어든다.
+
+### 예제 3: 레코드를 이용한 질의 추적
+
+캐시가 비어 있는 로컬 서버에서 호스트가 `web.example.com`의 주소를 묻는다. 반복 질의다.
+
+1. 로컬에서 루트: 루트는 답 대신 NS 레코드 (com, a.gtld-servers.net)와 glue A 레코드를 돌려준다.
+2. 로컬에서 com TLD 서버: (example.com, ns1.example.com)인 NS 레코드와 (ns1.example.com, 203.0.113.53)인 glue A 레코드를 받는다.
+3. 로컬에서 ns1.example.com(203.0.113.53): 권한 서버가 CNAME 레코드 (web.example.com, www.example.com)와 A 레코드 (www.example.com, 203.0.113.10)를 함께 돌려준다.
+4. 로컬 서버는 호스트에게 203.0.113.10을 알려 준다. 호스트가 로컬 서버에 한 번, 로컬 서버가 세 서버에 각각 한 번씩 질의했으므로 질의는 4회, 응답도 4회다.
+5. 같은 질의를 모두 재귀로 하면 질의와 응답 수는 같지만 루트와 TLD 서버가 대신 묻는 동안 상태를 유지해야 한다.
 
 <p class="source">근거: cn-04, DNS 질의 흐름과 캐싱 구간. 숫자는 새로 설정</p>
 

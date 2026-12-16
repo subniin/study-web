@@ -44,6 +44,32 @@ data = conn.recv(1024)
 conn.send(data.upper()); conn.close()
 ```
 
+```python
+# UDP 서버
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.bind(("", 12000))
+while True:
+    data, addr = s.recvfrom(2048)   # 보낸 쪽 주소도 함께 받는다
+    s.sendto(data.upper(), addr)    # 그 주소로 응답
+```
+
+```python
+# UDP 클라이언트
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.sendto(b"hello", ("서버주소", 12000))   # 보낼 때마다 목적지를 지정
+data, _ = s.recvfrom(2048)
+s.close()
+```
+
+```python
+# TCP 클라이언트
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.connect(("서버주소", 12000))   # 3-way handshake가 일어남
+s.send(b"hello")                # 연결이 있으므로 목적지를 다시 쓰지 않음
+data = s.recv(1024)
+s.close()
+```
+
 <aside class="supplement">
 
 **보충 설명.** TCP는 바이트 스트림이라 한 번의 send가 한 번의 recv와 대응하지 않는다. 메시지 경계는 응용 프로그램이 길이 필드나 구분자로 직접 만들어야 한다. UDP는 데이터그램 단위로 경계가 유지된다.
@@ -68,6 +94,15 @@ TCP 서버의 호출 순서를 쓰라.
 2. bind로 포트 지정, listen으로 대기 상태.
 3. accept로 연결 수락, 새 소켓 반환.
 4. recv와 send로 데이터 교환, close로 종료.
+
+### 예제 3: 재생 버퍼가 비는 시각
+
+영상 비트율은 4 Mbps이고 네트워크 처리량은 3 Mbps다. 클라이언트는 4초 분량을 받은 뒤 재생을 시작한다.
+
+1. 4초 분량의 데이터는 4 × 4 = 16 Mb다. 3 Mbps로 받으면 16 / 3 ≈ 5.33초 뒤 재생을 시작한다.
+2. 재생이 시작되면 버퍼는 초당 4 - 3 = 1 Mb씩 줄어든다.
+3. 처음 16 Mb가 1 Mb/s로 줄어 16초 뒤에 버퍼가 빈다. 요청 시작 후로는 약 5.33 + 16 = 21.33초 시점이다.
+4. 이 시점에 재생이 멈춘다. 처리량 3 Mbps보다 낮은 2.5 Mbps 비트율(예제 1의 선택지)을 고르면 버퍼가 줄지 않고 늘어난다.
 
 <p class="source">근거: cn-05, DASH와 소켓 호출 구간. cn-26, 소켓 연결 실습 코드의 호출 구조를 일반화</p>
 

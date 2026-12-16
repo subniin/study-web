@@ -7,9 +7,9 @@
       "question": "로지스틱 회귀에서 BCE 손실의 표본별 기울기는? (모델 $\\hat{y}=\\sigma(\\theta^\\top\\mathbf{x})$)",
       "choices": [
         "식 1: $(\\hat{y}-y)\\mathbf{x}$",
-        "식 2: $(y-\\hat{y})\\mathbf{x}^2$",
         "식 3: $\\hat{y}(1-\\hat{y})\\mathbf{x}$",
-        "식 4: $2(\\hat{y}-y)$"
+        "식 4: $2(\\hat{y}-y)$",
+        "식 2: $(y-\\hat{y})\\mathbf{x}^2$"
       ],
       "answer": 0,
       "explanation": "연쇄 법칙에서 $\\sigma'(z) = \\hat{y}(1-\\hat{y})$가 분모와 약분되어 $(\\hat{y}-y)\\mathbf{x}$만 남는다."
@@ -20,12 +20,12 @@
       "origin": "authored",
       "question": "학습 데이터가 1200개이고 미니배치 크기가 40일 때 한 에폭 동안의 파라미터 갱신 횟수는?",
       "choices": [
-        "30",
         "40",
         "1200",
-        "1"
+        "1",
+        "30"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "$1200/40 = 30$번이다. 배치 GD는 1번, SGD는 1200번 갱신한다."
     },
     {
@@ -42,12 +42,12 @@
       "origin": "assignment",
       "question": "데이터 $(0,1), (1,3)$, 모델 $\\hat{y} = \\theta_0 + \\theta_1 x$, 초기 $\\theta = (0, 1)$, MSE $L=\\frac{1}{N}\\sum(\\hat{y}-y)^2$, $\\eta = 0.1$로 한 걸음 갱신한 $\\theta$는?",
       "choices": [
+        "(0.6, 1.4)",
         "(0.3, 1.2)",
-        "(0.1, 1.1)",
         "(-0.3, 0.8)",
-        "(0.6, 1.4)"
+        "(0.1, 1.1)"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "예측 $(0, 1)$, 오차 $(-1, -2)$. $\\partial L/\\partial\\theta_0 = \\frac{2}{2}(-3) = -3$, $\\partial L/\\partial\\theta_1 = \\frac{2}{2}(-1\\cdot0 + -2\\cdot1) = -2$. 갱신은 $(0 + 0.3,\\ 1 + 0.2) = (0.3, 1.2)$이다."
     },
     {

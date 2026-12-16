@@ -7,9 +7,9 @@
       "question": "`char a[20]`과 `char b[20]`에 같은 내용이 들어 있는지 확인하는 올바른 방법은?",
       "choices": [
         "`strcmp(a, b) == 0`",
-        "`a == b`",
+        "`strlen(a) == strlen(b)`",
         "`a = b`",
-        "`strlen(a) == strlen(b)`"
+        "`a == b`"
       ],
       "answer": 0,
       "explanation": "`a == b`는 주소 비교다. `strcmp`가 0을 돌려줄 때 내용이 같다."
@@ -36,12 +36,12 @@
       "origin": "authored",
       "question": "다음 중 최소 한 번은 반드시 본문을 실행하는 반복문은?",
       "choices": [
-        "do-while",
+        "if",
         "while",
-        "for",
-        "if"
+        "do-while",
+        "for"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanation": "do-while은 본문을 먼저 실행하고 조건을 검사한다."
     },
     {

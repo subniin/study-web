@@ -6,12 +6,12 @@
       "origin": "authored",
       "question": "`The manager asked for a ___ review of the budget.` 빈칸에 알맞은 것은?",
       "choices": [
-        "thorough",
         "thoroughly",
+        "thoroughest",
         "thoroughness",
-        "thoroughest"
+        "thorough"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "관사 a와 명사 review 사이이므로 명사를 꾸미는 형용사가 필요하다. 최상급은 the와 함께 쓴다."
     },
     {
@@ -20,13 +20,13 @@
       "origin": "authored",
       "question": "`When does the new employee start?`에 대한 가장 알맞은 응답은?",
       "choices": [
-        "Next Monday.",
-        "In the conference room.",
+        "The red one.",
         "Yes, he is.",
-        "The red one."
+        "Next Monday.",
+        "In the conference room."
       ],
-      "answer": 0,
-      "explanation": "의문사 When에는 시간 표현으로 답한다."
+      "answer": 2,
+      "explanation": "의문사 When에는 시간 표현으로 답한다. The red one은 Which, Yes는 일반 의문문, In the conference room은 Where에 맞는 답이다."
     },
     {
       "id": "ext-10-03",
@@ -58,12 +58,12 @@
       "origin": "authored",
       "question": "Part 5에서 빈칸 앞뒤 단어만 보고도 풀 수 있는 가능성이 가장 큰 문제 유형은?",
       "choices": [
+        "문장 삽입 문제",
         "품사 문제",
         "어휘 문제",
-        "문장 삽입 문제",
         "삼중 지문 연결 문제"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "품사 문제는 빈칸의 위치와 앞뒤 단어의 역할로 판단되지만 어휘 문제는 문장 전체 의미가 필요하다."
     }
   ]

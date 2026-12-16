@@ -22,12 +22,12 @@
       "origin": "authored",
       "question": "`JSUB`가 하는 일은?",
       "choices": [
+        "스택에 복귀 주소를 push",
         "복귀 주소를 L에 저장하고 서브루틴으로 점프",
         "복귀 주소를 A에 저장하고 점프",
-        "PC를 0으로 초기화",
-        "스택에 복귀 주소를 push"
+        "PC를 0으로 초기화"
       ],
-      "answer": 0,
+      "answer": 1,
       "explanation": "SIC에는 스택이 없고 L 레지스터가 복귀 주소를 보관하며 RSUB가 이를 PC로 복원한다."
     },
     {
@@ -44,12 +44,12 @@
       "origin": "authored",
       "question": "워드(3바이트) 배열 `TABLE`을 인덱스 `X`로 순회할 때 인덱스의 증가량은?",
       "choices": [
-        "3",
-        "1",
+        "4",
         "2",
-        "4"
+        "1",
+        "3"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "유효 주소는 시작 주소에 바이트 오프셋 X를 더하므로 한 워드마다 3을 더한다."
     },
     {
