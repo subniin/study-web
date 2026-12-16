@@ -19,57 +19,95 @@ sources:
 
 ## 핵심 개념
 
-### 설탕 구문
+### 설탕 구문 (Syntactic Sugar)과 탈설탕화 (Desugaring)
 
-새 문법을 언어에 넣을 때 인터프리터를 고치지 않고 파서가 기존 AST로 바꿔 주는 구문을 문법적 설탕(syntactic sugar)이라고 한다. 기본 `while`만 실행할 수 있는 인터프리터에서 `do-while`과 `for`를 지원하려면 파서에서 AST를 변환한다.
+언어 사용자 입장에서는 `while`만 있는 것보다 `do-while`, `for`, `x += 1` 같은 편의 문법이 많을수록 코드가 읽기 쉽다. 하지만 언어 구현자 입장에서 새 문법을 추가할 때마다 AST 노드 클래스, 타입 검사기(`Check`), 인터프리터(`Eval`), 컴파일러 코드 생성기를 전부 수정하면 코드가 비대해지고 버그가 늘어날 위험이 크다.
+
+이 딜레마를 해결하는 우아한 기법이 **문법적 설탕(Syntactic Sugar)**과 **탈설탕화(Desugaring)**다. 새 문법이 사실 기존 핵심 문법(Core Language)의 조합으로 100% 표현 가능하다면, **파서가 AST를 조립하는 단계에서 이미 존재하는 기본 AST 노드로 바꿔치기**해 버린다. 그러면 뒤쪽의 타입 검사기와 인터프리터는 단 한 줄도 고치지 않고 새 문법을 완벽하게 지원할 수 있다!
 
 ![설탕 구문(for -> while) 탈설탕화(Desugaring)와 인터프리터 상태(State) 변환 Eval(AST, σ) -> σ'](../../../assets/chapters/programming-languages/03-syntactic-sugar-interpreter.svg)
 
-- `do S while (C);` 는 본문을 한 번 먼저 실행하는 `S; while (C) S`이다. 본문 트리를 두 번 참조하므로 같은 서브트리를 공유한다.
-- `for (init; C; step) S` 는 `init; while (C) { S; step; }`로 바꾼다. 초기식과 증감식은 대입 문장이며 `for` 안에서 선언한 변수가 있으면 `let ... in ... end` 같은 지역 범위로 감싼다.
+| 설탕 구문 (사용자 표기) | 탈설탕화 결과 (기본 AST 조합) | 핵심 주의점 |
+|---|---|---|
+| `do S while (C);` | `S; while (C) S` | 본문 `S`를 조건 검사 전에 먼저 1회 실행; 두 자리에서 같은 AST 서브트리 `S` 참조 |
+| `for (init; C; step) S` | `init; while (C) { S; step; }` | `step`은 본문 `S` **뒤**에 위치; `init`에 변수 선언이 있으면 `let init in while (C) { S; step; } end`로 스코프 격리 |
+| `x += e;` | `x = x + e;` | 단, `x`가 부수효과가 있는 배열 인덱스(`a[f()] += 1`)면 단순 복제 주의 |
+
+`do-while`을 파서에서 탈설탕화하는 실제 Java 코드는 다음과 같다.
 
 ```java
 Stmts doStmt() {                 // do <stmt> while ( <expr> ) ;
     match(Token.DO);
-    Stmt s = stmt();
-    match(Token.WHILE); match(Token.LPAREN);
-    Expr c = expr();
-    match(Token.RPAREN); match(Token.SEMICOLON);
-    Stmts r = new Stmts();
-    r.add(s);                    // 본문 한 번
-    r.add(new While(c, s));      // 이후 조건 반복
+    Stmt s = stmt();             // 본문 AST를 1번만 파싱
+    match(Token.WHILE);
+    match(Token.LPAREN);
+    Expr c = expr();             // 조건식 AST 파싱
+    match(Token.RPAREN);
+    match(Token.SEMICOLON);
+
+    Stmts r = new Stmts();       // 별도 DoWhile 노드 없이 기존 Stmts + While 재사용!
+    r.add(s);                    // (1) 본문 무조건 1회 실행
+    r.add(new While(c, s));      // (2) 조건이 참인 동안 같은 본문 반복
     return r;
 }
 ```
 
+마찬가지로 `for (init; C; step) S`도 별도의 `For` AST 노드를 만들지 않고 `Stmts` 안에 `init`과 `While(C, Stmts(S, step))`을 넣어 반환하면 된다(단 `init`이 변수 선언 `int i = 0`을 포함한다면 루프 밖에서 `i`가 보이지 않도록 `Let` 블록으로 감싸야 한다).
+
 <p class="source">근거: pl-06, pl-05, do-while과 for를 파서에서 구현한 과제 설명과 코드 분석 구간</p>
 
-### 상태와 Eval
+### 상태(State) 스택과 인터프리터 `Eval` / `V`
 
-인터프리터는 AST를 입력받아 상태를 바꾸는 함수들의 모임이다. 상태는 변수 이름과 값의 쌍을 쌓은 스택이다.
+AST 인터프리터는 트리를 직접 순회하며 프로그램을 실행하는 엔진이다. 실행 도중 변수의 현재 값을 기억하는 메모리 모델을 **상태(State, 기호 $\sigma$)**라고 부른다. Language S의 인터프리터는 중첩 블록(`let ... in ... end`)의 지역 변수 수명을 자연스럽게 지원하기 위해 상태를 `(변수 이름, 값)` 쌍의 **스택(Stack)**으로 구현한다.
 
-- `lookup`은 스택 위에서부터 이름을 찾아 가장 최근에 선언된 변수를 얻는다.
-- `push`는 선언 시 새 쌍을 쌓고, `set`은 기존 쌍의 값을 바꾼다.
-- 블록 진입 때 쌓은 선언은 블록이 끝날 때 `pop`으로 제거해 지역 변수가 사라지게 한다.
+| `State` 연산 | 동작 | 호출 시점 |
+|---|---|---|
+| `push(id, val)` | 스택 꼭대기(top)에 새 `<id, val>` 쌍 추가 | `let` 블록 진입 시 변수 선언 처리 |
+| `lookup(id)` | 스택 **꼭대기에서 바닥 방향**으로 탐색해 처음 만나는 `id`의 값 반환 | 식에서 변수 읽기(안쪽 지역 변수가 바깥 변수를 자동으로 가림) |
+| `set(id, val)` | 스택 꼭대기에서부터 가장 가까운 `id`를 찾아 그 값을 `val`로 갱신 | 대입문 `x = e;` 실행 |
+| `pop()` | 스택 꼭대기에서 선언된 개수만큼 쌍 제거 | `let ... end` 블록 종료 시 지역 변수 회수 |
+
+인터프리터의 실행 함수는 크게 두 갈래로 역할이 나뉜다.
+1. **식의 평가 `Value V(Expr e, State s)`**: 식을 계산해 **값(`Value`: 정수, 불리언, 문자열 등)**을 돌려준다(부수효과가 없으므로 상태 `s`를 바꾸지 않음).
+2. **문장의 실행 `State Eval(Stmt st, State s)`**: 문장을 실행해 **갱신된 새 상태(`State`)**를 돌려준다.
 
 ```java
-State Eval(While w, State s) {
-    if (V(w.test, s).boolValue())
-        return Eval(w, Eval(w.body, s));    // 본문 후 다시 while
+// 대입문: 우변 식 e를 현재 상태 s에서 평가한 뒤 id 값을 갱신한 상태 반환
+State Eval(Assignment a, State s) {
+    Value val = V(a.expr, s);
+    return s.set(a.id, val);
+}
+
+// 순차 문장 목록: 앞 문장이 만든 상태를 다음 문장의 입력으로 연쇄 전달
+State Eval(Stmts ss, State s) {
+    for (Stmt stmt : ss.stmts) {
+        s = Eval(stmt, s);
+    }
     return s;
 }
-State Eval(Assignment a, State s) {
-    return s.set(a.id, V(a.expr, s));
+
+// while 문: 조건이 참이면 본문 실행 후 갱신된 상태로 자기 자신을 재귀 호출
+State Eval(While w, State s) {
+    if (V(w.test, s).boolValue()) {
+        State nextState = Eval(w.body, s);
+        return Eval(w, nextState);
+    }
+    return s;
+}
+
+// let 블록: 선언들을 push -> 본문 실행 -> 선언 개수만큼 pop하여 범위 복구
+State Eval(Let l, State s) {
+    s = allocate(l.decls, s);    // push
+    s = Eval(l.stmts, s);        // 본문 실행
+    return free(l.decls, s);     // pop
 }
 ```
 
-문장은 `State Eval(Stmt, State)`로 상태를 바꿔 새 상태를 돌려주고, 식은 `Value V(Expr, State)`로 값을 계산한다. 문장 종류별로 오버로딩한 `Eval`이 있어 AST 노드 종류에 맞게 호출된다.
-
 <p class="source">근거: pl-13, pl-14, Sint 인터프리터의 Eval, V 구조와 State 스택 구현</p>
 
-### 의미의 정의
+### 의미의 정의와의 연결
 
-위 `Eval` 정의는 문장의 의미를 "이전 상태에서 새 상태로 가는 함수"로 정한 것이다. 이를 작동 의미론이라고 부르며 기초 개념은 마지막 단원에서 정리한다.
+위 `Eval` 함수의 시그니처 `(Stmt, State) -> State`는 단순한 구현 요령이 아니라, 프로그래밍 언어 이론에서 프로그램의 의미를 수학적으로 정의하는 **작동 의미론(Operational Semantics)**의 상태 전이 규칙 $\langle s, \sigma \rangle \Downarrow \sigma'$를 Java 코드로 1:1 옮긴 것이다. 이 형식 표기법은 마지막 단원(Scope와 의미론)에서 본격적으로 정리한다.
 
 <aside class="supplement">
 
@@ -79,39 +117,69 @@ State Eval(Assignment a, State s) {
 
 ## 풀이 예제
 
-### 예제 1: for 변환
+### 예제 1: `for` 루프 탈설탕화와 실행 추적
 
-`for (i = 0; i < 3; i = i + 1) print i;`를 변환한다.
+소스 코드 `for (int i = 0; i < 3; i = i + 1) print i;`가 파서에서 탈설탕화되면 다음 AST 구조와 동치가 된다.
 
 ```
-i = 0;
-while (i < 3) { print i; i = i + 1; }
+let int i = 0;
+in
+    while (i < 3) {
+        print i;
+        i = i + 1;
+    }
+end
 ```
 
-실행하면 `0 1 2`가 출력된다.
+실행 추적:
+1. `let` 진입: 상태 스택에 `<i, 0>` push -> 상태 `[<i, 0>]`.
+2. `while` 1회차: `V(i < 3) = true` -> `print 0` -> `i = 1` -> 상태 `[<i, 1>]`.
+3. `while` 2회차: `V(i < 3) = true` -> `print 1` -> `i = 2` -> 상태 `[<i, 2>]`.
+4. `while` 3회차: `V(i < 3) = true` -> `print 2` -> `i = 3` -> 상태 `[<i, 3>]`.
+5. `while` 4회차: `V(i < 3) = false` -> 루프 종료.
+6. `end` 도달: `<i, 3>` pop -> 상태 `[]`. 출력은 `0 1 2`이고 루프 밖에서는 `i`에 접근할 수 없다.
 
-### 예제 2: do-while 실행 차이
+### 예제 2: `do-while`과 `while`의 조건 거짓 시 동작 차이
 
-`x = 5; do { print x; x = x + 1; } while (x < 3);`는 조건이 처음부터 거짓이어도 본문을 한 번 실행하므로 `5`를 출력한다. 같은 조건의 `while (x < 3)`은 한 번도 실행하지 않는다.
+초기 상태 `[<x, 5>]`에서 두 문장을 비교해 보자.
+- **`while (x < 3) { print x; x = x + 1; }`**: 처음부터 `5 < 3`이 `false`이므로 본문이 0회 실행되고 아무것도 출력하지 않는다. 최종 `x = 5`.
+- **`do { print x; x = x + 1; } while (x < 3);`**: 탈설탕화된 `S; while (x < 3) S`에 따라 먼저 앞의 `S`가 무조건 1회 실행되어 `5`를 출력하고 `x`가 `6`이 된다. 이어서 `while (6 < 3)`이 `false`로 종료된다. 최종 출력 `5`, 최종 `x = 6`.
 
-### 예제 3: 상태 추적
+### 예제 3: `let` 블록 중첩과 상태 스택 변화 추적
 
-상태 `{}`에서 `let int a = 4; in a = a + 1; print a; end`를 실행한다.
+초기 상태 `[]`에서 다음 프로그램을 단계별로 추적한다.
 
-1. `a=4`를 push: 상태 `{<a,4>}`.
-2. `a = a + 1`: `set`으로 `{<a,5>}`.
-3. `print a`는 5를 출력한다.
-4. `end`에서 `pop`하여 상태 `{}`로 돌아간다. 블록 밖에서 `a`를 찾으면 오류다.
+```
+let int a = 4;
+in
+    a = a + 1;
+    let int a = 10;
+    in
+        print a;
+    end
+    print a;
+end
+```
+
+| 단계 | 실행 문장 | 상태 스택 (바닥 -> 꼭대기) | 출력 / 설명 |
+|---|---|---|---|
+| 1 | 바깥 `let int a = 4` | `[<a, 4>]` | 바깥 `a` push |
+| 2 | `a = a + 1` | `[<a, 5>]` | 꼭대기의 `a`를 5로 `set` |
+| 3 | 안쪽 `let int a = 10` | `[<a, 5>, <a, 10>]` | 안쪽 `a` push (바깥 `a`를 가림) |
+| 4 | 안쪽 `print a` | `[<a, 5>, <a, 10>]` | 꼭대기부터 검색 -> **`10`** 출력 |
+| 5 | 안쪽 `end` | `[<a, 5>]` | 안쪽 `<a, 10>` pop |
+| 6 | 바깥 `print a` | `[<a, 5>]` | 살아남은 바깥 `a` 검색 -> **`5`** 출력 |
+| 7 | 바깥 `end` | `[]` | 바깥 `<a, 5>` pop (이후 `a` 참조 시 오류) |
 
 <p class="source">근거: pl-06, 실행 결과 확인 구간. pl-14, State 스택 push와 pop 동작</p>
 
 ## 자주 틀리는 부분
 
-- **do-while 변환 시 본문 누락**: 먼저 한 번 실행하는 본문을 빼먹으면 조건 거짓일 때 결과가 달라진다.
-- **for의 증감식 위치**: 본문 뒤에서 실행되어야 한다. 본문 앞에 두면 값이 틀린다.
-- **상태를 새로 만들지 않고 이전 상태 사용**: 문장 `Eval`은 갱신된 상태를 반환하고 다음 문장이 그것을 받아야 한다.
-- **`pop` 누락**: 블록이 끝나도 지역 변수가 남아 이후 이름 충돌이나 잘못된 접근을 허용한다.
-- **조건식의 타입**: `while` 조건은 `bool` 값이어야 한다.
+- **`do-while` 변환 시 선행 본문 누락**: `do S while (C)`를 그냥 `while (C) S`로 바꿔 버리면 조건이 처음부터 거짓일 때 최소 1회 실행 보장이 깨진다. 반드시 `S; while (C) S`로 구성한다.
+- **`for` 변환 시 증감식(`step`) 위치 실수**: `while (C) { step; S; }`처럼 `step`을 본문 앞에 두면 첫 반복의 초기값이 건너뛰어지고 마지막 값이 한 칸 밀린다. 반드시 `S` 뒤에 `step`을 둔다.
+- **갱신된 상태(`State`) 반환값 무시**: `Eval(s1, state); Eval(s2, state);`처럼 `s1`이 돌려준 새 상태를 받지 않고 옛 `state`를 넘기면 불변 상태 모델에서 앞 문장의 대입 효과가 모두 증발한다. 항상 `state = Eval(stmt, state);`로 체이닝한다.
+- **블록 종료 시 `pop` 누락**: `let ... end` 끝에서 선언 개수만큼 `pop`하지 않으면 지역 변수가 스택에 영구히 쌓여 블록 밖에서도 접근되거나 메모리가 샌다.
+- **`continue`와 탈설탕화의 한계**: `continue`가 있는 언어에서 `for (init; C; step) S`를 단순히 `init; while (C) { S; step; }`로 바꾸면 `S` 안의 `continue`가 `step`까지 건너뛰어 버려 무한 루프가 생긴다. 제어 이탈 구문이 있으면 탈설탕화만으로 처리할 수 없고 별도 AST 노드나 보조 플래그가 필요하다.
 
 <aside class="supplement">
 
@@ -121,7 +189,6 @@ while (i < 3) { print i; i = i + 1; }
 
 ## 핵심 요약
 
-- 설탕 구문은 파서가 기본 구문의 AST로 바꿔 주면 인터프리터를 수정하지 않아도 된다.
-- 인터프리터는 문장은 상태를 바꾸는 `Eval`, 식은 값을 계산하는 `V`로 구성한다.
-- 상태는 변수와 값의 스택이며 블록 진입 시 `push`, 종료 시 `pop`으로 지역 범위를 만든다.
-
+- **설탕 구문(Syntactic Sugar)**은 파서 단계에서 기존 기본 AST 노드로 변환(탈설탕화)하여 인터프리터 수정 없이 편의 문법을 제공한다(`do-while -> S; while(C) S`, `for -> init; while(C){ S; step; }`).
+- 인터프리터는 식의 값을 구하는 **`V(Expr, State) -> Value`**와 문장을 실행해 상태를 갱신하는 **`Eval(Stmt, State) -> State`**의 상호 재귀로 동작한다.
+- **상태(`State`)**는 `<변수, 값>` 쌍의 스택이며, 블록 진입 시 `push`, 조회·대입 시 꼭대기부터 탐색(`lookup`/`set`), 종료 시 `pop`으로 지역 변수의 수명과 이름 가림을 자연스럽게 구현한다.
