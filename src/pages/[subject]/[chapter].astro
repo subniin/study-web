@@ -62,11 +62,27 @@ const quizItems = quizData?.items ?? [];
 
     <ChapterNav subject={subject.slug} variant="pager" prev={link(siblings[at - 1])} next={link(siblings[at + 1])} />
   </main>
+  <dialog id="figure-dialog" class="figure-dialog" aria-label="도해 크게 보기">
+    <div class="dialog-head">
+      <strong>도해</strong>
+      <form method="dialog"><button type="submit" class="btn"><Icon name="close" /> 닫기</button></form>
+    </div>
+    <div class="figure-scroll" tabindex="0" role="region" aria-label="확대한 도해, 움직여 볼 수 있음"><img alt="" width="840" height="430" /></div>
+  </dialog>
   <Toc slot="toc" variant="aside" headings={tocHeadings} />
 </Base>
 
 <script>
+  import { initFigures } from '../../lib/figures.ts';
+  import { initToc } from '../../lib/toc.ts';
   import { openStore, toggleComplete, visit } from '../../lib/progress.ts';
+
+  initFigures(document.querySelector('article')!);
+  initToc(document.querySelector<HTMLElement>('.toc-list')!);
+  const figureDialog = document.querySelector<HTMLDialogElement>('#figure-dialog')!;
+  figureDialog.addEventListener('click', (e) => {
+    if (e.target === figureDialog) figureDialog.close();
+  });
 
   const key = document.querySelector<HTMLElement>('main[data-chapter-key]')!.dataset.chapterKey!;
   const store = openStore();

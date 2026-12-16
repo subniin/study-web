@@ -33,6 +33,8 @@ const pageTitle = title.includes('학습 노트') ? title : `${title} | 학습 �
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Inline: read before the external stylesheet arrives, or the transition aborts with an unhandled rejection. -->
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <title>{pageTitle}</title>

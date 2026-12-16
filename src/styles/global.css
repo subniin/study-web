@@ -46,6 +46,12 @@
   --toc-width: 200px;
   --touch-min: 44px;
   --transition-fast: 140ms ease;
+
+  /* Motion tokens */
+  --ease-travel: cubic-bezier(0.45, 0, 0.1, 1);
+  --ease-arrive: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-spring: linear(0, 0.16 8%, 0.55 20%, 0.88 33%, 1.03 46%, 1.045 56%, 1.01 74%, 1);
+  --dur-move: 280ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -723,6 +729,116 @@ dialog::backdrop {
 
 .text-muted {
   color: var(--text-muted);
+}
+
+/* Motion. Text moves or is wiped, it never fades, so contrast holds on every frame. */
+@keyframes rise {
+  from { transform: translateY(10px); }
+}
+@keyframes wipe-down {
+  from { clip-path: inset(0 0 100% 0 round 8px); }
+  to { clip-path: inset(0 0 0 0 round 8px); }
+}
+@keyframes pop {
+  from { transform: scale(0); }
+}
+@keyframes nudge {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(-4px); }
+  65% { transform: translateX(3px); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+}
+
+.figure-zoom {
+  position: sticky;
+  left: 0;
+  display: flex;
+  width: max-content;
+  margin-top: 0.75rem;
+}
+@media (scripting: none) {
+  .figure-zoom { display: none; }
+}
+.prose figure {
+  position: relative;
+}
+.figure-dialog {
+  width: min(96vw, 1400px);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 24px;
+}
+.figure-scroll {
+  overflow: auto;
+  max-height: calc(92dvh - 120px);
+}
+.figure-dialog img {
+  display: block;
+  width: 100%;
+  min-width: 840px;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 160ms;
+  }
+  ::view-transition-group(section-tab),
+  ::view-transition-group(subject-tab) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease-spring);
+  }
+
+  main > header > :is(h1, .lead, .complete) {
+    animation: rise 420ms var(--ease-arrive) backwards;
+  }
+  main > header > .lead { animation-delay: 50ms; }
+  main > header > .complete { animation-delay: 100ms; }
+
+  progress::-webkit-progress-value { transition: inline-size 480ms var(--ease-travel); }
+  progress::-moz-progress-bar { transition: inline-size 480ms var(--ease-travel); }
+
+  dialog {
+    transform: var(--dialog-from, translateY(-16px) scale(0.98));
+    transition: transform 200ms var(--ease-arrive), overlay 200ms allow-discrete, display 200ms allow-discrete;
+  }
+  dialog:not([open]) { opacity: 0; }
+  dialog[open] {
+    transform: none;
+    transition-duration: 340ms;
+    transition-timing-function: var(--ease-spring);
+  }
+  dialog::backdrop {
+    opacity: 0;
+    transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete;
+  }
+  dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog[open] { transform: var(--dialog-from, translateY(-16px) scale(0.98)); }
+    dialog[open]::backdrop { opacity: 0; }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    body:has(main[data-chapter-key]) .site-header::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      background-color: var(--accent);
+      transform-origin: 0 50%;
+      animation: grow-x linear both;
+    }
+    /* Its own rule: the CSS minifier folds a timeline next to the shorthand into an invalid shorthand. */
+    body:has(main[data-chapter-key]) .site-header.site-header::after {
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

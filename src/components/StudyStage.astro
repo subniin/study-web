@@ -1,0 +1,329 @@
+---
+import { getEntry } from 'astro:content';
+import cursor from '@phosphor-icons/core/assets/fill/cursor-fill.svg?raw';
+import diagram from '../assets/chapters/deep-learning/04-perceptron-shallow-nn.svg?raw';
+import { renderInline } from '../lib/math.ts';
+import { getGroup, getSubject } from '../lib/subjects.ts';
+import Icon from './Icon.astro';
+
+const from = getSubject('operating-systems');
+const to = getSubject('deep-learning');
+const chapter = to.chapters.find((c) => c.slug === '04-perceptron-shallow-nn')!;
+const nav = [from, getSubject('algorithms'), to, getSubject('machine-learning'), getSubject('databases')];
+const quiz = (await getEntry('quiz', 'deep-learning/04-perceptron-shallow-nn'))!.data.items.find((q) => q.id === 'dl-04-02');
+if (quiz?.type !== 'choice') throw new Error('stage quiz dl-04-02 must be a choice item');
+// The left panel of the real chapter diagram, cropped through its own viewBox.
+const art = diagram
+  .replace('viewBox="0 0 840 430" width="840" height="430" role="img"', 'viewBox="20 62 414 290" aria-hidden="true"')
+  .replace(/ aria-label="[^"]*"/, '');
+const beats = [
+  ['과목', 0, 2000],
+  ['개념', 2000, 3800],
+  ['도해', 3800, 6600],
+  ['퀴즈', 6600, 10400],
+  ['진도', 10400, 15600],
+] as const;
+---
+
+<section class="stage-wrap" aria-labelledby="stage-heading">
+  <h2 id="stage-heading" class="visually-hidden">학습 흐름 미리보기</h2>
+  <p class="visually-hidden">과목을 고르고, 개념과 도해를 읽고, 퀴즈를 채점하고, 단원을 완료로 표시하는 과정을 보여 주는 예시 화면이다.</p>
+  <div class="ss-stage" data-stage inert aria-hidden="true">
+    <div class:list={['ground', `block--${getGroup(from).block}`]}></div>
+    <div class:list={['ground', `block--${getGroup(to).block}`]} data-k="ground"></div>
+
+    <div class="win">
+      <div class="bar"><strong>학습 노트</strong></div>
+      <div class="side">
+        <span class="pill" data-k="pill"></span>
+        {nav.map((s) => (
+          <span class="nav" data-k={s === from ? 'nav-from' : s === to ? 'nav-to' : undefined}>
+            {s.name}
+            {(s === from || s === to) && <span class="nav-on" data-k={s === from ? 'on-from' : 'on-to'}>{s.name}</span>}
+          </span>
+        ))}
+      </div>
+      <div class="pane">
+        <div class="page page-from">
+          <div class:list={['head', `block--${getGroup(from).block}`]}>
+            <span class="eb">{from.name}</span>
+            <span class="ttl">{from.chapters[6].title}</span>
+          </div>
+          <i style="width:78%"></i><i style="width:64%"></i><i style="width:71%"></i><i style="width:42%"></i><i style="width:74%;margin-top:18px"></i><i style="width:58%"></i><i style="width:66%"></i><i style="width:80%"></i><i style="width:35%"></i>
+        </div>
+        <div class="to" data-k="to">
+          <div class="track" data-k="track">
+            <div class="page">
+              <div class:list={['head', `block--${getGroup(to).block}`]}>
+                <span class="eb">{to.name}</span>
+                <span class="ttl">{chapter.title}</span>
+                <span class="done" data-k="done">
+                  <span data-k="done-off">학습 완료로 표시</span>
+                  <span class="done-on" data-k="done-on"><Icon name="check-circle" /> 학습 완료됨</span>
+                </span>
+              </div>
+              <span class="say">직선 하나로 나눌 수 있는 문제만 풀 수 있다는 것이 한계다.</span>
+              <span class="formula" data-k="formula" set:html={renderInline('$\\hat{y} = \\operatorname{sign}(\\boldsymbol{\\omega}^\\top \\mathbf{x})$')} />
+              <i style="width:76%"></i><i style="width:63%"></i><i style="width:70%"></i>
+            </div>
+            <div class="page"><div class="art" data-k="art" set:html={art} /></div>
+            <div class="page">
+              <span class="q" set:html={renderInline(quiz.question)} />
+              {quiz.choices.map((c, i) => (
+                <span class="opt" data-k={i === quiz.answer ? 'opt' : undefined}>
+                  <b>{i === quiz.answer && <span class="dot" data-k="dot"></span>}</b>
+                  {c}
+                  {i === quiz.answer && <span class="ring" data-k="ring"></span>}
+                </span>
+              ))}
+              <span class="grade" data-k="grade">채점</span>
+              <span class="fb tint-ok" data-k="fb"><span class="ok" data-k="ok"><Icon name="check-circle" /></span> 정답이다.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sat">
+      <span class="roll"><span data-k="name"><span>{from.name}</span><span>{to.name}</span></span></span>
+      <span class="meter"><span data-k="meter"></span></span>
+      <span class="roll"><span data-k="count"><span>5 / {from.chapters.length}단원</span><span>3 / {to.chapters.length}단원</span><span>4 / {to.chapters.length}단원</span></span></span>
+    </div>
+    <div class="cur" data-k="cur"><div data-k="press" set:html={cursor} /></div>
+  </div>
+
+  <div class="ctl" data-ctl role="group" aria-label="미리보기 장면" hidden>
+    <button type="button" class="btn btn-icon" data-play aria-label="미리보기 재생">
+      <span data-ico="play"><Icon name="play" /></span><span data-ico="pause" hidden><Icon name="pause" /></span>
+    </button>
+    {beats.map(([label, start, end]) => (
+      <button type="button" class="beat" data-start={start} data-end={end}>{label}<span class="fill"></span></button>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { ARRIVE, keyframes, type Step } from '../lib/timeline.ts';
+
+  const LOOP = 15600;
+  const POSTER = 10200; // graded quiz, the same frame the static markup shows
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!;
+  const ctl = document.querySelector<HTMLElement>('[data-ctl]')!;
+  const play = ctl.querySelector<HTMLButtonElement>('[data-play]')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const k = (name: string) => stage.querySelector<HTMLElement>(`[data-k="${name}"]`)!;
+
+  let anims: Animation[] = [];
+  let wanted = !reduce.matches;
+  let inView = false;
+
+  /** Layout position inside the stage, ignoring every running transform. */
+  function at(el: HTMLElement, fx: number, fy: number, page = 0) {
+    let x = el.offsetWidth * fx;
+    let y = el.offsetHeight * fy - page * k('to').offsetHeight;
+    for (let n: HTMLElement | null = el; n && n !== stage; n = n.offsetParent as HTMLElement | null) {
+      x += n.offsetLeft + (n.offsetParent === stage ? 0 : (n.offsetParent as HTMLElement).clientLeft);
+      y += n.offsetTop + (n.offsetParent === stage ? 0 : (n.offsetParent as HTMLElement).clientTop);
+    }
+    return `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  }
+
+  function build() {
+    const time = anims[0]?.currentTime ?? POSTER;
+    anims.forEach((a) => a.cancel());
+    anims = [];
+    const add = (el: Element, prop: string, from: string, steps: Step[]) => {
+      const a = el.animate(keyframes(prop, from, steps, LOOP), { duration: LOOP, iterations: Infinity });
+      a.pause();
+      anims.push(a);
+    };
+    const navTo = at(k('nav-to'), 0.78, 0.62);
+    const navFrom = at(k('nav-from'), 0.78, 0.62);
+    const rest = at(k('to'), 0.72, 0.94);
+    const a = k('nav-from');
+    const b = k('nav-to');
+    const back = `translate(${a.offsetLeft - b.offsetLeft}px, ${a.offsetTop - b.offsetTop}px)`;
+    k('pill').style.cssText = `left:${b.offsetLeft}px;top:${b.offsetTop}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px`;
+    const HIDE_R = 'inset(0 100% 0 0)';
+    const HIDE_B = 'inset(0 0 100% 0)';
+    const SHOW = 'inset(0 0 0 0)';
+
+    add(k('cur'), 'transform', rest, [
+      [500, 700, navTo], [1700, 800, rest],
+      [6900, 600, at(k('opt'), 0.8, 0.6, 2)], [7900, 500, at(k('grade'), 0.8, 0.7, 2)], [8700, 600, rest],
+      [11300, 600, at(k('done'), 0.86, 0.75)], [12400, 600, rest],
+      [13700, 600, navFrom], [14700, 700, rest],
+    ]);
+    add(k('press'), 'transform', 'scale(1)', [1250, 7550, 8450, 11950, 14350].flatMap((t): Step[] => [[t, 80, 'scale(0.9)'], [t + 80, 260, 'scale(1)', ARRIVE]]));
+    // Subject switch
+    add(k('pill'), 'transform', back, [[1330, 320, 'translate(0px, 0px)', ARRIVE], [14430, 320, back, ARRIVE]]);
+    add(k('on-to'), 'clipPath', HIDE_B, [[1400, 160, SHOW], [14430, 160, HIDE_B]]);
+    add(k('on-from'), 'clipPath', SHOW, [[1330, 160, HIDE_B], [14500, 160, SHOW]]);
+    add(k('ground'), 'clipPath', HIDE_R, [[1400, 700, SHOW], [14500, 700, HIDE_R]]);
+    add(k('to'), 'clipPath', HIDE_R, [[1460, 600, SHOW], [14560, 600, HIDE_R]]);
+    // Concept, diagram, quiz are one scrolling page
+    add(k('formula'), 'clipPath', HIDE_R, [[2300, 900, SHOW], [15300, 1, HIDE_R]]);
+    add(k('track'), 'transform', 'translateY(0%)', [[3900, 800, 'translateY(-33.3333%)'], [6100, 800, 'translateY(-66.6667%)'], [10400, 800, 'translateY(0%)']]);
+    k('art').querySelectorAll('line[opacity]').forEach((l, i) => {
+      l.setAttribute('pathLength', '1');
+      (l as SVGElement).style.strokeDasharray = '1';
+      add(l, 'strokeDashoffset', '1', [[4600 + i * 70, 500, '0'], [15300, 1, '1']]);
+    });
+    add(k('dot'), 'transform', 'scale(0)', [[7630, 200, 'scale(1)', ARRIVE], [15300, 1, 'scale(0)']]);
+    add(k('ring'), 'opacity', '0', [[7630, 140, '1'], [15300, 1, '0']]);
+    add(k('fb'), 'clipPath', HIDE_B, [[8560, 320, SHOW, ARRIVE], [15300, 1, HIDE_B]]);
+    add(k('ok'), 'transform', 'scale(0)', [[8700, 220, 'scale(1.14)', ARRIVE], [8920, 160, 'scale(1)'], [15300, 1, 'scale(0)']]);
+    // Completion, then its effect on progress
+    add(k('done-off'), 'clipPath', SHOW, [[12040, 260, 'inset(0 0 0 100%)', ARRIVE], [15300, 1, SHOW]]);
+    add(k('done-on'), 'clipPath', HIDE_R, [[12040, 260, SHOW, ARRIVE], [15300, 1, HIDE_R]]);
+    add(k('name'), 'transform', 'translateY(0%)', [[1500, 420, 'translateY(-50%)', ARRIVE], [14560, 420, 'translateY(0%)', ARRIVE]]);
+    add(k('count'), 'transform', 'translateY(0%)', [[1560, 420, 'translateY(-33.3333%)', ARRIVE], [12240, 420, 'translateY(-66.6667%)', ARRIVE], [14620, 420, 'translateY(0%)', ARRIVE]]);
+    add(k('meter'), 'transform', 'scaleX(0.4167)', [[1560, 520, 'scaleX(0.1667)'], [12240, 620, 'scaleX(0.2222)'], [14620, 520, 'scaleX(0.4167)']]);
+    ctl.querySelectorAll<HTMLElement>('.beat').forEach((btn) => {
+      const s = Number(btn.dataset.start);
+      const e = Number(btn.dataset.end);
+      const steps: Step[] = [[s, e - s - (e === LOOP ? 1 : 0), 'scaleX(1)', 'linear'], [e - (e === LOOP ? 1 : 0), 1, 'scaleX(0)']];
+      add(btn.querySelector('.fill')!, 'transform', 'scaleX(0)', steps);
+    });
+    seek(Number(time));
+  }
+
+  function seek(t: number) {
+    anims.forEach((x) => (x.currentTime = t));
+  }
+
+  function sync() {
+    const run = wanted && inView && !document.hidden;
+    if (run) seek(Number(anims[0].currentTime) % LOOP);
+    anims.forEach((x) => (run ? x.play() : x.pause()));
+    play.setAttribute('aria-label', wanted ? '미리보기 일시정지' : '미리보기 재생');
+    play.querySelector<HTMLElement>('[data-ico="play"]')!.hidden = wanted;
+    play.querySelector<HTMLElement>('[data-ico="pause"]')!.hidden = !wanted;
+    stage.dataset.playing = String(run);
+  }
+
+  play.addEventListener('click', () => {
+    wanted = !wanted;
+    sync();
+  });
+  ctl.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('.beat');
+    if (!btn) return;
+    // Playing: jump to the start of the beat. Paused: show its settled frame.
+    seek(wanted ? Number(btn.dataset.start) : { 2000: 3400, 3800: 6000, 6600: POSTER, 10400: 13200 }[btn.dataset.start!] ?? 400);
+  });
+  reduce.addEventListener('change', () => {
+    wanted = !reduce.matches;
+    if (reduce.matches) seek(POSTER);
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+
+  document.fonts.ready.then(() => {
+    ctl.hidden = false;
+    build();
+    new ResizeObserver(() => { build(); sync(); }).observe(stage);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.4 }).observe(stage);
+  });
+</script>
+
+<style>
+  .stage-wrap { min-width: 0; }
+  .ss-stage {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    container-type: inline-size;
+  }
+  .ss-stage :global(*) { box-sizing: border-box; }
+  /* The window bleeds off a page of its own color, so the stage keeps a hairline. */
+  .ss-stage::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--border-subtle); border-radius: inherit; }
+  .ground { position: absolute; inset: 0; }
+  .win {
+    position: absolute;
+    inset: 40px -64px auto 40px;
+    height: 560px;
+    display: grid;
+    grid-template: 48px minmax(0, 1fr) / 188px minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; padding: 0 26px; border-bottom: 1px solid var(--border-subtle); }
+  .side { position: relative; padding: 16px 12px; border-right: 1px solid var(--border-subtle); }
+  .nav { position: relative; display: flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 50px; overflow: hidden; white-space: nowrap; }
+  .nav-on { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; color: var(--accent-fg); }
+  .nav-on[data-k='on-from'] { clip-path: inset(0 0 100% 0); }
+  .pill { position: absolute; left: 12px; top: 96px; width: 163px; height: 40px; border-radius: 50px; background: var(--accent); }
+  .pane { position: relative; height: 432px; overflow: hidden; }
+  .to { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+  .track { height: 300%; will-change: transform; transform: translateY(-66.6667%); }
+  .page { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; height: 432px; padding: 20px 88px 20px 24px; }
+  .page i { height: 9px; border-radius: 5px; background: var(--border-subtle); }
+  .head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 20px 24px; margin-bottom: 10px; border-radius: 16px; color: #000; }
+  .head.block--navy { color: #fff; }
+  .eb { font-family: var(--font-mono); font-size: 12px; }
+  .ttl { font-size: 25px; font-weight: 340; line-height: 1.25; letter-spacing: -0.025em; }
+  .done { position: relative; display: inline-flex; align-items: center; height: 40px; margin-top: 8px; padding: 0 18px; overflow: hidden; border: 1px solid var(--border); border-radius: 50px; font-weight: 540; }
+  .done-on { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--accent); color: var(--accent-fg); clip-path: inset(0 100% 0 0); }
+  .say { font-size: 17px; }
+  .formula { padding: 8px 0; font-size: 24px; }
+  .art { width: 100%; max-width: 560px; overflow: hidden; border-radius: 14px; background: #fff; }
+  .art :global(svg) { display: block; width: 100%; height: auto; }
+  .q { font-size: 17px; font-weight: 600; }
+  .opt { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; min-height: 42px; padding: 6px 14px; border: 1px solid var(--border-subtle); border-radius: 8px; }
+  .opt b { flex: none; display: grid; place-items: center; width: 17px; height: 17px; border: 1.5px solid var(--border); border-radius: 50%; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .ring { position: absolute; inset: -1px; border: 2px solid var(--border); border-radius: 8px; }
+  .grade { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 50px; background: var(--accent); color: var(--accent-fg); font-weight: 540; }
+  .fb { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 560px; padding: 12px 16px; border-radius: 8px; font-weight: 700; }
+  .ok { display: inline-flex; border-radius: 50%; background: #fff; color: var(--success); }
+  .sat { position: absolute; left: 16px; bottom: 20px; width: 196px; padding: 14px 16px; border-radius: 16px; background: var(--bg); box-shadow: 0 0 0 1px var(--border), 0 12px 28px rgba(0, 0, 0, 0.18); }
+  .roll { display: block; height: 22px; overflow: hidden; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+  .roll > span { display: block; }
+  .roll > span > span { display: block; height: 22px; line-height: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .roll:first-child { font-weight: 700; }
+  [data-k='name'] { transform: translateY(-50%); }
+  [data-k='count'] { transform: translateY(-33.3333%); }
+  .meter { display: block; height: 10px; margin: 6px 0; overflow: hidden; border: 1px solid var(--text); border-radius: 50px; }
+  .meter > span { display: block; height: 100%; background: var(--text); transform: scaleX(0.1667); transform-origin: 0 50%; }
+  .cur { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 200ms ease; }
+  [data-playing] .cur { opacity: 1; }
+  .cur > div { width: 26px; height: 26px; margin: -3px 0 0 -3px; transform-origin: 3px 3px; }
+  .cur :global(svg) { display: block; width: 100%; height: 100%; overflow: visible; fill: #000; stroke: #fff; stroke-width: 18; paint-order: stroke; stroke-linejoin: round; }
+  .ctl { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+  .beat { position: relative; flex: 1 1 0; min-width: 0; min-height: var(--touch-min); padding: 0 4px; border: 0; background: none; color: var(--text); font-size: 15px; cursor: pointer; overflow: hidden; }
+  .beat::before, .fill { content: ''; position: absolute; inset: auto 4px 4px; height: 2px; background: var(--border-subtle); }
+  .fill { background: var(--text); transform: scaleX(0); transform-origin: 0 50%; }
+  .stage-wrap { display: flow-root; }
+  /* Keeps the controls' space before script runs */
+  .ctl[hidden] { display: flex !important; visibility: hidden; }
+  @container (max-width: 600px) {
+    .win { inset: 16px 16px auto; height: 640px; grid-template: 44px 56px minmax(0, 1fr) / minmax(0, 1fr); }
+    .bar { padding: 0 20px; }
+    .side { display: flex; gap: 4px; padding: 8px 12px; border-right: 0; }
+    .nav:not([data-k]) { display: none; }
+    .nav { justify-content: center; width: 104px; padding: 0; }
+    .nav-on { justify-content: center; padding: 0; }
+    .page { padding: 12px 16px; gap: 8px; }
+    .pane, .page { height: 380px; }
+    .page { gap: 6px; }
+    .art { margin-block: auto; }
+    .head { gap: 2px; padding: 14px 16px; }
+    .ttl { font-size: 22px; }
+    .say, .q { font-size: 16px; }
+    .opt { font-size: 14px; min-height: 40px; }
+    .sat { left: auto; right: 16px; bottom: 12px; width: 168px; padding: 10px 14px; }
+  }
+  @media (max-width: 767px) {
+    .stage-wrap { margin-inline: calc(-1 * var(--gutter)); }
+    .ss-stage { height: 576px; border-radius: 0; }
+    .ctl { margin-inline: var(--gutter); }
+  }
+</style>

@@ -18,7 +18,15 @@ function rehypeAccessibleScrollables() {
         if (node.tagName === 'p' && kids.length === 1 && kids[0].tagName === 'img') {
           node.tagName = 'figure';
           node.properties = { tabIndex: 0, role: 'region', ariaLabel: '도해, 가로로 움직여 볼 수 있음' };
-          node.children = kids;
+          node.children = [
+            ...kids,
+            {
+              type: 'element',
+              tagName: 'button',
+              properties: { type: 'button', className: ['btn', 'figure-zoom'] },
+              children: [{ type: 'text', value: '도해 크게 보기' }],
+            },
+          ];
           return;
         }
         const cls = node.properties?.className;

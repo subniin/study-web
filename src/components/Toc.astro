@@ -10,7 +10,7 @@ const { variant, headings } = Astro.props;
   <div class="toc-aside">
     <nav aria-label="이 페이지">
       <p class="toc-title">이 페이지</p>
-      <ul>
+      <ul class="toc-list">
         {headings.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
       </ul>
     </nav>
@@ -50,6 +50,27 @@ const { variant, headings } = Astro.props;
   }
   li a:hover {
     text-decoration: underline;
+  }
+  .toc-list {
+    position: relative;
+  }
+  .toc-list a {
+    padding-left: 14px;
+  }
+  .toc-list::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 20px;
+    border-radius: 2px;
+    background-color: var(--accent);
+    transform: translateY(var(--toc-y, 8px));
+    transition: transform var(--dur-move) var(--ease-spring);
+  }
+  .toc-list a[aria-current] {
+    font-weight: 700;
   }
   .toc-title {
     margin: 0 0 0.5rem;

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import StudyStage from '../components/StudyStage.astro';
 import Icon from '../components/Icon.astro';
 import { groups, subjects } from '../lib/subjects.ts';
 import { chapterUrl, subjectUrl } from '../lib/url.ts';
@@ -23,6 +24,7 @@ const chapterIndex = Object.fromEntries(
 
 <Base title="과목별 학습 노트">
   <main id="main-content">
+    <div class="intro">
     <header class="hero">
       <h1>과목별 학습 노트</h1>
       <p class="lead">{subjects.length}개 과목, {totalChapters}개 단원. 진도는 이 브라우저에만 저장된다.</p>
@@ -35,6 +37,8 @@ const chapterIndex = Object.fromEntries(
         <a class="btn btn-primary" id="continue-anchor" href="#"></a>
       </p>
     </section>
+    <StudyStage />
+    </div>
 
     <section aria-labelledby="catalog-heading" class="catalog">
       <h2 id="catalog-heading" class="display">과목</h2>
@@ -148,6 +152,31 @@ const chapterIndex = Object.fromEntries(
   #continue-empty,
   #continue-link {
     margin-bottom: 0;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+  @media (min-width: 1200px) {
+    .intro {
+      grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 9fr);
+      column-gap: 48px;
+      align-items: start;
+      padding-top: 32px;
+    }
+    .intro :global(.stage-wrap) {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+    .hero {
+      padding: 0;
+    }
+    .hero h1 {
+      font-size: 68px;
+    }
+    .intro .block {
+      padding: 32px;
+    }
   }
   .block h2 {
     margin-top: 0;

@@ -20,6 +20,7 @@ const { items } = Astro.props;
 ---
 
 <div class="quiz-list">
+  <p class="quiz-score"><progress max={items.length} value="0" aria-label="푼 문제"></progress> <span data-score>0 / {items.length} 풀이, 정답 0</span></p>
   {items.map((item) => (
     <fieldset
       class="quiz-item"
@@ -113,6 +114,7 @@ const { items } = Astro.props;
     el.querySelectorAll<HTMLInputElement | HTMLButtonElement>('input, [data-action="check"], [data-action^="self-"]').forEach(
       (c) => (c.disabled = true),
     );
+    score();
   }
 
   function reset(el: HTMLElement) {
@@ -129,6 +131,25 @@ const { items } = Astro.props;
     el.querySelector<HTMLElement>('.ico-bad')!.hidden = true;
     el.querySelector('.res-text')!.textContent = '';
     el.querySelector<HTMLElement>('.quiz-explain')!.hidden = true;
+    score();
+  }
+
+  const list = document.querySelector<HTMLElement>('.quiz-list')!;
+  let queued = false;
+  /** Counts the visible items once per batch of changes. */
+  function score() {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      const shown = [...list.querySelectorAll<HTMLElement>('[data-quiz-item]:not([hidden])')];
+      const done = shown.filter((el) => el.dataset.state);
+      const bar = list.querySelector<HTMLProgressElement>('.quiz-score progress')!;
+      bar.max = Math.max(1, shown.length);
+      bar.value = done.length;
+      list.querySelector('[data-score]')!.textContent =
+        `${done.length} / ${shown.length} 풀이, 정답 ${done.filter((el) => el.dataset.state === 'correct').length}`;
+    });
   }
 
   document.addEventListener('quiz-reset', (e) => {
@@ -163,6 +184,40 @@ const { items } = Astro.props;
 </script>
 
 <style>
+  .quiz-score {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .opt {
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+    .opt:active:not(:has(:disabled)) {
+      transform: scale(0.99);
+    }
+    /* Ink never fades: the graded panel is wiped open with its text already at full contrast. */
+    .quiz-item[data-state] .quiz-feedback {
+      animation: wipe-down var(--dur-move) var(--ease-arrive);
+    }
+    .quiz-item[data-state] .ico {
+      animation: pop 420ms var(--ease-spring) 90ms backwards;
+    }
+    .quiz-item[data-state='wrong'] .ico {
+      animation-name: nudge;
+    }
+    .quiz-explain:not([hidden]) > * {
+      animation: rise var(--dur-move) var(--ease-arrive) backwards;
+    }
+    .quiz-explain:not([hidden]) > :nth-child(2) {
+      animation-delay: 60ms;
+    }
+    .quiz-explain:not([hidden]) > :nth-child(3) {
+      animation-delay: 120ms;
+    }
+  }
   .quiz-item {
     min-width: 0;
     max-width: var(--measure);
