@@ -54,6 +54,8 @@ sources:
 
 Scikit-learn은 모델 종류가 달라도 일관된 추정기(Estimator) 인터페이스를 제공한다.
 
+![Scikit-learn 표준 머신러닝 파이프라인(분할 -> fit -> predict -> evaluate)과 파라미터 vs 하이퍼파라미터 비교](../../../assets/chapters/machine-learning/02-ml-concepts.svg)
+
 ```python
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
@@ -132,3 +134,4 @@ acc = model.score(X_test, y_test)
 - 파라미터는 데이터로 학습되는 내부 값이고, 하이퍼파라미터는 학습 전에 설정해 교차 검증으로 튜닝하는 외부 설정이다.
 - 훈련 성능만 높고 테스트 성능이 낮으면 과적합, 둘 다 낮으면 과소적합이다.
 - Scikit-learn은 `train_test_split -> 모델 초기화 -> fit(X_train, y_train) -> predict/score(X_test)`의 일관된 인터페이스를 사용한다.
+

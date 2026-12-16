@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="데이터통신 5대 요소와 전송 모드(Simplex / Half / Full)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="130.39999999999998" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="85.19999999999999" y="32" text-anchor="middle" class="t-sub">DATA COMM · 01</text>
+  <text x="164.39999999999998" y="33" class="t-title">데이터통신 5대 요소와 전송 모드(Simplex / Half / Full)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="252" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="252" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="252" height="10" fill="#dceeb1"/>
+  <line x1="20" y1="98" x2="272" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="146" y="89" text-anchor="middle" class="t-sub">SENDER</text>
+  <text x="146" y="120" text-anchor="middle" class="t-bold">송신기 (Sender)</text>
+  <text x="146" y="140" text-anchor="middle" class="t-muted">메시지 생성·부호화</text>
+  <text x="146" y="157" text-anchor="middle" class="t-muted">PC, 센서, 단말</text>
+  <line x1="274" y1="126" x2="292" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="294" y="70" width="252" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="294" y="70" width="252" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="294" y="88" width="252" height="10" fill="#f4ecd6"/>
+  <line x1="294" y1="98" x2="546" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="420" y="89" text-anchor="middle" class="t-sub">MEDIUM</text>
+  <text x="420" y="120" text-anchor="middle" class="t-bold">전송 매체 (Medium)</text>
+  <text x="420" y="140" text-anchor="middle" class="t-muted">유선(UTP·광섬유)</text>
+  <text x="420" y="157" text-anchor="middle" class="t-muted">무선(전파·위성)</text>
+  <line x1="548" y1="126" x2="566" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="568" y="70" width="252" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="568" y="70" width="252" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="568" y="88" width="252" height="10" fill="#c8e6cd"/>
+  <line x1="568" y1="98" x2="820" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="694" y="89" text-anchor="middle" class="t-sub">RECEIVER</text>
+  <text x="694" y="120" text-anchor="middle" class="t-bold">수신기 (Receiver)</text>
+  <text x="694" y="140" text-anchor="middle" class="t-muted">신호 복호화·수신</text>
+  <text x="694" y="157" text-anchor="middle" class="t-muted">서버, 단말기</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="164.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="114.25" y="226.5" text-anchor="middle" class="t-sub">프로토콜 (Protocol)</text>
+  <text x="36" y="254" class="t-body">• 통신 주체 간 약속된 규칙의 집합</text>
+  <text x="36" y="274" class="t-body">• 구문(Syntax)·의미(Semantics)·타이밍(Timing)</text>
+  <text x="36" y="294" class="t-body">• 프로토콜 없이는 연결되어도 소통 불가</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="107.5" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="493.75" y="226.5" text-anchor="middle" class="t-sub">전송 방향과 규모</text>
+  <text x="444" y="254" class="t-body">• 단방향(Simplex) / 반이중(Half) / 전이중(Full)</text>
+  <text x="444" y="274" class="t-body">• 링크: 점대점(Point-to-Point) vs 다중점(Multipoint)</text>
+  <text x="444" y="294" class="t-body">• 규모: PAN &lt; LAN &lt; MAN &lt; WAN</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">데이터통신 = 메시지 + 송신기 + 수신기 + 전송 매체 + 프로토콜</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">효과성 4요소: 전달성(Delivery), 정확성(Accuracy), 적시성(Timeliness), 지터(Jitter)</text>
+</svg>

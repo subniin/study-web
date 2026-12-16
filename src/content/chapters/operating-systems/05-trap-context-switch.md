@@ -37,6 +37,8 @@ sources:
 
 "상태를 저장한다"는 말은 계층마다 주체와 저장 위치가 다르다.
 
+![Trap(커널 스택 저장)과 Context Switch(PCB 저장)의 두 층위 상태 저장 경계](../../../assets/chapters/operating-systems/05-trap-context-switch.svg)
+
 1. **Trap Frame (커널 스택 상단 저장)**: 사용자 코드는 어느 명령어에서 인터럽트나 트랩으로 끊길지 모른다. 따라서 **복귀 정확성**이 최우선이며, 하드웨어와 커널 진입 스텁(entry stub)이 사용자 모드의 `RIP`, `RSP`, `RFLAGS`와 모든 사용자 범용 레지스터를 **현재 태스크의 커널 스택** 위에 Trap Frame(`pt_regs`) 형태로 저장한다.
 2. **Switch Context (PCB / 커널 스택 스위치 프레임 저장)**: `context_switch()` 안의 `switch_to(prev, next)`는 이미 커널 내부의 정해진 C 함수 호출 지점에서 일어난다. 컴파일러 호출 규약(ABI) 덕분에 호출자 저장(caller-saved) 레지스터는 이미 호출자가 관리하므로, `switch_to`는 **피호출자 저장(callee-saved) 레지스터와 커널 스택 포인터(RSP)**만 `prev`의 PCB(`task_struct->thread`)나 커널 스택에 저장하고 `next`의 커널 스택 포인터로 갈아 끼운다.
 
@@ -128,3 +130,4 @@ x86-64 Linux에서 `write` 시스템 콜 번호가 `1`이고, 문자열 `"hello\
 - Context Switch는 커널 안에서 스케줄러가 실행 주체를 다른 태스크로 교체하는 사건이다.
 - 사용자 복귀 상태(Trap Frame)는 커널 스택에 저장되고, 태스크 전환용 커널 문맥(callee-saved 레지스터와 커널 SP)은 `switch_to`에서 PCB/커널 스택에 저장된다.
 - x86-64의 `syscall`/`sysret`은 `int 0x80`의 IDT 조회를 생략한 고속 경로이며, `rax`에 번호를, `rdi, rsi, rdx, r10, r8, r9`에 인자를 전달한다.
+

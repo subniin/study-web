@@ -33,6 +33,8 @@ TCP의 순서 번호는 세그먼트 번호가 아니라 세그먼트 데이터 
 
 수신자는 버퍼의 남은 공간 rwnd를 헤더로 알리고 송신자는 미확인 바이트 수를 rwnd 이하로 유지한다. 연결 설정은 3-way handshake다. 클라이언트가 SYN(순서 번호 x)을 보내고, 서버가 SYN+ACK(자기 순서 번호 y, ACK x+1)로 답하고, 클라이언트가 ACK(y+1)를 보낸다. 종료는 양쪽이 FIN을 보내고 ACK로 확인한다.
 
+![TCP 3-Way Handshake 연결 수립, 바이트 순서 번호 교환, 4-Way 종료 시퀀스](../../../assets/chapters/computer-networks/08-tcp-connection.svg)
+
 <aside class="supplement">
 
 **보충 설명.** *handshake*는 양쪽이 서로의 존재와 초기 순서 번호를 확인하는 절차다. 마지막 ACK에는 데이터를 실어 보낼 수 있다. SYN과 FIN은 순서 번호를 1 소비한다.
@@ -76,3 +78,4 @@ EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 - 순서 번호는 바이트, ACK는 다음에 기대하는 바이트다.
 - TimeoutInterval = EstimatedRTT + 4·DevRTT.
 - 연결은 SYN, SYN+ACK, ACK 세 번으로 맺고 rwnd로 흐름을 제어한다.
+

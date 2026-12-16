@@ -50,6 +50,8 @@ def counting(a, k):                 # 값이 0..k
 
 `sorted(iterable)`은 새 리스트를 반환하고 `list.sort()`는 제자리에서 정렬한다. 둘 다 시간 `O(N log N)`이며 안정 정렬(같은 키의 원래 순서 유지)이다.
 
+![파이썬 Timsort(O(N log N) 안정 정렬) 다중 기준 튜플 키 정렬과 빈출 정렬 응용 유형](../../../assets/chapters/extras/05-ct-sorting.svg)
+
 ```python
 a = [("kim", 80), ("lee", 95), ("park", 80)]
 a.sort(key=lambda x: (-x[1], x[0]))     # 점수 내림차순, 이름 오름차순
@@ -118,3 +120,4 @@ sorted([3, 1, 2], reverse=True)         # [3, 2, 1]
 - 선택과 삽입은 `O(N^2)`, 퀵은 평균 `O(N log N)`, 계수 정렬은 값 범위가 작을 때 `O(N + K)`이다.
 - 실전에서는 `sorted`와 `key`로 다중 기준을 한 번에 지정한다.
 - 입력의 크기와 값 범위, 안정성 요구로 정렬 방법을 고른다.
+

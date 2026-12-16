@@ -40,6 +40,8 @@ sources:
 
 불필요한 특성을 줄여 차원의 저주와 과적합을 완화하는 방법은 **특성 선택(Feature Selection)**(원래 특성 중 일부를 고름: 정보 이득, L1 정규화, 순차 특성 선택)과 **특성 추출 / 차원 축소(Dimensionality Reduction)**(원래 특성을 조합해 새 저차원 축을 만듦: PCA, LDA)로 나뉜다.
 
+![데이터 전처리(결측치, 인코딩, 스케일링)와 차원 축소 기법 PCA(비지도 최대 분산) vs LDA(지도 클래스 분리) 비교](../../../assets/chapters/machine-learning/06-preprocessing.svg)
+
 #### PCA (Principal Component Analysis, 주성분 분석)
 
 **PCA**는 클래스 레이블을 쓰지 않는 **비지도 차원 축소**다. 데이터의 **분산(정보량)이 가장 크게 보존되는 서로 직교하는 축(주성분, Principal Component)**을 찾는다.
@@ -126,3 +128,4 @@ $\mathbf{S}_W^{-1}\mathbf{S}_B$의 고유벡터를 구해 투영하며, 클래�
 - PCA는 표준화된 데이터의 공분산 행렬 고윳값/고유벡터를 구해 분산이 최대인 직교 축으로 투영하는 비지도 차원 축소다.
 - 설명된 분산 비율은 $\lambda_j / \sum \lambda_i$로 계산한다.
 - LDA는 클래스 간 산포 대 클래스 내 산포 비율을 최대화하는 지도 차원 축소이며, 최대 $C - 1$개의 축을 생성한다.
+

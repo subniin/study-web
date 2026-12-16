@@ -37,6 +37,8 @@ $$
 
 바닐라 RNN은 매 시점 상태 전체를 새로 쓴다. LSTM은 장기 기억용 셀 상태 $\mathbf{c}_t$를 따로 두고 게이트로 지우고 쓰고 읽는다. 입력 $\mathbf{x}_t$와 이전 은닉 상태 $\mathbf{h}_{t-1}$을 이어 붙인 벡터에 대해
 
+![BPTT 장기 의존성 기울기 소실 문제와 LSTM 3대 게이트(Forget, Input, Output) 및 셀 상태(Cell State) 구조](../../../assets/chapters/deep-learning/14-bptt-lstm.svg)
+
 $$
 \mathbf{f}_t = \sigma(\mathbf{W}_f[\mathbf{h}_{t-1};\mathbf{x}_t] + \mathbf{b}_f), \quad
 \mathbf{i}_t = \sigma(\mathbf{W}_i[\cdot] + \mathbf{b}_i)
@@ -131,3 +133,4 @@ $h_t = \tanh(w\,h_{t-1} + x_t)$, $w = 0.5$, $h_0 = 0$, $x = (1, -1, 2)$, 손실�
 - BPTT는 펼친 망에 역전파를 적용하며 공유 가중치의 기울기는 시점별 기울기의 합이다.
 - 먼 시점 사이에 야코비안이 반복해 곱해져 기울기가 소실하거나 폭발하고, 폭발은 클리핑, 긴 의존성은 구조 변경으로 다룬다.
 - LSTM은 $\mathbf{c}_t = \mathbf{f}\odot\mathbf{c}_{t-1} + \mathbf{i}\odot\mathbf{g}$의 덧셈 경로와 게이트로 장기 정보를 보존한다.
+

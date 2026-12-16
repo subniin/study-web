@@ -21,6 +21,8 @@ sources:
 
 집합 $X$(정의역)에서 $Y$(공역)로의 관계 $f$가 **모든 $x \in X$에 대해 유일한 $y \in Y$를 대응**시키면 $f: X \to Y$를 **함수(function)**라 한다. 실제로 함숫값으로 나오는 원소들의 모임 $\text{Range}(f) = \{f(x) \mid x \in X\} \subseteq Y$가 **치역(range)**이다.
 
+![함수의 단사(일대일), 전사(위로), 전단사(일대일대응) 매핑 비교와 역함수 존재 조건](../../../assets/chapters/discrete-math/07-functions.svg)
+
 - **단사함수 (Injective, One-to-One)**: 서로 다른 입력은 서로 다른 출력으로 간다.
   $$
   f(x_1) = f(x_2) \implies x_1 = x_2
@@ -106,3 +108,4 @@ $f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \ci
 - 함수는 단사($f(x_1)=f(x_2) \Rightarrow x_1=x_2$), 전사(치역=공역), 전단사(단사+전사)로 나뉘며, 전단사일 때만 역함수가 존재한다.
 - 합성함수 $(g \circ f)(x) = g(f(x))$는 결합법칙은 성립하지만 교환법칙은 성립하지 않으며, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$이다.
 - 바닥함수 $\lfloor x \rfloor$는 수직선 왼쪽 정수, 천장함수 $\lceil x \rceil$는 오른쪽 정수로, 음수에서는 절댓값 기준과 방향이 반대가 됨에 주의한다.
+

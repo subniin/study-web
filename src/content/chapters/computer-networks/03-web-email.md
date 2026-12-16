@@ -21,6 +21,8 @@ sources:
 
 HTTP는 클라이언트가 요청하고 서버가 응답하는 응용 계층 프로토콜이며 TCP 위에서 동작한다. 서버는 이전 요청을 기억하지 않는 stateless 방식이다. 비영속(non-persistent) HTTP는 객체 하나마다 TCP 연결을 새로 맺고 닫는다. 객체 하나의 소요는 TCP 연결 설정 1 RTT, 요청과 응답 1 RTT, 그리고 전송 시간이다. 영속(persistent) HTTP는 연결을 유지해 첫 객체 뒤에는 연결 설정 RTT가 사라진다. 파이프라이닝이나 병렬 연결을 쓰면 더 줄어든다.
 
+![비지속(Non-persistent) HTTP와 지속(Persistent) HTTP의 RTT 비교 및 웹 캐시 동작](../../../assets/chapters/computer-networks/03-web-email.svg)
+
 <p class="source">근거: cn-03, HTTP 개요와 persistent/non-persistent 구간</p>
 
 ### 쿠키와 웹 캐시
@@ -76,3 +78,4 @@ DNS 서버 3곳을 거치며 왕복이 각각 20, 30, 10 ms, 원 서버 RTT는 4
 - HTTP는 stateless이며 영속 연결은 연결 설정 RTT를 줄인다.
 - 쿠키는 상태 유지, 조건부 GET은 캐시 갱신 확인에 쓴다.
 - 메일은 SMTP로 서버까지 밀고 IMAP이나 POP3로 가져온다.
+

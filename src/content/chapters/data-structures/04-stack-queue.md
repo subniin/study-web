@@ -19,6 +19,8 @@ sources: []
 
 스택은 한쪽 끝(top)에서만 넣고 빼는 자료구조라 마지막에 넣은 것이 먼저 나온다(LIFO). 기본 연산은 `push`, `pop`, `peek`, `is_empty`이며 모두 `O(1)`이다.
 
+![스택(LIFO)과 원형 큐(FIFO, 모듈러 연산) 구조 비교 및 후위 표기식 계산 흐름](../../../assets/chapters/data-structures/04-stack-queue.svg)
+
 ```c
 #define CAP 100
 int st[CAP];
@@ -122,3 +124,4 @@ int dequeue(int *out) { if (cnt == 0) return 0;
 - 스택은 LIFO, 큐는 FIFO이며 핵심 연산은 모두 `O(1)`이다.
 - 원형 큐는 인덱스를 `% CAP`으로 돌리고 개수나 빈 칸으로 가득 참을 구분한다.
 - 후위식 계산과 괄호 검사는 스택의 대표 응용이다.
+

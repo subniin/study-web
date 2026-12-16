@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="TOEIC 파트별 핵심 전략: LC(청해) vs RC(독해·문법)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">CT &amp; TOEIC · 10</text>
+  <text x="172" y="33" class="t-title">TOEIC 파트별 핵심 전략: LC(청해) vs RC(독해·문법)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="193" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="128.5" y="92.5" text-anchor="middle" class="t-sub">LC 전략 (Part 1 ~ 4)</text>
+  <text x="34" y="118" class="t-bold">선지 선읽기(Skimming) + 오답 소거</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">Part 1 (사진)</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">상태(be + p.p.) vs 동작(being + p.p.) 구분</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">Part 2 (질의응답)</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">의문사 첫 2단어 집중 · 유사발음 함정 소거</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">Part 3/4 (대화·담화)</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">음원 전 질문 3개 키워드 먼저 읽고 패러프레이징</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">시각자료/의도</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">표의 &quot;안 읽은 열&quot;이 정답 · 직전 문맥으로 의도 파악</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">놓친 1문제에 미련 두지 말고 다음 세트 선읽기!</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="193" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="536.5" y="92.5" text-anchor="middle" class="t-sub">RC 전략 (Part 5 ~ 7)</text>
+  <text x="442" y="118" class="t-bold">구조 판별 속도 + 근거 위치 매칭</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">Part 5 (30문항)</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">보기 먼저 확인 -&gt; 품사/태/수일치는 빈칸 앞뒤 3초 컷</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">Part 6 (16문항)</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">문장 삽입은 앞뒤 지시어(this/such)·연결어 일치 확인</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">Part 7 (단일·다중)</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">질문 키워드 -&gt; 지문 스캔 -&gt; 동의어(Paraphrase) 매칭</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">연계 문제 (다중지문)</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">이메일+표/일정표 교차 확인 (날짜·할인·인물 연결)</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">오답 노트: 틀린 어휘·콜로케이션·패러프레이징 쌍 정리</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">토익 고득점의 본질 = 패러프레이징(Paraphrasing): 지문·음원의 표현이 보기에서 동의어로 바뀌는 패턴 습득</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">Part 5 품사 문제 3초 공식: 관사/소유격 + [부사] + [형용사] + 명사  |  동사 자리는 수·태·시제 순 확인</text>
+</svg>

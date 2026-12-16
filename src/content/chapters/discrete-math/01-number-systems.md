@@ -30,6 +30,8 @@ sources:
 
 밑(radix)이 $r$인 수 $(d_k \dots d_1 d_0 . d_{-1} \dots d_{-m})_r$의 10진 값은 자리 가중치의 합으로 정의한다.
 
+![진법 변환(10진수 <-> 2진수 <-> 8진수/16진수 3·4비트 묶기)과 1의 보수/2의 보수 음수 표현](../../../assets/chapters/discrete-math/01-number-systems.svg)
+
 $$
 N = \sum_{i=-m}^{k} d_i r^i \qquad (0 \le d_i < r)
 $$
@@ -116,3 +118,4 @@ $$
 - 모든 정수 나눗셈은 $a = dq + r$ ($0 \le r < d$)로 유일하게 표현되며, $q = a \operatorname{div} d$, $r = a \operatorname{mod} d$다.
 - 2진수는 3비트 묶음으로 8진수, 4비트 묶음으로 16진수와 직접 변환한다.
 - $n$비트 2의 보수는 $-2^{n-1} \sim 2^{n-1}-1$을 표현하며, 같은 부호의 덧셈에서 결과 부호가 바뀔 때 오버플로가 발생한다.
+

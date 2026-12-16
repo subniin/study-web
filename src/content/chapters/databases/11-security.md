@@ -26,6 +26,8 @@ sources:
 
 GRANT 권한 ON 객체 TO 사용자는 권한을 부여하고 REVOKE 권한 ON 객체 FROM 사용자는 회수한다. 권한 종류에는 SELECT, INSERT, UPDATE, DELETE, REFERENCES 등이 있다. PUBLIC은 모든 사용자를 뜻한다. WITH GRANT OPTION을 붙이면 받은 사용자가 같은 권한을 다시 다른 사람에게 줄 수 있다. 회수할 때 그 사용자가 재부여한 권한이 있으면 CASCADE는 그것까지 연쇄로 회수하고 RESTRICT는 의존하는 권한이 있으면 회수를 거부한다. 역할(role)은 권한 묶음에 이름을 붙인 것으로 역할에 권한을 주고 역할을 사용자에게 부여해 관리하면 사용자가 늘어도 일이 줄어든다.
 
+![데이터베이스 보안 3대 통제와 SQL GRANT / WITH GRANT OPTION / REVOKE CASCADE 권한 전파 구조](../../../assets/chapters/databases/11-security.svg)
+
 <p class="source">근거: db-12, 권한 관리와 역할 구간</p>
 
 <aside class="supplement">
@@ -79,3 +81,4 @@ Emp(emp_id, name, dept_id, salary)에서 salary를 숨기고 싶다.
 - 보안의 목표는 기밀성, 무결성, 가용성이다.
 - GRANT로 부여하고 REVOKE로 회수하며 WITH GRANT OPTION은 재부여를 허용한다.
 - 역할과 뷰를 쓰면 권한 관리와 열 수준 제한이 쉬워진다.
+

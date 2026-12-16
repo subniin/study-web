@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="함수 중복(Overloading): 호출 선택 순서와 기본 매개변수">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="122.8" height="24" rx="12" fill="#f3c9b6" stroke="#000000" stroke-width="1.2"/>
+  <text x="81.4" y="32" text-anchor="middle" class="t-sub">C++ PROG · 03</text>
+  <text x="156.8" y="33" class="t-title">함수 중복(Overloading): 호출 선택 순서와 기본 매개변수</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">1순위</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">정확한 일치</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">Exact Match</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">타입·개수 완전 동일</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">2순위</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">타입 승격</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">char-&gt;int</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">float-&gt;double</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">3순위</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">표준 변환</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">int&lt;-&gt;double 등</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">손실 가능 변환</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#efd4d4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#efd4d4"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">충돌 시</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">모호성 오류</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">동순위 후보 2개 이상</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">컴파일 에러 발생</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="183.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="123.75" y="226.5" text-anchor="middle" class="t-sub">오버로딩 성립 조건 (시그니처)</text>
+  <text x="36" y="254" class="t-body">• 함수 이름은 같고, 매개변수의 개수 또는 타입이 달라야 함</text>
+  <text x="36" y="274" class="t-body">• 반환 타입(Return Type)만 다른 함수는 오버로딩 불가!</text>
+  <text x="36" y="294" class="t-body">• 컴파일러가 이름 맹글링(Name Mangling)으로 내부 구분</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="193" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="536.5" y="226.5" text-anchor="middle" class="t-sub">기본 매개변수 &amp; 참조(&amp;) 주의</text>
+  <text x="444" y="254" class="t-body">• 기본값은 반드시 오른쪽 매개변수부터 채워야 함</text>
+  <text x="444" y="274" class="t-body">• f(int)와 f(int, int=0) 공존 시 f(5)는 모호성 오류</text>
+  <text x="444" y="294" class="t-body">• 참조 매개변수(int&amp;): 복사 없이 원본 수정, const T&amp;로 읽기 최적화</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">오버로딩 구분 기준 = 매개변수 목록(개수·타입·순서)  |  반환 타입은 구분 기준에 포함되지 않음</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">값 전달(Call by Value)은 복사본 수정, 참조 전달(Call by Reference)은 원본 직접 수정</text>
+</svg>

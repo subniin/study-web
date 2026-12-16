@@ -20,6 +20,8 @@ sources:
 
 기존 IP 라우터는 목적지 주소만 보고 출력 포트를 정한다. 일반화된 포워딩에서는 링크, 네트워크, 전송 계층 헤더의 여러 필드(출발지와 목적지 MAC, IP, 포트, 프로토콜 등)를 패턴으로 쓰고 일치한 패킷에 동작(action)을 적용한다. 같은 틀로 라우터(목적지 IP 기준 전달), 스위치(목적지 MAC 기준 전달), 방화벽(조건에 맞으면 drop), NAT(헤더 필드 고쳐 쓰기)를 모두 표현한다.
 
+![OpenFlow 기반 일반화 포워딩(Match + Action + Counter) 플로 테이블 구조](../../../assets/chapters/computer-networks/14-generalized-forwarding.svg)
+
 <p class="source">근거: cn-14, generalized forwarding과 match plus action 구간</p>
 
 ### OpenFlow의 플로 테이블
@@ -81,3 +83,4 @@ sources:
 - 일반화된 포워딩은 헤더 여러 필드의 패턴과 동작으로 라우터, 스위치, 방화벽, NAT를 한 틀에 담는다.
 - 플로 항목은 패턴, 동작, 카운터이며 우선순위가 높은 일치 항목이 적용된다.
 - 미들박스는 전달 외의 기능을 하는 장비다.
+

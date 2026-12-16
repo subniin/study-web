@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="CPU Simulator: 명령어 실행 사이클과 엔디안(Endian)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="107.6" height="24" rx="12" fill="#f3c9b6" stroke="#000000" stroke-width="1.2"/>
+  <text x="73.8" y="32" text-anchor="middle" class="t-sub">SYS SW · 06</text>
+  <text x="141.6" y="33" class="t-title">CPU Simulator: 명령어 실행 사이클과 엔디안(Endian)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="98" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="81" y="92.5" text-anchor="middle" class="t-sub">핵심 순환 구조</text>
+  <circle cx="215" cy="215" r="98" fill="none" stroke="#e6e6e6" stroke-width="2" stroke-dasharray="5,4"/>
+  <circle cx="215" cy="215" r="42" fill="#1f1d3d"/>
+  <text x="215" y="219" text-anchor="middle" class="t-inv">SIM LOOP</text>
+  <line x1="280" y1="129" x2="301" y2="150" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="161" y="95" width="108" height="44" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.3"/>
+  <text x="215" y="115" text-anchor="middle" class="t-bold">1. Fetch</text>
+  <text x="215" y="131" text-anchor="middle" class="t-muted">IR = mem[PC++]</text>
+  <line x1="301" y1="280" x2="280" y2="301" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="259" y="193" width="108" height="44" rx="8" fill="#c8e6cd" stroke="#000000" stroke-width="1.3"/>
+  <text x="313" y="213" text-anchor="middle" class="t-bold">2. Decode</text>
+  <text x="313" y="229" text-anchor="middle" class="t-muted">opcode·reg 분리</text>
+  <line x1="150" y1="301" x2="129" y2="280" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="161" y="291" width="108" height="44" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.3"/>
+  <text x="215" y="311" text-anchor="middle" class="t-bold">3. Execute</text>
+  <text x="215" y="327" text-anchor="middle" class="t-muted">ALU·분기 계산</text>
+  <line x1="129" y1="150" x2="150" y2="129" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="63" y="193" width="108" height="44" rx="8" fill="#f3c9b6" stroke="#000000" stroke-width="1.3"/>
+  <text x="117" y="213" text-anchor="middle" class="t-bold">4. Update</text>
+  <text x="117" y="229" text-anchor="middle" class="t-muted">Reg/Mem/Flag 갱신</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="136" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="508" y="92.5" text-anchor="middle" class="t-sub">메모리 &amp; 엔디안 핵심</text>
+  <rect x="444" y="114" width="360" height="36" rx="7" fill="#dceeb1" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="456" y="129" class="t-bold">Big-Endian (SIC / 네트워크)</text>
+  <text x="456" y="144" class="t-muted">상위 바이트(MSB)를 낮은 주소에 저장 (0x12 34 56 78)</text>
+  <rect x="444" y="158" width="360" height="36" rx="7" fill="#c5b0f4" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="456" y="173" class="t-bold">Little-Endian (x86 / ARM)</text>
+  <text x="456" y="188" class="t-muted">하위 바이트(LSB)를 낮은 주소에 저장 (0x78 56 34 12)</text>
+  <rect x="444" y="202" width="360" height="36" rx="7" fill="#f4ecd6" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="456" y="217" class="t-bold">시뮬레이터 상태 구조체</text>
+  <text x="456" y="232" class="t-muted">reg[], PC, flags(Z/N/C), memory[] 배열로 HW 모사</text>
+  <rect x="444" y="246" width="360" height="36" rx="7" fill="#c8e6cd" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="456" y="261" class="t-bold">HALT 조건</text>
+  <text x="456" y="276" class="t-muted">종료 명령어(HALT) 만나거나 PC 범위 초과 시 루프 중단</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">CPU 시뮬레이터는 실제 하드웨어 없이 소프트웨어 루프로 명령어 집합(ISA) 동작을 1:1 검증</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">바이트 단위 접근과 워드 단위 접근이 섞일 때 엔디안 불일치가 가장 흔한 버그 원인</text>
+</svg>

@@ -26,6 +26,8 @@ sources:
 
 UDP 소켓은 (목적지 IP, 목적지 포트) 두 값으로 식별한다. 출발지가 달라도 목적지 포트가 같으면 같은 소켓으로 간다. TCP 소켓은 (출발지 IP, 출발지 포트, 목적지 IP, 목적지 포트) 네 값으로 식별한다. 그래서 한 서버 포트에 클라이언트 여러 곳이 동시에 접속해도 연결마다 다른 소켓이 생긴다. 웹 서버가 80번 포트 하나로 많은 클라이언트를 상대하는 근거가 이것이다.
 
+![UDP 2-튜플과 TCP 4-튜플 기반 전송 계층 다중화 및 역다중화 비교](../../../assets/chapters/computer-networks/06-multiplexing.svg)
+
 <p class="source">근거: cn-06, connectionless와 connection-oriented demultiplexing 구간</p>
 
 <aside class="supplement">
@@ -70,3 +72,4 @@ UDP 소켓은 (목적지 IP, 목적지 포트) 두 값으로 식별한다. 출�
 - 다중화는 헤더를 붙여 보내고 역다중화는 헤더로 소켓을 찾는다.
 - UDP 소켓은 2-튜플, TCP 소켓은 4-튜플로 식별한다.
 - 하나의 서버 포트가 여러 TCP 연결을 동시에 받는다.
+

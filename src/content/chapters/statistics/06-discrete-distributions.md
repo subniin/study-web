@@ -26,6 +26,8 @@ sources:
 
 성공 확률이 $p$인 동일한 **독립 베르누이 시행**을 $n$번 반복(또는 무한/복원 추출)했을 때 성공 횟수 $X$는 이항분포 $X \sim B(n, p)$를 따른다.
 
+![3대 이산 확률분포(이항분포, 초기하분포, 포아송분포) 조건·PMF·기댓값·분산 비교](../../../assets/chapters/statistics/06-discrete-distributions.svg)
+
 $$
 P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x} \qquad (x = 0, 1, \dots, n)
 $$
@@ -127,3 +129,4 @@ $$
 - 이항분포 $B(n,p)$는 독립 시행 $n$회의 성공 횟수이며 $E(X)=np$, $\operatorname{Var}(X)=np(1-p)$다.
 - 초기하분포는 유한 모집단 비복원 추출의 분포이며 분산에 유한모집단 수정계수 $(N-n)/(N-1)$이 붙는다.
 - 포아송분포 $\operatorname{Pois}(\lambda)$는 단위 구간의 사건 발생 횟수를 모형화하며 평균과 분산이 모두 $\lambda$로 같다.
+

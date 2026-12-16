@@ -40,6 +40,8 @@ $$
 
 RNN은 시점마다 은닉 상태를 새 입력과 이전 상태로 갱신한다. 모든 시점이 같은 가중치를 공유한다.
 
+![순환 신경망(RNN) 시간 전개(Unrolling) 구조와 은닉 상태 h_t = tanh(W_hh h_{t-1} + W_xh x_t + b)](../../../assets/chapters/deep-learning/13-rnn.svg)
+
 $$
 \mathbf{h}_t = \tanh\left(\mathbf{W}_{hh}\mathbf{h}_{t-1} + \mathbf{W}_{xh}\mathbf{x}_t + \mathbf{b}_h\right), \qquad \mathbf{y}_t = \mathbf{W}_{hy}\mathbf{h}_t + \mathbf{b}_y
 $$
@@ -109,3 +111,4 @@ $h_t = \tanh(0.5\,h_{t-1} + 1.0\,x_t)$, $h_0 = 0$, 출력은 $y_t = 2h_t$, 입�
 - 순차 데이터는 순서와 가변 길이, 과거 의존성을 가지며 자기회귀 분해 $p(x_t\mid x_{<t})$의 곱으로 모델링한다.
 - RNN은 $\mathbf{h}_t = \tanh(\mathbf{W}_{hh}\mathbf{h}_{t-1} + \mathbf{W}_{xh}\mathbf{x}_t)$로 고정 크기 요약 상태를 갱신하고 시점 간 가중치를 공유한다.
 - 입출력 구성에 따라 many-to-one, one-to-many, many-to-many 구조를 쓰고 손실은 시점별 합이다.
+

@@ -42,6 +42,8 @@ $$
 
 직선 하나로 나눌 수 있는 문제만 풀 수 있다는 것이 한계다. XOR는 $(0,1), (1,0)$이 한 쪽, $(0,0), (1,1)$이 다른 쪽이라 직선 하나로 나눌 수 없다. 직선이 두 개 필요하므로 퍼셉트론을 층으로 쌓은 다층 퍼셉트론(MLP)이 필요하다.
 
+![단층 퍼셉트론의 XOR 선형 분리 한계와 은닉층을 추가한 얕은 신경망(Shallow NN) 구조](../../../assets/chapters/deep-learning/04-perceptron-shallow-nn.svg)
+
 ### 얕은 신경망
 
 은닉층 하나, 활성화 함수 $a(\cdot)$(예: ReLU $=\max(0,z)$)를 쓰는 네트워크는 네 단계로 계산한다.
@@ -117,3 +119,4 @@ ReLU를 쓰면 출력은 꺾이는 점(joint)이 최대 $D$개인 구간별 선�
 - 퍼셉트론은 $\operatorname{sign}(\boldsymbol{\omega}^\top\mathbf{x})$로 예측하고 오분류일 때만 $\boldsymbol{\omega} \leftarrow \boldsymbol{\omega} + y\mathbf{x}$로 갱신한다.
 - 단일 퍼셉트론은 선형 분리 가능한 문제만 푼다. 은닉층과 비선형 활성화가 XOR 같은 문제를 가능하게 한다.
 - 은닉 유닛 $D$개의 ReLU 얕은 신경망은 최대 $D+1$개의 선형 구간을 만들고, 충분히 넓으면 연속 함수를 근사할 수 있다.
+

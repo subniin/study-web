@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="복소벡터공간: 에르미트 · 유니터리 행렬과 조르당 표준형">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">LINEAR ALG · 06</text>
+  <text x="172" y="33" class="t-title">복소벡터공간: 에르미트 · 유니터리 행렬과 조르당 표준형</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="183.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="123.75" y="92.5" text-anchor="middle" class="t-sub">실수 공간 vs 복소 공간 대응</text>
+  <text x="34" y="118" class="t-bold">전치(T) -&gt; 켤레 전치(* / H)</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">복소 내적 &lt;u, v&gt;</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">u^T v_bar (또는 u* v) -&gt; &lt;u,u&gt; ≥ 0 보장</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">에르미트 (A* = A)</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">실대칭 대응 -&gt; 고윳값 항상 실수, 고유벡터 직교</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">유니터리 (U*U = I)</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">직교행렬 대응 -&gt; 노름·각도 보존, |λ| = 1</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">정규 행렬 (A*A=AA*)</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">유니터리 대각화 가능 &lt;-&gt; 정규 행렬(Spectral)</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">A* = (A_bar)^T (켤레 후 전치)</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="221.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="550.75" y="92.5" text-anchor="middle" class="t-sub">조르당 표준형 (Jordan Form)</text>
+  <text x="442" y="118" class="t-bold">대각화 불가능한 행렬의 최선 근사</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">조르당 블록 J_k(λ)</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">주대각선에 λ, 바로 위 초대각선에 1 배치</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">블록 개수</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">고윳값 λ의 기하적 중복도 = λ 블록 개수</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">블록 크기 합</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">λ 블록 크기들의 합 = λ의 대수적 중복도</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">의의</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">모든 복소 정방행렬은 조르당 행렬 J와 닮음</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">모든 블록 크기가 1 &lt;-&gt; 대각화 가능</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">복소 내적은 켤레(Conjugate)를 취해야 자기 내적 &lt;u, u&gt; = Σ|u_i|^2 ≥ 0 (길이 제곱)이 음수가 되지 않음</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">유니터리 변환 U는 복소 공간에서의 회전/반사: ||Ux|| = ||x|| 및 &lt;Ux, Uy&gt; = &lt;x, y&gt; 불변</text>
+</svg>

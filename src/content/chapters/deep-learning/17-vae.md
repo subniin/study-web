@@ -60,6 +60,8 @@ $$
 
 인코더가 대각 가우시안이고 사전 분포가 표준 정규이면 KL이 닫힌 식을 가진다.
 
+![VAE(Variational Autoencoder) 인코더(μ, σ), 재매개변수화 트릭(z = μ + σ⊙ε), 디코더 및 ELBO 손실 구조](../../../assets/chapters/deep-learning/17-vae.svg)
+
 $$
 D_{\mathrm{KL}}\left(\mathcal{N}(\mu,\sigma^2)\,\|\,\mathcal{N}(0,1)\right) = \frac{1}{2}\left(\mu^2 + \sigma^2 - \ln\sigma^2 - 1\right)
 $$
@@ -133,3 +135,4 @@ def kl_standard_normal(mu, logvar):
 - 생성 모델은 $p(x)$를 배우고, 일반 AE는 잠재 공간에 구멍이 있어 생성에 부적합하다.
 - ELBO $= \mathbb{E}_{q}[\log p_\theta(x\mid z)] - D_{\mathrm{KL}}(q_\phi(z\mid x)\,\|\,p(z))$이며 $\log p_\theta(x)$의 하한이고 간격은 근사 사후 분포와의 KL이다.
 - 재매개변수화 $z = \mu + \sigma\odot\epsilon$로 역전파하고, 생성은 $z\sim\mathcal{N}(0,I)$를 디코더에 넣는다.
+

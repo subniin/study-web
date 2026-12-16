@@ -44,6 +44,8 @@ public:
 - 초기화 리스트 `Account(int b) : balance(b) {}`는 본문이 실행되기 전에 멤버를 초기화한다. `const` 멤버와 참조 멤버, 기본 생성자가 없는 멤버 객체는 반드시 이 방법으로 초기화해야 한다.
 - 소멸자 `~Account()`는 객체가 사라질 때 자동 호출되어 자원을 정리한다. 생성의 역순으로 호출된다.
 
+![C++ 클래스 캡슐화(public/private), 객체 생성·소멸 LIFO 순서 및 this/static 멤버 비교](../../../assets/chapters/advanced-programming/04-class-constructor.svg)
+
 ```cpp
 class T {
 public:
@@ -140,3 +142,4 @@ public:
 - 클래스는 데이터와 함수를 묶고 접근 지정자로 내부를 감춘다.
 - 생성자는 객체 생성 시, 소멸자는 소멸 시 자동 호출되며 소멸은 생성의 역순이다.
 - 복사 생성자, `this`, `static` 멤버를 구별해 이해한다.
+

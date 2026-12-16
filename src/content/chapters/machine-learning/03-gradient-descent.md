@@ -24,6 +24,8 @@ sources:
 
 단순 선형 회귀는 입력 $x$로부터 연속 출력 $\hat{y} = w x + b$를 예측한다. $M$개의 훈련 샘플 $\{(x^{(i)}, y^{(i)})\}_{i=1}^M$에 대해 예측 오차를 재는 대표 비용 함수는 **평균제곱오차(MSE)**다.
 
+![볼록한 MSE 비용 함수 곡면 위 경사하강법 수렴 과정과 Ridge(L2) vs Lasso(L1) 정규화 비교](../../../assets/chapters/machine-learning/03-gradient-descent.svg)
+
 $$
 J(w, b) = \frac{1}{2M} \sum_{i=1}^{M} \bigl(\hat{y}^{(i)} - y^{(i)}\bigr)^2
 $$
@@ -145,3 +147,4 @@ $$
 - 학습률 $\alpha$가 너무 작으면 느리게 수렴하고 너무 크면 발산한다.
 - 다중 선형 회귀는 행렬 기울기 $\frac{1}{M}\mathbf{X}^\top(\hat{\mathbf{y}}-\mathbf{y})$로 벡터화하며, 특성이 적을 때는 정규방정식 $(\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}})^{-1}\tilde{\mathbf{X}}^\top\mathbf{y}$로 닫힌 해를 구할 수 있다.
 - L2 정규화(Ridge)는 가중치를 0에 가깝게 축소하고, L1 정규화(Lasso)는 가중치를 정확히 0으로 만들어 희소성을 유도한다.
+

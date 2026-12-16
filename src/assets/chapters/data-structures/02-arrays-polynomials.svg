@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="배열의 메모리 주소 계산과 다항식(Polynomial) 두 가지 표현">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="145.6" height="24" rx="12" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <text x="92.8" y="32" text-anchor="middle" class="t-sub">DATA STRUCT · 02</text>
+  <text x="179.6" y="33" class="t-title">배열의 메모리 주소 계산과 다항식(Polynomial) 두 가지 표현</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="221.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="142.75" y="92.5" text-anchor="middle" class="t-sub">배열 메모리 배치 (Row-Major)</text>
+  <text x="34" y="118" class="t-bold">연속 공간 · O(1) 임의 접근</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">1차원 주소</text>
+  <text x="392" y="152" text-anchor="end" class="t-mono">Addr(A[i]) = base + i × sizeof(T)</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">2차원 행 우선</text>
+  <text x="392" y="188" text-anchor="end" class="t-mono">base + (i·Cols + j) × sizeof(T)</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">강점</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">인덱스 접근 O(1), 캐시 지역성 최상</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">약점</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">중간 삽입·삭제 시 원소 이동 O(n)</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#f4ecd6"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">C/C++/Java/Python은 행 우선(Row-Major)</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="107.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="493.75" y="92.5" text-anchor="middle" class="t-sub">다항식 표현 비교</text>
+  <text x="442" y="118" class="t-bold">예: 2x^1000 + 1</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">표현 1 (모든 차수)</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">배열 크기 degree+1 -&gt; 희소 시 메모리 낭비</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">표현 2 (0 아닌 항만)</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">(계수, 지수) 쌍 배열 -&gt; 희소 다항식 최적</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">다항식 덧셈</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">두 포인터 병합 스캔 -&gt; O(m + n)</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">희소 행렬</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">(row, col, val) 3-튜플 배열로 압축 저장</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">밀집 다항식은 표현 1, 희소 다항식은 표현 2</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">다항식 덧셈(표현 2): 지수 비교 후 큰 항 복사, 같은 지수는 계수 합산 (0이면 생략) -&gt; O(m + n)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">희소 행렬 전치(Fast Transpose): 열별 원소 수와 시작 위치를 미리 계산해 O(cols + terms)에 완료</text>
+</svg>

@@ -23,6 +23,8 @@ sources:
 
 새 문법을 언어에 넣을 때 인터프리터를 고치지 않고 파서가 기존 AST로 바꿔 주는 구문을 문법적 설탕(syntactic sugar)이라고 한다. 기본 `while`만 실행할 수 있는 인터프리터에서 `do-while`과 `for`를 지원하려면 파서에서 AST를 변환한다.
 
+![설탕 구문(for -> while) 탈설탕화(Desugaring)와 인터프리터 상태(State) 변환 Eval(AST, σ) -> σ'](../../../assets/chapters/programming-languages/03-syntactic-sugar-interpreter.svg)
+
 - `do S while (C);` 는 본문을 한 번 먼저 실행하는 `S; while (C) S`이다. 본문 트리를 두 번 참조하므로 같은 서브트리를 공유한다.
 - `for (init; C; step) S` 는 `init; while (C) { S; step; }`로 바꾼다. 초기식과 증감식은 대입 문장이며 `for` 안에서 선언한 변수가 있으면 `let ... in ... end` 같은 지역 범위로 감싼다.
 
@@ -122,3 +124,4 @@ while (i < 3) { print i; i = i + 1; }
 - 설탕 구문은 파서가 기본 구문의 AST로 바꿔 주면 인터프리터를 수정하지 않아도 된다.
 - 인터프리터는 문장은 상태를 바꾸는 `Eval`, 식은 값을 계산하는 `V`로 구성한다.
 - 상태는 변수와 값의 스택이며 블록 진입 시 `push`, 종료 시 `pop`으로 지역 범위를 만든다.
+

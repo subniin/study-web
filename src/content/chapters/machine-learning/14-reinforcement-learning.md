@@ -22,6 +22,8 @@ sources:
 
 지도 학습은 정답 레이블을, 비지도 학습은 숨은 구조를 찾지만, **강화학습(Reinforcement Learning)**은 **에이전트(Agent)**가 **환경(Environment)**과 순차적으로 상호작용하며 상태 $s_t$에서 행동 $a_t$를 선택하고 보상 $r_{t+1}$과 다음 상태 $s_{t+1}$을 받아 **장기 누적 할인 보상(Return) $G_t = \sum_{k=0}^{\infty} \gamma^k r_{t+k+1}$의 기댓값을 최대화**하는 법을 배운다.
 
+![강화학습 에이전트-환경 MDP 상호작용 순환(상태 S, 행동 A, 보상 R)과 Q-Learning 벨만 갱신식](../../../assets/chapters/machine-learning/14-reinforcement-learning.svg)
+
 이 순차 의사결정 문제를 수학적으로 모델링한 것이 **MDP** $(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$다.
 - $\mathcal{S}$: 상태 공간, $\mathcal{A}$: 행동 공간.
 - $\mathcal{P}(s' \mid s, a)$: 상태 $s$에서 행동 $a$를 했을 때 $s'$로 전이할 확률(마르코프 성질: 미래는 과거 이력이 아니라 현재 상태에만 의존).
@@ -139,3 +141,4 @@ $$
 - 환경 모델을 알 때는 벨만 최적 방정식 기반 Value Iteration으로 $V^*(s)$를 계산하고, 모를 때는 모델 프리 Q-Learning으로 $(s, a, r, s')$ 전이에서 $Q(s, a)$를 점진 갱신한다.
 - $\varepsilon$-greedy 정책은 탐험(무작위 시도)과 활용(최적 Q 선택) 사이의 균형을 맞춘다.
 - 대규모 상태 공간에는 신경망으로 Q를 근사하는 DQN을, 연속/대규모 행동 공간에는 정책을 직접 최적화하는 Policy Gradient(REINFORCE)를 사용한다.
+

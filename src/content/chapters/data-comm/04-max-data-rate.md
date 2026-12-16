@@ -45,6 +45,8 @@ $$
 
 한 기호(심볼)가 담는 비트는 신호 레벨 수 $V$에 대해 $\log_2 V$이다. 초당 기호 수가 보율(baud rate)이고 초당 비트 수가 비트율이다. 레벨이 많을수록 레벨 간격이 좁아져 오류 확률이 커진다.
 
+![Nyquist 무잡음 채널 한계와 Shannon 잡음 채널 용량(SNR) 비교 곡선](../../../assets/chapters/data-comm/04-max-data-rate.svg)
+
 **Nyquist (잡음 없는 채널)**: 대역폭 $B$ Hz, 신호 레벨 $V$이면 최대 비트율은
 
 $$
@@ -138,3 +140,4 @@ $$
 - Nyquist는 $C = 2B\log_2 V$(잡음 없음), Shannon은 $C = B\log_2(1+\mathrm{SNR})$(잡음 있음)이다.
 - 설계는 Shannon으로 상한을 구하고 낮은 목표를 잡은 뒤 Nyquist로 레벨 수를 역산한다.
 - 지연은 전파, 전송, 큐잉, 처리의 합이고 BDP는 링크를 채우는 비트 수다.
+

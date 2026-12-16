@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="수의 표현: 진법 변환(2·8·10·16진수)과 2의 보수">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="160.79999999999998" height="24" rx="12" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="100.39999999999999" y="32" text-anchor="middle" class="t-sub">DISCRETE MATH · 01</text>
+  <text x="194.79999999999998" y="33" class="t-title">수의 표현: 진법 변환(2·8·10·16진수)과 2의 보수</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="126.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="95.25" y="92.5" text-anchor="middle" class="t-sub">진법 변환 핵심 규칙</text>
+  <text x="34" y="118" class="t-bold">정수부는 나눗셈 · 소수부는 곱셈</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">10진 -&gt; 2진 (정수)</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">2로 반복 나눈 나머지를 역순 기록</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">10진 -&gt; 2진 (소수)</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">2를 반복 곱해 정수부를 정순 기록</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">2진 &lt;-&gt; 8진</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">소수점 기준 3비트씩 묶어 1:1 변환</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">2진 &lt;-&gt; 16진</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">소수점 기준 4비트씩 묶어 1:1 (A=10..F=15)</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">2진수 4비트 = 16진수 1자리 (Hex)</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="164.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="522.25" y="92.5" text-anchor="middle" class="t-sub">컴퓨터 음수 표현 (n비트)</text>
+  <text x="442" y="118" class="t-bold">부호화 크기 vs 1의 보수 vs 2의 보수</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">1의 보수</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">모든 비트 반전 (+0, -0 두 개 존재)</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">2의 보수</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">1의 보수 + 1 (0 유일, 덧셈기 통합)</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">표현 범위(2의 보수)</text>
+  <text x="800" y="224" text-anchor="end" class="t-mono">-2^(n-1)  ~  +2^(n-1) - 1</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">MSB = 1</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">음수 판별 (예: 8비트 -1 = 11111111_2)</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">현대 컴퓨터 표준 = 2의 보수</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">예: (0.625)_10 -&gt; 0.625×2=1.25(1), 0.25×2=0.5(0), 0.5×2=1.0(1) -&gt; (0.101)_2 = (0.A)_16</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">수 체계 포함 관계: 자연수(N) ⊂ 정수(Z) ⊂ 유리수(Q) ⊂ 실수(R) ⊂ 복소수(C)</text>
+</svg>

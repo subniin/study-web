@@ -25,6 +25,8 @@ sources:
 
 분류 문제($y \in \{0, 1\}$)에 일반 선형 회귀를 그대로 쓰면 출력이 $(-\infty, \infty)$로 벗어나고 이상치 하나가 결정 경계를 크게 흔든다. **로지스틱 회귀(Logistic Regression)**는 선형 점수 $z = \mathbf{w}^\top \mathbf{x} + b$를 **시그모이드(Sigmoid) 함수**에 통과시켜 클래스 $1$일 확률 $P(y=1 \mid \mathbf{x}) \in (0, 1)$을 예측한다.
 
+![시그모이드 함수 σ(z) = 1/(1+e^-z) S자 곡선, 결정 경계 z=0 및 이진 교차 엔트로피(BCE) 손실](../../../assets/chapters/machine-learning/04-logistic-regression.svg)
+
 $$
 \hat{y} = \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad
 \sigma'(z) = \sigma(z)\bigl(1 - \sigma(z)\bigr)
@@ -137,3 +139,4 @@ $z = \mathbf{w}^\top \mathbf{x} + b$일 때 $\sigma(z) = \frac{1}{1+e^{-z}}$에 
 - MSE는 비볼록하므로 최대우도추정에서 유도된 볼록 비용 함수 BCE를 사용하며, 기울기는 $\frac{1}{M}\mathbf{X}^\top(\hat{\mathbf{y}}-\mathbf{y})$다.
 - 다중 분류는 OvR 또는 소프트맥스 + 범주형 교차 엔트로피로 확장한다.
 - Scikit-learn의 `C`는 정규화 강도 $\lambda$의 역수이므로 `C`가 작을수록 정규화가 강하다.
+

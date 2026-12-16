@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="관계(Relations): 4대 성질 · 동치관계 vs 부분순서 · 폐포">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="160.79999999999998" height="24" rx="12" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="100.39999999999999" y="32" text-anchor="middle" class="t-sub">DISCRETE MATH · 06</text>
+  <text x="194.79999999999998" y="33" class="t-title">관계(Relations): 4대 성질 · 동치관계 vs 부분순서 · 폐포</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="193" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="128.5" y="92.5" text-anchor="middle" class="t-sub">동치관계 (Equivalence)</text>
+  <text x="34" y="118" class="t-bold">반사 + 대칭 + 추이 (예: mod n 합동)</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">반사 (Reflexive)</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">모든 a에 대해 (a, a) ∈ R (대각선 모두 1)</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">대칭 (Symmetric)</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">(a, b) ∈ R =&gt; (b, a) ∈ R (M_R = M_R^T)</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">추이 (Transitive)</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">(a,b),(b,c) ∈ R =&gt; (a,c) ∈ R (M^2 ≤ M)</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">동치류 -&gt; 분할</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">서로 다른 동치류들이 집합 A를 완벽히 분할</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">같음(=) 개념의 일반화</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="269" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="574.5" y="92.5" text-anchor="middle" class="t-sub">부분순서 (Poset) &amp; 폐포(Closure)</text>
+  <text x="442" y="118" class="t-bold">반사 + 반대칭 + 추이 (예: ≤, 약수 |)</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">반대칭 (Antisym)</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">(a,b),(b,c) 둘 다 있으면 a = b</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">하세 도표(Hasse)</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">반사 루프·추이 간선 제거한 상향 순서 그래프</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">반사/대칭 폐포</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">R ∪ Δ (대각선 추가)  /  R ∪ R^(-1)</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">추이 폐포 R*</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">M ∨ M^[2] ∨ ... ∨ M^[n] (Warshall O(n^3))</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">대칭과 반대칭은 서로 여집합 관계가 아님!</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">주의: 대각선만 있는 항등관계 Δ는 대칭이면서 동시에 반대칭 (둘 다 만족하거나 둘 다 불만족 가능)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">Warshall 알고리즘은 k=1..n 경유 정점을 하나씩 허용하며 부울 행렬의 추이 폐포를 O(n^3)에 계산</text>
+</svg>

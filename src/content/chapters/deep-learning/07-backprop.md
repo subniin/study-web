@@ -30,6 +30,8 @@ sources:
 
 층별 선형 결합을 $\mathbf{f}_k = \boldsymbol{\beta}_k + \boldsymbol{\Omega}_k\mathbf{h}_k$, 활성화 $\mathbf{h}_{k+1} = a[\mathbf{f}_k]$라 하고 손실을 $\ell$이라 하자. 마지막 층에서 시작해 $\partial \ell/\partial \mathbf{f}_K$를 구한 다음 $k = K, K-1, \dots, 0$ 순으로 다음 세 식을 쓴다.
 
+![역전파(Backpropagation) 순전파 캐시 저장과 연쇄 법칙 기반 역방향 기울기 전파 흐름](../../../assets/chapters/deep-learning/07-backprop.svg)
+
 $$
 \frac{\partial \ell}{\partial \boldsymbol{\beta}_k} = \frac{\partial \ell}{\partial \mathbf{f}_k}, \qquad
 \frac{\partial \ell}{\partial \boldsymbol{\Omega}_k} = \frac{\partial \ell}{\partial \mathbf{f}_k}\,\mathbf{h}_k^\top
@@ -131,3 +133,4 @@ print(w1.grad.item(), w2.grad.item())  # -6.3 -1.05
 - 역전파는 출력에서 입력으로 연쇄 법칙을 적용해 모든 기울기를 한 번의 역방향 계산으로 구한다.
 - $\partial\ell/\partial\mathbf{f}_{k-1} = a'[\mathbf{f}_{k-1}]\odot(\boldsymbol{\Omega}_k^\top\partial\ell/\partial\mathbf{f}_k)$, $\partial\ell/\partial\boldsymbol{\Omega}_k = (\partial\ell/\partial\mathbf{f}_k)\mathbf{h}_k^\top$이다.
 - 활성화 함수를 바꾸면 달라지는 것은 도함수 항 $a'$뿐이다.
+

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="CNN(공간 패턴) vs RNN/LSTM(시계열·순차 패턴) 핵심 비교">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="106" height="24" rx="12" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <text x="73" y="32" text-anchor="middle" class="t-sub">ML · 12</text>
+  <text x="140" y="33" class="t-title">CNN(공간 패턴) vs RNN/LSTM(시계열·순차 패턴) 핵심 비교</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="174" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="119" y="92.5" text-anchor="middle" class="t-sub">CNN (이미지·공간 데이터)</text>
+  <text x="34" y="118" class="t-bold">국소 필터 슬라이딩 + 공간 축소</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">출력 크기</text>
+  <text x="392" y="152" text-anchor="end" class="t-mono">floor((N + 2P - K) / S) + 1</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">Conv 파라미터</text>
+  <text x="392" y="188" text-anchor="end" class="t-mono">F × (K × K × C_in + 1)</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">Pooling (Max/Avg)</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">파라미터 0개, 공간 크기 축소·이동 불변</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">정규화</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">BatchNorm + Dropout으로 과적합 억제</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">공간 이동 등변성 · 병렬 계산 극대화</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="212" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="546" y="92.5" text-anchor="middle" class="t-sub">RNN &amp; LSTM (텍스트·시계열)</text>
+  <text x="442" y="118" class="t-bold">시간 축 가중치 공유 + 게이트 메모리</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">단순 RNN 파라미터</text>
+  <text x="800" y="152" text-anchor="end" class="t-mono">(d_x + d_h) × d_h + d_h</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">시퀀스 길이 T</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">파라미터 수는 T와 완전히 독립!</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">BPTT 한계</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">긴 시퀀스에서 기울기 소실 -&gt; 장기 기억 실패</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">LSTM 파라미터</text>
+  <text x="800" y="260" text-anchor="end" class="t-mono">4 × ((d_x + d_h) × d_h + d_h) (4배)</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">셀 상태 c_t + Forget/Input/Output 게이트</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">CNN은 &quot;공간(Space)&quot; 축의 가중치 공유  |  RNN은 &quot;시간(Time)&quot; 축의 가중치 공유로 파라미터 폭발 방지</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">CNN 마지막에 Flatten 대신 Global Average Pooling(GAP)을 쓰면 FC 파라미터 수와 과적합을 크게 줄임</text>
+</svg>

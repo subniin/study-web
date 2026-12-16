@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="산업혁명(1~4차)과 설비 예지보전(PHM · RUL 예측)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">AUTONOMOUS · 05</text>
+  <text x="172" y="33" class="t-title">산업혁명(1~4차)과 설비 예지보전(PHM · RUL 예측)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">1. SENSE</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">센서 데이터 수집</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">진동·온도·전류·음향</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">IIoT 실시간 모니터링</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">2. FEATURE</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">신호 처리 · 특징</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">FFT 주파수 분석</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">노이즈 제거·건강지표</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#c5b0f4"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">3. DIAG/PROG</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">이상 탐지 · RUL 예측</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">고장 진단(Diagnosis)</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">잔여수명(RUL) 예측</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">4. ACTION</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">최적 정비 의사결정</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">고장 직전 계획 정비</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">다운타임·비용 최소화</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="164.5" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="114.25" y="226.5" text-anchor="middle" class="t-sub">설비 정비 전략 3단계 진화</text>
+  <text x="36" y="254" class="t-body">• 사후보전(BM): 고장 난 뒤 수리 -&gt; 예기치 않은 가동 중단(손실 최대)</text>
+  <text x="36" y="274" class="t-body">• 예방보전(PM): 정해진 주기마다 교체 -&gt; 멀쩡한 부품 조기 폐기(과잉정비)</text>
+  <text x="36" y="294" class="t-body">• 예지보전(PdM/CBM): 실시간 상태 기반 고장 시점 예측 -&gt; 최적 시점 정비!</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="202.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="541.25" y="226.5" text-anchor="middle" class="t-sub">산업혁명 1차 -&gt; 4차 핵심 동력</text>
+  <text x="444" y="254" class="t-body">• 1차(증기·기계화) -&gt; 2차(전기·대량생산) -&gt; 3차(컴퓨터·자동화)</text>
+  <text x="444" y="274" class="t-body">• 4차 산업혁명: CPS(사이버물리시스템) + IoT + AI + 디지털 트윈</text>
+  <text x="444" y="294" class="t-body">• 초연결·초지능화로 에너지 효율 극대화 및 자율 제조(스마트 팩토리) 실현</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">PHM(Prognostics and Health Management): 설비 상태 진단 -&gt; 잔여 유효 수명(RUL) 예측 -&gt; 선제적 정비</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">P-F 곡선: 잠재 고장 징후(P)가 감지된 뒤 실제 기능 고장(F)에 이르기 전(P-F 간격)에 개입하는 것이 핵심</text>
+</svg>

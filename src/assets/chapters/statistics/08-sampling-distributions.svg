@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="표본 분포: 중심극한정리(CLT)와 3대 분포(t · χ² · F)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#efd4d4" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">STATISTICS · 08</text>
+  <text x="172" y="33" class="t-title">표본 분포: 중심극한정리(CLT)와 3대 분포(t · χ² · F)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="136" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="100" y="92.5" text-anchor="middle" class="t-sub">중심극한정리 (CLT)</text>
+  <text x="34" y="118" class="t-bold">모집단 분포와 무관하게 n ≥ 30이면 정규 근사</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">표본평균 기댓값</text>
+  <text x="392" y="152" text-anchor="end" class="t-mono">E(X_bar) = μ (모평균과 동일)</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">표준오차 (SE)</text>
+  <text x="392" y="188" text-anchor="end" class="t-mono">SE = σ / √n (표본 클수록 좁아짐!)</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">표본비율 p_hat</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">N(p, p(1-p)/n) 근사 (np≥5, nq≥5)</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">확률표본추출 4종</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">단순랜덤 · 계통 · 층화(이질) · 집락(동질)</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">표본 크기 n이 4배 되면 표준오차는 절반(1/2)</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="145.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="512.75" y="92.5" text-anchor="middle" class="t-sub">정규모집단 3대 표본분포</text>
+  <text x="442" y="118" class="t-bold">자유도(df)에 따라 모양 결정</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">t 분포 (df=n-1)</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">σ 미지일 때 평균 추론, 0 대칭·두꺼운 꼬리</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">카이제곱 χ² (df)</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">표준정규 제곱합 -&gt; 분산·적합도·독립성 (≥0)</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">F 분포 (df1, df2)</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">두 독립 카이제곱/df 비 -&gt; 두 분산비·ANOVA</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">수렴 성질</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">t 분포는 df -&gt; ∞ 일 때 표준정규 N(0,1) 수렴</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">추정과 가설검정의 검정통계량 분포 기반</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">중심극한정리: X_bar ~ N(μ, σ² / n)  -&gt;  Z = (X_bar - μ) / (σ / √n) ~ N(0, 1)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">층화추출(Stratified): 층 내 동질·층 간 이질 시 각 층에서 비례 추출  |  집락추출(Cluster): 집락 전체 조사</text>
+</svg>

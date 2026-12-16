@@ -41,6 +41,8 @@ $$
 
 좋은 $\mathbf{W}$를 고르려면 현재 가중치가 얼마나 나쁜지 수치로 재는 **손실 함수(loss function)**가 필요하다. 한 표본 $(\mathbf{x}_i, y_i)$의 점수 벡터를 $\mathbf{s}$라 할 때, 다중 클래스 SVM 힌지 손실은 정답 클래스 점수 $s_{y_i}$가 오답 클래스 점수 $s_j$보다 안전 마진 $\Delta = 1$ 이상 크기를 요구한다.
 
+![선형 분류기 f(x)=Wx+b의 점수 계산과 Multiclass SVM 힌지 손실 vs Softmax 교차 엔트로피 비교](../../../assets/chapters/computer-graphics/02-linear-classifiers.svg)
+
 $$
 L_i = \sum_{j \neq y_i} \max\left(0,\ s_j - s_{y_i} + 1\right)
 $$
@@ -126,3 +128,4 @@ $$
 - 선형 분류기는 $f(\mathbf{x}, \mathbf{W}, \mathbf{b}) = \mathbf{W}\mathbf{x} + \mathbf{b}$로 클래스별 점수를 계산하는 모수 모델이며, 딥러닝 신경망의 기본 블록이다.
 - 클래스당 하나의 템플릿(초평면)만 학습하므로 선형 분리 불가능한 데이터에는 한계가 있다.
 - 다중 클래스 SVM은 마진 $1$을 넘기면 손실이 0이 되고, Softmax는 점수를 확률 분포로 바꾼 뒤 정답 확률의 음의 로그를 최소화한다.
+

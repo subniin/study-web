@@ -35,6 +35,8 @@ sources:
 
 모델 $\hat{y} = \theta_0 + \theta_1 x$, 손실은 평균제곱오차 $L = \frac{1}{N}\sum_i (\hat{y}_i - y_i)^2$이다. 기울기는
 
+![선형 회귀(MSE), 로지스틱 회귀(Sigmoid + BCE) 및 경사 하강법 3변형(Batch/SGD/Mini-batch) 비교](../../../assets/chapters/deep-learning/03-ml-review.svg)
+
 $$
 \frac{\partial L}{\partial \theta_0} = \frac{2}{N}\sum_i (\hat{y}_i - y_i), \qquad \frac{\partial L}{\partial \theta_1} = \frac{2}{N}\sum_i (\hat{y}_i - y_i)\,x_i
 $$
@@ -134,3 +136,4 @@ for _ in range(1):
 - 학습 문제는 데이터, 모델, 손실, 최적화기로 분해되며 평가는 보지 않은 데이터에서 한다.
 - 로지스틱 회귀의 표본별 기울기는 $(\hat{y}-y)\mathbf{x}$이고, 선형 회귀의 MSE 기울기는 $\frac{2}{N}\sum(\hat{y}-y)\mathbf{x}$이다.
 - 배치, SGD, 미니배치는 기울기를 계산하는 데이터 양만 다르다.
+

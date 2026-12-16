@@ -63,6 +63,8 @@ void dfs(int u) {
 - Kruskal: 가중치가 작은 간선부터 사이클이 안 생기면 선택한다(유니온 파인드 사용). Prim: 한 정점에서 시작해 트리와 바깥을 잇는 가장 싼 간선을 계속 더한다.
 - 최단 경로: 가중치가 음수가 아닐 때 Dijkstra가 한 정점에서 모든 정점까지를 구한다. 구현에 따라 `O(V^2)` 또는 힙으로 `O((V+E) log V)`이다.
 
+![가중 그래프에서 최소 신장 트리(Kruskal/Prim)와 최단 경로(Dijkstra) 비교](../../../assets/chapters/data-structures/07-graph.svg)
+
 <aside class="supplement">
 
 **보충 설명.** MST는 도로나 통신망을 가장 싸게 잇는 문제의 모델이다. 간선 가중치가 모두 다르면 MST는 유일하다.
@@ -114,3 +116,4 @@ void dfs(int u) {
 - 그래프는 정점과 간선이며 희소하면 인접 리스트, 밀집하면 인접 행렬이 알맞다.
 - DFS는 깊게, BFS는 층별로 방문하며 인접 리스트 기준 `O(V+E)`이다.
 - MST는 `V-1`개 간선으로 모두 잇는 최소 비용 트리이고 Kruskal과 Prim이 구한다.
+

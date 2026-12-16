@@ -38,6 +38,8 @@ sources:
 
 양성 10%, 음성 90%인 불균형 데이터에서는 무조건 "음성"만 찍어도 정확도(Accuracy)가 `90%`가 나오므로 단순 정확도만 보면 안 된다. **혼동 행렬(Confusion Matrix)**의 4칸(TP, FP, FN, TN)으로부터 다음 지표를 계산한다.
 
+![이진 분류 혼동 행렬(TP, FP, FN, TN), 정밀도·재현율·F1 공식 및 앙상블(Bagging vs Boosting) 비교](../../../assets/chapters/machine-learning/07-evaluation-ensemble.svg)
+
 $$
 \begin{aligned}
 \text{Accuracy} &= \frac{TP + TN}{TP + TN + FP + FN} \\
@@ -125,3 +127,4 @@ $$
 - 학습 곡선에서 훈련/검증 점수가 모두 낮으면 고편향(과소적합), 훈련만 높고 격차가 크면 고분산(과적합)이다.
 - Precision은 `TP/(TP+FP)`, Recall(TPR)은 `TP/(TP+FN)`, FPR은 `FP/(FP+TN)`이며, 임계값을 높이면 FPR은 줄고 Recall도 낮아지는 트레이드오프가 생긴다.
 - Bagging은 부트스트랩 병렬 학습으로 분산을 줄이고, Boosting(AdaBoost, Gradient Boosting)은 오분류 가중치와 잔차에 대한 순차 학습으로 편향을 줄인다.
+

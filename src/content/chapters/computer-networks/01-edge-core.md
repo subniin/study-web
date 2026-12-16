@@ -26,6 +26,8 @@ sources:
 
 패킷 교환은 메시지를 L비트 패킷으로 쪼개 링크 전송률 R로 내보낸다. 한 패킷을 링크에 모두 밀어 넣는 데 걸리는 시간이 전송 지연 L/R이다. 라우터는 패킷 전체를 받은 뒤에야 다음 링크로 내보내므로(store-and-forward), 링크 N개를 지나는 한 패킷의 끝에서 끝 지연은 N·L/R이다(전파 지연, 큐잉 지연 제외). 출력 링크가 바쁘면 패킷은 큐에서 기다리고, 큐가 가득 차면 버려진다.
 
+![네트워크 Edge와 Core 구조 및 패킷 교환(Store-and-Forward) vs 회선 교환 비교](../../../assets/chapters/computer-networks/01-edge-core.svg)
+
 <p class="source">근거: cn-01, packet switching과 store-and-forward 구간</p>
 
 ### 회선 교환과 통계적 다중화
@@ -75,3 +77,4 @@ sources:
 - 인터넷은 edge(호스트), access network, core(라우터와 링크)로 구성된다.
 - store-and-forward에서 N개 링크의 전송 지연 합은 N·L/R이고, 패킷 P개를 연속으로 보내면 (N+P-1)·L/R이다.
 - 회선 교환은 자원을 예약하고 패킷 교환은 통계적 다중화로 더 많은 사용자를 받는다.
+

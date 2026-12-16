@@ -21,6 +21,8 @@ sources:
 
 비지도 학습의 대표 과제인 **군집화(Clustering)**는 레이블이 없는 데이터에서 유사한 샘플끼리 묶는다. **K-means**는 군집 내 제곱 유클리드 거리 합(**Distortion / Inertia / SSE**)을 최소화하는 $K$개의 중심점(Centroid) $\boldsymbol{\mu}_1, \dots, \boldsymbol{\mu}_K$를 찾는다.
 
+![비지도 군집화 알고리즘 3종(K-means, 계층적 군집화, DBSCAN 밀도 기반) 구조와 선택 기준 비교](../../../assets/chapters/machine-learning/08-unsupervised.svg)
+
 1. 초기 중심점 $K$개를 선택한다.
 2. **할당(Assignment)**: 각 데이터 $\mathbf{x}^{(i)}$를 가장 가까운 중심점 $\boldsymbol{\mu}_k$의 군집 $C_k$에 배정한다.
 3. **갱신(Update)**: 각 군집의 새 중심점을 소속 샘플들의 산술 평균 $\boldsymbol{\mu}_k = \frac{1}{|C_k|}\sum_{\mathbf{x}^{(i)} \in C_k} \mathbf{x}^{(i)}$로 옮긴다.
@@ -126,3 +128,4 @@ DBSCAN은 **군집 수 $K$를 미리 지정할 필요가 없고**, 초승달/동
 - 엘보우 기법과 실루엣 계수 $s = (b-a)/\max(a,b)$로 군집 품질과 $K$를 평가한다.
 - 병합 계층적 군집화는 거리 행렬과 Linkage(Single/Complete/Average)로 덴드로그램을 생성해 사후에 $K$를 자른다.
 - DBSCAN은 `eps`와 `MinPts`로 Core, Border, Noise 점을 구분해 $K$ 지정 없이 임의 형태의 군집과 이상치를 탐지한다.
+

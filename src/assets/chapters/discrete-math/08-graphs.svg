@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="이산수학 그래프: 악수 정리 · 평면 그래프(v-e+f=2) · 오일러">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="160.79999999999998" height="24" rx="12" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="100.39999999999999" y="32" text-anchor="middle" class="t-sub">DISCRETE MATH · 08</text>
+  <text x="194.79999999999998" y="33" class="t-title">이산수학 그래프: 악수 정리 · 평면 그래프(v-e+f=2) · 오일러</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="414" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="364" height="23" rx="6" fill="#c8e6cd" stroke="#000000" stroke-width="1"/>
+  <text x="214" y="92.5" text-anchor="middle" class="t-sub">평면 그래프 K4 (v=4, e=6, f=4 -&gt; 4-6+4=2)</text>
+  <line x1="224" y1="126" x2="108" y2="274" stroke="#1f1d3d" stroke-width="2.6"  />
+  <line x1="108" y1="274" x2="340" y2="274" stroke="#1f1d3d" stroke-width="2.6"  />
+  <line x1="340" y1="274" x2="224" y2="126" stroke="#1f1d3d" stroke-width="2.6"  />
+  <line x1="224" y1="126" x2="224" y2="220" stroke="#000000" stroke-width="1.4"  />
+  <line x1="108" y1="274" x2="224" y2="220" stroke="#000000" stroke-width="1.4"  />
+  <line x1="340" y1="274" x2="224" y2="220" stroke="#000000" stroke-width="1.4"  />
+  <circle cx="224" cy="126" r="20" fill="#1f1d3d" stroke="#000000" stroke-width="1.4"/>
+  <text x="224" y="130" text-anchor="middle" class="t-inv">v1</text>
+  <circle cx="108" cy="274" r="20" fill="#dceeb1" stroke="#000000" stroke-width="1.4"/>
+  <text x="108" y="278" text-anchor="middle" class="t-bold">v2</text>
+  <circle cx="340" cy="274" r="20" fill="#c8e6cd" stroke="#000000" stroke-width="1.4"/>
+  <text x="340" y="278" text-anchor="middle" class="t-bold">v3</text>
+  <circle cx="224" cy="220" r="20" fill="#c5b0f4" stroke="#000000" stroke-width="1.4"/>
+  <text x="224" y="224" text-anchor="middle" class="t-bold">v4</text>
+
+  <rect x="450" y="66" width="370" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="462" y="77" width="136" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="530" y="92.5" text-anchor="middle" class="t-sub">핵심 그래프 정리 4선</text>
+  <rect x="466" y="110" width="338" height="48" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="130" class="t-bold">악수 정리 (Handshaking)</text>
+  <text x="480" y="149" class="t-muted">Σ deg(v) = 2|E| -&gt; 홀수 차수 정점 수는 항상 짝수!</text>
+  <rect x="466" y="168" width="338" height="48" rx="8" fill="#c8e6cd" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="188" class="t-bold">오일러 평면 공식</text>
+  <text x="480" y="207" class="t-muted">연결 평면 그래프: v - e + f = 2  (외부 영역 포함)</text>
+  <rect x="466" y="226" width="338" height="48" rx="8" fill="#f3c9b6" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="246" class="t-bold">비평면 판별 (쿠라토프스키)</text>
+  <text x="480" y="265" class="t-muted">K5 또는 K_{3,3}을 세분화 부분그래프로 포함하면 비평면</text>
+  <rect x="466" y="284" width="338" height="48" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="304" class="t-bold">오일러 회로 / 경로 조건</text>
+  <text x="480" y="323" class="t-muted">회로: 모든 정점 짝수 차수 / 경로: 홀수 차수 정확히 2개</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">완전 그래프 K_n 간선 수 = n(n-1)/2  |  이분 그래프 K_{m,n} 간선 수 = m·n (홀수 사이클 없음)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">그래프 동형(Isomorphism): 정점 수·간선 수·차수 열이 같고 인접 관계가 1:1 보존되어야 함</text>
+</svg>

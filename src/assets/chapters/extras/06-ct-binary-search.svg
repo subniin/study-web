@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="코딩 테스트 이진 탐색: bisect와 파라메트릭 서치(Parametric Search)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">CT &amp; TOEIC · 06</text>
+  <text x="172" y="33" class="t-title">코딩 테스트 이진 탐색: bisect와 파라메트릭 서치(Parametric Search)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">1. MONOTONE</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">단조성 확인</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">[T, T, T, F, F, F]</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">경계 기준으로 T/F 분리</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">2. RANGE</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">[lo, hi] 정답 범위</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">가능한 답의 최소~최대</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">예: 0 ~ max(arr)</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#c5b0f4"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">3. CHECK(mid)</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">결정 함수 판정</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">&quot;답이 mid일 때 가능?&quot;</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">O(N)에 참/거짓 판별</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">4. SHRINK</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">경계 수렴 O(log M)</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">가능 -&gt; ans=mid, 더 탐색</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">총 O(N log M) 해결</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="231" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="147.5" y="226.5" text-anchor="middle" class="t-sub">Python bisect 모듈 핵심 활용</text>
+  <text x="36" y="254" class="t-mono">• bisect_left(a, x): x 이상인 첫 인덱스 (Lower Bound)</text>
+  <text x="36" y="274" class="t-body">• bisect_right(a, x): x 초과인 첫 인덱스 (Upper Bound)</text>
+  <text x="36" y="294" class="t-body">• 구간 [L, R] 원소 개수 = bisect_right(a, R) - bisect_left(a, L) (O(log N)!)</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="202.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="541.25" y="226.5" text-anchor="middle" class="t-sub">파라메트릭 서치 출제 신호 &amp; 함정</text>
+  <text x="444" y="254" class="t-body">• &quot;최솟값의 최댓값&quot; / &quot;최댓값의 최솟값&quot; + 입력 범위 10^9 이상</text>
+  <text x="444" y="274" class="t-body">• 예: 랜선 자르기, 떡볶이 떡, 공유기 설치, 입국심사</text>
+  <text x="444" y="294" class="t-body">• 무한 루프 방지: lo &lt;= hi 패턴에서 항상 lo = mid + 1 또는 hi = mid - 1</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">파라메트릭 서치 핵심: 최적화 문제(&quot;최대 얼마?&quot;)를 결정 문제(&quot;mid로 가능한가? Yes/No&quot;)로 바꿔 이진 탐색!</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">bisect 적용 전 배열은 반드시 오름차순 정렬되어 있어야 하며, 정렬 비용은 O(N log N)</text>
+</svg>

@@ -39,6 +39,8 @@ $$
 
 유한차원 벡터공간 $V$에서 정의된 선형변환 $T: V \to W$는 **차원 정리(Rank-Nullity Theorem)**를 만족한다.
 
+![선형변환 T: V -> W의 핵(Ker T), 치역(Im T) 및 차원 정리 dim(Ker) + dim(Im) = dim(V)](../../../assets/chapters/linear-algebra/04-linear-transformations.svg)
+
 $$
 \dim(\ker T) + \dim(\operatorname{Im} T) = \dim(V)
 $$
@@ -115,3 +117,4 @@ $\mathbb{R}^2$에서 원점 중심 반시계 방향 $90^\circ$ 회전($T_1$)을 
 - 선형변환은 덧셈과 스칼라곱을 보존하며, $\mathbb{R}^n \to \mathbb{R}^m$ 변환은 표준기저의 상을 열로 모은 표준행렬 $A$로 유일하게 표현된다.
 - 차원 정리 $\dim(\ker T) + \dim(\operatorname{Im} T) = \dim V$에 의해 $\ker T = \{\mathbf{0}\}$이면 단사, $\dim(\operatorname{Im} T) = \dim W$이면 전사다.
 - 같은 선형연산자의 서로 다른 기저에 대한 행렬표현은 닮음 관계($P^{-1}AP$)를 만족한다.
+

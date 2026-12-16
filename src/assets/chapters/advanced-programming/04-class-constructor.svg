@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="Class와 객체 생명주기: 생성자 · 소멸자 · this · static">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="122.8" height="24" rx="12" fill="#f3c9b6" stroke="#000000" stroke-width="1.2"/>
+  <text x="81.4" y="32" text-anchor="middle" class="t-sub">C++ PROG · 04</text>
+  <text x="156.8" y="33" class="t-title">Class와 객체 생명주기: 생성자 · 소멸자 · this · static</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="126.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="95.25" y="92.5" text-anchor="middle" class="t-sub">객체 생성·소멸 규칙</text>
+  <text x="34" y="118" class="t-bold">생성 순서의 역순(LIFO)으로 소멸</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">생성자(Constructor)</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">클래스명 동일, 반환형 없음, 오버로딩 가능</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">초기화 리스트</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">: x(a), y(b) -&gt; const/참조 멤버 필수</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">소멸자(~Class)</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">매개변수 없음, 단 1개, 자원 해제 담당</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">복사 생성자</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">T(const T&amp; other) -&gt; 값 전달·반환 시 호출</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">접근 지정자 기본값: class=private / struct=public</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="221.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="550.75" y="92.5" text-anchor="middle" class="t-sub">this 포인터 vs static 멤버</text>
+  <text x="442" y="118" class="t-bold">인스턴스 고유 vs 클래스 전체 공유</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">this 포인터</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">현재 객체 자신의 주소 (멤버 함수에 암묵 전달)</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">static 멤버 변수</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">모든 객체가 1개 공유 (클래스 외부 정의 필수)</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">static 멤버 함수</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">객체 없이 Class::func() 호출, this 없음</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">const 멤버 함수</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">함수 뒤 const -&gt; 멤버 변수 수정 금지 보장</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">static 함수 내부에서는 비-static 멤버 접근 불가</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">생명주기 순서: 지역 객체 A -&gt; B 생성 시, 블록 종료 소멸 순서는 반드시 B -&gt; A (스택 LIFO)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">사용자 정의 생성자를 하나라도 작성하면 컴파일러가 기본 생성자를 자동 생성하지 않음</text>
+</svg>

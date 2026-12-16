@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="동기화: 임계구역 3조건과 Lock · CV · Semaphore">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="106" height="24" rx="12" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <text x="73" y="32" text-anchor="middle" class="t-sub">OS · 08</text>
+  <text x="140" y="33" class="t-title">동기화: 임계구역 3조건과 Lock · CV · Semaphore</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="183.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="123.75" y="92.5" text-anchor="middle" class="t-sub">Spinlock vs Mutex</text>
+  <text x="34" y="118" class="t-bold">상호 배제 (Mutual Exclusion)</text>
+  <line x1="32" y1="128" x2="264" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">하드웨어 지원</text>
+  <text x="256" y="152" text-anchor="end" class="t-muted">Test-and-Set / CAS / LL-SC</text>
+  <rect x="32" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">Spinlock</text>
+  <text x="256" y="188" text-anchor="end" class="t-muted">Busy-waiting (짧은 대기·멀티코어)</text>
+  <rect x="32" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">Mutex</text>
+  <text x="256" y="224" text-anchor="end" class="t-muted">Sleep-waiting (OS 큐 대기, CPU 절약)</text>
+  <rect x="32" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">3대 요구조건</text>
+  <text x="256" y="260" text-anchor="end" class="t-muted">상호배제 · 진행(Progress) · 한정대기</text>
+  <rect x="32" y="312" width="232" height="26" rx="6" fill="#dceeb1"/>
+  <text x="148" y="329" text-anchor="middle" class="t-sub">공유 변수(count++) 원자성 보장</text>
+
+  <rect x="292" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="304" y="77" width="232" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="420" y="92.5" text-anchor="middle" class="t-sub">Condition Variable &amp; Monitor</text>
+  <text x="306" y="118" class="t-bold">조건 대기·신호 (순서 제어)</text>
+  <line x1="304" y1="128" x2="536" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="304" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="152" class="t-bold">wait(cv, lock)</text>
+  <text x="528" y="152" text-anchor="end" class="t-muted">원자적으로 락 해제 후 슬립</text>
+  <rect x="304" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="188" class="t-bold">signal(cv)</text>
+  <text x="528" y="188" text-anchor="end" class="t-muted">대기 스레드 1개 깨움 (Mesa 의미론)</text>
+  <rect x="304" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="224" class="t-bold">while 루프 필수</text>
+  <text x="528" y="224" text-anchor="end" class="t-muted">깨어난 뒤 조건 재검사 (Spurious wakeup)</text>
+  <rect x="304" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="260" class="t-bold">Monitor</text>
+  <text x="528" y="260" text-anchor="end" class="t-muted">Lock + CV를 언어 수준으로 캡슐화</text>
+  <rect x="304" y="312" width="232" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="420" y="329" text-anchor="middle" class="t-sub">생산자-소비자 유한 버퍼 핵심</text>
+
+  <rect x="564" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="576" y="77" width="193" height="23" rx="6" fill="#c8e6cd" stroke="#000000" stroke-width="1"/>
+  <text x="672.5" y="92.5" text-anchor="middle" class="t-sub">Semaphore (정수 카운터)</text>
+  <text x="578" y="118" class="t-bold">wait(P) / post(V) 연산</text>
+  <line x1="576" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="576" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="152" class="t-bold">이진 세마포어</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">초기값 1 -&gt; Lock 역할 수행</text>
+  <rect x="576" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="188" class="t-bold">카운팅 세마포어</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">초기값 N -&gt; 자원 N개 접근 제어</text>
+  <rect x="576" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="224" class="t-bold">순서 제어</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">초기값 0 -&gt; 부모가 자식 완료 대기</text>
+  <rect x="576" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="260" class="t-bold">주의점</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">락 획득 순서 어긋나면 데드락 위험</text>
+  <rect x="576" y="312" width="232" height="26" rx="6" fill="#c8e6cd"/>
+  <text x="692" y="329" text-anchor="middle" class="t-sub">Lock과 순서 제어를 하나로 일반화</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">경쟁 조건(Race Condition): count++는 load-add-store 3단계이므로 인터리빙 시 갱신 손실 발생</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">Condition Variable 사용 시 항상 Lock 보유 상태에서 while(!cond) wait() 패턴 준수</text>
+</svg>

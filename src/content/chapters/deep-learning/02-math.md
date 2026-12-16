@@ -25,6 +25,8 @@ sources:
 - 스칼라는 0차원 수 $x \in \mathbb{R}$, 벡터는 1차원 배열 $\mathbf{x} \in \mathbb{R}^n$, 행렬은 2차원 배열 $\mathbf{A} \in \mathbb{R}^{m \times n}$이다. 차원이 더 높은 배열은 모두 텐서라 부르고, PyTorch의 `torch.tensor`가 이 모두를 한 자료형으로 다룬다.
 - 노름은 벡터의 크기를 재는 도구다. $\ell_1$은 절댓값의 합, $\ell_2$는 제곱합의 제곱근, $\ell_\infty$는 가장 큰 성분의 절댓값이다.
 
+![딥러닝 수학 기초: 텐서 차원(스칼라~4D), 내적/코사인 유사도, 기울기(Gradient)와 교차 엔트로피](../../../assets/chapters/deep-learning/02-math.svg)
+
 $$
 \|\mathbf{x}\|_1 = \sum_i |x_i|, \qquad \|\mathbf{x}\|_2 = \sqrt{\sum_i x_i^2}, \qquad \|\mathbf{x}\|_\infty = \max_i |x_i|
 $$
@@ -120,3 +122,4 @@ $f(x_1, x_2) = x_1^2 + x_1 x_2 + 2x_2^2 - 3x_1$이고 시작점은 $(2, 1)$, 학
 - 층 하나의 계산은 $\mathbf{y} = \mathbf{W}\mathbf{x}$ 꼴의 행렬 곱이며, 차원 맞추기가 첫 번째 검산이다.
 - 기울기는 가장 가파른 증가 방향이므로 학습은 $\mathbf{x} \leftarrow \mathbf{x} - \eta\nabla f$로 진행한다.
 - 주변화와 베이즈 규칙으로 확률을 계산하고, 엔트로피로 분포의 불확실성을 잰다.
+

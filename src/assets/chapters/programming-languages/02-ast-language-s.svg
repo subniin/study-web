@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="추상 구문 트리(AST)와 Language S 노드 계층 구조">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="130.39999999999998" height="24" rx="12" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="85.19999999999999" y="32" text-anchor="middle" class="t-sub">PROG LANG · 02</text>
+  <text x="164.39999999999998" y="33" class="t-title">추상 구문 트리(AST)와 Language S 노드 계층 구조</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="414" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="307" height="23" rx="6" fill="#c8e6cd" stroke="#000000" stroke-width="1"/>
+  <text x="185.5" y="92.5" text-anchor="middle" class="t-sub">수식 3 + 4 * 5의 AST (괄호·세미콜론 제거)</text>
+  <line x1="224" y1="132" x2="130" y2="212" stroke="#000000" stroke-width="1.4"  />
+  <line x1="224" y1="132" x2="312" y2="212" stroke="#000000" stroke-width="1.4"  />
+  <line x1="312" y1="212" x2="252" y2="290" stroke="#000000" stroke-width="1.4"  />
+  <line x1="312" y1="212" x2="368" y2="290" stroke="#000000" stroke-width="1.4"  />
+  <rect x="181" y="117" width="86" height="30" rx="7" fill="#1f1d3d" stroke="#000000" stroke-width="1.35"/>
+  <text x="224" y="136" text-anchor="middle" class="t-inv">Binary(+)</text>
+  <rect x="96" y="198" width="68" height="28" rx="7" fill="#dceeb1" stroke="#000000" stroke-width="1.35"/>
+  <text x="130" y="216" text-anchor="middle" class="t-bold">Int(3)</text>
+  <rect x="269" y="197" width="86" height="30" rx="7" fill="#c5b0f4" stroke="#000000" stroke-width="1.35"/>
+  <text x="312" y="216" text-anchor="middle" class="t-bold">Binary(*)</text>
+  <rect x="218" y="276" width="68" height="28" rx="7" fill="#c8e6cd" stroke="#000000" stroke-width="1.35"/>
+  <text x="252" y="294" text-anchor="middle" class="t-bold">Int(4)</text>
+  <rect x="334" y="276" width="68" height="28" rx="7" fill="#c8e6cd" stroke="#000000" stroke-width="1.35"/>
+  <text x="368" y="294" text-anchor="middle" class="t-bold">Int(5)</text>
+
+  <rect x="450" y="66" width="370" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="462" y="77" width="193" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="558.5" y="92.5" text-anchor="middle" class="t-sub">AST 설계와 Language S</text>
+  <rect x="466" y="110" width="338" height="48" rx="8" fill="#f4ecd6" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="130" class="t-bold">파스 트리(CST) vs AST</text>
+  <text x="480" y="149" class="t-muted">CST는 문법 기호·괄호 모두 포함 / AST는 의미 핵심 노드만 압축</text>
+  <rect x="466" y="168" width="338" height="48" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="188" class="t-bold">Language S 최상위 구조</text>
+  <text x="480" y="207" class="t-muted">Program = Decls(변수 선언) + Stmts(실행 문장)</text>
+  <rect x="466" y="226" width="338" height="48" rx="8" fill="#c8e6cd" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="246" class="t-bold">Stmt(문장) 노드 계층</text>
+  <text x="480" y="265" class="t-muted">Assignment, If, While, Block, Print, Skip 등</text>
+  <rect x="466" y="284" width="338" height="48" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="304" class="t-bold">Expr(식) 노드 계층</text>
+  <text x="480" y="323" class="t-muted">Binary, Unary, Identifier, Value(Int/Bool/Str)</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">AST는 파서와 후속 단계(타입 검사기 · 인터프리터 · 코드 생성기)를 연결하는 중간 표현(IR)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">객체지향 구현에서는 AST 각 노드가 추상 클래스(Stmt/Expr)를 상속해 다형성으로 순회·평가</text>
+</svg>

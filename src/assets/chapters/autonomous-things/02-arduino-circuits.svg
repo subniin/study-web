@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="Arduino와 회로 기초: 옴의 법칙 · ADC · PWM · 스케치 구조">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">AUTONOMOUS · 02</text>
+  <text x="172" y="33" class="t-title">Arduino와 회로 기초: 옴의 법칙 · ADC · PWM · 스케치 구조</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="164.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="114.25" y="92.5" text-anchor="middle" class="t-sub">회로 계산 &amp; ADC/PWM</text>
+  <text x="34" y="118" class="t-bold">전기 기초와 디지털-아날로그 변환</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">옴의 법칙 &amp; 전력</text>
+  <text x="392" y="152" text-anchor="end" class="t-mono">V = I · R,   P = V · I = I²R</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">LED 보호 저항</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">R = (V_s - V_LED) / I_LED (과전류 방지)</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">ADC (10-bit)</text>
+  <text x="392" y="224" text-anchor="end" class="t-mono">0~5V 아날로그 -&gt; 0 ~ 1023 (2^10 - 1)</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">PWM (8-bit, ~핀)</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">0~255 듀티 사이클 고속 스위칭으로 평균 전압 제어</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">평균 출력 전압 = V_cc × (Duty Cycle %)</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="231" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="555.5" y="92.5" text-anchor="middle" class="t-sub">Arduino 스케치(Sketch) 구조</text>
+  <text x="442" y="118" class="t-bold">setup() 1회 실행 -&gt; loop() 무한 반복</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">void setup()</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">전원 인가 시 1회: pinMode(), Serial.begin()</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">void loop()</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">센서 읽기 -&gt; 판단 -&gt; 액추에이터 출력 무한 반복</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">디지털 입출력</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">digitalRead / digitalWrite (HIGH 5V / LOW 0V)</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">아날로그 입출력</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">analogRead(A0: 0~1023) / analogWrite(PWM: 0~255)</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">Pull-up / Pull-down 저항으로 버튼 플로팅 방지</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">예: 5V 전원, LED 순방향 2V, 20mA(0.02A) -&gt; R = (5 - 2) / 0.02 = 150 Ω (직렬 연결)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">PWM은 실제 아날로그 전압을 바꾸는 것이 아니라 5V ON/OFF 시간 비율(Duty Cycle)로 밝기·모터 속도를 제어</text>
+</svg>

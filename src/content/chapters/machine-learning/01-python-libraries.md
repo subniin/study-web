@@ -39,6 +39,8 @@ sources:
 
 Python 기본 리스트는 원소별 벡터 연산을 직접 지원하지 않고 반복문 속도가 느리다. **NumPy**는 연속 메모리에 같은 타입의 수치를 저장하는 `ndarray`를 제공해 고속 선형대수 연산을 수행한다.
 
+![NumPy 2차원 배열 axis=0(열 방향) vs axis=1(행 방향) 집계와 브로드캐스팅·Pandas/Matplotlib 생태계](../../../assets/chapters/machine-learning/01-python-libraries.svg)
+
 - **생성 및 형태**: `np.array()`, `np.arange()`, `np.zeros()`, `np.ones()`, `np.random.rand()`(균일 분포 $[0,1)$), `np.random.randn()`(표준정규분포), `reshape()`, `ndim`, `shape`.
 - **연산 구분**: `*`는 **원소별 곱(element-wise)**이고, 행렬 곱(내적)은 `np.dot(A, B)` 또는 `A @ B`다. 전치는 `A.T`다.
 - **결합**: `np.vstack()`(수직으로 행 쌓기), `np.hstack()`(수평으로 열 붙이기).
@@ -127,3 +129,4 @@ B = np.array([[1, 0],
 - NumPy는 `*`로 원소별 곱, `@`/`np.dot`으로 행렬 곱을 수행하며, `(M, N)` 배열에서 `axis=0`은 열별 집계, `axis=1`은 행별 집계다.
 - Pandas `DataFrame`에서 `loc`은 라벨 기반(끝점 포함), `iloc`은 정수 위치 기반(끝점 제외) 선택이다.
 - Matplotlib의 `fig, ax = plt.subplots()` 구조로 데이터를 시각화해 분포와 모델 경계를 점검한다.
+

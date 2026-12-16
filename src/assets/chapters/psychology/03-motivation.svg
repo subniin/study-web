@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="동기(Motivation): 동기화 과정과 주요 이론 · 자기결정이론">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#efd4d4" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">PSYCHOLOGY · 03</text>
+  <text x="172" y="33" class="t-title">동기(Motivation): 동기화 과정과 주요 이론 · 자기결정이론</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">1. NEED</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">욕구 (결핍 상태)</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">생리적·심리적 불균형</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">예: 혈당 저하·소속 결핍</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#f3c9b6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#f3c9b6"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">2. DRIVE</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">추동 (긴장·각성)</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">항상성 회복을 위한</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">내적 긴장 상태 발생</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">3. BEHAVIOR</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">목표 지향 행동</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">방향·강도·지속성 결정</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">유인(Incentive) 영향</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">4. GOAL</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">목표 달성 · 해소</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">긴장 감소·만족감</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">항상성(Homeostasis) 복원</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="136" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="100" y="226.5" text-anchor="middle" class="t-sub">동기이론의 4가지 관점</text>
+  <text x="36" y="254" class="t-body">• 추동감소이론: 생리적 항상성 유지(배고픔·갈증) 설명</text>
+  <text x="36" y="274" class="t-body">• 최적각성이론(여키스-도슨): 적정 각성 수준에서 수행 최고(역U자)</text>
+  <text x="36" y="294" class="t-body">• 매슬로 욕구위계: 생리 -&gt; 안전 -&gt; 소속 -&gt; 존중 -&gt; 자아실현</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="231" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="555.5" y="226.5" text-anchor="middle" class="t-sub">자기결정이론(SDT) 3대 기본 심리욕구</text>
+  <text x="444" y="254" class="t-body">• 자율성(Autonomy): 스스로 선택하고 통제한다는 느낌</text>
+  <text x="444" y="274" class="t-body">• 유능감(Competence): 과제를 효과적으로 해낼 수 있다는 효능감</text>
+  <text x="444" y="294" class="t-body">• 관계성(Relatedness): 타인과 따뜻하게 연결·소속된 느낌</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">내재적 동기(활동 자체의 즐거움) vs 외재적 동기(보상·처벌)  |  과잉정당화 효과: 지나친 외적 보상이 내재 동기 약화</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">섭식 동기: 시상하부(포만·공복 중추), 렙틴(포만 호르몬)·그렐린(식욕 촉진)과 환경·심리 단서가 복합 작용</text>
+</svg>

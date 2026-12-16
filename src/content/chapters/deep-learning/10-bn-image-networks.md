@@ -30,6 +30,8 @@ sources:
 
 미니배치 $\mathcal{B}$의 한 특징(채널)에 대해 평균과 분산으로 표준화하고, 학습 가능한 $\gamma, \beta$로 크기와 이동을 되돌린다.
 
+![Batch Normalization 4단계 계산(평균, 분산, 정규화, γ/β 복원)과 학습 vs 추론 시 차이](../../../assets/chapters/deep-learning/10-bn-image-networks.svg)
+
 $$
 \mu_{\mathcal{B}} = \frac{1}{m}\sum_{i}x_i, \quad \sigma_{\mathcal{B}}^2 = \frac{1}{m}\sum_i (x_i-\mu_{\mathcal{B}})^2, \quad \hat{x}_i = \frac{x_i-\mu_{\mathcal{B}}}{\sqrt{\sigma_{\mathcal{B}}^2+\varepsilon}}, \quad y_i = \gamma\hat{x}_i + \beta
 $$
@@ -108,3 +110,4 @@ bn.eval();  y_eval = bn(x)     # 저장된 이동 평균 사용
 - 층을 거치며 활성값의 분산이 변하면 학습이 불안정하므로 He, Xavier 초기화와 배치 정규화로 크기를 유지한다.
 - 배치 정규화는 배치 통계로 표준화한 뒤 $\gamma,\beta$로 되돌리며, 추론에서는 이동 평균 통계를 쓴다.
 - 이미지에 완전 연결 층을 쓰면 공간 구조를 잃고 파라미터가 폭발하므로 CNN이 필요하다.
+

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="함수(Functions): 단사 · 전사 · 전단사 및 역함수 조건">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="160.79999999999998" height="24" rx="12" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="100.39999999999999" y="32" text-anchor="middle" class="t-sub">DISCRETE MATH · 07</text>
+  <text x="194.79999999999998" y="33" class="t-title">함수(Functions): 단사 · 전사 · 전단사 및 역함수 조건</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="232" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="148" y="92.5" text-anchor="middle" class="t-sub">단사 (Injective · 1-to-1)</text>
+  <text x="34" y="118" class="t-bold">서로 다른 입력 -&gt; 서로 다른 출력</text>
+  <line x1="32" y1="128" x2="264" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">정의</text>
+  <text x="256" y="152" text-anchor="end" class="t-muted">f(a) = f(b) =&gt; a = b</text>
+  <rect x="32" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">유한집합 조건</text>
+  <text x="256" y="188" text-anchor="end" class="t-mono">|정의역 X| ≤ |공역 Y|</text>
+  <rect x="32" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">비둘기집 원리</text>
+  <text x="256" y="224" text-anchor="end" class="t-muted">|X| &gt; |Y|이면 단사 함수 절대 불가</text>
+  <rect x="32" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">예시 (R-&gt;R)</text>
+  <text x="256" y="260" text-anchor="end" class="t-muted">f(x) = e^x (단사 O, 전사 X)</text>
+  <rect x="32" y="312" width="232" height="26" rx="6" fill="#dceeb1"/>
+  <text x="148" y="329" text-anchor="middle" class="t-sub">공역 원소에 화살표 최대 1개</text>
+
+  <rect x="292" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="304" y="77" width="231" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="419.5" y="92.5" text-anchor="middle" class="t-sub">전사 (Surjective · Onto)</text>
+  <text x="306" y="118" class="t-bold">치역 = 공역 (남는 공역 원소 없음)</text>
+  <line x1="304" y1="128" x2="536" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="304" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="152" class="t-bold">정의</text>
+  <text x="528" y="152" text-anchor="end" class="t-muted">∀y ∈ Y, ∃x ∈ X s.t. f(x) = y</text>
+  <rect x="304" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="188" class="t-bold">유한집합 조건</text>
+  <text x="528" y="188" text-anchor="end" class="t-mono">|정의역 X| ≥ |공역 Y|</text>
+  <rect x="304" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="224" class="t-bold">공역 의존성</text>
+  <text x="528" y="224" text-anchor="end" class="t-muted">같은 식이라도 공역에 따라 전사 여부 달라짐</text>
+  <rect x="304" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="260" class="t-bold">예시 (R-&gt;R)</text>
+  <text x="528" y="260" text-anchor="end" class="t-muted">f(x) = x^3 - x (전사 O, 단사 X)</text>
+  <rect x="304" y="312" width="232" height="26" rx="6" fill="#f4ecd6"/>
+  <text x="420" y="329" text-anchor="middle" class="t-sub">공역 원소에 화살표 최소 1개</text>
+
+  <rect x="564" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="576" y="77" width="221.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="686.75" y="92.5" text-anchor="middle" class="t-sub">전단사 (Bijective) &amp; 역함수</text>
+  <text x="578" y="118" class="t-bold">단사 ∧ 전사 (일대일 대응)</text>
+  <line x1="576" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="576" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="152" class="t-bold">역함수 조건</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">f^(-1) 존재 &lt;-&gt; f가 전단사(Bijective)</text>
+  <rect x="576" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="188" class="t-bold">유한집합 조건</text>
+  <text x="800" y="188" text-anchor="end" class="t-mono">|X| = |Y| 필수</text>
+  <rect x="576" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="224" class="t-bold">합성 역함수</text>
+  <text x="800" y="224" text-anchor="end" class="t-mono">(g ∘ f)^(-1) = f^(-1) ∘ g^(-1)</text>
+  <rect x="576" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="260" class="t-bold">바닥/천장 함수</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">⌊-2.3⌋ = -3,  ⌈-2.3⌉ = -2 (음수 주의!)</text>
+  <rect x="576" y="312" width="232" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="692" y="329" text-anchor="middle" class="t-sub">공역 모든 원소에 화살표 정확히 1개</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">합성함수 (g ∘ f)(x) = g(f(x)): 오른쪽 함수 f를 먼저 적용한 뒤 결과를 왼쪽 함수 g에 대입</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">음수 바닥/천장 함정: 바닥 ⌊x⌋는 x 이하 최대 정수(-2.3 -&gt; -3), 천장 ⌈x⌉는 x 이상 최소 정수(-2.3 -&gt; -2)</text>
+</svg>

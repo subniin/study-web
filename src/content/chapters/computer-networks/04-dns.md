@@ -26,6 +26,8 @@ sources:
 
 반복(iterated) 질의에서는 로컬 서버가 루트, TLD, 권한 서버에 차례로 직접 물어보고 각 서버는 다음에 물어볼 곳을 알려 준다. 재귀(recursive) 질의에서는 질의받은 서버가 다음 서버에 대신 물어보고 최종 답을 돌려준다. 재귀는 윗 계층 서버의 부담이 커서 실제로는 호스트에서 로컬 서버까지만 재귀, 그 뒤는 반복을 주로 쓴다. 로컬 서버는 답을 일정 시간(TTL) 캐시해 같은 질의를 줄인다. TLD 서버 주소는 거의 항상 캐시에 있어 루트 서버 질의는 드물다.
 
+![DNS 계층 구조(Local, Root, TLD, Authoritative)와 반복 질의(Iterative) 흐름도](../../../assets/chapters/computer-networks/04-dns.svg)
+
 <p class="source">근거: cn-04, iterated와 recursive query 구간</p>
 
 ### 리소스 레코드
@@ -74,3 +76,4 @@ sources:
 - DNS는 계층형 분산 DB이며 루트, TLD, 권한 서버 순으로 좁혀 간다.
 - 캐시는 TTL 동안 질의 횟수를 줄인다.
 - 레코드 종류: A, AAAA, NS, CNAME, MX.
+

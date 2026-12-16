@@ -26,6 +26,8 @@ sources:
 
 확률실험의 모든 가능한 결과 집합이 **표본공간 $S$**, 그 부분집합이 **사건(event)**이다. 확률함수 $P$는 $0 \le P(A) \le 1$, $P(S) = 1$, 서로 배반($A \cap B = \emptyset$)일 때 $P(A \cup B) = P(A) + P(B)$를 만족한다. 일반 두 사건의 덧셈법칙은 $P(A \cup B) = P(A) + P(B) - P(A \cap B)$다.
 
+![조건부 확률, 전확률 법칙, 베이즈 정리(사전확률 -> 사후확률 갱신) 및 기댓값·분산 선형변환](../../../assets/chapters/statistics/05-probability.svg)
+
 - **조건부 확률**: $P(B) > 0$일 때 $B$가 일어난 조건 하에서 $A$가 일어날 확률은
   $$
   P(A \mid B) = \frac{P(A \cap B)}{P(B)} \implies P(A \cap B) = P(B)P(A \mid B)
@@ -105,3 +107,4 @@ $$
 - 독립은 $P(A \cap B) = P(A)P(B)$, 배반은 $A \cap B = \emptyset$이며, 양의 확률을 가진 두 사건은 동시에 배반이면서 독립일 수 없다.
 - 베이즈 정리는 전확률 정리를 분모로 삼아 새 관측($A$) 후 원인($B_i$)의 사후 확률을 갱신한다.
 - $\operatorname{Var}(X) = E(X^2) - [E(X)]^2$이며, 독립인 $X, Y$에 대해 $\operatorname{Var}(aX \pm bY) = a^2\operatorname{Var}(X) + b^2\operatorname{Var}(Y)$다.
+

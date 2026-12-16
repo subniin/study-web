@@ -31,6 +31,8 @@ sources:
 
 단순히 층만 쌓은 깊은 망은 어느 깊이부터 훈련 오차 자체가 올라간다(degradation). 이는 과적합이 아니라 최적화의 어려움이다. 층별 야코비안이 곱해져 기울기가 소실하거나 폭발하기 때문이다. 배치 정규화로 완화해도 한계가 있다.
 
+![CNN 아키텍처 진화(AlexNet -> VGG -> ResNet Skip Connection)와 U-Net 분할·전이 학습](../../../assets/chapters/deep-learning/12-cnn-applications.svg)
+
 잔차 연결은 블록의 출력을 $\mathbf{y} = \mathbf{x} + g(\mathbf{x})$로 두고 $g$가 잔차 $f(\mathbf{x}) - \mathbf{x}$를 배우게 한다. 추가 파라미터는 없다. 미분하면
 
 $$
@@ -123,3 +125,4 @@ net.fc = torch.nn.Linear(net.fc.in_features, 5)  # 새 5클래스 헤드만 학�
 - AlexNet은 ReLU, 드롭아웃, GPU로 깊은 CNN을 가능하게 했고 VGG는 $3\times3$ 반복으로 깊이를 키웠다.
 - 잔차 연결은 $\partial\mathbf{y}/\partial\mathbf{x} = \mathbf{I} + \partial g/\partial\mathbf{x}$ 덕에 매우 깊은 망의 학습을 가능하게 한다.
 - 분할은 인코더 디코더와 스킵 연결을 쓰고 IoU로 평가하며, 전이 학습은 데이터 양과 도메인으로 방식을 고른다.
+
