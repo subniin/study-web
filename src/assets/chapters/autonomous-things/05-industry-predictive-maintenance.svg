@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -60,16 +60,19 @@
   <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
   <rect x="32" y="211" width="164.5" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
   <text x="114.25" y="226.5" text-anchor="middle" class="t-sub">설비 정비 전략 3단계 진화</text>
-  <text x="36" y="254" class="t-body">• 사후보전(BM): 고장 난 뒤 수리 -&gt; 예기치 않은 가동 중단(손실 최대)</text>
-  <text x="36" y="274" class="t-body">• 예방보전(PM): 정해진 주기마다 교체 -&gt; 멀쩡한 부품 조기 폐기(과잉정비)</text>
-  <text x="36" y="294" class="t-body">• 예지보전(PdM/CBM): 실시간 상태 기반 고장 시점 예측 -&gt; 최적 시점 정비!</text>
+  <text x="36" y="252" class="t-body">• 사후보전(BM): 고장 난 뒤 수리 -&gt; 예기치 않은 가동 중단(손실 최대)</text>
+  <text x="36" y="274" class="t-body">• 예방보전(PM): 정해진 주기마다 교체</text>
+  <text x="46" y="290" class="t-body">-&gt; 멀쩡한 부품 조기 폐기(과잉정비)</text>
+  <text x="36" y="312" class="t-body">• 예지보전(PdM/CBM): 실시간 상태 기반 고장 시점 예측</text>
+  <text x="46" y="328" class="t-body">-&gt; 최적 시점 정비!</text>
 
   <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
   <rect x="440" y="211" width="202.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
   <text x="541.25" y="226.5" text-anchor="middle" class="t-sub">산업혁명 1차 -&gt; 4차 핵심 동력</text>
   <text x="444" y="254" class="t-body">• 1차(증기·기계화) -&gt; 2차(전기·대량생산) -&gt; 3차(컴퓨터·자동화)</text>
   <text x="444" y="274" class="t-body">• 4차 산업혁명: CPS(사이버물리시스템) + IoT + AI + 디지털 트윈</text>
-  <text x="444" y="294" class="t-body">• 초연결·초지능화로 에너지 효율 극대화 및 자율 제조(스마트 팩토리) 실현</text>
+  <text x="444" y="294" class="t-body">• 초연결·초지능화로 에너지 효율 극대화 및</text>
+  <text x="454" y="311" class="t-body">자율 제조(스마트 팩토리) 실현</text>
 
   <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
   <text x="420" y="384" text-anchor="middle" class="t-inv">PHM(Prognostics and Health Management): 설비 상태 진단 -&gt; 잔여 유효 수명(RUL) 예측 -&gt; 선제적 정비</text>

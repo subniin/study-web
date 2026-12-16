@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -27,18 +27,18 @@
   <text x="109.5" y="92.5" text-anchor="middle" class="t-sub">비지속 HTTP (1.0)</text>
   <text x="34" y="118" class="t-bold">객체마다 TCP 연결 새로 수립</text>
   <line x1="32" y1="128" x2="264" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="32" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="152" class="t-bold">객체 1개</text>
-  <text x="256" y="152" text-anchor="end" class="t-mono">2 RTT + 전송 시간</text>
-  <rect x="32" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="188" class="t-bold">객체 N개(직렬)</text>
-  <text x="256" y="188" text-anchor="end" class="t-mono">2(N+1) RTT</text>
-  <rect x="32" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="224" class="t-bold">단점</text>
-  <text x="256" y="224" text-anchor="end" class="t-muted">연결 오버헤드·OS 버퍼 낭비</text>
-  <rect x="32" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="260" class="t-bold">상태 관리</text>
-  <text x="256" y="260" text-anchor="end" class="t-muted">Stateless -&gt; Cookie로 보완</text>
+  <rect x="32" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="148" class="t-bold">객체 1개</text>
+  <text x="40" y="166" class="t-mono">2 RTT + 전송 시간</text>
+  <rect x="32" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="192" class="t-bold">객체 N개(직렬)</text>
+  <text x="40" y="210" class="t-mono">2(N+1) RTT</text>
+  <rect x="32" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="236" class="t-bold">단점</text>
+  <text x="40" y="254" class="t-muted">연결 오버헤드·OS 버퍼 낭비</text>
+  <rect x="32" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="280" class="t-bold">상태 관리</text>
+  <text x="40" y="298" class="t-muted">Stateless -&gt; Cookie로 보완</text>
   <rect x="32" y="312" width="232" height="26" rx="6" fill="#f3c9b6"/>
   <text x="148" y="329" text-anchor="middle" class="t-sub">매 객체마다 TCP 3-Way Handshake</text>
 
@@ -47,18 +47,18 @@
   <text x="395.75" y="92.5" text-anchor="middle" class="t-sub">지속 HTTP (1.1 / 2)</text>
   <text x="306" y="118" class="t-bold">단일 TCP 연결 재사용</text>
   <line x1="304" y1="128" x2="536" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="304" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="152" class="t-bold">연결 수립</text>
-  <text x="528" y="152" text-anchor="end" class="t-muted">최초 1 RTT만 소요</text>
-  <rect x="304" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="188" class="t-bold">객체 N개</text>
-  <text x="528" y="188" text-anchor="end" class="t-mono">1 RTT + N RTT (파이프 시 ~2 RTT)</text>
-  <rect x="304" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="224" class="t-bold">웹 캐시(Proxy)</text>
-  <text x="528" y="224" text-anchor="end" class="t-muted">If-Modified-Since 조건부 GET</text>
-  <rect x="304" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="260" class="t-bold">HTTP/2</text>
-  <text x="528" y="260" text-anchor="end" class="t-muted">프레임 멀티플렉싱 (HOL 완화)</text>
+  <rect x="304" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="148" class="t-bold">연결 수립</text>
+  <text x="312" y="166" class="t-muted">최초 1 RTT만 소요</text>
+  <rect x="304" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="192" class="t-bold">객체 N개</text>
+  <text x="312" y="210" class="t-mono">1 RTT + N RTT (파이프 시 ~2 RTT)</text>
+  <rect x="304" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="236" class="t-bold">웹 캐시(Proxy)</text>
+  <text x="312" y="254" class="t-muted">If-Modified-Since 조건부 GET</text>
+  <rect x="304" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="280" class="t-bold">HTTP/2</text>
+  <text x="312" y="298" class="t-muted">프레임 멀티플렉싱 (HOL 완화)</text>
   <rect x="304" y="312" width="232" height="26" rx="6" fill="#dceeb1"/>
   <text x="420" y="329" text-anchor="middle" class="t-sub">지연 단축 · 서버 부하 감소</text>
 
@@ -67,18 +67,18 @@
   <text x="667.75" y="92.5" text-anchor="middle" class="t-sub">이메일 (SMTP / IMAP)</text>
   <text x="578" y="118" class="t-bold">Push(송신) vs Pull(수신)</text>
   <line x1="576" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="576" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="152" class="t-bold">SMTP (25)</text>
-  <text x="800" y="152" text-anchor="end" class="t-muted">송신·서버 간 Push 프로토콜</text>
-  <rect x="576" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="188" class="t-bold">지속 TCP</text>
-  <text x="800" y="188" text-anchor="end" class="t-muted">7-bit ASCII 메시지 전송</text>
-  <rect x="576" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="224" class="t-bold">IMAP / POP3</text>
-  <text x="800" y="224" text-anchor="end" class="t-muted">메일 서버에서 Pull 수신</text>
-  <rect x="576" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="260" class="t-bold">HTTP 웹메일</text>
-  <text x="800" y="260" text-anchor="end" class="t-muted">브라우저-서버 간 HTTP 사용</text>
+  <rect x="576" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="148" class="t-bold">SMTP (25)</text>
+  <text x="584" y="166" class="t-muted">송신·서버 간 Push 프로토콜</text>
+  <rect x="576" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="192" class="t-bold">지속 TCP</text>
+  <text x="584" y="210" class="t-muted">7-bit ASCII 메시지 전송</text>
+  <rect x="576" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="236" class="t-bold">IMAP / POP3</text>
+  <text x="584" y="254" class="t-muted">메일 서버에서 Pull 수신</text>
+  <rect x="576" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="280" class="t-bold">HTTP 웹메일</text>
+  <text x="584" y="298" class="t-muted">브라우저-서버 간 HTTP 사용</text>
   <rect x="576" y="312" width="232" height="26" rx="6" fill="#c5b0f4"/>
   <text x="692" y="329" text-anchor="middle" class="t-sub">송신은 SMTP, 수신은 IMAP/HTTP</text>
 

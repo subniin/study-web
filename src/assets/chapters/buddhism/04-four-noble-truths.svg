@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -71,9 +71,11 @@
   <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
   <rect x="440" y="211" width="212" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
   <text x="546" y="226.5" text-anchor="middle" class="t-sub">고(苦)의 8가지 (사고 + 4가지)</text>
-  <text x="444" y="254" class="t-body">• 사고(四苦): 생(生)·노(老)·병(病)·사(死)</text>
-  <text x="444" y="274" class="t-body">• 추가 4고: 애별리고(사랑 이별) · 원증회고(미움 만남) · 구부득고(못 얻음) · 오취온고</text>
-  <text x="444" y="294" class="t-body">• 인생이 무조건 비관적이라는 뜻이 아니라, 무상한 것에 집착할 때 괴로움이 생긴다는 통찰</text>
+  <text x="444" y="252" class="t-body">• 사고(四苦): 생(生)·노(老)·병(病)·사(死)</text>
+  <text x="444" y="273" class="t-body">• 추가 4고: 애별리고(사랑 이별) · 원증회고(미움 만남)</text>
+  <text x="454" y="289" class="t-body">· 구부득고(못 얻음) · 오취온고</text>
+  <text x="444" y="311" class="t-body">• 인생이 무조건 비관적이라는 뜻이 아니라,</text>
+  <text x="454" y="327" class="t-body">무상한 것에 집착할 때 괴로움이 생긴다는 통찰</text>
 
   <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
   <text x="420" y="384" text-anchor="middle" class="t-inv">사성제 2중 인과 구조: 유전문(고 &lt;- 집: 고통의 발생 인과)  |  환멸문(멸 &lt;- 도: 고통 소멸의 실천 인과)</text>

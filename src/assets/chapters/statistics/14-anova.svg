@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -25,37 +25,43 @@
   <rect x="20" y="66" width="414" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
   <rect x="32" y="77" width="345" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
   <text x="204.5" y="92.5" text-anchor="middle" class="t-sub">One-Way ANOVA 분산분석표 (집단 k, 총 표본 N)</text>
-  <text x="132" y="122" text-anchor="middle" class="t-mono">제곱합 SS</text>
-  <text x="204" y="122" text-anchor="middle" class="t-mono">자유도 df</text>
-  <text x="276" y="122" text-anchor="middle" class="t-mono">평균제곱 MS</text>
-  <text x="348" y="122" text-anchor="middle" class="t-mono">F 비</text>
-  <text x="86" y="158" text-anchor="end" class="t-mono">처리(집단간)</text>
-  <rect x="96" y="132" width="72" height="44" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
-  <text x="132" y="158" text-anchor="middle" class="t-mono">SSB (SSTr)</text>
-  <rect x="168" y="132" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="204" y="158" text-anchor="middle" class="t-mono">k - 1</text>
-  <rect x="240" y="132" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="276" y="158" text-anchor="middle" class="t-mono">MSB=SSB/(k-1)</text>
-  <rect x="312" y="132" width="72" height="44" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
-  <text x="348" y="158" text-anchor="middle" class="t-mono">MSB/MSW</text>
-  <text x="86" y="202" text-anchor="end" class="t-mono">오차(집단내)</text>
-  <rect x="96" y="176" width="72" height="44" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
-  <text x="132" y="202" text-anchor="middle" class="t-mono">SSW (SSE)</text>
-  <rect x="168" y="176" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="204" y="202" text-anchor="middle" class="t-mono">N - k</text>
-  <rect x="240" y="176" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="276" y="202" text-anchor="middle" class="t-mono">MSW=SSW/(N-k)</text>
-  <rect x="312" y="176" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="348" y="202" text-anchor="middle" class="t-mono">-</text>
-  <text x="86" y="246" text-anchor="end" class="t-mono">총계</text>
-  <rect x="96" y="220" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="132" y="246" text-anchor="middle" class="t-mono">SST</text>
-  <rect x="168" y="220" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="204" y="246" text-anchor="middle" class="t-mono">N - 1</text>
-  <rect x="240" y="220" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="276" y="246" text-anchor="middle" class="t-mono">-</text>
-  <rect x="312" y="220" width="72" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
-  <text x="348" y="246" text-anchor="middle" class="t-mono">-</text>
+  <text x="150" y="126" text-anchor="middle" class="t-bold">제곱합 SS</text>
+  <text x="218" y="126" text-anchor="middle" class="t-bold">자유도 df</text>
+  <text x="300" y="126" text-anchor="middle" class="t-bold">평균제곱 MS</text>
+  <text x="389" y="126" text-anchor="middle" class="t-bold">F 비</text>
+  <text x="68" y="160" text-anchor="middle" class="t-bold">처리</text>
+  <text x="68" y="177" text-anchor="middle" class="t-muted">(집단간)</text>
+  <rect x="110" y="138" width="80" height="54" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="150" y="162" text-anchor="middle" class="t-mono">SSB</text>
+  <text x="150" y="179" text-anchor="middle" class="t-muted">(SSTr)</text>
+  <rect x="190" y="138" width="56" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="218" y="169" text-anchor="middle" class="t-mono">k - 1</text>
+  <rect x="246" y="138" width="108" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="300" y="161" text-anchor="middle" class="t-mono">MSB =</text>
+  <text x="300" y="179" text-anchor="middle" class="t-mono">SSB/(k-1)</text>
+  <rect x="354" y="138" width="70" height="54" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <text x="389" y="169" text-anchor="middle" class="t-mono">MSB/MSW</text>
+  <text x="68" y="214" text-anchor="middle" class="t-bold">오차</text>
+  <text x="68" y="231" text-anchor="middle" class="t-muted">(집단내)</text>
+  <rect x="110" y="192" width="80" height="54" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="150" y="216" text-anchor="middle" class="t-mono">SSW</text>
+  <text x="150" y="233" text-anchor="middle" class="t-muted">(SSE)</text>
+  <rect x="190" y="192" width="56" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="218" y="223" text-anchor="middle" class="t-mono">N - k</text>
+  <rect x="246" y="192" width="108" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="300" y="215" text-anchor="middle" class="t-mono">MSW =</text>
+  <text x="300" y="233" text-anchor="middle" class="t-mono">SSW/(N-k)</text>
+  <rect x="354" y="192" width="70" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="389" y="223" text-anchor="middle" class="t-mono">-</text>
+  <text x="68" y="277" text-anchor="middle" class="t-bold">총계</text>
+  <rect x="110" y="246" width="80" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="150" y="277" text-anchor="middle" class="t-mono">SST</text>
+  <rect x="190" y="246" width="56" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="218" y="277" text-anchor="middle" class="t-mono">N - 1</text>
+  <rect x="246" y="246" width="108" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="300" y="277" text-anchor="middle" class="t-mono">-</text>
+  <rect x="354" y="246" width="70" height="54" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="389" y="277" text-anchor="middle" class="t-mono">-</text>
 
   <rect x="450" y="66" width="370" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
   <rect x="462" y="77" width="193" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
@@ -68,7 +74,7 @@
   <text x="480" y="207" class="t-muted">H0(모든 μ_i 같음) 거짓이면 집단 간 차이(MSB)가 커져 F 급증</text>
   <rect x="466" y="226" width="338" height="48" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.15"/>
   <text x="480" y="246" class="t-bold">사후 다중비교 (Post-hoc)</text>
-  <text x="480" y="265" class="t-muted">F 기각 후 &quot;어느 쌍이 다른지&quot; Tukey HSD / Bonferroni / Scheffé 수행</text>
+  <text x="480" y="265" class="t-muted">F 기각 후 차이 쌍 탐색: Tukey HSD · Bonferroni · Scheffé</text>
   <rect x="466" y="284" width="338" height="48" rx="8" fill="#c8e6cd" stroke="#000000" stroke-width="1.15"/>
   <text x="480" y="304" class="t-bold">이원분산분석 (Two-Way)</text>
   <text x="480" y="323" class="t-muted">요인 A 주효과 + 요인 B 주효과 + 교호작용(A×B) 동시 검정</text>
