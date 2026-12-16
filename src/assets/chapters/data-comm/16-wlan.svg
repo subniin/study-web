@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -23,16 +23,14 @@
   <text x="164.39999999999998" y="33" class="t-title">IEEE 802.11 WLAN: CSMA/CA와 RTS/CTS · NAV</text>
   <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
   <rect x="20" y="66" width="530" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
-  <rect x="32" y="77" width="155" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
-  <text x="109.5" y="92.5" text-anchor="middle" class="t-sub">시간 흐름 / 메시지 교환</text>
   <line x1="108" y1="112" x2="108" y2="334" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,4"/>
-  <rect x="46" y="80" width="124" height="32" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.3"/>
+  <rect x="36" y="80" width="144" height="32" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.3"/>
   <text x="108" y="100" text-anchor="middle" class="t-bold">송신국 A</text>
   <line x1="285" y1="112" x2="285" y2="334" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,4"/>
-  <rect x="223" y="80" width="124" height="32" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.3"/>
+  <rect x="213" y="80" width="144" height="32" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.3"/>
   <text x="285" y="100" text-anchor="middle" class="t-bold">수신국 B (AP)</text>
   <line x1="462" y1="112" x2="462" y2="334" stroke="#000000" stroke-width="1.3" stroke-dasharray="4,4"/>
-  <rect x="400" y="80" width="124" height="32" rx="8" fill="#c8e6cd" stroke="#000000" stroke-width="1.3"/>
+  <rect x="386" y="80" width="152" height="32" rx="8" fill="#c8e6cd" stroke="#000000" stroke-width="1.3"/>
   <text x="462" y="100" text-anchor="middle" class="t-bold">은닉국 C (A 불가청)</text>
   <rect x="52" y="122" width="112" height="22" rx="5" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
   <text x="108" y="137" text-anchor="middle" class="t-sub">DIFS + Backoff</text>
@@ -43,7 +41,7 @@
   <rect x="100.5" y="191" width="192" height="17" rx="4" fill="#ffffff"/>
   <text x="196.5" y="203" text-anchor="middle" class="t-mono">SIFS 후 CTS 응답</text>
   <line x1="285" y1="236" x2="462" y2="250" stroke="#000000" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr)"/>
-  <rect x="277.5" y="225" width="192" height="17" rx="4" fill="#ffffff"/>
+  <rect x="268.5" y="225" width="210" height="17" rx="4" fill="#ffffff"/>
   <text x="373.5" y="237" text-anchor="middle" class="t-mono">CTS 수신 -&gt; NAV 설정(침묵)</text>
   <line x1="108" y1="270" x2="285" y2="284" stroke="#1f1d3d" stroke-width="1.6"  marker-end="url(#arr)"/>
   <rect x="100.5" y="259" width="192" height="17" rx="4" fill="#ffffff"/>

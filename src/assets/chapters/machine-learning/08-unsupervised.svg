@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -27,18 +27,18 @@
   <text x="133.25" y="92.5" text-anchor="middle" class="t-sub">K-means / K-means++</text>
   <text x="34" y="118" class="t-bold">중심점(Centroid) 기반 분할</text>
   <line x1="32" y1="128" x2="264" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="32" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="152" class="t-bold">반복 2단계</text>
-  <text x="256" y="152" text-anchor="end" class="t-muted">① 가장 가까운 중심 할당 ② 평균으로 중심 갱신</text>
-  <rect x="32" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="188" class="t-bold">K-means++</text>
-  <text x="256" y="188" text-anchor="end" class="t-muted">거리 제곱 비례 확률로 초기 중심 분산 배치</text>
-  <rect x="32" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="224" class="t-bold">최적 K 선택</text>
-  <text x="256" y="224" text-anchor="end" class="t-muted">Elbow 방법(Inertia) · 실루엣 계수(s ∈ [-1,1])</text>
-  <rect x="32" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="260" class="t-bold">한계</text>
-  <text x="256" y="260" text-anchor="end" class="t-muted">구형(원형) 군집 가정, 이상치에 민감</text>
+  <rect x="32" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="148" class="t-bold">반복 2단계</text>
+  <text x="40" y="166" class="t-muted">① 최근접 중심 할당 ② 평균으로 중심 갱신</text>
+  <rect x="32" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="192" class="t-bold">K-means++</text>
+  <text x="40" y="210" class="t-muted">거리 제곱 비례 확률로 초기 중심 분산 배치</text>
+  <rect x="32" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="236" class="t-bold">최적 K 선택</text>
+  <text x="40" y="254" class="t-muted">Elbow 방법(Inertia) · 실루엣 계수(s ∈ [-1,1])</text>
+  <rect x="32" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="280" class="t-bold">한계</text>
+  <text x="40" y="298" class="t-muted">구형(원형) 군집 가정, 이상치에 민감</text>
   <rect x="32" y="312" width="232" height="26" rx="6" fill="#dceeb1"/>
   <text x="148" y="329" text-anchor="middle" class="t-sub">빠르고 확장성 우수 · K 사전 지정 필요</text>
 
@@ -47,18 +47,18 @@
   <text x="414.75" y="92.5" text-anchor="middle" class="t-sub">계층적 군집 (Hierarchical)</text>
   <text x="306" y="118" class="t-bold">덴드로그램(Dendrogram) 트리 병합</text>
   <line x1="304" y1="128" x2="536" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="304" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="152" class="t-bold">병합형(Agglom)</text>
-  <text x="528" y="152" text-anchor="end" class="t-muted">개별 점에서 가장 가까운 군집끼리 상향 병합</text>
-  <rect x="304" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="188" class="t-bold">연결 기준</text>
-  <text x="528" y="188" text-anchor="end" class="t-muted">Single(최소) · Complete(최대) · Ward(분산 최소)</text>
-  <rect x="304" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="224" class="t-bold">장점</text>
-  <text x="528" y="224" text-anchor="end" class="t-muted">K를 미리 정하지 않고 원하는 높이에서 절단</text>
-  <rect x="304" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="260" class="t-bold">한계</text>
-  <text x="528" y="260" text-anchor="end" class="t-muted">O(N^2~N^3) 비용 -&gt; 대용량 데이터 부적합</text>
+  <rect x="304" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="148" class="t-bold">병합형(Agglom)</text>
+  <text x="312" y="166" class="t-muted">개별 점에서 가장 가까운 군집끼리 상향 병합</text>
+  <rect x="304" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="192" class="t-bold">연결 기준</text>
+  <text x="312" y="210" class="t-muted">Single(최소)·Complete(최대)·Ward(분산)</text>
+  <rect x="304" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="236" class="t-bold">장점</text>
+  <text x="312" y="254" class="t-muted">K를 미리 정하지 않고 원하는 높이에서 절단</text>
+  <rect x="304" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="280" class="t-bold">한계</text>
+  <text x="312" y="298" class="t-muted">O(N^2~N^3) 비용 -&gt; 대용량 데이터 부적합</text>
   <rect x="304" y="312" width="232" height="26" rx="6" fill="#f4ecd6"/>
   <text x="420" y="329" text-anchor="middle" class="t-sub">군집 계층 구조 시각화에 강점</text>
 
@@ -67,18 +67,18 @@
   <text x="653.5" y="92.5" text-anchor="middle" class="t-sub">DBSCAN (밀도 기반)</text>
   <text x="578" y="118" class="t-bold">반경 ε 내 최소 이웃 MinPts</text>
   <line x1="576" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="576" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="152" class="t-bold">핵심 점 (Core)</text>
-  <text x="800" y="152" text-anchor="end" class="t-muted">반경 ε 내 이웃 ≥ MinPts인 밀집 중심</text>
-  <rect x="576" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="188" class="t-bold">경계 점 (Border)</text>
-  <text x="800" y="188" text-anchor="end" class="t-muted">핵심 점 이웃이지만 자체 이웃은 부족</text>
-  <rect x="576" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="224" class="t-bold">잡음 점 (Noise)</text>
-  <text x="800" y="224" text-anchor="end" class="t-muted">어느 군집에도 미속 -&gt; 이상치 자동 분리</text>
-  <rect x="576" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="260" class="t-bold">강점</text>
-  <text x="800" y="260" text-anchor="end" class="t-muted">초승달 등 비구형 군집 탐지, K 자동 결정</text>
+  <rect x="576" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="148" class="t-bold">핵심 점 (Core)</text>
+  <text x="584" y="166" class="t-muted">반경 ε 내 이웃 ≥ MinPts인 밀집 중심</text>
+  <rect x="576" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="192" class="t-bold">경계 점 (Border)</text>
+  <text x="584" y="210" class="t-muted">핵심 점 이웃이지만 자체 이웃은 부족</text>
+  <rect x="576" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="236" class="t-bold">잡음 점 (Noise)</text>
+  <text x="584" y="254" class="t-muted">어느 군집에도 미속 -&gt; 이상치 자동 분리</text>
+  <rect x="576" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="280" class="t-bold">강점</text>
+  <text x="584" y="298" class="t-muted">초승달 등 비구형 군집 탐지, K 자동 결정</text>
   <rect x="576" y="312" width="232" height="26" rx="6" fill="#c5b0f4"/>
   <text x="692" y="329" text-anchor="middle" class="t-sub">밀도 차이가 큰 데이터에서는 ε 설정 민감</text>
 

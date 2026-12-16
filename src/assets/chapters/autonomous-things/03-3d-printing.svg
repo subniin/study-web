@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -60,9 +60,11 @@
   <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
   <rect x="32" y="211" width="164.5" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
   <text x="114.25" y="226.5" text-anchor="middle" class="t-sub">3대 3D 프린팅 방식 비교</text>
-  <text x="36" y="254" class="t-body">• FDM(FFF): 열가소성 필라멘트(PLA/ABS) 압출 -&gt; 저렴, 층결 보임, 서포트 필요</text>
-  <text x="36" y="274" class="t-body">• SLA/DLP: 액체 광경화 수지 + UV 레이저 -&gt; 초고정밀·매끈, 후경화 필요</text>
-  <text x="36" y="294" class="t-body">• SLS/SLM: 분말(나일론·금속) 레이저 소결 -&gt; 미소결 분말이 서포트 역할!</text>
+  <text x="36" y="252" class="t-body">• FDM(FFF): 열가소성 필라멘트(PLA/ABS) 압출</text>
+  <text x="46" y="268" class="t-body">-&gt; 저렴, 층결 보임, 서포트 필요</text>
+  <text x="36" y="289" class="t-body">• SLA/DLP: 액체 광경화 수지 + UV 레이저</text>
+  <text x="46" y="305" class="t-body">-&gt; 초고정밀·매끈, 후경화 필요</text>
+  <text x="36" y="327" class="t-body">• SLS/SLM: 분말(나일론·금속) 레이저 소결 -&gt; 분말이 서포트!</text>
 
   <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
   <rect x="440" y="211" width="297.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>

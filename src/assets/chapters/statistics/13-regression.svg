@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -61,8 +61,9 @@
   <rect x="32" y="211" width="183.5" height="23" rx="6" fill="#c8e6cd" stroke="#000000" stroke-width="1"/>
   <text x="123.75" y="226.5" text-anchor="middle" class="t-sub">오차항 4대 가정 &amp; 잔차 진단</text>
   <text x="36" y="254" class="t-body">• 선형성 · 독립성 · 등분산성 · 정규성 (ε ~ i.i.d. N(0, σ²))</text>
-  <text x="36" y="274" class="t-body">• 잔차 산점도가 0 주변에 무작위 띠 형태면 적합 (곡선/나팔 모양은 위배!)</text>
-  <text x="36" y="294" class="t-body">• 정규 Q-Q Plot 직선 확인 · Durbin-Watson으로 자기상관 점검</text>
+  <text x="36" y="275" class="t-body">• 잔차 산점도가 0 주변에 무작위 띠 형태면 적합</text>
+  <text x="46" y="292" class="t-body">(곡선/나팔 모양은 위배!)</text>
+  <text x="36" y="314" class="t-body">• 정규 Q-Q Plot 직선 확인 · Durbin-Watson으로 자기상관 점검</text>
 
   <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
   <rect x="440" y="211" width="278.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>

@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -27,18 +27,18 @@
   <text x="114.25" y="92.5" text-anchor="middle" class="t-sub">동조 (Conformity)</text>
   <text x="34" y="118" class="t-bold">다수 규범에 맞춤 (애쉬 선분 실험)</text>
   <line x1="32" y1="128" x2="264" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="32" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="152" class="t-bold">규범적 영향</text>
-  <text x="256" y="152" text-anchor="end" class="t-muted">거부·따돌림 피하려 겉으로 동의 (공개적 순응)</text>
-  <rect x="32" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="188" class="t-bold">정보적 영향</text>
-  <text x="256" y="188" text-anchor="end" class="t-muted">불확실할 때 다수가 맞다고 믿음 (내면화)</text>
-  <rect x="32" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="224" class="t-bold">동조 약화 요인</text>
-  <text x="256" y="224" text-anchor="end" class="t-muted">단 1명의 지지자(동맹) 존재 시 동조 급감!</text>
-  <rect x="32" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="260" class="t-bold">소수의 영향</text>
-  <text x="256" y="260" text-anchor="end" class="t-muted">일관성·자신감 유지 시 다수의 태도 변화 유도</text>
+  <rect x="32" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="148" class="t-bold">규범적 영향</text>
+  <text x="40" y="166" class="t-muted">거부·따돌림 피하려 겉으로 동의 (공개적 순응)</text>
+  <rect x="32" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="192" class="t-bold">정보적 영향</text>
+  <text x="40" y="210" class="t-muted">불확실할 때 다수가 맞다고 믿음 (내면화)</text>
+  <rect x="32" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="236" class="t-bold">동조 약화 요인</text>
+  <text x="40" y="254" class="t-muted">단 1명의 지지자(동맹) 존재 시 동조 급감!</text>
+  <rect x="32" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="280" class="t-bold">소수의 영향</text>
+  <text x="40" y="298" class="t-muted">일관성·자신감 유지 시 다수의 태도 변화 유도</text>
   <rect x="32" y="312" width="232" height="26" rx="6" fill="#dceeb1"/>
   <text x="148" y="329" text-anchor="middle" class="t-sub">집단 크기 3~4명까지 동조 급증 후 정체</text>
 
@@ -47,18 +47,18 @@
   <text x="381.5" y="92.5" text-anchor="middle" class="t-sub">복종 (Obedience)</text>
   <text x="306" y="118" class="t-bold">권위자 명령에 따름 (밀그램 65%)</text>
   <line x1="304" y1="128" x2="536" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="304" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="152" class="t-bold">밀그램 결과</text>
-  <text x="528" y="152" text-anchor="end" class="t-muted">일반인 65%가 치명적 450V까지 충격 수행</text>
-  <rect x="304" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="188" class="t-bold">복종 감소 조건</text>
-  <text x="528" y="188" text-anchor="end" class="t-muted">피해자 근접↑, 권위자 부재, 다른 참가자 불복종</text>
-  <rect x="304" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="224" class="t-bold">핵심 교훈</text>
-  <text x="528" y="224" text-anchor="end" class="t-muted">악의 평범성: 개인 성격보다 강력한 상황 압력</text>
-  <rect x="304" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="260" class="t-bold">책임 분산</text>
-  <text x="528" y="260" text-anchor="end" class="t-muted">&quot;나는 명령을 따랐을 뿐&quot; 대리 상태 전환</text>
+  <rect x="304" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="148" class="t-bold">밀그램 결과</text>
+  <text x="312" y="166" class="t-muted">일반인 65%가 치명적 450V까지 충격 수행</text>
+  <rect x="304" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="192" class="t-bold">복종 감소 조건</text>
+  <text x="312" y="210" class="t-muted">피해자 근접↑ · 권위자 부재 · 동료 불복종</text>
+  <rect x="304" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="236" class="t-bold">핵심 교훈</text>
+  <text x="312" y="254" class="t-muted">악의 평범성: 개인 성격보다 강력한 상황 압력</text>
+  <rect x="304" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="280" class="t-bold">책임 분산</text>
+  <text x="312" y="298" class="t-muted">&quot;나는 명령을 따랐을 뿐&quot; 대리 상태 전환</text>
   <rect x="304" y="312" width="232" height="26" rx="6" fill="#efd4d4"/>
   <text x="420" y="329" text-anchor="middle" class="t-sub">권위의 정당성과 점진적 확대가 복종 유도</text>
 
@@ -67,20 +67,20 @@
   <text x="658.25" y="92.5" text-anchor="middle" class="t-sub">순응 (Compliance)</text>
   <text x="578" y="118" class="t-bold">직접적 요청을 수락하게 만드는 기법</text>
   <line x1="576" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="576" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="152" class="t-bold">문간에 발 들여놓기</text>
-  <text x="800" y="152" text-anchor="end" class="t-muted">작은 요청 수락 -&gt; 큰 요청(일관성 원리)</text>
-  <rect x="576" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="188" class="t-bold">면전에서 문 닫기</text>
-  <text x="800" y="188" text-anchor="end" class="t-muted">큰 요청 거절 -&gt; 작은 요청(상호성·양보)</text>
-  <rect x="576" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="224" class="t-bold">낮은 공 (Low-ball)</text>
-  <text x="800" y="224" text-anchor="end" class="t-muted">매력 조건 동의 후 숨은 비용 추가 공개</text>
-  <rect x="576" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="260" class="t-bold">상호성 · 희소성</text>
-  <text x="800" y="260" text-anchor="end" class="t-muted">먼저 호의 제공 / 한정판 마감 압박</text>
+  <rect x="576" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="148" class="t-bold">문간에 발 들여놓기</text>
+  <text x="584" y="166" class="t-muted">작은 요청 수락 -&gt; 큰 요청(일관성 원리)</text>
+  <rect x="576" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="192" class="t-bold">면전에서 문 닫기</text>
+  <text x="584" y="210" class="t-muted">큰 요청 거절 -&gt; 작은 요청(상호성·양보)</text>
+  <rect x="576" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="236" class="t-bold">낮은 공 (Low-ball)</text>
+  <text x="584" y="254" class="t-muted">매력 조건 동의 후 숨은 비용 추가 공개</text>
+  <rect x="576" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="280" class="t-bold">상호성 · 희소성</text>
+  <text x="584" y="298" class="t-muted">먼저 호의 제공 / 한정판 마감 압박</text>
   <rect x="576" y="312" width="232" height="26" rx="6" fill="#c5b0f4"/>
-  <text x="692" y="329" text-anchor="middle" class="t-sub">설득 6원칙: 상호성·일관성·사회적증거·호감·권위·희소</text>
+  <text x="692" y="329" text-anchor="middle" class="t-sub">설득 6원칙: 상호·일관·증거·호감·권위·희소</text>
 
   <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
   <text x="420" y="384" text-anchor="middle" class="t-inv">사회적 영향 구분: 동조(암묵적 다수 압력) · 순응(명시적 요청 수락) · 복종(권위자의 직접 명령)</text>

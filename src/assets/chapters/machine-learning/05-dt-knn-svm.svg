@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -27,18 +27,18 @@
   <text x="128.5" y="92.5" text-anchor="middle" class="t-sub">Decision Tree &amp; RF</text>
   <text x="34" y="118" class="t-bold">불순도 감소 최대화 분할</text>
   <line x1="32" y1="128" x2="264" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="32" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="152" class="t-bold">지니 / 엔트로피</text>
-  <text x="256" y="152" text-anchor="end" class="t-muted">Gini = 1 - Σ p_k^2 (순수할수록 0)</text>
-  <rect x="32" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="188" class="t-bold">특징</text>
-  <text x="256" y="188" text-anchor="end" class="t-muted">스케일링 불필요, 직관적 규칙 해석</text>
-  <rect x="32" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="224" class="t-bold">과적합 방지</text>
-  <text x="256" y="224" text-anchor="end" class="t-muted">max_depth, min_samples_leaf 가지치기</text>
-  <rect x="32" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="260" class="t-bold">Random Forest</text>
-  <text x="256" y="260" text-anchor="end" class="t-muted">배깅 + 무작위 특성 부분집합으로 분산↓</text>
+  <rect x="32" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="148" class="t-bold">지니 / 엔트로피</text>
+  <text x="40" y="166" class="t-muted">Gini = 1 - Σ p_k^2 (순수할수록 0)</text>
+  <rect x="32" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="192" class="t-bold">특징</text>
+  <text x="40" y="210" class="t-muted">스케일링 불필요, 직관적 규칙 해석</text>
+  <rect x="32" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="236" class="t-bold">과적합 방지</text>
+  <text x="40" y="254" class="t-muted">max_depth, min_samples_leaf 가지치기</text>
+  <rect x="32" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="280" class="t-bold">Random Forest</text>
+  <text x="40" y="298" class="t-muted">배깅 + 무작위 특성 부분집합으로 분산↓</text>
   <rect x="32" y="312" width="232" height="26" rx="6" fill="#dceeb1"/>
   <text x="148" y="329" text-anchor="middle" class="t-sub">축 평행 직사각형 결정 경계</text>
 
@@ -47,18 +47,18 @@
   <text x="372" y="92.5" text-anchor="middle" class="t-sub">kNN (최근접 이웃)</text>
   <text x="306" y="118" class="t-bold">게으른 학습(Lazy) · 거리 투표</text>
   <line x1="304" y1="128" x2="536" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="304" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="152" class="t-bold">동작</text>
-  <text x="528" y="152" text-anchor="end" class="t-muted">가장 가까운 k개 이웃의 다수결/평균</text>
-  <rect x="304" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="188" class="t-bold">k 크기 영향</text>
-  <text x="528" y="188" text-anchor="end" class="t-muted">k 작으면 과적합 / k 크면 과소적합</text>
-  <rect x="304" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="224" class="t-bold">필수 전처리</text>
-  <text x="528" y="224" text-anchor="end" class="t-muted">거리 기반이므로 특성 스케일링 필수!</text>
-  <rect x="304" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="312" y="260" class="t-bold">약점</text>
-  <text x="528" y="260" text-anchor="end" class="t-muted">고차원 차원의 저주 · 추론 시 전체 거리 계산</text>
+  <rect x="304" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="148" class="t-bold">동작</text>
+  <text x="312" y="166" class="t-muted">가장 가까운 k개 이웃의 다수결/평균</text>
+  <rect x="304" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="192" class="t-bold">k 크기 영향</text>
+  <text x="312" y="210" class="t-muted">k 작으면 과적합 / k 크면 과소적합</text>
+  <rect x="304" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="236" class="t-bold">필수 전처리</text>
+  <text x="312" y="254" class="t-muted">거리 기반이므로 특성 스케일링 필수!</text>
+  <rect x="304" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="280" class="t-bold">약점</text>
+  <text x="312" y="298" class="t-muted">고차원 차원의 저주 · 추론 시 전체 거리 계산</text>
   <rect x="304" y="312" width="232" height="26" rx="6" fill="#f4ecd6"/>
   <text x="420" y="329" text-anchor="middle" class="t-sub">비모수 모델 · 단순하지만 직관적</text>
 
@@ -67,18 +67,18 @@
   <text x="639.25" y="92.5" text-anchor="middle" class="t-sub">SVM (최대 마진)</text>
   <text x="578" y="118" class="t-bold">마진 2/||w|| 최대화 + 커널 트릭</text>
   <line x1="576" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="576" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="152" class="t-bold">목적식</text>
-  <text x="800" y="152" text-anchor="end" class="t-muted">min (1/2)||w||^2 + C Σ ξ_i (Soft Margin)</text>
-  <rect x="576" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="188" class="t-bold">서포트 벡터</text>
-  <text x="800" y="188" text-anchor="end" class="t-muted">경계에 가장 가까운 소수 점만 결정 경계 결정</text>
-  <rect x="576" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="224" class="t-bold">커널 트릭</text>
-  <text x="800" y="224" text-anchor="end" class="t-muted">RBF/다항 커널로 고차원 내적을 저비용 계산</text>
-  <rect x="576" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="584" y="260" class="t-bold">하이퍼파라미터</text>
-  <text x="800" y="260" text-anchor="end" class="t-muted">C↑: 좁은 마진(과적합) / γ↑: 복잡한 경계</text>
+  <rect x="576" y="133" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="148" class="t-bold">목적식</text>
+  <text x="584" y="166" class="t-muted">min (1/2)||w||^2 + C Σ ξ_i (Soft Margin)</text>
+  <rect x="576" y="177" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="192" class="t-bold">서포트 벡터</text>
+  <text x="584" y="210" class="t-muted">경계에 가장 가까운 소수 점만 결정 경계 결정</text>
+  <rect x="576" y="221" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="236" class="t-bold">커널 트릭</text>
+  <text x="584" y="254" class="t-muted">RBF/다항 커널로 고차원 내적을 저비용 계산</text>
+  <rect x="576" y="265" width="232" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="280" class="t-bold">하이퍼파라미터</text>
+  <text x="584" y="298" class="t-muted">C↑: 좁은 마진(과적합) / γ↑: 복잡한 경계</text>
   <rect x="576" y="312" width="232" height="26" rx="6" fill="#c5b0f4"/>
   <text x="692" y="329" text-anchor="middle" class="t-sub">고차원 소규모 데이터에 강력한 일반화</text>
 

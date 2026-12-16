@@ -5,10 +5,10 @@
       .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
       .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
       .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
-      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #4a4a4a; }
       .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
       .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
-      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 500; fill: #dceeb1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
@@ -27,18 +27,18 @@
   <text x="123.75" y="92.5" text-anchor="middle" class="t-sub">Religion vs 宗敎 어원</text>
   <text x="34" y="118" class="t-bold">서구 초월적 결합 vs 동아시아 진리 가르침</text>
   <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="152" class="t-bold">Religion (라틴어)</text>
-  <text x="392" y="152" text-anchor="end" class="t-muted">re(다시) + ligare(묶다) -&gt; 신과 인간의 재결합</text>
-  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="188" class="t-bold">宗敎 (불교 기원)</text>
-  <text x="392" y="188" text-anchor="end" class="t-muted">宗(근본 진리) + 敎(설한 교법) -&gt; 진리의 가르침</text>
-  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="224" class="t-bold">원시종교 학자 짝</text>
-  <text x="392" y="224" text-anchor="end" class="t-muted">주물(드브로스)·애니미즘(타일러)·토템(뒤르켐)·샤먼(프레이저)</text>
-  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="40" y="260" class="t-bold">종교 정의 3관점</text>
-  <text x="392" y="260" text-anchor="end" class="t-muted">초월적 존재 · 성(聖)과 속(오토 누미노제) · 궁극적 관심(틸리히)</text>
+  <rect x="32" y="133" width="368" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="148" class="t-bold">Religion (라틴어)</text>
+  <text x="40" y="166" class="t-muted">re(다시) + ligare(묶다) -&gt; 신과 인간의 재결합</text>
+  <rect x="32" y="177" width="368" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="192" class="t-bold">宗敎 (불교 기원)</text>
+  <text x="40" y="210" class="t-muted">宗(근본 진리) + 敎(설한 교법) -&gt; 진리의 가르침</text>
+  <rect x="32" y="221" width="368" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="236" class="t-bold">원시종교 학자 짝</text>
+  <text x="40" y="254" class="t-muted">주물(드브로스)·애니미즘(타일러)·토템(뒤르켐)·샤먼(프레이저)</text>
+  <rect x="32" y="265" width="368" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="280" class="t-bold">종교 정의 3관점</text>
+  <text x="40" y="298" class="t-muted">초월적 존재 · 성(聖)과 속(오토 누미노제) · 궁극적 관심(틸리히)</text>
   <rect x="32" y="312" width="368" height="26" rx="6" fill="#f4ecd6"/>
   <text x="216" y="329" text-anchor="middle" class="t-sub">19세기 일본(이노우에)에서 religion을 宗敎로 번역</text>
 
@@ -47,18 +47,18 @@
   <text x="517.5" y="92.5" text-anchor="middle" class="t-sub">불교의 종교적 특징 5가지</text>
   <text x="442" y="118" class="t-bold">삼보: 불(통도사) · 법(해인사) · 승(송광사)</text>
   <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
-  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="448" y="152" class="t-bold">1. 고통 치유·탈피</text>
-  <text x="800" y="152" text-anchor="end" class="t-muted">무상·고·무아 통찰로 생로병사의 괴로움 극복</text>
-  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="448" y="188" class="t-bold">2. 연기적 세계관</text>
-  <text x="800" y="188" text-anchor="end" class="t-muted">인과관계 중시 (우연론·숙명론·유신론 거부)</text>
-  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="448" y="224" class="t-bold">3. 내적 통찰·수행</text>
-  <text x="800" y="224" text-anchor="end" class="t-muted">사마타(집중) + 위빠사나(통찰), 일체유심조</text>
-  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
-  <text x="448" y="260" class="t-bold">4~5. 자력·비폭력</text>
-  <text x="800" y="260" text-anchor="end" class="t-muted">자등명 법등명(자력 기반) + 불살생·자비희사·자리이타</text>
+  <rect x="440" y="133" width="368" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="148" class="t-bold">1. 고통 치유·탈피</text>
+  <text x="448" y="166" class="t-muted">무상·고·무아 통찰로 생로병사의 괴로움 극복</text>
+  <rect x="440" y="177" width="368" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="192" class="t-bold">2. 연기적 세계관</text>
+  <text x="448" y="210" class="t-muted">인과관계 중시 (우연론·숙명론·유신론 거부)</text>
+  <rect x="440" y="221" width="368" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="236" class="t-bold">3. 내적 통찰·수행</text>
+  <text x="448" y="254" class="t-muted">사마타(집중) + 위빠사나(통찰), 일체유심조</text>
+  <rect x="440" y="265" width="368" height="40" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="280" class="t-bold">4~5. 자력·비폭력</text>
+  <text x="448" y="298" class="t-muted">자등명 법등명(자력 기반) + 불살생·자비희사·자리이타</text>
   <rect x="440" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
   <text x="624" y="329" text-anchor="middle" class="t-sub">타력신앙(아미타불 등)도 결국 자력에 기반</text>
 
