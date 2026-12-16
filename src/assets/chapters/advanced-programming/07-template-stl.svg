@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="Template과 STL 3대 축: Container · Iterator · Algorithm">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="122.8" height="24" rx="12" fill="#f3c9b6" stroke="#000000" stroke-width="1.2"/>
+  <text x="81.4" y="32" text-anchor="middle" class="t-sub">C++ PROG · 07</text>
+  <text x="156.8" y="33" class="t-title">Template과 STL 3대 축: Container · Iterator · Algorithm</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">TEMPLATE</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">제네릭 코드 생성</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">template &lt;typename T&gt;</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">컴파일 시 타입별 인스턴스</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">CONTAINER</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">자료 저장소</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">vector, deque, list</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">map, set, unordered_map</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#c5b0f4"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">ITERATOR</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">통일된 포인터 추상화</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">begin() ~ end() 반열린구간</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">[first, last) 순회</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">ALGORITHM</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">범용 연산 함수</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">sort, find, binary_search</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">컨테이너 독립 동작</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="193" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="128.5" y="226.5" text-anchor="middle" class="t-sub">핵심 STL 컨테이너 복잡도 비교</text>
+  <text x="36" y="254" class="t-body">• vector: 임의접근 O(1), 끝 삽입 O(1) 분할상환, 중간 O(n)</text>
+  <text x="36" y="274" class="t-body">• map / set (RB 트리): 자동 정렬, 탐색·삽입 O(log n)</text>
+  <text x="36" y="294" class="t-body">• unordered_map (해시): 비정렬, 평균 탐색·삽입 O(1)</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="183.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="531.75" y="226.5" text-anchor="middle" class="t-sub">단어 빈도 패턴 (map 활용)</text>
+  <text x="444" y="254" class="t-mono">• map&lt;string, int&gt; freq;  while (cin &gt;&gt; w) freq[w]++;</text>
+  <text x="444" y="274" class="t-body">• 키가 없으면 int 기본값 0으로 자동 삽입 후 +1 증가</text>
+  <text x="444" y="294" class="t-body">• 범위 기반 for (auto&amp; [k, v] : freq)로 사전순 출력</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">STL 설계 철학: N개 컨테이너 × M개 알고리즘을 반복자(Iterator)로 분리해 N + M 구현으로 통합</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">std::sort(v.begin(), v.end(), comp)는 임의 접근 반복자(vector, deque, 배열)에서 O(n log n) 동작</text>
+</svg>

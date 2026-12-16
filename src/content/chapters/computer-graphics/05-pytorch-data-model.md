@@ -42,6 +42,8 @@ PyTorch에서 데이터를 모델에 공급하는 표준 구조는 두 단계로
 
 모델은 `nn.Module`을 상속해 `__init__`에서 층을 선언하고 `forward`에서 순전파 경로를 정의한다. 학습과 평가의 표준 흐름은 다음과 같다.
 
+![PyTorch Dataset -> DataLoader -> nn.Module -> 5단계 학습 루프(zero_grad, forward, loss, backward, step)](../../../assets/chapters/computer-graphics/05-pytorch-data-model.svg)
+
 ```python
 import torch
 import torch.nn as nn
@@ -148,3 +150,4 @@ class ImageListDataset(Dataset):
 - 합성곱 층 출력 `(N, C, H, W)`는 완전 연결 층에 넣기 전 `view(x.size(0), -1)`로 `(N, C*H*W)`로 평탄화해야 한다.
 - 커스텀 `Dataset`은 `__init__`, `__len__`, `__getitem__`을 구현하고, `DataLoader`가 배치 구성과 셔플을 담당한다.
 - 학습 루프는 `zero_grad -> forward -> loss -> backward -> step` 순서를 지키며, 평가 시 `model.eval()`과 `torch.no_grad()`를 함께 사용한다.
+

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="탐색 1: 이진 탐색과 이진 탐색 트리(BST) 구조·삭제">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">ALGORITHMS · 05</text>
+  <text x="172" y="33" class="t-title">탐색 1: 이진 탐색과 이진 탐색 트리(BST) 구조·삭제</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="414" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="288" height="23" rx="6" fill="#c8e6cd" stroke="#000000" stroke-width="1"/>
+  <text x="176" y="92.5" text-anchor="middle" class="t-sub">BST 불변성: Left &lt; Root &lt; Right</text>
+  <line x1="224" y1="128" x2="136" y2="198" stroke="#000000" stroke-width="1.4"  />
+  <line x1="224" y1="128" x2="312" y2="198" stroke="#000000" stroke-width="1.4"  />
+  <line x1="136" y1="198" x2="92" y2="274" stroke="#000000" stroke-width="1.4"  />
+  <line x1="136" y1="198" x2="180" y2="274" stroke="#000000" stroke-width="1.4"  />
+  <line x1="312" y1="198" x2="268" y2="274" stroke="#000000" stroke-width="1.4"  />
+  <line x1="312" y1="198" x2="356" y2="274" stroke="#000000" stroke-width="1.4"  />
+  <circle cx="224" cy="128" r="20" fill="#1f1d3d" stroke="#000000" stroke-width="1.4"/>
+  <text x="224" y="132" text-anchor="middle" class="t-inv">50</text>
+  <circle cx="136" cy="198" r="20" fill="#dceeb1" stroke="#000000" stroke-width="1.4"/>
+  <text x="136" y="202" text-anchor="middle" class="t-bold">30</text>
+  <circle cx="312" cy="198" r="20" fill="#c8e6cd" stroke="#000000" stroke-width="1.4"/>
+  <text x="312" y="202" text-anchor="middle" class="t-bold">70</text>
+  <circle cx="92" cy="274" r="20" fill="#f4ecd6" stroke="#000000" stroke-width="1.4"/>
+  <text x="92" y="278" text-anchor="middle" class="t-bold">20</text>
+  <circle cx="180" cy="274" r="20" fill="#f4ecd6" stroke="#000000" stroke-width="1.4"/>
+  <text x="180" y="278" text-anchor="middle" class="t-bold">40</text>
+  <circle cx="268" cy="274" r="20" fill="#c5b0f4" stroke="#000000" stroke-width="1.4"/>
+  <text x="268" y="278" text-anchor="middle" class="t-bold">60</text>
+  <circle cx="356" cy="274" r="20" fill="#c5b0f4" stroke="#000000" stroke-width="1.4"/>
+  <text x="356" y="278" text-anchor="middle" class="t-bold">80</text>
+
+  <rect x="450" y="66" width="370" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="462" y="77" width="193" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="558.5" y="92.5" text-anchor="middle" class="t-sub">탐색 성능 &amp; BST 삭제 3경우</text>
+  <rect x="466" y="110" width="338" height="48" rx="8" fill="#f4ecd6" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="130" class="t-bold">이진 탐색 (정렬 배열)</text>
+  <text x="480" y="149" class="t-muted">탐색 O(log n), 단 삽입·삭제 이동 비용 O(n)</text>
+  <rect x="466" y="168" width="338" height="48" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="188" class="t-bold">BST 중위 순회 = 오름차순</text>
+  <text x="480" y="207" class="t-muted">20 -&gt; 30 -&gt; 40 -&gt; 50 -&gt; 60 -&gt; 70 -&gt; 80</text>
+  <rect x="466" y="226" width="338" height="48" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="246" class="t-bold">BST 삭제 (자식 0/1/2개)</text>
+  <text x="480" y="265" class="t-muted">자식 2개면 우측 최솟값(후계자)으로 값 대체 후 삭제</text>
+  <rect x="466" y="284" width="338" height="48" rx="8" fill="#efd4d4" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="304" class="t-bold">편향 트리 위험</text>
+  <text x="480" y="323" class="t-muted">정렬 순서 삽입 시 높이 h = n -&gt; 탐색 O(n) 퇴화</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">BST 연산 시간 = O(h)  |  균형 시 O(log n), 편향 시 O(n) -&gt; 균형 트리(AVL / Red-Black) 필요</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">이진 탐색은 매 비교마다 후보 구간을 정확히 절반으로 축소</text>
+</svg>

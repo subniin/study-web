@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="BPTT 기울기 소실 문제와 LSTM 셀 상태(Cell State)·3대 게이트">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="160.79999999999998" height="24" rx="12" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <text x="100.39999999999999" y="32" text-anchor="middle" class="t-sub">DEEP LEARNING · 14</text>
+  <text x="194.79999999999998" y="33" class="t-title">BPTT 기울기 소실 문제와 LSTM 셀 상태(Cell State)·3대 게이트</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="174" height="23" rx="6" fill="#efd4d4" stroke="#000000" stroke-width="1"/>
+  <text x="119" y="92.5" text-anchor="middle" class="t-sub">BPTT &amp; 기울기 소실/폭발</text>
+  <text x="34" y="118" class="t-bold">시간 축 연쇄 곱 (W_hh)^k</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">BPTT</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">시간 전개 그래프를 역방향으로 기울기 합산</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">기울기 소실</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">|W_hh| &lt; 1 거듭제곱 -&gt; 먼 과거 정보 소멸</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">기울기 폭발</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">|W_hh| &gt; 1 거듭제곱 -&gt; Gradient Clipping 완화</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">근본 한계</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">단순 RNN은 장기 의존성(Long-Term) 학습 곤란</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#efd4d4"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">곱셈 경로만 있어 장거리 기울기 붕괴</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="297.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="588.75" y="92.5" text-anchor="middle" class="t-sub">LSTM (Long Short-Term Memory)</text>
+  <text x="442" y="118" class="t-bold">덧셈 컨베이어 벨트 c_t + 3개 게이트</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">Forget Gate (f_t)</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">이전 셀 상태 c_{t-1} 중 버릴 비율 (σ ∈ [0,1])</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">Input Gate (i_t)</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">새 후보 기억 g_t 중 저장할 비율 결정</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">셀 상태 갱신</text>
+  <text x="800" y="224" text-anchor="end" class="t-mono">c_t = f_t ⊙ c_{t-1} + i_t ⊙ g_t (덧셈 경로!)</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">Output Gate (o_t)</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">h_t = o_t ⊙ tanh(c_t) (외부 노출 조절)</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">GRU는 Forget+Input을 Update 게이트로 통합 경량화</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">LSTM 핵심: 셀 상태 c_t가 덧셈(Additive) 고속도로를 제공해 먼 과거 시점까지 기울기가 소실 없이 전달</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">LSTM은 4개 게이트 연산(f, i, g, o)을 가지므로 동일 은닉 차원 단순 RNN 대비 파라미터 수가 4배</text>
+</svg>

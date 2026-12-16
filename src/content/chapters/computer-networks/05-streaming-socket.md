@@ -33,6 +33,8 @@ sources:
 
 소켓은 프로세스와 네트워크 사이의 문이다. UDP는 연결 설정 없이 데이터그램을 보낸다. 서버는 socket, bind 후 recvfrom으로 기다리고 클라이언트는 socket 후 sendto로 목적지 주소를 매번 지정한다. TCP는 서버가 socket, bind, listen, accept 순서로 대기하며 accept가 연결마다 새 소켓을 만든다. 클라이언트는 socket, connect 후 send와 recv를 한다. 서버의 환영 소켓(listening)과 연결 소켓은 다르다.
 
+![DASH 적응형 스트리밍/CDN 구조와 UDP vs TCP 소켓 프로그래밍 흐름 비교](../../../assets/chapters/computer-networks/05-streaming-socket.svg)
+
 ```python
 # TCP 서버 골격
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -86,3 +88,4 @@ TCP 서버의 호출 순서를 쓰라.
 - DASH는 조각별로 클라이언트가 비트율을 선택하며 CDN은 사본을 가까이 둔다.
 - UDP는 sendto와 recvfrom, TCP는 listen, accept, connect를 쓴다.
 - TCP는 바이트 스트림이라 메시지 경계를 응용이 정한다.
+

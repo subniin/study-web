@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="DASH 스트리밍·CDN과 UDP / TCP 소켓 구조">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="122.8" height="24" rx="12" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <text x="81.4" y="32" text-anchor="middle" class="t-sub">NETWORKS · 05</text>
+  <text x="156.8" y="33" class="t-title">DASH 스트리밍·CDN과 UDP / TCP 소켓 구조</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="155" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="109.5" y="92.5" text-anchor="middle" class="t-sub">비디오 DASH &amp; CDN</text>
+  <text x="34" y="118" class="t-bold">적응형 비트율 · 지리적 분산</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">DASH 청크</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">영상을 여러 비트율 조각으로 분할</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">매니페스트</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">URL 목록 제공 -&gt; 클라이언트 선택</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">CDN 전략</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">Enter Deep(ISP 내부) vs Bring Home</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">라우팅</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">DNS로 가장 가까운 엣지 서버 매핑</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">대역폭 변동 대응 · 버퍼링 최소화</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="145.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="512.75" y="92.5" text-anchor="middle" class="t-sub">UDP vs TCP 소켓</text>
+  <text x="442" y="118" class="t-bold">응용-전송 계층 프로그래밍 문(Door)</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">UDP 소켓</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">비연결, 매 패킷마다 목적지 IP:Port 부착</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">TCP 환영 소켓</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">accept()로 연결 요청 대기</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">TCP 연결 소켓</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">클라이언트별 전용 파이프 생성</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">전송 단위</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">UDP: 독립 패킷 / TCP: 바이트 스트림</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">socket() -&gt; bind/connect -&gt; send/recv</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">DASH는 클라이언트가 측정한 대역폭에 따라 다음 청크의 화질(비트율)을 동적으로 결정</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">TCP 서버는 환영 소켓 1개 + 접속 클라이언트 수만큼의 연결 소켓을 유지</text>
+</svg>

@@ -29,6 +29,8 @@ sources:
 
 제곱 오차의 기댓값은 세 항으로 나뉜다.
 
+![모델 복잡도에 따른 훈련 오차 vs 검증 오차(편향-분산 트레이드오프) 및 L2/Dropout/Early Stopping 규제](../../../assets/chapters/deep-learning/08-regularization.svg)
+
 $$
 \mathbb{E}\left[(\hat{f}(x) - y)^2\right] = \underbrace{\left(\bar{f}(x) - f_{\text{true}}(x)\right)^2}_{\text{편향}^2} + \underbrace{\mathbb{E}_{\mathcal{D}}\left[\left(\hat{f}(x) - \bar{f}(x)\right)^2\right]}_{\text{분산}} + \underbrace{\sigma^2}_{\text{잡음}}
 $$
@@ -113,3 +115,4 @@ $\mathbf{w} = (3, -1, 0.5)$이다.
 - 일반화 간격은 참 위험과 경험 위험의 차이이고 과적합은 훈련 오차는 작고 시험 오차는 큰 상태다.
 - 기대 오차는 편향의 제곱, 분산, 잡음의 합이며 모델 복잡도가 커지면 편향은 줄고 분산은 늘어난다.
 - L2는 가중치를 줄이고 L1은 희소성을 만들며, 드롭아웃, 조기 종료, 증강은 일반화 간격을 줄이는 다른 도구다.
+

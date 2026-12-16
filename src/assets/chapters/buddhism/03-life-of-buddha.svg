@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="부처의 일생: 탄생 · 출가 · 중도와 깨달음 · 전법 · 반열반">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="122.8" height="24" rx="12" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="81.4" y="32" text-anchor="middle" class="t-sub">BUDDHISM · 03</text>
+  <text x="156.8" y="33" class="t-title">부처의 일생: 탄생 · 출가 · 중도와 깨달음 · 전법 · 반열반</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">탄생 · 29세</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">룸비니 · 사문유관</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">카필라성 싯다르타</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">생로병사 사문유관</text>
+  <text x="111.5" y="174" text-anchor="middle" class="t-muted">고통 해결 위해 출가</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">35세 성도</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">고행 포기 -&gt; 중도</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">수자타 유미죽 공양</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">보리수 아래 연기 깨달음</text>
+  <text x="316.5" y="174" text-anchor="middle" class="t-muted">붓다(깨달은 이) 성도</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#c5b0f4"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">45년 교화</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">초전법륜 · 승가</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">녹야원 5비구 첫 설법</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">사성제·팔정도 설파</text>
+  <text x="521.5" y="174" text-anchor="middle" class="t-muted">차별 없는 승가 형성</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">80세 열반</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">쿠시나가라 반열반</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">마지막 유언:</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">&quot;자등명 법등명&quot;</text>
+  <text x="726.5" y="174" text-anchor="middle" class="t-muted">사리 8분 · 탑 건립</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="155" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="109.5" y="226.5" text-anchor="middle" class="t-sub">4대 성지 &amp; 팔상도 핵심</text>
+  <text x="36" y="254" class="t-body">• 4대 성지: 룸비니(탄생) · 부다가야(성도) · 사르나트 녹야원(초전법륜) · 쿠시나가라(열반)</text>
+  <text x="36" y="274" class="t-body">• 중도(中道): 왕궁의 쾌락주의와 6년 극단적 고행주의 양 극단을 모두 떠난 바른 길</text>
+  <text x="36" y="294" class="t-body">• 마왕 파피야스(항마촉지인): 내면의 욕망과 두려움을 이겨낸 상징</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="136" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="508" y="226.5" text-anchor="middle" class="t-sub">십대제자 &amp; 주요 명절</text>
+  <text x="444" y="254" class="t-body">• 사리불(지혜제일) · 목건련(신통제일) · 마하가섭(두타제일) · 아난다(다문제일)</text>
+  <text x="444" y="274" class="t-body">• 4대 명절: 부처님오신날(음4/8) · 출가재일(2/8) · 열반재일(2/15) · 성도재일(12/8)</text>
+  <text x="444" y="294" class="t-body">• 최초의 법륜(초전법륜)에서 중도·사성제·팔정도를 설함</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">붓다의 마지막 유언(대반열반경): &quot;자기 자신을 섬으로 삼고 진리(법)를 섬으로 삼아 게으름 없이 정진하라&quot;</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">붓다는 신이 아니라 인간으로 태어나 스스로의 통찰과 수행으로 고통의 소멸(열반)을 증득한 각자(覺者)</text>
+</svg>

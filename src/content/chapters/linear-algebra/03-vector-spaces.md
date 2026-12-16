@@ -42,6 +42,8 @@ sources:
 
 일차독립인 기저 $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$로부터 직교기저 $\{\mathbf{w}_1, \dots, \mathbf{w}_k\}$와 정규직교기저 $\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$를 차례로 구성하는 절차가 **그람-슈미트(Gram-Schmidt) 과정**이다.
 
+![벡터공간 기저·차원, 그람-슈미트(Gram-Schmidt) 직교 투영 과정 및 최소제곱법 정규방정식](../../../assets/chapters/linear-algebra/03-vector-spaces.svg)
+
 $$
 \begin{aligned}
 \mathbf{w}_1 &= \mathbf{v}_1, \qquad \mathbf{u}_1 = \frac{\mathbf{w}_1}{\|\mathbf{w}_1\|} \\
@@ -118,3 +120,4 @@ $\mathbb{R}^3$의 두 벡터 $\mathbf{v}_1 = (1, 1, 0)^T$, $\mathbf{v}_2 = (2, 0
 - $m \times n$ 행렬 $A$에서 행공간과 열공간의 차원은 모두 $\operatorname{rank}(A)=r$이고 영공간의 차원은 $n - r$이며, 열공간 기저는 반드시 원래 행렬 $A$의 피벗 열에서 뽑는다.
 - 그람-슈미트 과정은 이전 직교벡터들로의 정사영을 차례로 빼서 정규직교기저를 구성한다.
 - 최소제곱해는 정규방정식 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$의 해이며, 잔차가 열공간에 직교한다.
+

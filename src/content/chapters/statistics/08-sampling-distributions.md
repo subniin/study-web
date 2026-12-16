@@ -33,6 +33,8 @@ sources:
 
 평균이 $\mu$, 분산이 $\sigma^2$인 모집단에서 크기 $n$의 확률표본 $X_1, \dots, X_n$을 추출할 때 표본평균 $\bar{X}$는 항상 다음을 만족한다.
 
+![중심극한정리(CLT)에 의한 표본평균 분산 축소(σ/√n)와 3대 표본분포(t, χ², F) 비교](../../../assets/chapters/statistics/08-sampling-distributions.svg)
+
 $$
 E(\bar{X}) = \mu, \qquad \operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n}, \qquad \text{SE}(\bar{X}) = \frac{\sigma}{\sqrt{n}}
 $$
@@ -102,3 +104,4 @@ $$
 - 표본평균 $\bar{X}$의 기댓값은 $\mu$, 표준오차는 $\sigma/\sqrt{n}$이며, 중심극한정리에 의해 $n$이 충분히 크면 비정규모집단에서도 $\bar{X}$는 근사 정규분포를 따른다.
 - 정규모집단에서 $\sigma$를 $S$로 대체한 평균 통계량은 $t_{n-1}$, 표본분산은 $\chi^2_{n-1}$, 두 표본분산 비는 $F_{n_1-1, n_2-1}$ 분포를 따른다.
 - 표본비율 $\hat{p}$는 $np \ge 5, n(1-p) \ge 5$일 때 $N(p,\ p(1-p)/n)$으로 근사한다.
+

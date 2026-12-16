@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="설탕 구문(Desugaring)과 상태 기반 인터프리터(Eval)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="130.39999999999998" height="24" rx="12" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="85.19999999999999" y="32" text-anchor="middle" class="t-sub">PROG LANG · 03</text>
+  <text x="164.39999999999998" y="33" class="t-title">설탕 구문(Desugaring)과 상태 기반 인터프리터(Eval)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f3c9b6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f3c9b6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">1. SUGAR</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">고수준 문법 (for)</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">for (init; cond; step)</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">  body</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">2. DESUGAR</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">핵심 구문 변환</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">init;</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">while (cond) { body; step; }</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#c5b0f4"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">3. EVAL</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">인터프리터 실행</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">Eval(Stmt, σ) -&gt; σ'</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">Eval(Expr, σ) -&gt; Value</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">4. STATE σ'</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">갱신된 변수 상태</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">변수명 -&gt; 값 매핑 표</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">환경(State) 변화 반영</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="269" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="166.5" y="226.5" text-anchor="middle" class="t-sub">설탕 구문(Syntactic Sugar)의 장점</text>
+  <text x="36" y="254" class="t-body">• 프로그래머에게는 편한 문법(for, +=, ++, do-while) 제공</text>
+  <text x="36" y="274" class="t-body">• 인터프리터·타입 검사기는 작은 핵심 언어(Core AST)만 구현</text>
+  <text x="36" y="294" class="t-body">• 파싱 단계에서 변환하면 실행기 복잡도와 버그가 크게 줄어듦</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="240.5" height="23" rx="6" fill="#c8e6cd" stroke="#000000" stroke-width="1"/>
+  <text x="560.25" y="226.5" text-anchor="middle" class="t-sub">식(Expr) vs 문장(Stmt)의 의미</text>
+  <text x="444" y="254" class="t-body">• 식(Expr): 현재 상태 σ에서 값(Value)을 계산해 반환</text>
+  <text x="444" y="274" class="t-body">• 문장(Stmt): 실행 결과로 상태 σ를 새로운 상태 σ'로 변환</text>
+  <text x="444" y="294" class="t-body">• 예: Assign(x, e)는 v=Eval(e, σ) 후 σ[x ↦ v] 반환</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">상태(State) σ: 변수 이름 -&gt; 현재 저장 값의 함수  |  문장 실행 = 상태 전이(σ -&gt; σ')</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">단락 평가(Short-Circuit): a &amp;&amp; b에서 a가 false이면 b를 평가하지 않고 즉시 false 반환</text>
+</svg>

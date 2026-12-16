@@ -51,6 +51,8 @@ $$
 
 한 번의 어텐션 대신 $h$개의 헤드가 서로 다른 투영 $\mathbf{W}_Q^{(j)},\mathbf{W}_K^{(j)},\mathbf{W}_V^{(j)}$로 각자 어텐션을 하고, 결과를 이어 붙여 $\mathbf{W}_O$로 섞는다. 헤드마다 다른 관계(문법, 지시 관계 등)를 볼 수 있다. $d_k = d_{\text{model}}/h$로 두면 총 계산량은 단일 헤드와 비슷하다.
 
+![Transformer Scaled Dot-Product Attention, Multi-Head Self-Attention 블록 및 BERT vs GPT 비교](../../../assets/chapters/deep-learning/16-transformer.svg)
+
 **인코더 블록**은 멀티헤드 셀프 어텐션과 위치별 순방향 신경망(MLP)으로 이루어지고, 각 부분에 잔차 연결과 층 정규화가 붙는다. **디코더 블록**은 세 부분이다. (1) 마스크가 걸린 셀프 어텐션: 미래 위치의 점수를 $-\infty$로 가려 현재 위치가 미래를 보지 못하게 한다. (2) 교차 어텐션: 질의는 디코더, 키와 값은 인코더 출력에서 온다. (3) MLP.
 
 학습에서는 목표 문장 전체를 주고 마스크로 미래를 가려 모든 위치를 한 번에 병렬 계산한다. 생성에서는 목표가 없으므로 토큰을 하나씩 만들어 다시 입력하는 자기회귀 과정이라 $T$개 토큰에 $T$단계가 든다.
@@ -127,3 +129,4 @@ $d_k = 2$, $\mathbf{Q} = \mathbf{K} = \begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$
 - 어텐션은 질의와 키의 유사도로 값의 가중합을 만들며 $\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top/\sqrt{d_k})\mathbf{V}$이다.
 - $\sqrt{d_k}$는 소프트맥스 포화를 막고, 위치 인코딩은 순서 정보를, 마스크는 미래 차단을 맡는다.
 - 트랜스포머는 어텐션, MLP, 잔차 연결, 층 정규화를 쌓고 BERT는 인코더 전용, GPT는 디코더 전용이다.
+

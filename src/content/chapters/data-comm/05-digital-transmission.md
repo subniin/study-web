@@ -44,6 +44,8 @@ sources:
 
 여기서 $N$은 비트율이다. 슬라이드의 NRZ-L 정의(0이 $+V$, 1이 $-V$)는 교재마다 반대로 쓰기도 하므로 문제에서 주어진 규칙을 따른다. 레벨이 3개 이상인 다중 레벨 방식은 한 기호에 여러 비트를 실어 신호율을 줄인다. PAM-4는 4레벨로 2비트를 한 기호에 싣는다.
 
+![디지털 선로 부호화(NRZ-L, NRZ-I, Manchester, Differential Manchester) 파형 비교](../../../assets/chapters/data-comm/05-digital-transmission.svg)
+
 <p class="source">근거: dc-05, NRZ, RZ, Biphase, Bipolar, Multi-level 구간</p>
 
 ### 블록 부호화
@@ -112,3 +114,4 @@ $m$비트 블록을 $n$비트로 바꾸는 $m$B/$n$B 방식은 긴 0 또는 1의
 - NRZ, NRZ-I, AMI는 $B = N/2$, RZ와 Manchester는 $B = N$이다.
 - 4B/5B는 신호율을 $5/4$배로 늘리고 긴 0의 런을 없앤다.
 - PCM은 표본화율 $\ge 2f_{max}$, 비트율 $= f_s\log_2 L$이다.
+

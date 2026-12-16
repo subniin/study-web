@@ -41,6 +41,8 @@ sources:
 
 CPU의 한 사이클은 세 단계다.
 
+![CPU 시뮬레이터의 Fetch-Decode-Execute-Writeback 루프와 Big/Little Endian 메모리 배치 비교](../../../assets/chapters/system-software/06-cpu-simulator.svg)
+
 1. Fetch: `PC`가 가리키는 주소에서 2바이트를 읽어 `IR`에 넣고 `PC`를 2 늘린다.
 2. Decode: `opcode = (IR & 0xF000) >> 12`, `operand = IR & 0x0FFF`.
 3. Execute: opcode에 따라 분기한다. 메모리 읽기와 쓰기가 필요한 명령과 연산만 하는 명령으로 갈린다.
@@ -120,3 +122,4 @@ switch (op) {                          // execute
 - 단순 CPU는 `PC`, `IR`, `AC`, 메모리, ALU, CU로 구성되고 16비트 명령어는 4비트 opcode와 12비트 operand이다.
 - Fetch에서 `PC`를 2 늘리고 Decode에서 마스크와 시프트로 분해하며 Execute에서 opcode별로 동작한다.
 - 빅 엔디안 읽기와 쓰기, 범위 검사, 니모닉 변환 어셈블러가 시뮬레이터의 기본 기능이다.
+

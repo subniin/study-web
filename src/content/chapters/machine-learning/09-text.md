@@ -33,6 +33,9 @@ sources:
 
 - **Bag-of-Words (BoW)**: 단어의 **순서를 무시하고** 각 문서에 어휘 사전의 단어가 몇 번 등장했는지 세어 **문서-단어 행렬(Document-Term Matrix, DTM)**을 만든다(`CountVectorizer`).
 - **TF-IDF (Term Frequency - Inverse Document Frequency)**: 모든 문서에 흔하게 나오는 단어의 가중치를 낮추고, 특정 문서에 집중 등장하는 핵심 단어의 가중치를 높인다. 문서 $d$의 단어 $t$에 대해:
+
+![텍스트 분석 파이프라인: 토큰화(BPE) -> TF-IDF 가중치 -> Word2Vec 밀집 임베딩 및 코사인 유사도](../../../assets/chapters/machine-learning/09-text.svg)
+
   $$
   \begin{aligned}
   \text{idf}(t) &= \ln\frac{N}{\text{df}(t)} \quad \text{또는 (스무딩)}\quad \ln\frac{1 + N}{1 + \text{df}(t)} + 1 \\
@@ -126,3 +129,4 @@ $$
 - BoW는 빈도 행렬(DTM)을 만들고, TF-IDF는 전체 문서에 흔한 단어의 비중을 낮춰 핵심 단어에 높은 가중치를 부여한다.
 - 코사인 유사도는 문서 길이 차이를 제거하고 벡터 각도만으로 문서 유사성을 측정한다.
 - Word2Vec(CBOW, Skip-gram)은 희소 원-핫 표현의 한계를 넘어 의미적 유사성이 반영된 저차원 밀집 임베딩을 학습한다.
+

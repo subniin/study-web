@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="생성 모델: GAN(적대적 학습) vs Diffusion(확산 모델)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="160.79999999999998" height="24" rx="12" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <text x="100.39999999999999" y="32" text-anchor="middle" class="t-sub">DEEP LEARNING · 18</text>
+  <text x="194.79999999999998" y="33" class="t-title">생성 모델: GAN(적대적 학습) vs Diffusion(확산 모델)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="288" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="176" y="92.5" text-anchor="middle" class="t-sub">GAN (Generative Adversarial)</text>
+  <text x="34" y="118" class="t-bold">생성자(G) vs 판별자(D) Minimax 게임</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">생성자 G(z)</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">잡음 z -&gt; 진짜 같은 가짜 생성 (D 속이기)</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">판별자 D(x)</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">진짜(1) vs 가짜(0) 이진 분류</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">최적 판별자</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">D*(x) = p_data / (p_data + p_g) -&gt; 0.5 수렴</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">학습 난제</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">모드 붕괴(Mode Collapse) · 불안정 수렴</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#f3c9b6"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">선명한 1-스텝 생성 · 학습 균형 민감</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="231" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="555.5" y="92.5" text-anchor="middle" class="t-sub">Diffusion (DDPM 확산 모델)</text>
+  <text x="442" y="118" class="t-bold">점진적 노이즈 추가(정방향) &lt;-&gt; 제거(역방향)</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">정방향 q(x_t|x_0)</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">T단계에 걸쳐 가우시안 노이즈 추가 -&gt; 순수 잡음</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">역방향 p_θ(x_{t-1}|x_t)</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">U-Net/DiT가 각 시점의 노이즈 ε_θ(x_t, t) 예측</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">학습 손실</text>
+  <text x="800" y="224" text-anchor="end" class="t-mono">단순 노이즈 MSE: E[ ||ε - ε_θ(x_t, t)||^2 ]</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">강점 / 약점</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">매우 안정·고다양성 고품질 / 다단계 샘플링 느림</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">Stable Diffusion · Sora 등 현대 생성 AI 표준</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">GAN은 밀도 추정 없이 적대적 게임(JSD 최소화)  |  Diffusion은 반복 디노이징(ELBO/Score Matching)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">Latent Diffusion은 픽셀 대신 VAE 압축 잠재 공간에서 확산을 수행해 계산 비용을 대폭 절감</text>
+</svg>

@@ -52,6 +52,8 @@ p = nullptr; a = nullptr;
 
 포인터 멤버를 가진 클래스는 기본 복사 생성자가 포인터 값(주소)만 복사한다. 두 객체가 같은 메모리를 가리키다가 소멸자에서 같은 곳을 두 번 해제하게 된다. 이를 얕은 복사 문제라 하고, 새 메모리를 만들어 내용을 복사하는 깊은 복사로 해결한다.
 
+![동적 메모리 얕은 복사(Dangling Pointer/이중 해제) vs 깊은 복사(Rule of Three) 메모리 비교](../../../assets/chapters/advanced-programming/05-dynamic-memory.svg)
+
 ```cpp
 class Buf {
     int *d; int n;
@@ -132,3 +134,4 @@ void f() { int *p = new int[100]; if (cond) return; delete[] p; }
 - `new`/`delete`, `new[]`/`delete[]`는 짝으로 쓰고 모든 경로에서 해제한다.
 - 포인터 멤버를 가진 클래스는 깊은 복사를 위해 소멸자, 복사 생성자, 복사 대입 연산자를 정의한다.
 - 가능하면 `vector`와 스마트 포인터로 수명을 자동 관리한다.
+

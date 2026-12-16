@@ -27,6 +27,8 @@ sources:
 
 KMP는 불일치가 났을 때 이미 맞춘 문자 정보를 이용해 텍스트 포인터를 되돌리지 않는다. 실패 함수 pi[q]는 P의 앞 q+1글자 안에서 자기 자신을 제외한 접두부이면서 접미부이기도 한 가장 긴 부분 문자열의 길이다. 매칭 중 q글자를 맞춘 상태에서 다음 글자가 틀리면 q = pi[q-1]로 줄여 같은 텍스트 위치를 다시 비교한다. 전처리 O(m), 매칭 O(n)으로 전체 O(n + m)이다.
 
+![문자열 매칭(직선적, Rabin-Karp 롤링 해시, KMP 실패 함수 π) 비교 및 KMP 이동 원리](../../../assets/chapters/algorithms/07-strings.svg)
+
 <p class="source">근거: algo-08, KMP 실패 함수와 매칭 구간</p>
 
 <aside class="supplement">
@@ -85,3 +87,4 @@ T = abababcabab, P = ababc, pi = [0, 0, 1, 2, 0].
 - 직선적 방식은 O(mn), Rabin-Karp는 롤링 해시로 평균 O(n + m)이다.
 - Rabin-Karp는 해시 일치 위치를 문자 비교로 확인해야 한다.
 - KMP는 실패 함수로 텍스트를 되돌리지 않고 O(n + m)에 찾는다.
+

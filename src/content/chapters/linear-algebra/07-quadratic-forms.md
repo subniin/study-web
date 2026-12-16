@@ -43,6 +43,8 @@ $$
 
 0이 아닌 모든 $\mathbf{x} \neq \mathbf{0}$에 대해 $Q(\mathbf{x})$의 부호로 이차형식(및 대칭행렬 $A$)을 분류한다.
 
+![이차형식 Q(x) = x^T A x 의 주축 정리 직교 변환과 고윳값/선행주부분행렬식 정부호성 판별](../../../assets/chapters/linear-algebra/07-quadratic-forms.svg)
+
 | 분류 | 부호 조건 ($\forall \mathbf{x} \neq \mathbf{0}$) | 고윳값 조건 |
 |---|---|---|
 | 양정부호 (Positive Definite) | $Q(\mathbf{x}) > 0$ | 모든 $\lambda_i > 0$ |
@@ -111,3 +113,4 @@ $$
 - 모든 이차형식은 교차항 계수를 반분해 대칭행렬 $A$로 $Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x}$로 표현되며, 주축 정리($\mathbf{x} = Q\mathbf{y}$)로 교차항이 없는 $\sum \lambda_i y_i^2$ 형태로 대각화된다.
 - 양정부호는 모든 고윳값 $> 0$ (실베스터: 모든 $\Delta_k > 0$), 음정부호는 모든 고윳값 $< 0$ (실베스터: $(-1)^k \Delta_k > 0$)이다.
 - 정부호성은 다변수 함수 헤세 행렬의 극값 판정과 이차곡선(타원, 쌍곡선)의 기하학적 분류에 직접 쓰인다.
+

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="CNN 기초: 공간 보존 합성곱 · 1×1 Conv · ReLU · Pooling">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="153.2" height="24" rx="12" fill="#f3c9b6" stroke="#000000" stroke-width="1.2"/>
+  <text x="96.6" y="32" text-anchor="middle" class="t-sub">GRAPHICS/CNN · 03</text>
+  <text x="187.2" y="33" class="t-title">CNN 기초: 공간 보존 합성곱 · 1×1 Conv · ReLU · Pooling</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">INPUT 3D</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">32×32×3 이미지</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">H × W × C 3D 볼륨</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">공간 이웃 관계 유지</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">CONV</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">필터 슬라이딩</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">깊이(C)는 입력과 일치</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">내적 -&gt; Activation Map</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#c5b0f4"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">ReLU</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">비선형 활성화</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">max(0, x) 적용</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">양수 영역 기울기 1 유지</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">POOLING</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">Max / Avg Pool</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">공간 해상도 절반 축소</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">파라미터 0개·이동 불변</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="278.5" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="171.25" y="226.5" text-anchor="middle" class="t-sub">1×1 합성곱(Pointwise Conv)의 역할</text>
+  <text x="36" y="254" class="t-body">• 공간 크기(H, W)는 유지하면서 채널 수(C)를 자유롭게 축소/확장</text>
+  <text x="36" y="274" class="t-body">• 같은 위치의 모든 채널 값을 선형 결합 + ReLU로 비선형성 추가</text>
+  <text x="36" y="294" class="t-body">• ResNet Bottleneck 및 연산량 절감의 핵심 빌딩 블록</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="326" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="603" y="226.5" text-anchor="middle" class="t-sub">계층적 특징 학습(Hierarchical Features)</text>
+  <text x="444" y="254" class="t-body">• 초기 층: 에지(Edge), 색상 대비, 방향성 텍스처 검출</text>
+  <text x="444" y="274" class="t-body">• 중간 층: 눈·바퀴·창문 같은 부품 조합 패턴 검출</text>
+  <text x="444" y="294" class="t-body">• 깊은 층: 고양이·자동차 등 고수준 의미 객체 전체 인식</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">FC 층은 3D 이미지를 1D로 펼쳐 공간 구조를 잃지만, Conv 층은 3D 볼륨을 유지하며 국소 필터를 공유</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">표준 CNN 블록 반복 패턴: [CONV -&gt; BatchNorm -&gt; ReLU] × N -&gt; POOL -&gt; ... -&gt; FC(분류)</text>
+</svg>

@@ -21,6 +21,8 @@ sources:
 
 `<string>`의 `string`은 길이가 자동으로 관리되는 문자열 클래스다.
 
+![C++ std::string 주요 멤버 함수(find, substr, replace)와 cin >> 후 getline() 버퍼 처리 흐름](../../../assets/chapters/advanced-programming/02-strings.svg)
+
 ```cpp
 #include <string>
 string s = "hello";
@@ -132,3 +134,4 @@ for (char ch : s) {
 - `string`은 연결, 비교, `substr`, `find`를 제공하는 값처럼 쓰는 클래스다.
 - 한 줄은 `getline`으로, 정수 변환은 `stoi`로 하며 입력 후 `cin.ignore()`를 챙긴다.
 - 숫자 구간 추출은 숫자가 시작되는 위치부터 끝나는 위치까지 `substr`로 잘라 변환한다.
+

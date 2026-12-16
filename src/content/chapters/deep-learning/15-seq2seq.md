@@ -49,6 +49,8 @@ $T$가 작을수록 분포가 뾰족해져 탐욕 쪽에 가깝고, 클수록 �
 
 디코더가 마지막 문맥 벡터 하나가 아니라 모든 인코더 상태 $\mathbf{h}_1,\dots,\mathbf{h}_n$을 매 시점 다시 읽게 하면 병목이 사라진다. 디코더 상태 $\mathbf{s}$(질의)와 각 인코더 상태(키)의 유사도로 점수를 만들고 소프트맥스로 가중치를 구한 뒤 가중합을 문맥 벡터로 쓴다.
 
+![Seq2Seq 인코더-디코더 병목 문제와 Bahdanau/Dot-Product Attention 동적 문맥 벡터 구조](../../../assets/chapters/deep-learning/15-seq2seq.svg)
+
 $$
 e_i = \mathbf{s}^\top\mathbf{h}_i, \qquad \alpha_i = \frac{\exp(e_i)}{\sum_j\exp(e_j)}, \qquad \mathbf{c} = \sum_i \alpha_i\mathbf{h}_i
 $$
@@ -117,3 +119,4 @@ $$
 - 적층 RNN은 표현을 깊게 하고 양방향 RNN은 좌우 문맥을 모두 보지만 생성에는 쓸 수 없다.
 - 인코더 디코더는 고정 크기 문맥 벡터라는 병목이 있고, 학습은 교사 강요, 추론은 자기 예측이라 노출 편향이 생긴다.
 - 어텐션은 $\alpha = \operatorname{softmax}(\mathbf{s}^\top\mathbf{h}_i)$로 입력 상태의 가중합을 매 시점 새로 만들어 병목을 풀고, 디코딩은 탐욕, 온도 샘플링, 빔 탐색으로 한다.
+

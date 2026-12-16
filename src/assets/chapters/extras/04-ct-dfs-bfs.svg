@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="코딩 테스트 DFS vs BFS: 선택 기준과 격자 탐색 패턴">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">CT &amp; TOEIC · 04</text>
+  <text x="172" y="33" class="t-title">코딩 테스트 DFS vs BFS: 선택 기준과 격자 탐색 패턴</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="202.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="133.25" y="92.5" text-anchor="middle" class="t-sub">DFS (깊이 우선 · 재귀/스택)</text>
+  <text x="34" y="118" class="t-bold">경로 탐색 · 연결 요소 · 백트래킹</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">자료구조</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">재귀 호출 스택 (setrecursionlimit 필수)</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">주요 유형</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">섬의 개수, 사이클 판별, 조합·순열 백트래킹</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">방문 표시</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">진입 즉시 visited[v] = True (백트래킹은 해제)</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">주의</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">가중치 없는 최단 거리 보장 안 됨!</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">모든 경우 탐색 · 트리 구조 처리에 간결</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="221.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="550.75" y="92.5" text-anchor="middle" class="t-sub">BFS (너비 우선 · deque 큐)</text>
+  <text x="442" y="118" class="t-bold">간선 비용 동일할 때 최단 거리 보장!</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">자료구조</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">collections.deque (popleft() O(1))</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">주요 유형</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">미로 최단 이동 횟수, 다중 시작점 확산(토마토)</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">방문 표시 시점</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">큐에 넣을 때(Enqueue) 즉시 visited/dist 기록!</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">거리 기록</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">dist[nr][nc] = dist[r][c] + 1 (별도 visited 생략 가능)</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">큐에서 뺄 때 방문 표시하면 중복 삽입 메모리 초과!</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">선택 기준: &quot;최소 이동 횟수 / 최단 시간&quot; -&gt; 무조건 BFS  |  &quot;모든 경로 / 영역 개수 / 조합&quot; -&gt; DFS</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">다중 시작점 BFS(불 번짐·익은 토마토): 처음에 모든 시작점을 큐에 한꺼번에 넣고 BFS 1회 실행</text>
+</svg>

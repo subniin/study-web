@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="정렬 1: 단순 정렬 · 쉘 정렬 · 퀵 정렬(Quick Sort)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">ALGORITHMS · 02</text>
+  <text x="172" y="33" class="t-title">정렬 1: 단순 정렬 · 쉘 정렬 · 퀵 정렬(Quick Sort)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="136" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="100" y="92.5" text-anchor="middle" class="t-sub">단순 정렬 O(n^2)</text>
+  <text x="34" y="118" class="t-bold">선택 · 버블 · 삽입 정렬</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">선택 정렬</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">최솟값 선택 교환 (불안정, 항상 O(n^2))</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">버블 정렬</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">인접 교환 반복 (안정, 교환 횟수 많음)</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">삽입 정렬</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">거의 정렬 시 O(n), 안정, 작은 배열 최적</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">쉘 정렬</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">간격 h 삽입 정렬 반복 -&gt; O(n^1.3~1.5)</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#f4ecd6"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">제자리(In-place) · 구현 단순</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="183.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="531.75" y="92.5" text-anchor="middle" class="t-sub">퀵 정렬 (Quick Sort)</text>
+  <text x="442" y="118" class="t-bold">분할 정복 · 피벗(Pivot) 기준 파티션</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">평균 시간</text>
+  <text x="800" y="152" text-anchor="end" class="t-mono">Θ(n log n) (캐시 지역성 최고)</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">최악 시간</text>
+  <text x="800" y="188" text-anchor="end" class="t-mono">O(n^2) (정렬된 입력 + 끝 피벗)</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">피벗 개선</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">Median-of-3 또는 랜덤 피벗 선택</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">특징</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">추가 배열 없음(스택 O(log n)), 불안정</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">실무에서 가장 빠른 범용 비교 정렬</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">퀵 정렬 핵심: Partition으로 피벗 좌측(&lt; p)과 우측(&gt; p)을 O(n)에 나눈 뒤 양쪽을 재귀 정렬</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">이미 정렬된 배열에 첫 원소를 피벗으로 쓰면 T(n) = T(n-1) + n = O(n^2)로 퇴화</text>
+</svg>

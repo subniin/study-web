@@ -27,6 +27,8 @@ sources:
 
 연결이 시작되면 cwnd = 1 MSS로 시작해 ACK를 받을 때마다 1 MSS씩 늘리므로 RTT마다 두 배가 된다(지수 증가). cwnd가 ssthresh에 닿으면 congestion avoidance로 바뀌어 RTT당 1 MSS씩 선형으로 늘어난다. 손실 신호는 두 종류다. 3개의 중복 ACK는 가벼운 신호로 보고, 타임아웃은 심각한 신호로 본다. TCP Reno는 중복 ACK 3개에서 ssthresh = cwnd/2, cwnd = ssthresh + 3 MSS로 fast recovery에 들어가 선형 증가로 이어간다. 타임아웃에서는 ssthresh = cwnd/2, cwnd = 1 MSS로 slow start부터 다시 한다. 옛 Tahoe는 어느 손실이든 cwnd를 1로 되돌린다.
 
+![TCP 혼잡 제어 cwnd 변화 그래프: Slow Start 지수 증가, 혼잡 회피 선형 증가(AIMD), 손실 시 반응](../../../assets/chapters/computer-networks/10-tcp-congestion-control.svg)
+
 <p class="source">근거: cn-10, slow start와 Tahoe, Reno 비교 구간</p>
 
 ### 처리량과 공정성
@@ -77,3 +79,4 @@ MSS 1,500바이트, RTT 100 ms, 손실이 발생할 때의 창이 40 MSS이다.
 - cwnd는 slow start에서 지수, congestion avoidance에서 선형으로 늘고 손실 때 줄어든다.
 - 중복 ACK 3개는 절반으로 줄여 계속(Reno), 타임아웃은 1 MSS로 초기화한다.
 - 평균 처리량은 약 0.75 × W / RTT이며 AIMD는 같은 병목을 쓰는 연결에게 공정한 몫을 준다.
+

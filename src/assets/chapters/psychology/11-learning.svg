@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="학습(Learning): 고전적 조건형성과 조작적 조건형성 4사분면">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#efd4d4" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">PSYCHOLOGY · 11</text>
+  <text x="172" y="33" class="t-title">학습(Learning): 고전적 조건형성과 조작적 조건형성 4사분면</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="414" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="250" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="157" y="92.5" text-anchor="middle" class="t-sub">조작적 조건형성 (스키너): 행동 빈도 변화</text>
+  <text x="132" y="122" text-anchor="middle" class="t-mono">자극 제시 (+)</text>
+  <text x="204" y="122" text-anchor="middle" class="t-mono">자극 제거 (-)</text>
+  <text x="86" y="158" text-anchor="end" class="t-mono">행동 증가 (강화)</text>
+  <rect x="96" y="132" width="72" height="44" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="132" y="158" text-anchor="middle" class="t-mono">정적 강화 (칭찬·보상)</text>
+  <rect x="168" y="132" width="72" height="44" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <text x="204" y="158" text-anchor="middle" class="t-mono">부적 강화 (소음 중단)</text>
+  <text x="86" y="202" text-anchor="end" class="t-mono">행동 감소 (처벌)</text>
+  <rect x="96" y="176" width="72" height="44" fill="#efd4d4" stroke="#000000" stroke-width="1.2"/>
+  <text x="132" y="202" text-anchor="middle" class="t-mono">정적 처벌 (질책·벌금)</text>
+  <rect x="168" y="176" width="72" height="44" fill="#f3c9b6" stroke="#000000" stroke-width="1.2"/>
+  <text x="204" y="202" text-anchor="middle" class="t-mono">부적 처벌 (권리 박탈)</text>
+
+  <rect x="450" y="66" width="370" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="462" y="77" width="183.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="553.75" y="92.5" text-anchor="middle" class="t-sub">고전적 · 강화계획 · 인지학습</text>
+  <rect x="466" y="110" width="338" height="48" rx="8" fill="#f4ecd6" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="130" class="t-bold">고전적 조건형성 (파블로프)</text>
+  <text x="480" y="149" class="t-muted">무조건자극(UCS) + 중성자극(종) 짝짓기 -&gt; 조건반응(CR) 형성</text>
+  <rect x="466" y="168" width="338" height="48" rx="8" fill="#c8e6cd" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="188" class="t-bold">부적 강화 ≠ 처벌 (단골 함정!)</text>
+  <text x="480" y="207" class="t-muted">부적 강화는 불쾌 자극을 &quot;제거&quot;해 바람직한 행동을 &quot;증가&quot;시킴</text>
+  <rect x="466" y="226" width="338" height="48" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="246" class="t-bold">부분강화 계획 (VR 최강)</text>
+  <text x="480" y="265" class="t-muted">변동비율(VR, 슬롯머신): 반응률 최고 · 소거 저항 가장 강함</text>
+  <rect x="466" y="284" width="338" height="48" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.15"/>
+  <text x="480" y="304" class="t-bold">인지학습 &amp; 학습된 무기력</text>
+  <text x="480" y="323" class="t-muted">톨먼 잠재학습(인지지도) · 반두라 관찰학습 · 셀리그먼 통제불능</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">고전적 조건형성 = 불수의적 반사 연합(자극 -&gt; 자극)  |  조작적 조건형성 = 자발적 행동과 결과(강화/처벌) 연합</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">소거(Extinction)는 기억의 완전 삭제가 아님 -&gt; 휴식 후 자발적 회복(Spontaneous Recovery) 발생</text>
+</svg>

@@ -20,6 +20,8 @@ sources:
 
 프로그램 전체를 실행 시작 시점에 물리 메모리에 올릴 필요는 없다. 실제로 참조하는 페이지만 필요할 때 적재하는 기법이 **요구 페이징(Demand Paging)**이다. 아직 메모리에 없는 페이지는 PTE의 `Valid/Invalid` 비트가 `Invalid(0)`로 표시되어 있으며, CPU가 그 주소를 참조하면 하드웨어가 **페이지 폴트(Page Fault) 트랩**을 일으킨다.
 
+![요구 페이징 페이지 폴트 처리 흐름과 페이지 교체 알고리즘(FIFO, OPT, LRU, Clock) 비교](../../../assets/chapters/operating-systems/11-virtual-memory.svg)
+
 커널의 페이지 폴트 처리 흐름은 다음과 같다.
 
 1. PCB의 가상 메모리 영역(VMA)을 검사해 합법적 주소인지 확인한다(불법이면 `SIGSEGV` 종료).
@@ -174,3 +176,4 @@ $t_{\text{mem}}$은 나노초($10^{-9}\text{s}$) 단위인 반면 디스크 I/O�
 - 페이지 교체에서 Optimal은 이론적 하한, FIFO는 단순하나 Belady의 역설 위험, LRU는 우수하나 구현 비용이 커 실무에서는 Reference/Dirty 비트를 활용한 Clock(Second-Chance) 계열을 사용한다.
 - Working Set보다 프레임이 부족하면 스래싱이 발생하며 Working Set 모델, PFF, 프로세스 Suspend로 완화한다.
 - 커널 내부 작은 객체는 Buddy System과 Slab Allocator로 관리하며, 파일 시스템은 이 과목 원본 자료의 범위 밖이다.
+

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="Batch Normalization(BN) 4단계와 학습/추론 동작">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="160.79999999999998" height="24" rx="12" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <text x="100.39999999999999" y="32" text-anchor="middle" class="t-sub">DEEP LEARNING · 10</text>
+  <text x="194.79999999999998" y="33" class="t-title">Batch Normalization(BN) 4단계와 학습/추론 동작</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">1. MEAN/VAR</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">미니배치 통계</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">μ_B = mean(x_B)</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">σ^2_B = var(x_B)</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">2. NORM</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">표준화 (0, 1)</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">x_hat = (x - μ_B)</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">/ √(σ^2_B + ε)</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#c5b0f4"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">3. SCALE/SHIFT</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">학습 가능 γ, β</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">y = γ · x_hat + β</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">표현력 복원</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">4. INFERENCE</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">추론 시 이동평균</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">배치 대신 누적된</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">running μ, σ^2 사용</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="240.5" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="152.25" y="226.5" text-anchor="middle" class="t-sub">Batch Normalization의 효과</text>
+  <text x="36" y="254" class="t-body">• 손실 지형을 매끄럽게 만들어 더 큰 학습률 사용 가능</text>
+  <text x="36" y="274" class="t-body">• 가중치 초기화 민감도 감소 및 약한 규제 효과 제공</text>
+  <text x="36" y="294" class="t-body">• 보통 Conv/Linear -&gt; BN -&gt; ReLU 순서로 배치</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="259.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="569.75" y="226.5" text-anchor="middle" class="t-sub">왜 이미지에 완전연결망(MLP)이 부적합한가?</text>
+  <text x="444" y="254" class="t-body">• 224×224×3 입력 = 15만 차원 -&gt; 1층만 해도 수억 파라미터</text>
+  <text x="444" y="274" class="t-body">• 평탄화(Flatten) 시 인접 픽셀의 2D 공간 지역성 파괴</text>
+  <text x="444" y="294" class="t-body">• 물체 위치가 조금만 이동해도 전혀 다른 입력 -&gt; CNN 필요</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">γ(스케일)와 β(시프트)는 학습 파라미터 -&gt; 필요하면 신경망이 스스로 정규화를 되돌려 최적 분포 학습</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">추론(eval) 모드에서는 단일 이미지도 일관되게 예측하도록 학습 중 추적한 전체 이동평균(Running Stats) 사용</text>
+</svg>

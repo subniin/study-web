@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="Optimizer 진화: Momentum · RMSProp · Adam">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="160.79999999999998" height="24" rx="12" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <text x="100.39999999999999" y="32" text-anchor="middle" class="t-sub">DEEP LEARNING · 09</text>
+  <text x="194.79999999999998" y="33" class="t-title">Optimizer 진화: Momentum · RMSProp · Adam</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="145.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="104.75" y="92.5" text-anchor="middle" class="t-sub">관성 계열 (방향 보정)</text>
+  <text x="34" y="118" class="t-bold">지그재그 진동 억제 · 협곡 가속</text>
+  <line x1="32" y1="128" x2="400" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">SGD</text>
+  <text x="392" y="152" text-anchor="end" class="t-muted">θ &lt;- θ - η g (협곡서 진동, 안장점 정체)</text>
+  <rect x="32" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">Momentum</text>
+  <text x="392" y="188" text-anchor="end" class="t-muted">v &lt;- βv + g,  θ &lt;- θ - ηv (관성 누적)</text>
+  <rect x="32" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">NAG (네스테로프)</text>
+  <text x="392" y="224" text-anchor="end" class="t-muted">미리 이동한 위치에서 기울기 계산(과속 방지)</text>
+  <rect x="32" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">특징</text>
+  <text x="392" y="260" text-anchor="end" class="t-muted">모든 파라미터에 동일한 학습률 η 적용</text>
+  <rect x="32" y="312" width="368" height="26" rx="6" fill="#dceeb1"/>
+  <text x="216" y="329" text-anchor="middle" class="t-sub">일관된 방향은 가속, 진동 방향은 상쇄</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="164.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="522.25" y="92.5" text-anchor="middle" class="t-sub">적응형 학습률 (크기 보정)</text>
+  <text x="442" y="118" class="t-bold">파라미터별 개별 학습률 자동 조절</text>
+  <line x1="440" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="440" y="134" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="152" class="t-bold">AdaGrad</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">제곱 기울기 누적 분모 -&gt; 학습률 0 수렴 한계</text>
+  <rect x="440" y="170" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="188" class="t-bold">RMSProp</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">지수 이동 평균(EMA)으로 최근 기울기만 반영</text>
+  <rect x="440" y="206" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="224" class="t-bold">Adam</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">Momentum(1차 m) + RMSProp(2차 v) + 편향 보정</text>
+  <rect x="440" y="242" width="368" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="448" y="260" class="t-bold">AdamW</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">L2 규제를 기울기에서 분리한 Decoupled Weight Decay</text>
+  <rect x="440" y="312" width="368" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="624" y="329" text-anchor="middle" class="t-sub">현대 딥러닝의 기본 표준 Optimizer</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">Adam 핵심: m_t(평균 방향)와 v_t(분산 크기)를 편향 보정(1-β^t) 후 θ &lt;- θ - η · m_hat / (√v_hat + ε)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">학습률 스케줄링(Warmup + Cosine Annealing)을 병행하면 수렴 속도와 최종 일반화 성능 동시 개선</text>
+</svg>

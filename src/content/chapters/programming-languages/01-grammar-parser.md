@@ -23,6 +23,8 @@ sources:
 
 Lexer(스캐너)는 문자 흐름을 의미 있는 최소 단위인 토큰으로 자른다. 토큰은 종류(예약어, 식별자, 숫자, 연산자, 구분자)와 값을 가진다. 파서는 Lexer에게 다음 토큰을 요청해 문법을 확인한다.
 
+![소스 코드 -> Lexer(토큰열) -> 재귀 하강 Parser(파스 트리) 구문 분석 파이프라인](../../../assets/chapters/programming-languages/01-grammar-parser.svg)
+
 ```java
 enum Token { INT, IF, WHILE, ID, NUMBER, PLUS, MINUS, STAR,
              LPAREN, RPAREN, ASSIGN, SEMICOLON, EOF }
@@ -128,3 +130,4 @@ Expr expr() {                          // <expr> -> <term> { (+|-) <term> }
 - Lexer는 소스를 토큰으로 나누고 파서는 토큰열이 문법에 맞는지 확인한다.
 - EBNF의 반복 `{ }`, 선택 `[ ]`는 각각 `while`, `if`로 옮기며 좌재귀는 반복으로 바꾼다.
 - 우선순위가 높은 연산자는 문법의 더 깊은 규칙에 두고 `{ }` 반복으로 좌결합을 만든다.
+

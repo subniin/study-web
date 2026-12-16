@@ -22,6 +22,8 @@ sources:
 
 깊은 신경망의 기울기를 매번 손으로 미분할 수는 없다. 현대 딥러닝 프레임워크는 연산을 **계산 그래프(Computational Graph)**로 기록하고 역방향 연쇄 법칙을 자동 적용하는 **자동 미분(Automatic Differentiation)**을 제공한다.
 
+![TensorFlow 계산 그래프 순전파/GradientTape 자동 미분과 Keras Sequential vs Functional API 비교](../../../assets/chapters/machine-learning/11-tensorflow.svg)
+
 TensorFlow의 핵심 데이터 단위는 다차원 배열인 **텐서(Tensor)**다.
 - **`tf.constant`**: 값이 변하지 않는 상수 텐서(입력 데이터 등).
 - **`tf.Variable`**: 학습 중 `.assign()`이나 옵티마이저에 의해 값이 갱신되는 가변 텐서(가중치, 편향).
@@ -127,3 +129,4 @@ dw, db = tape.gradient(loss, [w, b])   # dw = -9.0, db = -3.0
 - 자동 미분은 계산 그래프의 연산을 기록한 뒤 역방향 연쇄 법칙으로 기울기를 구하며, TensorFlow에서는 `tf.Variable`과 `tf.GradientTape`로 구현한다.
 - Keras는 순차 적층용 `Sequential` API와 다중 입출력/잔차 연결용 `Functional` API를 제공하며 `compile -> fit -> evaluate` 흐름으로 학습한다.
 - Momentum은 관성으로 진동을 줄이고, AdaGrad는 파라미터별 적응 학습률을 주며, Adam은 1차/2차 지수이동평균 모멘트를 결합해 안정적으로 수렴한다.
+

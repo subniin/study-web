@@ -47,6 +47,8 @@ sources:
 
 Deadlock이 발생하려면 다음 **4가지 필요조건이 모두 동시에** 성립해야 한다.
 
+![Deadlock 자원 할당 그래프(RAG) 순환 대기와 4대 발생 조건 및 대응 전략](../../../assets/chapters/operating-systems/09-concurrency-patterns-bugs.svg)
+
 1. **Mutual Exclusion (상호 배제)**: 자원을 동시에 공유할 수 없다.
 2. **Hold and Wait (점유 대기)**: 자원을 하나 이상 쥔 채 다른 자원을 기다린다.
 3. **No Preemption (비선점)**: 점유한 자원을 강제로 빼앗을 수 없다.
@@ -135,3 +137,4 @@ Deadlock이 발생하려면 다음 **4가지 필요조건이 모두 동시에** 
 - 비데드락 버그에는 Atomicity Violation(락으로 묶기)과 Order Violation(CV/세마포어로 순서 강제)이 있다.
 - Deadlock은 상호 배제, 점유 대기, 비선점, 순환 대기 4조건이 모두 필요하며, Lock Ordering(예방), Banker's Algorithm(회피), Detection/Recovery, Ignore로 대응한다.
 - Priority Inversion은 락 보유 저우선순위 스레드가 중우선순위 스레드에 밀려 고우선순위 스레드를 지연시키는 문제로, Priority Inheritance로 해결한다.
+

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="정서(Emotion): 3대 정서이론 비교와 우울장애 이해">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#efd4d4" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">PSYCHOLOGY · 04</text>
+  <text x="172" y="33" class="t-title">정서(Emotion): 3대 정서이론 비교와 우울장애 이해</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="107.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="85.75" y="92.5" text-anchor="middle" class="t-sub">제임스-랑게 이론</text>
+  <text x="34" y="118" class="t-bold">신체 반응이 정서에 선행</text>
+  <line x1="32" y1="128" x2="264" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="32" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="152" class="t-bold">경로</text>
+  <text x="256" y="152" text-anchor="end" class="t-muted">자극 -&gt; 신체 각성 -&gt; 정서 경험</text>
+  <rect x="32" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="188" class="t-bold">핵심 명제</text>
+  <text x="256" y="188" text-anchor="end" class="t-muted">&quot;도망치기 때문에 두렵다&quot;</text>
+  <rect x="32" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="224" class="t-bold">근거</text>
+  <text x="256" y="224" text-anchor="end" class="t-muted">안면 피드백 가설 (표정이 기분 변화)</text>
+  <rect x="32" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="40" y="260" class="t-bold">한계</text>
+  <text x="256" y="260" text-anchor="end" class="t-muted">공포·분노의 생리 반응이 매우 유사함</text>
+  <rect x="32" y="312" width="232" height="26" rx="6" fill="#dceeb1"/>
+  <text x="148" y="329" text-anchor="middle" class="t-sub">말초 생리 변화 -&gt; 정서 지각</text>
+
+  <rect x="292" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="304" y="77" width="98" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="353" y="92.5" text-anchor="middle" class="t-sub">캐논-바드 이론</text>
+  <text x="306" y="118" class="t-bold">생리 각성과 정서가 동시 발생</text>
+  <line x1="304" y1="128" x2="536" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="304" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="152" class="t-bold">경로</text>
+  <text x="528" y="152" text-anchor="end" class="t-muted">자극 -&gt; 시상 -&gt; 각성 &amp; 정서 동시</text>
+  <rect x="304" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="188" class="t-bold">핵심 명제</text>
+  <text x="528" y="188" text-anchor="end" class="t-muted">&quot;두려움과 심장 두근거림이 함께&quot;</text>
+  <rect x="304" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="224" class="t-bold">근거</text>
+  <text x="528" y="224" text-anchor="end" class="t-muted">자율신경 반응은 정서보다 느릴 수 있음</text>
+  <rect x="304" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="312" y="260" class="t-bold">의의</text>
+  <text x="528" y="260" text-anchor="end" class="t-muted">중추신경계(시상·대뇌) 동시 처리 강조</text>
+  <rect x="304" y="312" width="232" height="26" rx="6" fill="#f4ecd6"/>
+  <text x="420" y="329" text-anchor="middle" class="t-sub">독립적 병렬 경로</text>
+
+  <rect x="564" y="66" width="256" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="576" y="77" width="136" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="644" y="92.5" text-anchor="middle" class="t-sub">샤흐터-싱어 (2요인)</text>
+  <text x="578" y="118" class="t-bold">생리 각성 + 인지적 해석(명명)</text>
+  <line x1="576" y1="128" x2="808" y2="128" stroke="#e6e6e6" stroke-width="1.1"/>
+  <rect x="576" y="134" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="152" class="t-bold">경로</text>
+  <text x="800" y="152" text-anchor="end" class="t-muted">자극 -&gt; 각성 -&gt; 인지 해석 -&gt; 정서</text>
+  <rect x="576" y="170" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="188" class="t-bold">핵심 명제</text>
+  <text x="800" y="188" text-anchor="end" class="t-muted">&quot;왜 두근거리지?&quot; 상황 단서로 해석</text>
+  <rect x="576" y="206" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="224" class="t-bold">실험</text>
+  <text x="800" y="224" text-anchor="end" class="t-muted">아드레날린 주사 + 흔들다리 오귀인</text>
+  <rect x="576" y="242" width="232" height="28" rx="6" fill="#f7f7f7" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="584" y="260" class="t-bold">의의</text>
+  <text x="800" y="260" text-anchor="end" class="t-muted">인지 평가(라자루스)가 정서 질 결정</text>
+  <rect x="576" y="312" width="232" height="26" rx="6" fill="#c5b0f4"/>
+  <text x="692" y="329" text-anchor="middle" class="t-sub">생리적 각성 × 인지적 명명 = 정서</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">정서(짧고 대상 명확·강렬) vs 기분(길고 대상 모호·완만)  |  에크만 보편 기본정서 6종(기쁨·슬픔·분노·공포·혐오·놀람)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">우울장애는 단순 의지 부족이 아닌 생물·심리·사회적 질환이며 조기 인식과 전문적 도움 연결이 핵심</text>
+</svg>

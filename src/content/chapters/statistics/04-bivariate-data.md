@@ -31,6 +31,8 @@ sources:
 
 표본 공분산 $s_{xy} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})$는 두 변수가 함께 커지면 양수, 반대로 움직이면 음수가 되지만 측정 단위에 따라 크기가 달라진다. 이를 각 변수의 표준편차로 나누어 단위를 없앤 값이 **피어슨 상관계수(Pearson correlation coefficient) $r$**이다.
 
+![산점도와 최소제곱 회귀직선(y_hat = b0 + b1 x), 피어슨 상관계수 r 및 결정계수 R^2 시각화](../../../assets/chapters/statistics/04-bivariate-data.svg)
+
 $$
 r = \frac{s_{xy}}{s_x s_y} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2}\sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}
 $$
@@ -103,3 +105,4 @@ $$
 - 피어슨 상관계수 $r = s_{xy}/(s_x s_y)$는 단위와 무관하게 $-1 \sim 1$ 사이에서 두 양적 변수의 **선형** 관계 강도를 측정한다.
 - 최소제곱 회귀직선 $\hat{y} = b_0 + b_1 x$는 $b_1 = r(s_y/s_x)$, $b_0 = \bar{y} - b_1 \bar{x}$로 주어지며 항상 $(\bar{x}, \bar{y})$를 지난다.
 - 단순선형회귀에서 결정계수 $R^2 = r^2$은 반응변수 변동 중 회귀직선이 설명하는 비율이며, 상관관계만으로 인과관계를 단정할 수 없다.
+

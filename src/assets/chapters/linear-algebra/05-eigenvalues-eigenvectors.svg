@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="고윳값·고유벡터(Av = λv)와 대각화(A = P D P⁻¹)">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">LINEAR ALG · 05</text>
+  <text x="172" y="33" class="t-title">고윳값·고유벡터(Av = λv)와 대각화(A = P D P⁻¹)</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="20" y="70" width="183" height="28" rx="10" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <rect x="20" y="88" width="183" height="10" fill="#f4ecd6"/>
+  <line x1="20" y1="98" x2="203" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="111.5" y="89" text-anchor="middle" class="t-sub">1. CHAR EQ</text>
+  <text x="111.5" y="120" text-anchor="middle" class="t-bold">det(A - λI) = 0</text>
+  <text x="111.5" y="140" text-anchor="middle" class="t-muted">특성다항식 근 계산</text>
+  <text x="111.5" y="157" text-anchor="middle" class="t-muted">고윳값 λ1, ..., λn</text>
+  <line x1="205" y1="126" x2="223" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="225" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="225" y="70" width="183" height="28" rx="10" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <rect x="225" y="88" width="183" height="10" fill="#dceeb1"/>
+  <line x1="225" y1="98" x2="408" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="316.5" y="89" text-anchor="middle" class="t-sub">2. NULL SP</text>
+  <text x="316.5" y="120" text-anchor="middle" class="t-bold">(A - λI)v = 0</text>
+  <text x="316.5" y="140" text-anchor="middle" class="t-muted">각 λ의 고유공간 기저</text>
+  <text x="316.5" y="157" text-anchor="middle" class="t-muted">비영 고유벡터 v 도출</text>
+  <line x1="410" y1="126" x2="428" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="430" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="430" y="70" width="183" height="28" rx="10" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <rect x="430" y="88" width="183" height="10" fill="#c5b0f4"/>
+  <line x1="430" y1="98" x2="613" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="521.5" y="89" text-anchor="middle" class="t-sub">3. DIAG</text>
+  <text x="521.5" y="120" text-anchor="middle" class="t-bold">A = P D P⁻¹</text>
+  <text x="521.5" y="140" text-anchor="middle" class="t-muted">P: 고유벡터 열배치</text>
+  <text x="521.5" y="157" text-anchor="middle" class="t-muted">D: 대각 고윳값 행렬</text>
+  <line x1="615" y1="126" x2="633" y2="126" stroke="#000000" stroke-width="1.5"  marker-end="url(#arr)" />
+    <rect x="635" y="70" width="183" height="112" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="635" y="70" width="183" height="28" rx="10" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <rect x="635" y="88" width="183" height="10" fill="#c8e6cd"/>
+  <line x1="635" y1="98" x2="818" y2="98" stroke="#000000" stroke-width="1.1"/>
+  <text x="726.5" y="89" text-anchor="middle" class="t-sub">4. POWER</text>
+  <text x="726.5" y="120" text-anchor="middle" class="t-bold">A^k = P D^k P⁻¹</text>
+  <text x="726.5" y="140" text-anchor="middle" class="t-muted">행렬 거듭제곱을</text>
+  <text x="726.5" y="157" text-anchor="middle" class="t-muted">대각 원소 λ^k로 즉시 계산</text>
+  <rect x="20" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="211" width="164.5" height="23" rx="6" fill="#f3c9b6" stroke="#000000" stroke-width="1"/>
+  <text x="114.25" y="226.5" text-anchor="middle" class="t-sub">대각화 가능 조건 &amp; 중복도</text>
+  <text x="36" y="254" class="t-body">• n×n 행렬 A 대각화 가능 &lt;-&gt; 일차독립인 고유벡터가 n개 존재</text>
+  <text x="36" y="274" class="t-body">• 모든 λ에 대해 기하적 중복도(dim E_λ) == 대수적 중복도</text>
+  <text x="36" y="294" class="t-body">• 고윳값이 모두 서로 다르면 항상 대각화 가능!</text>
+
+  <rect x="428" y="200" width="392" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="211" width="250" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="565" y="226.5" text-anchor="middle" class="t-sub">실대칭행렬의 스펙트럼 정리 (A = A^T)</text>
+  <text x="444" y="254" class="t-body">• 모든 고윳값 λ는 항상 실수(Real)임이 보장</text>
+  <text x="444" y="274" class="t-body">• 서로 다른 고윳값의 고유벡터들은 자동으로 직교(Orthogonal)</text>
+  <text x="444" y="294" class="t-body">• 항상 직교 대각화 가능: A = Q D Q^T  (Q^(-1) = Q^T)</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">검산 공식 2가지: 고윳값의 합 Σλ_i = tr(A) (대각합)  |  고윳값의 곱 Πλ_i = det(A)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">고유벡터 v는 행렬 변환 A를 적용해도 방향이 바뀌지 않고 크기만 λ배로 스케일링되는 특수 축</text>
+</svg>

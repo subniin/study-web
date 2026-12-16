@@ -36,6 +36,8 @@ sources:
 
 소프트웨어 플래그만으로는 "잠금 상태 확인(test)"과 "잠금 설정(set)" 사이에 문맥 교환이 끼어드는 보호 변수 경쟁을 막기 어렵다. 따라서 현대 동기화 도구는 하드웨어가 단일 불가분 연산으로 보장하는 **원자적(Atomic) 명령** 위에 구축된다.
 
+![임계구역 3대 조건과 Spinlock, Mutex, Condition Variable, Semaphore 동기화 도구 비교](../../../assets/chapters/operating-systems/08-synchronization.svg)
+
 - **Test-and-Set(TAS)**: 기존 값을 읽고 동시에 `1`을 기록하며 이전 값을 반환한다.
 - **Compare-and-Swap(CAS)**: 메모리 값이 `expected`와 같을 때만 `new_val`로 바꾼다.
 - **Fetch-and-Add(FAA)**: 기존 값을 반환하고 1 증가시킨다. 번호표를 뽑아 순서대로 진입하는 **Ticket Lock**을 만들면 한정 대기(공정성)까지 보장할 수 있다.
@@ -142,3 +144,4 @@ pthread_mutex_unlock(&mtx);
 - 현대 CPU의 재배치 때문에 순수 SW 해법(Peterson)만으로는 부족하며 TAS, CAS, FAA 같은 하드웨어 원자 명령 위에 락을 구축한다.
 - Spinlock은 짧은 임계구역의 멀티코어에, Mutex(sleep-wait)는 긴 대기나 일반 응용에 적합하다.
 - Condition Variable은 뮤텍스 + 상태 변수 + `while` 루프(Mesa semantics)로 순서 대기를 구현하고, Semaphore는 정수 카운터(P/V)로 상호 배제와 자원/순서 제어를 표현한다.
+

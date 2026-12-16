@@ -38,6 +38,8 @@ sources:
 
 비트율을 높이려면 한 신호 요소에 2비트 이상을 싣는다. QPSK는 위상을 90도씩 달리한 4개 기호로 2비트를 전송한다. 두 비트를 나누어 서로 90도 어긋난 두 반송파(I와 Q)를 각각 PSK 한 뒤 더한다. QAM은 진폭과 위상을 동시에 바꿔 점을 최대한 서로 멀리 배치한다.
 
+![디지털-아날로그 변조(ASK, FSK, PSK, QAM) 원리와 성상도(Constellation) 비교](../../../assets/chapters/data-comm/06-analog-transmission.svg)
+
 <p class="source">근거: dc-06, ASK, FSK, PSK, QPSK, QAM 구간</p>
 
 ### 성상도와 Gray 부호
@@ -117,3 +119,4 @@ I-Q 평면의 점이 $(I, Q) = (2, 2)$이면 진폭은 $\sqrt{2^2 + 2^2} = 2\sqr
 - PSK와 FSK는 ASK보다 잡음에 강하고, QAM은 진폭과 위상을 함께 써서 심볼당 비트를 늘린다.
 - 비트율 $= S\log_2 L$이며 고차 변조일수록 빠르지만 잡음에 약하다.
 - Gray 부호는 이웃 성상점의 비트 차이를 1로 만들어 오류 영향을 줄인다.
+

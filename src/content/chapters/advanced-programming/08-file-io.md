@@ -22,6 +22,8 @@ sources:
 
 `<fstream>`을 포함하면 파일 입출력도 `cin`과 `cout`처럼 스트림으로 한다.
 
+![C++ fstream 파일 스트림(ifstream, ofstream) 열기·검사·읽기/쓰기·닫기 파이프라인](../../../assets/chapters/advanced-programming/08-file-io.svg)
+
 - `ifstream`: 읽기 전용. `ofstream`: 쓰기 전용(기존 내용을 지움). `fstream`: 읽기와 쓰기 겸용.
 - 열기 모드: `ios::app`(끝에 이어 쓰기), `ios::binary`(이진), `ios::in`, `ios::out`를 `|`로 합친다.
 - 스트림은 객체가 소멸될 때 자동으로 닫히지만 `close()`로 명시해도 된다.
@@ -124,3 +126,4 @@ while (fin.get(ch)) {
 - 파일 스트림은 `ifstream`, `ofstream`, `fstream`이며 열기 실패를 항상 검사한다.
 - 읽기는 `>>`, `getline`, `get`을, 쓰기는 `<<`, `put`을 상황에 맞게 쓰고 반복 조건은 읽기 성공 여부로 쓴다.
 - 문자 단위 변환은 `get`으로 읽어 코드를 바꾼 뒤 `put`으로 쓰는 구조다.
+

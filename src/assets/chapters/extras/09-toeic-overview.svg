@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="TOEIC 시험 구성: LC 100문항(45분) + RC 100문항(75분) = 990점">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">CT &amp; TOEIC · 09</text>
+  <text x="172" y="33" class="t-title">TOEIC 시험 구성: LC 100문항(45분) + RC 100문항(75분) = 990점</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="800" height="122" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="316.5" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="190.25" y="92.5" text-anchor="middle" class="t-sub">총 200문항 · 120분 · Part 1~7 문항 비율</text>
+  <rect x="40" y="114" width="54" height="52" rx="4" fill="#f4ecd6" stroke="#000000" stroke-width="1.3"/>
+  <text x="67" y="137" text-anchor="middle" class="t-bold">P1</text>
+  <text x="67" y="154" text-anchor="middle" class="t-mono">6</text>
+  <rect x="94" y="114" width="102" height="52" rx="4" fill="#dceeb1" stroke="#000000" stroke-width="1.3"/>
+  <text x="145" y="137" text-anchor="middle" class="t-bold">P2</text>
+  <text x="145" y="154" text-anchor="middle" class="t-mono">25</text>
+  <rect x="196" y="114" width="136" height="52" rx="4" fill="#c8e6cd" stroke="#000000" stroke-width="1.3"/>
+  <text x="264" y="137" text-anchor="middle" class="t-bold">P3 (대화)</text>
+  <text x="264" y="154" text-anchor="middle" class="t-mono">39</text>
+  <rect x="332" y="114" width="109" height="52" rx="4" fill="#dceeb1" stroke="#000000" stroke-width="1.3"/>
+  <text x="386.5" y="137" text-anchor="middle" class="t-bold">P4 (담화)</text>
+  <text x="386.5" y="154" text-anchor="middle" class="t-mono">30</text>
+  <rect x="441" y="114" width="109" height="52" rx="4" fill="#f3c9b6" stroke="#000000" stroke-width="1.3"/>
+  <text x="495.5" y="137" text-anchor="middle" class="t-bold">P5</text>
+  <text x="495.5" y="154" text-anchor="middle" class="t-mono">30</text>
+  <rect x="550" y="114" width="75" height="52" rx="4" fill="#efd4d4" stroke="#000000" stroke-width="1.3"/>
+  <text x="587.5" y="137" text-anchor="middle" class="t-bold">P6</text>
+  <text x="587.5" y="154" text-anchor="middle" class="t-mono">16</text>
+  <rect x="625" y="114" width="176" height="52" rx="4" fill="#c5b0f4" stroke="#000000" stroke-width="1.3"/>
+  <text x="713" y="137" text-anchor="middle" class="t-bold">P7 (독해)</text>
+  <text x="713" y="154" text-anchor="middle" class="t-mono">54</text>
+
+  <rect x="20" y="202" width="393" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="213" width="164.5" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="114.25" y="228.5" text-anchor="middle" class="t-sub">LC (45분 · 495점)</text>
+  <text x="34" y="252" class="t-body">• Part 1(6) · Part 2(25) · Part 3(39) · Part 4(30)</text>
+  <text x="34" y="273" class="t-body">• 음원 속도에 맞춰 스키밍·마킹 동시 진행</text>
+  <text x="34" y="294" class="t-body">• 상대평가(척도점수): 쉬우면 감점 크고 어려우면 완화</text>
+
+  <rect x="427" y="202" width="393" height="148" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="439" y="213" width="221.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="549.75" y="228.5" text-anchor="middle" class="t-sub">RC (75분 · 495점) 시간 배분</text>
+  <text x="441" y="252" class="t-body">• Part 5(30문항): 10~12분 (문항당 20~25초)</text>
+  <text x="441" y="273" class="t-body">• Part 6(16문항): 8~10분 (문맥·문장삽입)</text>
+  <text x="441" y="294" class="t-body">• Part 7(54문항): 50~55분 확보가 고득점 관건!</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">점수 구조: LC 5~495점 + RC 5~495점 = 총 10~990점 (5점 단위, 오답 감점 없으므로 빈칸 절대 금지!)</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">목표별 전략: 700점(LC 400+ &amp; P5/6 문법) -&gt; 850점(P7 단일/이중 완독) -&gt; 900+(패러프레이징·함정 소거)</text>
+</svg>

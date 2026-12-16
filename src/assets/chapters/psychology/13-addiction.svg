@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="중독(Addiction): 도파민 보상회로 · 내성 · 금단 · 재발 악순환">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="138" height="24" rx="12" fill="#efd4d4" stroke="#000000" stroke-width="1.2"/>
+  <text x="89" y="32" text-anchor="middle" class="t-sub">PSYCHOLOGY · 13</text>
+  <text x="172" y="33" class="t-title">중독(Addiction): 도파민 보상회로 · 내성 · 금단 · 재발 악순환</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="98" height="23" rx="6" fill="#f4ecd6" stroke="#000000" stroke-width="1"/>
+  <text x="81" y="92.5" text-anchor="middle" class="t-sub">핵심 순환 구조</text>
+  <circle cx="215" cy="215" r="98" fill="none" stroke="#e6e6e6" stroke-width="2" stroke-dasharray="5,4"/>
+  <circle cx="215" cy="215" r="42" fill="#1f1d3d"/>
+  <text x="215" y="219" text-anchor="middle" class="t-inv">보상회로</text>
+  <line x1="280" y1="129" x2="301" y2="150" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="161" y="95" width="108" height="44" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.3"/>
+  <text x="215" y="115" text-anchor="middle" class="t-bold">1. 과잉 자극</text>
+  <text x="215" y="131" text-anchor="middle" class="t-muted">도파민 급증</text>
+  <line x1="301" y1="280" x2="280" y2="301" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="259" y="193" width="108" height="44" rx="8" fill="#f3c9b6" stroke="#000000" stroke-width="1.3"/>
+  <text x="313" y="213" text-anchor="middle" class="t-bold">2. 내성 형성</text>
+  <text x="313" y="229" text-anchor="middle" class="t-muted">수용체 하향조절</text>
+  <line x1="150" y1="301" x2="129" y2="280" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="161" y="291" width="108" height="44" rx="8" fill="#efd4d4" stroke="#000000" stroke-width="1.3"/>
+  <text x="215" y="311" text-anchor="middle" class="t-bold">3. 금단·불쾌</text>
+  <text x="215" y="327" text-anchor="middle" class="t-muted">부정 정서 급증</text>
+  <line x1="129" y1="150" x2="150" y2="129" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="63" y="193" width="108" height="44" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.3"/>
+  <text x="117" y="213" text-anchor="middle" class="t-bold">4. 갈망·재발</text>
+  <text x="117" y="229" text-anchor="middle" class="t-muted">단서 자극-&gt;재사용</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="145.5" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="512.75" y="92.5" text-anchor="middle" class="t-sub">중독 핵심 개념 &amp; 회복</text>
+  <rect x="444" y="114" width="360" height="36" rx="7" fill="#efd4d4" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="456" y="129" class="t-bold">중독의 정의 (통제력 상실)</text>
+  <text x="456" y="144" class="t-muted">부정적 결과를 알면서도 강박적 사용을 멈추지 못하는 만성 뇌질환</text>
+  <rect x="444" y="158" width="360" height="36" rx="7" fill="#f3c9b6" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="456" y="173" class="t-bold">내성(Tolerance) &amp; 금단</text>
+  <text x="456" y="188" class="t-muted">같은 효과에 더 많은 양 필요 / 중단 시 신체·정신적 고통</text>
+  <rect x="444" y="202" width="360" height="36" rx="7" fill="#f4ecd6" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="456" y="217" class="t-bold">물질 중독 vs 행위 중독</text>
+  <text x="456" y="232" class="t-muted">알코올·니코틴·마약(약물) vs 도박·게임(행위 -&gt; 동일 보상회로)</text>
+  <rect x="444" y="246" width="360" height="36" rx="7" fill="#c8e6cd" stroke="#e6e6e6" stroke-width="1"/>
+  <text x="456" y="261" class="t-bold">재발 방지 &amp; 회복</text>
+  <text x="456" y="276" class="t-muted">단서(Cue) 회피 + 인지행동치료(CBT) + 약물 + 사회적 지지망</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">중독 초기에는 쾌감 추구(정적 강화) -&gt; 만성화되면 금단 고통 회피(부적 강화)로 동기가 전환됨</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">전전두피질(충동 억제) 기능 약화와 중변연계 도파민 경로(보상 갈망) 과민화가 재발의 핵심 기제</text>
+</svg>

@@ -40,6 +40,8 @@ $$
 
 파라미터마다 필요한 걸음이 다르므로 기울기 크기에 반비례하게 학습률을 조절한다. RMSProp은 기울기 제곱의 이동 평균 $\mathbf{s}_t = \beta\mathbf{s}_{t-1} + (1-\beta)\mathbf{g}_t^2$을 쓰고 갱신은
 
+![최적화 알고리즘 계보(SGD -> Momentum/NAG, AdaGrad -> RMSProp -> Adam) 비교](../../../assets/chapters/deep-learning/09-optimizer.svg)
+
 $$
 \boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \frac{\eta}{\sqrt{\mathbf{s}_t} + \varepsilon}\,\mathbf{g}_t
 $$
@@ -131,3 +133,4 @@ for step in range(100):
 - 모멘텀은 이동 평균으로 진동을 줄이고 가속하며, RMSProp은 기울기 제곱의 이동 평균으로 파라미터별 걸음을 조절한다.
 - Adam은 둘을 합치고 편향 보정을 하며 첫 걸음은 대략 $\eta$ 크기이다. AdamW는 가중치 감쇠를 분리한다.
 - 어떤 최적화기도 전역 최소를 보장하지 않고, 학습률은 여전히 가장 민감한 하이퍼파라미터다.
+

@@ -64,6 +64,8 @@ for (auto &kv : score) cout << kv.first << kv.second;
 
 `map`의 `operator[]`는 없는 키를 새로 만든다. 존재만 확인하려면 `count`나 `find`를 쓴다.
 
+![C++ 템플릿 일반화와 STL 3대 축(컨테이너, 반복자, 알고리즘) 구조 및 복잡도 비교](../../../assets/chapters/advanced-programming/07-template-stl.svg)
+
 <aside class="supplement">
 
 **보충 설명.** `vector`가 용량을 넘으면 더 큰 메모리를 새로 잡고 복사하므로 그때 기존 반복자와 참조가 무효가 된다.
@@ -146,3 +148,4 @@ sort(p.begin(), p.end(), [](auto &a, auto &b){
 - 템플릿은 자료형에 독립적인 함수와 클래스를 만들어 컴파일러가 인스턴스를 생성한다.
 - `vector`, `map`, `set`, `unordered_map`은 용도에 따라 비용이 다르므로 알맞게 고른다.
 - 반복자 구간과 알고리즘, 람다를 조합해 정렬과 탐색을 간결하게 쓴다.
+

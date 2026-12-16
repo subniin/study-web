@@ -26,6 +26,8 @@ CREATE TABLE에서 열마다 자료형과 제약을 둔다. PRIMARY KEY는 기�
 
 SELECT 문은 쓰는 순서와 처리되는 순서가 다르다. 처리 순서는 FROM(표 결정과 조인), WHERE(행 필터), GROUP BY(그룹 만들기), HAVING(그룹 필터), SELECT(열 계산), ORDER BY(정렬)다. 그래서 WHERE에서는 집계 함수를 쓸 수 없고 그룹 조건은 HAVING에 쓴다. 집계 함수 COUNT, SUM, AVG, MAX, MIN은 널을 제외하고 계산하며 COUNT(*)만 널 행도 센다. 널 비교는 IS NULL을 쓴다.
 
+![SQL SELECT 구문의 실제 논리적 실행 순서(FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY)](../../../assets/chapters/databases/07-sql.svg)
+
 <p class="source">근거: db-07, SELECT 기본 구문과 그룹 질의 구간</p>
 
 ### 조인, 부속 질의, 뷰
@@ -98,3 +100,4 @@ WHERE salary > (SELECT AVG(salary) FROM Emp);
 - 제약 조건은 PRIMARY KEY, NOT NULL, UNIQUE, CHECK, FOREIGN KEY로 정한다.
 - 처리 순서는 FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY이다.
 - LEFT JOIN은 짝이 없는 행을 널로 보존하고 COUNT(열)은 널을 세지 않는다.
+

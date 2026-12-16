@@ -50,6 +50,8 @@ PintOS의 스레드 상태는 `THREAD_RUNNING`, `THREAD_READY`, `THREAD_BLOCKED`
 
 초기 PintOS의 `devices/timer.c`에 구현된 `timer_sleep(int64_t ticks)`는 다음과 같은 **Busy Waiting** 방식이다.
 
+![PintOS Project 1 Alarm Clock의 Busy Waiting 제거와 sleep_list 정렬 대기 큐 동작](../../../assets/chapters/operating-systems/12-pintos.svg)
+
 ```c
 /* 초기 Busy Waiting 구현 (비효율적) */
 void timer_sleep(int64_t ticks) {
@@ -126,3 +128,4 @@ void timer_sleep(int64_t ticks) {
 - Alarm Clock 개선은 `timer_sleep()`의 `thread_yield()` Busy Waiting을 제거하고, 인터럽트를 끈 상태에서 `sleep_list`에 삽입 후 `thread_block()`하며 `timer_interrupt()`에서 만료된 스레드를 `thread_unblock()`하는 구조다.
 - 인터럽트 핸들러와 공유하는 자료구조는 락(블록 가능) 대신 `intr_disable()`로 보호해야 한다.
 - PintOS 동기화 실습은 세마포어(허용량 제어)와 락(공유 상태 상호 배제, 전역 락 순서로 데드락 방지)의 역할을 명확히 구분하는 데 중점을 두며, 파일 시스템은 원본 강의 범위 밖이다.
+

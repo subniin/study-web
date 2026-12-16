@@ -32,6 +32,8 @@ sources:
 
 두 합성명제 $P, Q$가 모든 진릿값 조합에서 같은 결과를 내면 **논리적 동치($P \equiv Q$)**라 한다.
 
+![명제 논리 연산자(∧, ∨, →, ↔) 진리표, 조건명제 동치(~p∨q) 및 한정자(∀, ∃) 부정 규칙](../../../assets/chapters/discrete-math/02-propositional-logic.svg)
+
 $$
 \begin{aligned}
 p \to q &\equiv \neg p \lor q \\
@@ -127,3 +129,4 @@ $$
 - 조건명제 $p \to q$는 $\neg p \lor q$와 대우 $\neg q \to \neg p$에 논리적 동치이며, 그 부정은 $p \land \neg q$다.
 - 한정자 부정 시 $\forall$과 $\exists$가 서로 바뀌고 안쪽 술어에 부정이 붙는다.
 - 유효추론은 모든 전제가 참일 때 결론이 반드시 참이 되는 논증이며, 긍정논법, 부정논법, 삼단논법으로 검증한다.
+

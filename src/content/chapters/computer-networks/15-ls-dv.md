@@ -21,6 +21,8 @@ sources:
 
 LS 방식에서는 모든 노드가 링크 상태 정보를 망 전체에 방송해 같은 지도를 갖고, 각 노드가 직접 최단 경로를 계산한다. 계산은 Dijkstra 알고리즘이다. 확정된 노드 집합 N'에서 시작해 N' 밖의 노드 중 현재 추정 비용 D가 가장 작은 노드를 N'에 넣고, 그 노드를 거치는 이웃의 비용을 D(v) = min(D(v), D(w) + c(w, v))로 갱신한다. 노드 수 n에 대해 단순 구현은 O(n^2)이고 힙을 쓰면 줄어든다. 링크 비용이 트래픽에 따라 바뀌면 경로가 진동할 수 있다.
 
+![가중 그래프에서 링크 상태(Dijkstra)와 거리 벡터(Bellman-Ford) 라우팅 비교](../../../assets/chapters/computer-networks/15-ls-dv.svg)
+
 <p class="source">근거: cn-15, link-state와 Dijkstra 구간</p>
 
 ### 거리 벡터와 Bellman-Ford
@@ -88,3 +90,4 @@ LS는 메시지 수가 O(nE)로 많지만 수렴이 빠르고 노드가 틀린 �
 - LS는 전체 지도를 받아 Dijkstra로 계산하고, DV는 이웃 벡터로 Bellman-Ford를 분산 수행한다.
 - DV는 비용 감소는 빨리, 증가는 느리게 퍼지며 count-to-infinity가 생길 수 있다.
 - LS는 메시지가 많고 수렴이 빠르고, DV는 메시지가 적고 수렴이 느리다.
+

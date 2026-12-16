@@ -50,6 +50,8 @@ $R \subseteq A \times B$와 $S \subseteq B \times C$의 **합성관계** $S \cir
 - **동치관계(Equivalence Relation)**: **반사적, 대칭적, 추이적**인 관계다. 원소 $a$와 동치인 원소들의 모임 $[a] = \{x \in A \mid (a, x) \in R\}$을 **동치류(equivalence class)**라 하며, 서로 다른 동치류들의 모임 $A / R$은 집합 $A$의 **분할(partition)**을 이룬다.
 - **부분순서관계(Partial Order)**: **반사적, 반대칭적, 추이적**인 관계다(예: $\le$, 약수 관계 $\mid$, 부분집합 $\subseteq$). 순서쌍 $(A, \preceq)$를 부분순서집합(poset)이라 하며, 자기 루프와 추이적으로 유도되는 간선을 제거해 아래에서 위로 그린 그림을 **하세 도표(Hasse diagram)**라 한다.
 
+![이항 관계의 4대 성질(반사, 대칭, 반대칭, 추이)과 동치관계 vs 부분순서관계 및 폐포 비교](../../../assets/chapters/discrete-math/06-relations.svg)
+
 <p class="source">근거: dm-06, 6.6.1 동치관계와 6.6.2 부분순서관계 구간</p>
 
 <aside class="supplement">
@@ -111,3 +113,4 @@ $$
 - 이항관계의 반사, 대칭, 반대칭, 추이 성질은 관계행렬 $M_R$의 대각선, 전치, 부울 제곱 $M_R^{[2]} \le M_R$로 기계적으로 판별할 수 있다.
 - 반사/대칭/추이 폐포는 각각 $M_R \lor I$, $M_R \lor M_R^T$, $\bigvee_{k=1}^n M_R^{[k]}$로 구한다.
 - 동치관계(반사, 대칭, 추이)는 집합의 분할을 만들고, 부분순서관계(반사, 반대칭, 추이)는 하세 도표로 나타낸다.
+

@@ -38,6 +38,8 @@ Arduino Uno의 `analogRead`는 0V에서 5V를 10비트 값 `0..1023`(1024단계)
 
 스케치는 두 함수로 이루어진다. `setup()`은 전원을 켜거나 리셋한 뒤 한 번만 실행되고 `loop()`은 그다음부터 계속 반복된다.
 
+![Arduino 회로 기초(옴의 법칙 V=IR, ADC 10비트 0~1023, PWM 듀티 사이클)와 setup()/loop() 구조](../../../assets/chapters/autonomous-things/02-arduino-circuits.svg)
+
 ```cpp
 const int LED = 9;                      // PWM 가능 핀
 
@@ -116,3 +118,4 @@ void loop() {
 - 옴의 법칙 `V = IR`과 전력 `P = VI`로 직렬, 병렬 회로를 계산하며 LED에는 제한 저항이 필수이다.
 - `setup`은 한 번, `loop`는 반복이며 `analogRead`는 0~1023, `analogWrite`는 0~255와 PWM 듀티를 다룬다.
 - 풀업 저항은 열린 스위치를 HIGH로 고정하므로 눌렀을 때 입력이 LOW(0V)가 된다.
+

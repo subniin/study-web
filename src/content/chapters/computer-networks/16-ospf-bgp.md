@@ -27,6 +27,8 @@ sources:
 
 OSPF는 링크 상태 방식의 IGP다. 모든 라우터가 링크 상태를 같은 AS 안에 방송하고 각자 Dijkstra로 계산한다. 링크 비용은 관리자가 정하며(대역폭이 클수록 낮게 두는 것이 보통), 보안을 위해 메시지에 인증을 넣을 수 있다. 같은 비용의 경로 여러 개를 허용하고 큰 AS는 영역(area)으로 나누어 계층화한다. 영역 경계 라우터가 영역의 정보를 요약해 백본 영역에 전한다.
 
+![AS 내부 라우팅(OSPF)과 AS 간 라우팅(eBGP/iBGP) 계층 구조 비교](../../../assets/chapters/computer-networks/16-ospf-bgp.svg)
+
 <p class="source">근거: cn-16, OSPF 구간</p>
 
 ### BGP
@@ -83,3 +85,4 @@ AS에 라우터 60개를 하나의 영역으로 두면 각 라우터가 링크 �
 - AS 내부는 성능 중심의 IGP(OSPF), AS 간은 정책 중심의 BGP다.
 - OSPF는 링크 상태, 영역 계층화, 다중 동일 비용 경로를 지원한다.
 - BGP 선택 순서: local preference, AS-PATH 길이, 내부 비용(hot potato).
+

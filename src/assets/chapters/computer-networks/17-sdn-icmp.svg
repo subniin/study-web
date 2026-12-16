@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" width="840" height="430" role="img" aria-label="SDN 컨트롤러 3계층 구조와 ICMP / SNMP 관리">
+  <defs>
+    <style>
+      .t-title { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 15.5px; font-weight: 700; fill: #000000; }
+      .t-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1f1d3d; }
+      .t-body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 11.5px; font-weight: 500; fill: #000000; }
+      .t-bold { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #000000; }
+      .t-muted { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #4a4a4a; }
+      .t-mono { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #000000; }
+      .t-inv { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-inv-sub { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; font-size: 10.5px; font-weight: 500; fill: #dceeb1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f1d3d"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="838.5" height="428.5" rx="14" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.5"/>
+  <rect x="20" y="16" width="122.8" height="24" rx="12" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <text x="81.4" y="32" text-anchor="middle" class="t-sub">NETWORKS · 17</text>
+  <text x="156.8" y="33" class="t-title">SDN 컨트롤러 3계층 구조와 ICMP / SNMP 관리</text>
+  <line x1="20" y1="50" x2="820" y2="50" stroke="#e6e6e6" stroke-width="1.2"/>
+  <rect x="20" y="66" width="388" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="32" y="77" width="136" height="23" rx="6" fill="#dceeb1" stroke="#000000" stroke-width="1"/>
+  <text x="100" y="92.5" text-anchor="middle" class="t-sub">SDN 아키텍처 3계층</text>
+  <rect x="36" y="110" width="356" height="39" rx="7" fill="#c5b0f4" stroke="#000000" stroke-width="1.2"/>
+  <text x="50" y="133.5" class="t-bold">네트워크 제어 응용 (Apps)</text>
+  <text x="378" y="133.5" text-anchor="end" class="t-mono">라우팅·방화벽·LB</text>
+  <rect x="36" y="156" width="356" height="39" rx="7" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="50" y="179.5" class="t-bold">Northbound API (REST 등)</text>
+  <text x="378" y="179.5" text-anchor="end" class="t-mono">추상화 인터페이스</text>
+  <rect x="36" y="202" width="356" height="39" rx="7" fill="#dceeb1" stroke="#000000" stroke-width="1.2"/>
+  <text x="50" y="225.5" class="t-bold">SDN 컨트롤러 (Network OS)</text>
+  <text x="378" y="225.5" text-anchor="end" class="t-mono">전역 상태 관리</text>
+  <rect x="36" y="248" width="356" height="39" rx="7" fill="#f4ecd6" stroke="#000000" stroke-width="1.2"/>
+  <text x="50" y="271.5" class="t-bold">Southbound API (OpenFlow)</text>
+  <text x="378" y="271.5" text-anchor="end" class="t-mono">플로 테이블 배포</text>
+  <rect x="36" y="294" width="356" height="39" rx="7" fill="#c8e6cd" stroke="#000000" stroke-width="1.2"/>
+  <text x="50" y="317.5" class="t-bold">데이터 평면 (Packet Switches)</text>
+  <text x="378" y="317.5" text-anchor="end" class="t-mono">고속 Match+Action</text>
+
+  <rect x="428" y="66" width="392" height="284" rx="11" fill="#ffffff" stroke="#000000" stroke-width="1.35"/>
+  <rect x="440" y="77" width="155" height="23" rx="6" fill="#c5b0f4" stroke="#000000" stroke-width="1"/>
+  <text x="517.5" y="92.5" text-anchor="middle" class="t-sub">ICMP &amp; 네트워크 관리</text>
+  <rect x="444" y="110" width="360" height="48" rx="8" fill="#f3c9b6" stroke="#000000" stroke-width="1.15"/>
+  <text x="458" y="130" class="t-bold">ICMP (Internet Control Msg)</text>
+  <text x="458" y="148" class="t-muted">IP 위에서 오류 보고·진단 (Type/Code 포함)</text>
+  <rect x="444" y="168" width="360" height="48" rx="8" fill="#dceeb1" stroke="#000000" stroke-width="1.15"/>
+  <text x="458" y="188" class="t-bold">Ping (Type 8 / Type 0)</text>
+  <text x="458" y="206" class="t-muted">Echo Request/Reply로 호스트 도달성·RTT 측정</text>
+  <rect x="444" y="226" width="360" height="48" rx="8" fill="#c8e6cd" stroke="#000000" stroke-width="1.15"/>
+  <text x="458" y="246" class="t-bold">Traceroute (TTL=1,2,3...)</text>
+  <text x="458" y="264" class="t-muted">TTL 만료 시 라우터의 ICMP Time Exceeded 수집</text>
+  <rect x="444" y="284" width="360" height="48" rx="8" fill="#c5b0f4" stroke="#000000" stroke-width="1.15"/>
+  <text x="458" y="304" class="t-bold">SNMP / NETCONF</text>
+  <text x="458" y="322" class="t-muted">MIB 상태 조회·Trap 알림 및 설정 자동화</text>
+
+  <rect x="20" y="364" width="800" height="48" rx="9" fill="#1f1d3d"/>
+  <text x="420" y="384" text-anchor="middle" class="t-inv">SDN 핵심: 논리적으로 중앙 집중화된 제어 평면이 분산된 데이터 평면 스위치를 프로그래밍</text>
+  <text x="420" y="402" text-anchor="middle" class="t-inv-sub">ICMP는 IP 데이터그램 내부에 실려 전달되지만 네트워크 계층 제어 프로토콜로 분류</text>
+</svg>

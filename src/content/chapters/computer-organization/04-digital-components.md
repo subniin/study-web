@@ -27,6 +27,8 @@ sources:
 - **멀티플렉서(Multiplexer, MUX, $2^n \times 1$)**: $n$개의 선택선(select lines) 값에 따라 $2^n$개의 데이터 입력 중 하나를 선택해 단일 출력으로 내보낸다.
   - **MUX 트리 확장**: $2 \times 1$ MUX만으로 $N \times 1$ MUX를 구현할 때 필요한 $2 \times 1$ MUX 개수는 **항상 $N - 1$개**다(토너먼트 대진표와 같다). 예를 들어 $8 \times 1$ MUX에는 $8 - 1 = 7$개의 $2 \times 1$ MUX가 필요하다.
 
+![디지털 부품(Decoder, MUX, Register/Counter, RAM/ROM) 기능 비교 및 계층](../../../assets/chapters/computer-organization/04-digital-components.svg)
+
 <p class="source">근거: co-04, 10-19쪽(디코더, 인코더, 멀티플렉서와 모듈 확장). co-15(MUX/디코더 실습). co-21(중간고사 주제: MUX 확장 개수와 블록도)</p>
 
 ### 레지스터, 시프트 레지스터, 이진 카운터
@@ -94,3 +96,4 @@ sources:
 - 디코더는 $n$비트를 $2^n$개 원-핫 출력으로 해독하고, MUX는 $n$개 선택선으로 $2^n$개 입력 중 하나를 고르며, $N \times 1$ MUX에는 $2 \times 1$ MUX가 $N-1$개 필요하다.
 - 병렬 로드 레지스터, 시프트 레지스터, 동기식 카운터는 플립플롭과 MUX/제어 논리를 결합해 만든 핵심 순차 부품이다.
 - $2^k \times n$ 메모리는 $k$개 주소선과 $n$개 데이터선을 가진다.
+

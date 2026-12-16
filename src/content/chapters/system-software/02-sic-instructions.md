@@ -22,6 +22,8 @@ sources:
 
 SIC 연산은 거의 누산기 `A`를 거쳐 이루어진다.
 
+![SIC 명령어군(데이터 이동, 산술, 문자 처리, 비교/분기)과 SW 조건 코드 동작](../../../assets/chapters/system-software/02-sic-instructions.svg)
+
 | 명령 | 동작 |
 |---|---|
 | `LDA m` | `A <- (m..m+2)` 메모리의 워드를 A로 |
@@ -144,3 +146,4 @@ DONE    RSUB
 - 모든 연산은 `A`를 거치는 로드, 연산, 저장 패턴이다.
 - 문자는 `LDCH`, `STCH`로 바이트 단위로 옮기며 `A`의 오른쪽 바이트만 쓴다.
 - `COMP`가 조건 코드를 정하고 `JEQ`, `JLT`, `JGT`가 그 코드로 분기한다.
+

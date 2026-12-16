@@ -22,6 +22,8 @@ sources:
 
 GAN은 밀도 $p(x)$를 명시적으로 모델링하지 않고 게임으로 접근한다. 생성자 $G_\theta(z)$는 노이즈 $z\sim\mathcal{N}(0,I)$를 가짜 표본 $x$로 바꾸고, 판별자 $D_\phi(x)\in(0,1)$는 입력이 진짜일 확률을 낸다. 생성자는 진짜 데이터를 보지 못하고 판별자에서 오는 기울기로만 배운다.
 
+![GAN 생성자-판별자 적대적 게임과 Diffusion 정방향 노이즈 추가/역방향 디노이징 생성 비교](../../../assets/chapters/deep-learning/18-gan-diffusion.svg)
+
 $$
 \min_G\max_D V(D,G) = \mathbb{E}_{x\sim p_{\text{data}}}\left[\log D(x)\right] + \mathbb{E}_{z\sim p(z)}\left[\log\left(1 - D(G(z))\right)\right]
 $$
@@ -152,3 +154,4 @@ $\min_x\max_y\,xy$이고 $\eta = 0.1$, 시작 $(x, y) = (1, 0)$이다. $\nabla_x
 - GAN은 생성자와 판별자의 min-max 게임이며 최적 판별자는 $p_{\text{data}}/(p_{\text{data}} + p_g)$이고 초기 학습에는 비포화 손실을 쓴다.
 - GAN은 두 선수 학습의 불안정과 모드 붕괴가 문제이고 우도를 주지 않는다.
 - 확산 모델은 $x_t = \sqrt{\bar\alpha_t}x_0 + \sqrt{1-\bar\alpha_t}\epsilon$로 노이즈를 더하고, 신경망이 $\epsilon$을 맞히도록 MSE로 학습하며 $T$번 반복해 생성한다.
+

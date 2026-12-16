@@ -20,6 +20,8 @@ sources:
 
 IEEE Project 802는 여러 제조사의 장비가 연결되도록 LAN의 물리 계층과 데이터링크 계층 기능을 규정한다. 데이터링크 계층은 공통의 LLC 부계층과 기술마다 하나씩 있는 MAC 부계층으로 나뉜다. 802.3은 Ethernet, 802.11은 무선 LAN, 802.1은 브리징이다. Ethernet은 원래 공유 매체 위의 CSMA/CD였지만 지금은 스위치와 전이중 방식이라 CSMA/CD를 쓰지 않는다.
 
+![IEEE 802.3 Ethernet 프레임 구조와 Hub, Switch, VLAN 연결 장치 비교](../../../assets/chapters/data-comm/15-ethernet.svg)
+
 | 필드 | 크기 | 역할 |
 |---|---|---|
 | 프리앰블 | 7B | 곧 프레임이 온다는 신호, 클록 동기 |
@@ -126,3 +128,4 @@ Fast Ethernet(802.3u)은 100 Mbps이며 기존 주소와 프레임 형식을 유
 - 고전 Ethernet은 1-persistent CSMA/CD와 BEB이고 현대는 스위치와 전이중으로 충돌이 없다.
 - 허브(L1), 브리지와 스위치(L2)이며 학습 브리지는 출발지 주소를 표에 기록하고 STP가 루프를 막는다.
 - VLAN은 802.1Q 태그로 소프트웨어 기반 격리를 제공한다.
+

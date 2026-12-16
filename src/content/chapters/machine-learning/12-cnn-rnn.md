@@ -22,6 +22,8 @@ sources:
 
 이미지를 1차원 벡터로 펼쳐 일반 MLP에 넣으면 픽셀 간 2차원 공간 구조가 깨지고 파라미터 수가 폭발한다. **CNN(Convolutional Neural Network)**은 작은 커널(필터)을 이미지 위로 미끄러뜨리는 **국소 수용장(Local Receptive Field)**과 **가중치 공유(Weight Sharing)**로 공간적 특징을 효율적으로 추출한다.
 
+![CNN 공간 특징 추출(Conv+Pool)과 RNN/LSTM 시간 시퀀스 처리(은닉 상태 순환) 구조 비교](../../../assets/chapters/machine-learning/12-cnn-rnn.svg)
+
 입력 크기 $H \times W$, 입력 채널 $C_{\text{in}}$, 커널 크기 $K \times K$, 패딩 $P$, 스트라이드 $S$, 필터(출력 채널) 수 $C_{\text{out}}$일 때:
 
 $$
@@ -132,3 +134,4 @@ RNN은 입출력 형태에 따라 **Many-to-One**(영화 리뷰 감성 분류), 
 - Max Pooling은 파라미터 없이 공간 크기를 줄이고, Dropout과 Batch Normalization은 과적합 억제와 학습 안정화를 돕는다.
 - RNN은 은닉 상태를 순환 전달해 시퀀스를 처리하지만 긴 문장에서 BPTT 기울기 소실이 발생한다.
 - LSTM은 셀 상태와 Forget/Input/Output 게이트로 장기 의존성을 보존하며, CNN/RNN 심화 내용은 `딥러닝입문` 탭 L10~L14와 연계된다.
+

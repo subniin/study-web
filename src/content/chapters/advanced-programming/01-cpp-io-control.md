@@ -20,6 +20,8 @@ sources:
 
 C++의 입출력은 스트림이다. `<iostream>`을 포함하면 표준 출력 `cout`, 표준 입력 `cin`을 쓴다.
 
+![C++ 표준 입출력 스트림(cin/cout) 파이프라인과 제어문(if/switch/for/while) 및 C 문자열 비교 주의점](../../../assets/chapters/advanced-programming/01-cpp-io-control.svg)
+
 ```cpp
 #include <iostream>
 using namespace std;
@@ -147,3 +149,4 @@ if (n < 1 || n > 10) { cout << "입력 오류" << endl; return 1; }
 - `cout <<`와 `cin >>`로 스트림 입출력을 하며 입력 실패 시 스트림 상태를 확인한다.
 - 횟수가 정해지면 `for`, 조건 기반이면 `while`, 최소 한 번은 `do-while`을 쓴다.
 - C 문자열은 `strcmp`로 비교하고 길이 제한을 신경 쓴다.
+

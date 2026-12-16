@@ -29,6 +29,8 @@ sources:
 
 조건부 확률 $P(y \mid \mathbf{x})$로 결정 경계를 학습하는 **판별 모델(Discriminative Model)**과 달리, 데이터 분포 $P(\mathbf{x})$ 자체를 학습해 진짜 같은 새 샘플을 만들어 내는 모델이 **생성 모델(Generative Model)**이다.
 
+![AutoEncoder/t-SNE 비지도 표현, GAN 적대적 학습 목적 함수 및 Transformer/GPT 생성 아키텍처 비교](../../../assets/chapters/machine-learning/13-gan-transformer.svg)
+
 **GAN**은 두 신경망이 경쟁하는 최소최대(Minimax) 게임으로 학습한다.
 - **생성자(Generator, $G$)**: 무작위 잡음 $\mathbf{z}$를 입력받아 진짜 같은 가짜 데이터 $G(\mathbf{z})$를 생성한다. $D(G(\mathbf{z}))$가 `1`에 가까워지도록(판별자를 속이도록) 학습한다.
 - **판별자(Discriminator, $D$)**: 입력이 실제 데이터 $\mathbf{x}$이면 `1`, 가짜 $G(\mathbf{z})$이면 `0`으로 분류한다.
@@ -128,3 +130,4 @@ $$
 - GAN은 생성자($G$)와 판별자($D$)의 적대적 최소최대 게임으로 실제 분포를 모사하는 생성 모델이다.
 - Transformer는 순환 없이 스케일 내적 Self-Attention과 Multi-Head Attention, 위치 인코딩으로 병렬 학습과 장거리 의존성 처리를 달성한다.
 - GPT는 디코더 기반 자기회귀 언어 모델로 대규모 비지도 사전 학습 후 미세 조정이나 프롬프트로 활용한다.
+

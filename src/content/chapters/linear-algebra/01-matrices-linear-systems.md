@@ -26,6 +26,8 @@ sources:
 
 $m$개의 식과 $n$개의 미지수를 가진 연립일차방정식은 계수행렬 $A \in \mathbb{R}^{m \times n}$, 미지수 벡터 $\mathbf{x} \in \mathbb{R}^n$, 상수 벡터 $\mathbf{b} \in \mathbb{R}^m$에 대해 $A\mathbf{x} = \mathbf{b}$로 쓴다. 이를 첨가행렬 $[A \mid \mathbf{b}]$로 적고 세 가지 **기본행연산(elementary row operations)**(두 행 교환, 한 행에 0이 아닌 상수배, 한 행의 상수배를 다른 행에 더하기)을 반복해도 해집합은 변하지 않는다.
 
+![연립일차방정식 Ax=b의 Gauss-Jordan 소거법(RREF) 해 판별과 LU 분해 파이프라인](../../../assets/chapters/linear-algebra/01-matrices-linear-systems.svg)
+
 - **기약행사다리꼴(RREF)**: (1) 영행은 맨 아래, (2) 각 비영행의 선도 성분(pivot)은 `1`, (3) 아래 행의 피벗은 위 행보다 오른쪽, (4) 피벗이 있는 열의 다른 성분은 모두 `0`.
 - **해의 판별**: 계수행렬의 피벗 개수(계수, rank)를 $r$이라 하자.
   - 첨가열에 피벗이 생기면($0 = c,\ c \neq 0$ 형태): **해가 없다(불능)**.
@@ -117,3 +119,4 @@ $A = \begin{pmatrix} 2 & 4 & -2 \\ 4 & 11 & -1 \\ -2 & 2 & 10 \end{pmatrix}$를 
 - 연립일차방정식 $A\mathbf{x}=\mathbf{b}$는 첨가행렬의 기약행사다리꼴(RREF)에서 피벗 위치와 자유변수 개수로 해의 유일성/무한성/불능을 판정한다.
 - $n \times n$ 행렬 $A$는 기본행렬의 곱으로 표현될 때 가역이며, $[A \mid I_n]$의 가우스-조단 소거로 $A^{-1}$을 구한다.
 - 행 교환 없이 소거 가능한 가역행렬은 $A = LDU$로 유일하게 분해되어 다중 우변 $\mathbf{b}$ 풀이를 크게 가속한다.
+
