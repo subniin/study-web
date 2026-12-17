@@ -106,6 +106,23 @@ for (const c of subject.chapters) {
 </script>
 
 <style>
+  .controls {
+    margin-top: 1.5rem;
+    padding: 22px 24px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--glass-card);
+    background-image: linear-gradient(160deg, var(--block-sheen) 0%, transparent 45%);
+    box-shadow: var(--glass-specular), var(--glass-shadow-sm);
+    backdrop-filter: blur(16px) saturate(165%);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+  }
+  .controls h2 {
+    margin-top: 0;
+  }
+  .controls #quiz-status {
+    margin-bottom: 0;
+  }
   .control-row {
     display: flex;
     flex-wrap: wrap;
@@ -115,10 +132,6 @@ for (const c of subject.chapters) {
   }
   .control-row label {
     font-weight: 540;
-  }
-  [data-mode][aria-pressed='true'] {
-    background-color: var(--accent);
-    color: var(--accent-fg);
   }
   select {
     min-height: 48px;

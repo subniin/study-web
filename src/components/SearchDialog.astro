@@ -140,20 +140,23 @@ import Icon from './Icon.astro';
     flex-direction: column;
     justify-content: center;
     min-height: 56px;
-    padding: 10px 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
     color: var(--text);
     line-height: 1.45;
     text-decoration: none;
+    transition: background-color var(--transition-fast);
   }
   ul :global(.hit:hover),
   ul :global(.hit:focus-visible) {
-    background-color: var(--surface);
+    background-color: var(--glass-control);
     outline-offset: -2px;
   }
   ul :global(.hit strong) {
     font-weight: 600;
   }
   ul :global(.hit-subject) {
+    color: var(--text-muted);
     font-size: 14px;
     font-weight: 400;
   }

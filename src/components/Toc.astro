@@ -42,14 +42,15 @@ const { variant, headings } = Astro.props;
     align-items: center;
     min-height: 36px;
     padding: 4px 0;
-    color: var(--text);
+    color: var(--text-muted);
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 450;
     line-height: 1.45;
     text-decoration: none;
+    transition: color var(--transition-fast);
   }
   li a:hover {
-    text-decoration: underline;
+    color: var(--text);
   }
   .toc-list {
     position: relative;
@@ -64,20 +65,24 @@ const { variant, headings } = Astro.props;
     top: 0;
     width: 3px;
     height: 20px;
-    border-radius: 2px;
+    border-radius: 999px;
     background-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent-ring);
     transform: translateY(var(--toc-y, 8px));
     transition: transform var(--dur-move) var(--ease-spring);
   }
   .toc-list a[aria-current] {
+    color: var(--text);
     font-weight: 700;
   }
   .toc-title {
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.6rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--glass-divider);
+    color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 12px;
+    font-weight: 500;
     letter-spacing: 0.04em;
     word-spacing: -0.3em;
   }
@@ -91,8 +96,12 @@ const { variant, headings } = Astro.props;
   .toc-details {
     margin-top: 1.25rem;
     padding: 0 20px;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
+    background-color: var(--glass-card);
+    box-shadow: var(--glass-specular), var(--glass-shadow-sm);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
   }
   .toc-details[open] {
     padding-bottom: 16px;
@@ -106,9 +115,15 @@ const { variant, headings } = Astro.props;
       position: sticky;
       top: calc(var(--header-height) + 1rem);
       max-height: calc(100dvh - var(--header-height) - 2rem);
-      padding: 2px;
+      padding: 16px 14px;
       overflow-y: auto;
       scrollbar-width: thin;
+      border-radius: 20px;
+      background-color: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-specular), var(--glass-shadow-sm);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
     }
   }
 </style>

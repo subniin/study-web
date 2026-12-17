@@ -81,22 +81,31 @@ const written = new Map((await writtenChapters(subject.slug)).map((c) => [chapte
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.15rem 1.5rem;
     align-items: center;
-    padding: 1rem 0;
+    padding: 1rem 12px;
+    margin-inline: -12px;
+    border-radius: var(--radius-card-inner);
     color: var(--text);
     line-height: 1.5;
     text-decoration: none;
+    transition: background-color var(--transition-fast);
+  }
+  a.chapter-row:hover {
+    background-color: var(--glass-card);
   }
   a.chapter-row:hover .chapter-title {
+    color: var(--link);
     text-decoration: underline;
   }
   .chapter-title {
     font-size: 20px;
     font-weight: 540;
     letter-spacing: -0.01em;
+    transition: color var(--transition-fast);
   }
   .chapter-summary {
     grid-column: 1;
     max-width: var(--measure);
+    color: var(--text-muted);
     font-size: 16px;
     font-weight: 400;
   }
@@ -106,6 +115,12 @@ const written = new Map((await writtenChapters(subject.slug)).map((c) => [chapte
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    box-shadow: var(--glass-specular);
+    color: var(--text);
     font-size: 14px;
     font-weight: 540;
   }
@@ -117,6 +132,7 @@ const written = new Map((await writtenChapters(subject.slug)).map((c) => [chapte
     flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem;
+    color: var(--text-muted);
   }
   progress {
     margin-left: 0.5rem;
