@@ -18,13 +18,13 @@ sources:
 
 <aside class="supplement">
 
-**범위 안내.** 본 단원은 강의 범위 미확인 상태에서 교재 5장 차례(`la-01`, 5.1~5.4절: 고윳값과 고유벡터, 행렬의 대각화, 대칭행렬의 대각화, 대각화의 응용)를 기준으로 작성했다.
+**범위 안내.** 강의에서 어디까지 다뤘는지는 확인되지 않았다. 교재 5장 차례(`la-01`, 5.1~5.4절: 고윳값과 고유벡터, 행렬의 대각화, 대칭행렬의 대각화, 대각화의 응용)에 맞춰 썼다.
 
 </aside>
 
 ### 고윳값과 고유벡터
 
-$n \times n$ 행렬 $A$에 대해 **0이 아닌 벡터** $\mathbf{v} \neq \mathbf{0}$와 스칼라 $\lambda$가 다음을 만족할 때 $\lambda$를 고윳값, $\mathbf{v}$를 고유벡터라 한다.
+$n \times n$ 행렬 $A$에 대해 **0이 아닌 벡터** $\mathbf{v} \neq \mathbf{0}$와 스칼라 $\lambda$가 다음을 만족할 때 $\lambda$를 <mark>고윳값</mark>, $\mathbf{v}$를 <mark>고유벡터</mark>라 한다.
 
 **왜 고윳값인가.** 행렬은 대부분의 벡터를 회전시키고 늘리지만, 어떤 특별한 방향의 벡터는 방향을 유지한 채 길이만 $\lambda$배 늘어난다. 이 방향이 고유벡터이고 배율이 고윳값이다. 복잡한 변환을 이 방향들로 쪼개 보면 변환이 "각 방향으로 $\lambda_i$배"라는 단순한 일의 모음이 된다. 이 관점은 인구 변화, 마르코프 연쇄, 구조물의 진동수, 구글의 페이지랭크, 주성분 분석의 핵심이다. 고윳값의 부호와 크기는 변환의 성질을 알려 준다. $\lvert \lambda \rvert > 1$이면 그 방향이 늘어나고, $\lvert \lambda \rvert < 1$이면 줄며, $\lambda < 0$이면 방향이 반전되고, $\lambda = 0$이면 그 방향이 사라진다(가역이 아님).
 
@@ -39,15 +39,15 @@ $$
 A\mathbf{v} = \lambda \mathbf{v} \iff (A - \lambda I)\mathbf{v} = \mathbf{0}
 $$
 
-비자명해 $\mathbf{v} \neq \mathbf{0}$이 존재할 필요충분조건은 **특성방정식** $\det(A - \lambda I) = 0$이다. 핵심 검산 성질 두 가지는 항상 기억해 둔다.
+비자명해 $\mathbf{v} \neq \mathbf{0}$이 존재할 필요충분조건은 **<mark>특성방정식</mark>** $\det(A - \lambda I) = 0$이다. 핵심 검산 성질 두 가지는 항상 기억해 둔다.
 
-고윳값을 구하는 절차를 한 번 정리하면 다음과 같다. (1) $\det(A - \lambda I) = 0$을 $\lambda$에 대한 $n$차 방정식으로 쓴다. (2) 근 $\lambda_i$를 구하고 대각합, 행렬식으로 검산한다. (3) 각 $\lambda_i$에 대해 $(A - \lambda_i I)\mathbf{v} = \mathbf{0}$을 풀어 영공간의 기저를 구한다. 삼각행렬의 고윳값은 대각성분 그대로이다. 예를 들어 $\begin{pmatrix} 2 & 5 \\ 0 & 3 \end{pmatrix}$의 고윳값은 $2, 3$이다. 또한 **케일리-해밀턴 정리**에 의해 $A$는 자신의 특성방정식을 만족한다. 앞 예제의 $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$에서 $A^2 - 7A + 10I = \begin{pmatrix} 18 & 7 \\ 14 & 11 \end{pmatrix} - \begin{pmatrix} 28 & 7 \\ 14 & 21 \end{pmatrix} + \begin{pmatrix} 10 & 0 \\ 0 & 10 \end{pmatrix} = O$이다.
+고윳값을 구하는 절차를 한 번 정리하면 다음과 같다. (1) $\det(A - \lambda I) = 0$을 $\lambda$에 대한 $n$차 방정식으로 쓴다. (2) 근 $\lambda_i$를 구하고 대각합, 행렬식으로 검산한다. (3) 각 $\lambda_i$에 대해 $(A - \lambda_i I)\mathbf{v} = \mathbf{0}$을 풀어 영공간의 기저를 구한다. 삼각행렬의 고윳값은 대각성분 그대로이다. 예를 들어 $\begin{pmatrix} 2 & 5 \\ 0 & 3 \end{pmatrix}$의 고윳값은 $2, 3$이다. 또한 **케일리-해밀턴 정리**에 따라 $A$는 자신의 특성방정식을 만족한다. 앞 예제의 $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$에서 $A^2 - 7A + 10I = \begin{pmatrix} 18 & 7 \\ 14 & 11 \end{pmatrix} - \begin{pmatrix} 28 & 7 \\ 14 & 21 \end{pmatrix} + \begin{pmatrix} 10 & 0 \\ 0 & 10 \end{pmatrix} = O$이다.
 - 모든 고윳값의 **합** = 대각합 $\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}$.
 - 모든 고윳값의 **곱** = 행렬식 $\det(A)$.
 
 ### 행렬의 대각화와 중복도
 
-가역행렬 $P$와 대각행렬 $D$가 존재해 $P^{-1} A P = D$가 될 때 $A$를 **대각화 가능(diagonalizable)**이라 한다.
+가역행렬 $P$와 대각행렬 $D$가 존재해 $P^{-1} A P = D$가 될 때 $A$를 **<mark>대각화 가능</mark>(diagonalizable)**이라 한다.
 - **필요충분조건**: $A$가 일차독립인 고유벡터를 정확히 $n$개 가진다. 즉 모든 고윳값 $\lambda$에 대해 **기하적 중복도($\dim \ker(A - \lambda I)$) = 대수적 중복도(특성다항식의 근의 중복도)**여야 한다.
 - **충분조건**: $n$개의 고윳값이 모두 서로 다르면 항상 대각화 가능하다.
 - **응용**: $A = P D P^{-1}$이면 거듭제곱이 $A^k = P D^k P^{-1}$로 단순화되며, 대각행렬 $D^k$는 대각성분만 $k$제곱하면 된다. 연립미분방정식 $\mathbf{y}' = A\mathbf{y}$ 역시 $\mathbf{z} = P^{-1}\mathbf{y}$로 변수 변환하면 독립된 1차 방정식 $z_i' = \lambda_i z_i$로 분리된다.
@@ -65,9 +65,9 @@ $$
 
 ![고유벡터 기하적 의미(Av = λv 방향 보존), 대각화 A = P D P^-1 및 대칭행렬 직교대각화](../../../assets/chapters/linear-algebra/05-eigenvalues-eigenvectors.svg)
 
-### 실대칭행렬의 직교대각화 (스펙트럼 정리)
+### 실대칭행렬의 직교대각화 (<mark>스펙트럼 정리</mark>)
 
-실수 대칭행렬($A^T = A$)은 매우 강력한 성질을 가진다.
+실수 대칭행렬($A^T = A$)에는 다음 성질이 항상 성립한다.
 1. 모든 고윳값이 **실수**다.
 2. 서로 다른 고윳값에 대응하는 고유벡터들은 **자동으로 서로 직교**한다.
 3. 중복 고윳값이 있더라도 항상 기하적 중복도와 대수적 중복도가 같으므로 **항상 직교대각화 가능**하다($Q^T Q = I$인 직교행렬 $Q$에 대해 $Q^T A Q = D$, 즉 $A = Q D Q^T$).
@@ -105,7 +105,7 @@ $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$을 대각화하고 $A^5$을 �
 
 1. 특성방정식: $(2-\lambda)(-1-\lambda) - 4 = \lambda^2 - \lambda - 6 = (\lambda - 3)(\lambda + 2) = 0 \Rightarrow \lambda_1 = 3, \lambda_2 = -2$.
 2. 고유벡터:
-   - $\lambda_1 = 3$: $\begin{pmatrix} -1 & 2 \\ 2 & -4 \end{pmatrix}\mathbf{v} = \mathbf{0} \Rightarrow \mathbf{v}_1 = (2, 1)^T$, 정규화 $\mathbf{q}_1 = \frac{1}{\sqrt{5}}(2, 1)^T$.
+   - $\lambda_1 = 3$: $\begin{pmatrix} -1 & 2 \\ 2 & -4 \end{pmatrix}\mathbf{v} = \mathbf{0} \Rightarrow \mathbf{v}_1 = (2, 1)^T$, <mark>정규화</mark> $\mathbf{q}_1 = \frac{1}{\sqrt{5}}(2, 1)^T$.
    - $\lambda_2 = -2$: $\begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}\mathbf{v} = \mathbf{0} \Rightarrow \mathbf{v}_2 = (-1, 2)^T$, 정규화 $\mathbf{q}_2 = \frac{1}{\sqrt{5}}(-1, 2)^T$.
 3. 내적 확인: $\mathbf{q}_1^T \mathbf{q}_2 = (-2+2)/5 = 0$으로 직교한다. 따라서 $Q = \frac{1}{\sqrt{5}}\begin{pmatrix} 2 & -1 \\ 1 & 2 \end{pmatrix}$, $D = \begin{pmatrix} 3 & 0 \\ 0 & -2 \end{pmatrix}$이며 $Q^T S Q = D$가 성립한다.
 
@@ -113,7 +113,7 @@ $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$을 대각화하고 $A^5$을 �
 
 $S = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 1 & 3 \end{pmatrix}$을 대각화하자.
 
-1. 블록 구조 덕분에 $\det(S - \lambda I) = (2 - \lambda)\left[(3 - \lambda)^2 - 1\right] = (2 - \lambda)(\lambda - 2)(\lambda - 4)$이다. 고윳값은 $2$(대수적 중복도 $2$)와 $4$이다. 대각합 $8 = 2 + 2 + 4$로 검산된다.
+1. 블록 구조 덕분에 $\det(S - \lambda I) = (2 - \lambda)\left[(3 - \lambda)^2 - 1\right] = (2 - \lambda)(\lambda - 2)(\lambda - 4)$이다. 고윳값은 $2$(<mark>대수적 중복도</mark> $2$)와 $4$이다. 대각합 $8 = 2 + 2 + 4$로 검산된다.
 2. $\lambda = 4$: $(S - 4I)\mathbf{v} = \mathbf{0}$에서 $-2v_1 = 0$, $-v_2 + v_3 = 0$이므로 $\mathbf{v} = (0, 1, 1)^T$.
 3. $\lambda = 2$: $v_2 + v_3 = 0$이고 $v_1$은 자유이므로 영공간의 기저는 $(1, 0, 0)^T$, $(0, 1, -1)^T$. 기하적 중복도 $2$로 대수적 중복도와 같아 대각화 가능하다.
 4. 세 벡터가 서로 직교한다: $(1, 0, 0) \cdot (0, 1, -1) = 0$, $(0, 1, 1) \cdot (0, 1, -1) = 0$. 정규화하면 $Q = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \tfrac{1}{\sqrt{2}} & \tfrac{1}{\sqrt{2}} \\ 0 & -\tfrac{1}{\sqrt{2}} & \tfrac{1}{\sqrt{2}} \end{pmatrix}$ ($\lambda = 2, 2, 4$ 순서)이다.
@@ -136,8 +136,8 @@ $A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$는 대각화 가능한가?
 
 - **고유벡터로 영벡터 $\mathbf{0}$을 허용하는 실수**: 정의상 고유벡터는 반드시 $\mathbf{v} \neq \mathbf{0}$이어야 한다(단, 고윳값 $\lambda = 0$은 허용되며 이는 $\det(A) = 0$과 동치다).
 - **$P$의 열 순서와 $D$의 대각성분 순서 불일치**: $P = [\mathbf{v}_1 \ \mathbf{v}_2]$로 두었으면 $D$의 $(1,1)$ 성분은 $\mathbf{v}_1$의 고윳값 $\lambda_1$, $(2,2)$ 성분은 $\mathbf{v}_2$의 고윳값 $\lambda_2$여야 한다.
-- **중근이 있으면 무조건 대각화 불가능하다는 오해**: 단위행렬 $I_2$는 $\lambda = 1$이 2중근이지만 기하적 중복도도 2이므로 이미 대각행렬이다. 반면 $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$은 대수적 중복도 2, 기하적 중복도 1이라 대각화 불가능하다.
-- **직교대각화에서 정규화 누락**: 대칭행렬의 고유벡터들이 서로 직교하더라도 길이를 1로 나누어 **정규직교**로 만들지 않으면 $Q^T = Q^{-1}$이 성립하지 않는다.
+- **중근이 있으면 무조건 대각화 불가능하다는 오해**: 단위행렬 $I_2$는 $\lambda = 1$이 2중근이지만 기하적 중복도도 2이므로 이미 대각행렬이다. 반면 $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$은 대수적 중복도 2, <mark>기하적 중복도</mark> 1이라 대각화 불가능하다.
+- **직교대각화에서 정규화 누락**: 대칭행렬의 고유벡터들이 서로 직교하더라도 길이를 1로 나누어 **<mark>정규직교</mark>**로 만들지 않으면 $Q^T = Q^{-1}$이 성립하지 않는다.
 - **고윳값 개수의 착각**: $n \times n$ 행렬의 특성방정식은 $n$차이므로 중복을 포함해 근이 $n$개(복소수 포함)이다. 실수 근만 세면 개수가 모자랄 수 있다.
 - **고유벡터의 스칼라배 구분**: $(2, 1)^T$와 $(4, 2)^T$는 같은 고유공간에 속하는 같은 방향이다. 서로 다른 고유벡터로 세지 않는다.
 - **고윳값이 서로 다르면 직교라는 오해**: 서로 다른 고윳값의 고유벡터가 항상 직교하는 것은 대칭행렬일 때만이다. 일반 행렬에서는 일차독립일 뿐이다.
@@ -150,7 +150,7 @@ $A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$는 대각화 가능한가?
 
 ## 핵심 요약
 
-- 고윳값은 $\det(A - \lambda I) = 0$의 해이며 합은 $\operatorname{tr}(A)$, 곱은 $\det(A)$와 같다.
-- 대각화($A = PDP^{-1}$)의 필요충분조건은 모든 고윳값에서 기하적 중복도가 대수적 중복도와 같아 일차독립 고유벡터가 $n$개 존재하는 것이다.
-- 실대칭행렬은 항상 실수 고윳값을 가지며 직교행렬 $Q$로 직교대각화($A = QDQ^T$)할 수 있다.
+- <mark>고윳값</mark>은 $\det(A - \lambda I) = 0$의 해이며 합은 $\operatorname{tr}(A)$, 곱은 $\det(A)$와 같다.
+- 대각화($A = PDP^{-1}$)가 되려면 모든 고윳값에서 <mark>기하적 중복도</mark>가 대수적 중복도와 같아, 일차독립인 고유벡터가 $n$개 있어야 한다.
+- 실대칭행렬은 항상 실수 고윳값을 가지며 직교행렬 $Q$로 <mark>직교대각화</mark>($A = QDQ^T$)할 수 있다.
 

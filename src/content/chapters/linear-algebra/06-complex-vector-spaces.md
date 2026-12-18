@@ -18,15 +18,15 @@ sources:
 
 <aside class="supplement">
 
-**범위 안내.** 본 단원은 강의 범위 미확인 상태에서 교재 6장 차례(`la-01`, 6.1~6.4절: 기본개념, Unitary 공간, Hermitian 행렬과 Unitary 행렬, Jordan 표준형)를 기준으로 작성했다.
+**범위 안내.** 강의에서 어디까지 다뤘는지는 확인되지 않았다. 교재 6장 차례(`la-01`, 6.1~6.4절: 기본개념, Unitary 공간, Hermitian 행렬과 Unitary 행렬, Jordan 표준형)에 맞춰 썼다.
 
 </aside>
 
 ### 복소 내적과 유니터리 공간
 
-복소수 벡터 $\mathbf{u} = (u_1, \dots, u_n)^T$, $\mathbf{v} = (v_1, \dots, v_n)^T \in \mathbb{C}^n$에서 표준 **복소 내적(에르미트 내적)**은 한쪽 벡터에 켤레복소수를 취해 정의한다(그래야 노름 제곱 $\|\mathbf{u}\|^2 = \langle \mathbf{u}, \mathbf{u} \rangle = \sum |u_j|^2 \ge 0$이 항상 음이 아닌 실수가 된다).
+복소수 벡터 $\mathbf{u} = (u_1, \dots, u_n)^T$, $\mathbf{v} = (v_1, \dots, v_n)^T \in \mathbb{C}^n$에서 표준 **<mark>복소 내적</mark>(에르미트 내적)**은 한쪽 벡터에 켤레복소수를 취해 정의한다(그래야 노름 제곱 $\|\mathbf{u}\|^2 = \langle \mathbf{u}, \mathbf{u} \rangle = \sum |u_j|^2 \ge 0$이 항상 음이 아닌 실수가 된다).
 
-**왜 복소수로 넘어가는가.** 실수 행렬이라도 고윳값이 복소수가 될 수 있다. 평면 $90^\circ$ 회전 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$는 특성방정식 $\lambda^2 + 1 = 0$에서 고윳값 $\pm i$를 갖고, 이 행렬은 실수 범위에서 대각화할 수 없지만 복소수에서는 대각화된다. 고윳값 $i$의 고유벡터는 $(1, -i)^T$이고 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ -i \end{pmatrix} = \begin{pmatrix} i \\ 1 \end{pmatrix} = i\begin{pmatrix} 1 \\ -i \end{pmatrix}$이다. 또 신호 처리의 푸리에 변환과 양자역학의 상태는 본질적으로 복소 벡터이다. 복소수로 확장할 때 내적을 그냥 $\sum u_j v_j$로 두면 $(i, 0)^T$의 "길이 제곱"이 $i^2 = -1$이 되어 길이가 음수가 되는 문제가 생긴다. 한쪽에 켤레를 취하는 것은 이 문제를 해결해 $\lvert z \rvert^2 = z\bar{z} \ge 0$이 되게 하는 장치이다.
+**왜 복소수로 넘어가는가.** 실수 행렬이라도 고윳값이 복소수가 될 수 있다. 평면 $90^\circ$ 회전 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$는 특성방정식 $\lambda^2 + 1 = 0$에서 고윳값 $\pm i$를 갖고, 이 행렬은 실수 범위에서 대각화할 수 없지만 복소수에서는 대각화된다. 고윳값 $i$의 고유벡터는 $(1, -i)^T$이고 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ -i \end{pmatrix} = \begin{pmatrix} i \\ 1 \end{pmatrix} = i\begin{pmatrix} 1 \\ -i \end{pmatrix}$이다. 또 신호 처리의 푸리에 변환과 양자역학의 상태는 복소 벡터로 적힌다. 복소수로 확장할 때 내적을 그냥 $\sum u_j v_j$로 두면 $(i, 0)^T$의 "길이 제곱"이 $i^2 = -1$이 되어 길이가 음수가 되는 문제가 생긴다. 한쪽에 켤레를 취하는 것은 이 문제를 해결해 $\lvert z \rvert^2 = z\bar{z} \ge 0$이 되게 하는 장치이다.
 
 켤레전치의 기본 규칙은 실수 전치와 비슷하지만 켤레가 붙는다.
 
@@ -42,7 +42,7 @@ $$
 \langle \mathbf{u}, \mathbf{v} \rangle = \sum_{j=1}^{n} u_j \overline{v_j} = \mathbf{v}^* \mathbf{u}
 $$
 
-여기서 $A^* = \overline{A}^T$(또는 $A^H$)는 행렬 $A$의 각 성분에 켤레를 취하고 전치한 **켤레전치(conjugate transpose)**다. 복소 내적은 켤레 대칭성 $\langle \mathbf{v}, \mathbf{u} \rangle = \overline{\langle \mathbf{u}, \mathbf{v} \rangle}$을 만족하며, 표준 복소 내적이 부여된 $\mathbb{C}^n$을 **유니터리 공간(Unitary space)**이라 한다.
+여기서 $A^* = \overline{A}^T$(또는 $A^H$)는 행렬 $A$의 각 성분에 켤레를 취하고 전치한 **<mark>켤레전치</mark>(conjugate transpose)**다. 복소 내적은 켤레 대칭성 $\langle \mathbf{v}, \mathbf{u} \rangle = \overline{\langle \mathbf{u}, \mathbf{v} \rangle}$을 만족하며, 표준 복소 내적이 주어진 $\mathbb{C}^n$을 **유니터리 공간(Unitary space)**이라 한다.
 
 ### 에르미트 행렬과 유니터리 행렬
 
@@ -56,15 +56,15 @@ $$
 
 | 실수 공간 ($\mathbb{R}^n$) | 복소 공간 ($\mathbb{C}^n$) | 정의 | 고윳값 성질 |
 |---|---|---|---|
-| 대칭행렬 ($A^T = A$) | **에르미트 행렬 (Hermitian)** | $A^* = A$ | 모든 고윳값이 **실수**, 서로 다른 고윳값의 고유벡터는 직교 |
+| 대칭행렬 ($A^T = A$) | **<mark>에르미트 행렬</mark> (Hermitian)** | $A^* = A$ | 모든 고윳값이 **실수**, 서로 다른 고윳값의 고유벡터는 직교 |
 | 반대칭행렬 ($A^T = -A$) | **반에르미트 행렬** | $A^* = -A$ | 모든 고윳값이 **순허수 또는 0** |
-| 직교행렬 ($Q^T Q = I$) | **유니터리 행렬 (Unitary)** | $U^* U = I$ ($U^{-1} = U^*$) | 모든 고윳값의 절댓값이 $\lvert\lambda\rvert = 1$, 내적과 노름 보존 |
+| 직교행렬 ($Q^T Q = I$) | **<mark>유니터리 행렬</mark> (Unitary)** | $U^* U = I$ ($U^{-1} = U^*$) | 모든 고윳값의 절댓값이 $\lvert\lambda\rvert = 1$, 내적과 노름 보존 |
 
 특히 $A^* A = A A^*$를 만족하는 **정규행렬(Normal matrix)**(에르미트, 유니터리 행렬 포함)은 항상 유니터리 행렬 $U$에 의해 대각화($U^* A U = D$)할 수 있다.
 
 ### 조르당 표준형 (Jordan Canonical Form)
 
-대각화 불가능한 행렬도 복소수 체 $\mathbb{C}$ 위에서는 항상 **거의 대각행렬**인 **조르당 표준형 $J = P^{-1} A P$**으로 변환할 수 있다. 크기 $m \times m$인 **조르당 블록 $J_m(\lambda)$**은 주대각선에 고윳값 $\lambda$, 주대각선 바로 위(초대각선)에 `1`, 나머지에 `0`을 둔 행렬이다.
+대각화 불가능한 행렬도 복소수 체 $\mathbb{C}$ 위에서는 항상 **거의 대각행렬**인 **<mark>조르당 표준형</mark> $J = P^{-1} A P$**으로 바꿀 수 있다. 크기 $m \times m$인 **조르당 블록 $J_m(\lambda)$**은 주대각선에 고윳값 $\lambda$, 주대각선 바로 위(초대각선)에 `1`, 나머지에 `0`을 둔 행렬이다.
 
 $$
 J_3(\lambda) = \begin{pmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{pmatrix}
@@ -114,7 +114,7 @@ $(2, 2)$와 $(3, 1)$은 기하적 중복도가 같아 $\operatorname{rank}(N)$�
 $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$의 조르당 표준형과 변환행렬 $P$를 구하자.
 
 1. 특성방정식 $\lambda^2 - 4\lambda + 4 = (\lambda - 2)^2$이므로 $\lambda = 2$가 중근(대수적 중복도 $2$).
-2. $A - 2I = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$의 계수가 $1$이므로 기하적 중복도 $1$이고, 조르당 블록은 크기 $2$인 하나 $J_2(2)$이다.
+2. $A - 2I = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$의 계수가 $1$이므로 <mark>기하적 중복도</mark> $1$이고, <mark>조르당 블록</mark>은 크기 $2$인 하나 $J_2(2)$이다.
 3. 고유벡터 $\mathbf{v} = (1, -1)^T$ ($(A - 2I)\mathbf{v} = \mathbf{0}$ 확인). 일반화 고유벡터 $\mathbf{w}$는 $(A - 2I)\mathbf{w} = \mathbf{v}$를 만족해야 한다. $\mathbf{w} = (1, 0)^T$이면 $(A - 2I)\mathbf{w} = (1, -1)^T = \mathbf{v}$.
 4. $P = \begin{pmatrix} \mathbf{v} & \mathbf{w} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$이면 $A\mathbf{v} = 2\mathbf{v}$, $A\mathbf{w} = \mathbf{v} + 2\mathbf{w}$이므로 $P^{-1}AP = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$이다.
 
@@ -139,9 +139,9 @@ $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$의 조르당 표준형과 �
 - **복소 내적에서 켤레 누락**: $\mathbf{u} = (i, 0)^T$에 켤레 없이 $\sum u_j^2$을 계산하면 $i^2 = -1 < 0$이 되어 노름이 허수가 된다. 반드시 $\langle \mathbf{u}, \mathbf{v} \rangle = \sum u_j \overline{v_j}$(또는 교재에 따라 $\sum \overline{u_j} v_j$)로 한쪽에 켤레를 취한다.
 - **에르미트 행렬의 대각성분**: $A^* = A$이면 주대각선 성분은 $\overline{a_{ii}} = a_{ii}$여야 하므로 **대각성분은 반드시 실수**다. 대각선에 허수가 있으면 에르미트 행렬이 아니다.
 - **유니터리 행렬의 역행렬**: $U^{-1} = U^T$가 아니라 **$U^{-1} = U^* = \overline{U}^T$**다.
-- **조르당 블록의 1 위치**: `1`은 주대각선 바로 아래가 아니라 **바로 위(초대각선)**에 놓이며(하삼각 규약을 쓰는 예외적 문헌을 제외하고 표준 표기는 상삼각), 블록 개수는 기하적 중복도와 같다.
+- **조르당 블록의 1 위치**: `1`은 주대각선 바로 아래가 아니라 **바로 위(<mark>초대각선</mark>)**에 놓이며(하삼각 규약을 쓰는 예외적 문헌을 제외하고 표준 표기는 상삼각), 블록 개수는 기하적 중복도와 같다.
 - **복소 고유벡터의 정규화에서 절댓값 대신 제곱**: 노름 제곱은 각 성분의 $\lvert z \rvert^2 = a^2 + b^2$의 합이다. $z^2$을 쓰면 허수가 섞여 틀린다.
-- **정규행렬과 에르미트의 구분**: 모든 에르미트 행렬은 정규행렬이지만 역은 아니다. 유니터리 행렬도 정규행렬이지만 고윳값이 실수일 필요는 없다.
+- **정규행렬과 에르미트의 구분**: 모든 에르미트 행렬은 <mark>정규행렬</mark>이지만 역은 아니다. 유니터리 행렬도 정규행렬이지만 고윳값이 실수일 필요는 없다.
 - **일반화 고유벡터의 선택**: $(A - \lambda I)\mathbf{w} = \mathbf{v}$의 해는 $\mathbf{v}$의 배수만큼 자유로이 다를 수 있으나, 일반화 고유벡터가 $\mathbf{v}$와 일차독립이 되도록 골라야 $P$가 가역이 된다.
 
 <aside class="supplement">
@@ -152,7 +152,7 @@ $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$의 조르당 표준형과 �
 
 ## 핵심 요약
 
-- 복소벡터공간 $\mathbb{C}^n$의 내적은 $\langle \mathbf{u}, \mathbf{v} \rangle = \mathbf{v}^* \mathbf{u}$이며, 켤레전치 $A^* = \overline{A}^T$가 실수 전치 $A^T$의 역할을 대체한다.
-- 에르미트 행렬($A^*=A$)은 모든 고윳값이 실수이고, 유니터리 행렬($U^*U=I$)은 노름을 보존하며 $|\lambda|=1$이다.
-- 모든 복소 정사각행렬은 조르당 표준형과 닮으며, 각 고윳값의 조르당 블록 개수는 기하적 중복도와 같다.
+- 복소벡터공간 $\mathbb{C}^n$의 내적은 $\langle \mathbf{u}, \mathbf{v} \rangle = \mathbf{v}^* \mathbf{u}$이며, <mark>켤레전치</mark> $A^* = \overline{A}^T$가 실수 전치 $A^T$를 대신한다.
+- <mark>에르미트 행렬</mark>($A^*=A$)은 고윳값이 모두 실수이고, 유니터리 행렬($U^*U=I$)은 노름을 지키며 $|\lambda|=1$이다.
+- 모든 복소 정사각행렬은 <mark>조르당 표준형</mark>과 닮고, 각 고윳값의 조르당 블록 개수는 기하적 중복도와 같다.
 
