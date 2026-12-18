@@ -18,15 +18,15 @@ sources:
 
 <aside class="supplement">
 
-**범위 안내.** 본 단원은 강의 범위 미확인 상태에서 교재 4장 차례(`la-01`, 4.1~4.3절: 기본개념, 선형변환의 성질, $\mathbb{R}^n$에서 $\mathbb{R}^m$으로의 선형변환)를 기준으로 작성했다.
+**범위 안내.** 강의에서 어디까지 다뤘는지는 확인되지 않았다. 교재 4장 차례(`la-01`, 4.1~4.3절: 기본개념, 선형변환의 성질, $\mathbb{R}^n$에서 $\mathbb{R}^m$으로의 선형변환)에 맞춰 썼다.
 
 </aside>
 
 ### 선형변환과 핵/치역
 
-벡터공간 $V$에서 $W$로의 함수 $T: V \to W$가 임의의 $\mathbf{u}, \mathbf{v} \in V$와 스칼라 $c$에 대해 다음 두 조건(가법성과 동차성)을 만족하면 **선형변환(linear transformation)**이다.
+벡터공간 $V$에서 $W$로의 함수 $T: V \to W$가 임의의 $\mathbf{u}, \mathbf{v} \in V$와 스칼라 $c$에 대해 다음 두 조건(가법성과 동차성)을 만족하면 **<mark>선형변환</mark>(linear transformation)**이다.
 
-**왜 선형변환인가.** 선형변환은 "벡터의 덧셈과 상수배라는 공간의 구조를 깨뜨리지 않는 함수"이다. 이 제약 덕분에 기저벡터에서 $T$가 하는 일만 알면 모든 벡터에서 $T$가 하는 일이 결정된다. 그래서 무한히 많은 입력에 대한 함수가 몇 개의 열벡터, 곧 행렬 하나로 요약된다. 컴퓨터 그래픽스의 회전, 확대, 투영, 신경망의 한 층, 신호 처리의 필터가 모두 이 틀 안에 있다. 선형인지 빠르게 점검하는 법은 $T(\mathbf{0}) = \mathbf{0}$이 아니면 즉시 탈락이고, 통과하면 두 조건을 확인하는 것이다.
+**왜 선형변환인가.** 선형변환은 "벡터의 덧셈과 상수배라는 공간의 구조를 깨뜨리지 않는 함수"이다. 이 제약 덕분에 기저벡터에서 $T$가 하는 일만 알면 모든 벡터에서 $T$가 하는 일이 결정된다. 그래서 입력이 아무리 많아도, 그 함수는 열벡터 몇 개, 곧 행렬 하나로 요약된다. 컴퓨터 그래픽스의 회전, 확대, 투영, 신경망의 한 층, 신호 처리의 필터가 모두 이 틀 안에 있다. 선형인지 빠르게 점검하는 법은 $T(\mathbf{0}) = \mathbf{0}$이 아니면 즉시 탈락이고, 통과하면 두 조건을 확인하는 것이다.
 
 | 사상 $T$ | 선형? | 이유 |
 |----------|-------|------|
@@ -45,12 +45,12 @@ $$
 
 선형변환은 항상 $T(\mathbf{0}_V) = \mathbf{0}_W$를 만족하며, 기저벡터들의 함숫값만 알면 전체 공간의 함숫값이 유일하게 결정된다.
 
-- **핵(Kernel / 영공간)**: $\ker(T) = \{\mathbf{v} \in V \mid T(\mathbf{v}) = \mathbf{0}_W\}$ ($V$의 부분공간).
-- **치역(Range / Image)**: $\operatorname{Im}(T) = \{T(\mathbf{v}) \mid \mathbf{v} \in V\}$ ($W$의 부분공간).
+- **<mark>핵</mark>(Kernel / 영공간)**: $\ker(T) = \{\mathbf{v} \in V \mid T(\mathbf{v}) = \mathbf{0}_W\}$ ($V$의 부분공간).
+- **<mark>치역</mark>(Range / Image)**: $\operatorname{Im}(T) = \{T(\mathbf{v}) \mid \mathbf{v} \in V\}$ ($W$의 부분공간).
 
 ### 차원 정리와 단사/전사/동형
 
-유한차원 벡터공간 $V$에서 정의된 선형변환 $T: V \to W$는 **차원 정리(Rank-Nullity Theorem)**를 만족한다.
+유한차원 벡터공간 $V$에서 정의된 선형변환 $T: V \to W$는 **<mark>차원 정리</mark>(Rank-Nullity Theorem)**를 만족한다.
 
 ![선형변환 T: V -> W의 핵(Ker T), 치역(Im T) 및 차원 정리 dim(Ker) + dim(Im) = dim(V)](../../../assets/chapters/linear-algebra/04-linear-transformations.svg)
 
@@ -64,7 +64,7 @@ $$
 
 ### 표준행렬과 기저에 대한 행렬표현
 
-선형변환 $T: \mathbb{R}^n \to \mathbb{R}^m$는 표준기저 $\mathbf{e}_1, \dots, \mathbf{e}_n$의 상을 열벡터로 나열한 $m \times n$ **표준행렬** $A = \begin{bmatrix} T(\mathbf{e}_1) & \cdots & T(\mathbf{e}_n) \end{bmatrix}$에 의해 $T(\mathbf{x}) = A\mathbf{x}$로 유일하게 표현된다. 합성변환 $S \circ T$의 표준행렬은 행렬곱 $[S][T]$다.
+선형변환 $T: \mathbb{R}^n \to \mathbb{R}^m$는 표준기저 $\mathbf{e}_1, \dots, \mathbf{e}_n$의 상을 열벡터로 나열한 $m \times n$ **<mark>표준행렬</mark>** $A = \begin{bmatrix} T(\mathbf{e}_1) & \cdots & T(\mathbf{e}_n) \end{bmatrix}$에 의해 $T(\mathbf{x}) = A\mathbf{x}$로 유일하게 표현된다. 합성변환 $S \circ T$의 표준행렬은 행렬곱 $[S][T]$다.
 
 평면 $\mathbb{R}^2$에서 자주 쓰는 변환의 표준행렬을 외워 두면 합성 계산이 빨라진다.
 
@@ -113,7 +113,7 @@ $$
    - $R_2 \leftarrow R_2 - 2R_1$: $\begin{pmatrix} 1 & 2 & -1 \\ 0 & 0 & 3 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix}$.
 3. **핵(Kernel)**: $x + 2y = 0, z = 0$이므로 $y = t$라 두면 $\ker(T) = \operatorname{span}\{(-2, 1, 0)^T\}$, $\dim(\ker T) = 1$.
 4. **치역(Range)**: 피벗이 2개이므로 $\dim(\operatorname{Im} T) = 2 = \dim(\mathbb{R}^2)$, 즉 $\operatorname{Im}(T) = \mathbb{R}^2$.
-5. **판정**: $\dim(\ker T) = 1 \neq 0$이므로 **단사는 아니며**, 치역이 $\mathbb{R}^2$ 전체이므로 **전사**다. 차원 정리 검산: $1 + 2 = 3 = \dim(\mathbb{R}^3)$.
+5. **판정**: $\dim(\ker T) = 1 \neq 0$이므로 **<mark>단사</mark>는 아니며**, 치역이 $\mathbb{R}^2$ 전체이므로 **<mark>전사</mark>**다. 차원 정리 검산: $1 + 2 = 3 = \dim(\mathbb{R}^3)$.
 
 ### 예제 2: 평면 회전 및 대칭 변환의 합성 행렬
 
@@ -156,10 +156,10 @@ $P_2$(차수 $2$ 이하 다항식)에서 미분 $D(a + bx + cx^2) = b + 2cx$를 
 
 ## 자주 틀리는 부분
 
-- **평행이동을 선형변환으로 착각**: $T(\mathbf{x}) = \mathbf{x} + \mathbf{b}$ ($\mathbf{b} \neq \mathbf{0}$)는 $T(\mathbf{0}) = \mathbf{b} \neq \mathbf{0}$이므로 선형변환이 아니다(아핀 변환이다).
+- **평행이동을 선형변환으로 착각**: $T(\mathbf{x}) = \mathbf{x} + \mathbf{b}$ ($\mathbf{b} \neq \mathbf{0}$)는 $T(\mathbf{0}) = \mathbf{b} \neq \mathbf{0}$이므로 선형변환이 아니다(<mark>아핀 변환</mark>이다).
 - **표준행렬 작성 시 행과 열 전치 실수**: $T(\mathbf{e}_j)$는 표준행렬의 $j$번째 **열**에 적어야 한다. 행에 적으면 전치행렬이 되어 틀린다.
 - **합성변환의 행렬곱 순서 혼동**: $T_1$을 먼저 적용하고 $T_2$를 나중에 적용하는 변환 $(T_2 \circ T_1)(\mathbf{x}) = T_2(T_1(\mathbf{x}))$의 행렬은 $[T_1][T_2]$가 아니라 **$[T_2][T_1]$**이다.
-- **차원 정리 우변을 공역 차원으로 착각**: $\dim(\ker T) + \dim(\operatorname{Im} T)$는 항상 공역 $\dim(W)$가 아니라 **정의역 $\dim(V)$**와 같다.
+- **차원 정리 우변을 공역 차원으로 착각**: $\dim(\ker T) + \dim(\operatorname{Im} T)$는 항상 공역 $\dim(W)$가 아니라 **<mark>정의역</mark> $\dim(V)$**와 같다.
 - **핵과 치역을 같은 공간에서 찾기**: 핵은 정의역 $V$의 부분공간이고 치역은 공역 $W$의 부분공간이다. 표준행렬로는 핵이 $\mathbb{R}^n$의 벡터, 치역이 $\mathbb{R}^m$의 벡터이다.
 - **회전 행렬의 방향**: $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$는 반시계 방향이다. 부호 위치를 바꾸면 시계 방향이 된다.
 - **닮은 행렬이면 같은 행렬이라는 착각**: 닮은 행렬은 같은 변환의 다른 기저 표현이므로 고윳값, 행렬식, 대각합은 같지만 성분은 다르다.
@@ -172,7 +172,7 @@ $P_2$(차수 $2$ 이하 다항식)에서 미분 $D(a + bx + cx^2) = b + 2cx$를 
 
 ## 핵심 요약
 
-- 선형변환은 덧셈과 스칼라곱을 보존하며, $\mathbb{R}^n \to \mathbb{R}^m$ 변환은 표준기저의 상을 열로 모은 표준행렬 $A$로 유일하게 표현된다.
-- 차원 정리 $\dim(\ker T) + \dim(\operatorname{Im} T) = \dim V$에 의해 $\ker T = \{\mathbf{0}\}$이면 단사, $\dim(\operatorname{Im} T) = \dim W$이면 전사다.
-- 같은 선형연산자의 서로 다른 기저에 대한 행렬표현은 닮음 관계($P^{-1}AP$)를 만족한다.
+- 선형변환은 덧셈과 스칼라곱을 보존하며, $\mathbb{R}^n \to \mathbb{R}^m$ 변환은 표준기저의 상을 열로 모은 <mark>표준행렬</mark> $A$로 유일하게 표현된다.
+- 차원 정리 $\dim(\ker T) + \dim(\operatorname{Im} T) = \dim V$에서 $\ker T = \{\mathbf{0}\}$이면 <mark>단사</mark>, $\dim(\operatorname{Im} T) = \dim W$이면 전사다.
+- 같은 선형연산자를 서로 다른 기저로 적으면 <mark>닮음</mark> 관계($P^{-1}AP$)가 된다.
 
