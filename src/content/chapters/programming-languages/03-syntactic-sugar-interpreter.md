@@ -23,7 +23,7 @@ sources:
 
 언어 사용자 입장에서는 `while`만 있는 것보다 `do-while`, `for`, `x += 1` 같은 편의 문법이 많을수록 코드가 읽기 쉽다. 하지만 언어 구현자 입장에서 새 문법을 추가할 때마다 AST 노드 클래스, 타입 검사기(`Check`), 인터프리터(`Eval`), 컴파일러 코드 생성기를 전부 수정하면 코드가 비대해지고 버그가 늘어날 위험이 크다.
 
-이 딜레마를 해결하는 우아한 기법이 **문법적 설탕(Syntactic Sugar)**과 **탈설탕화(Desugaring)**다. 새 문법이 사실 기존 핵심 문법(Core Language)의 조합으로 100% 표현 가능하다면, **파서가 AST를 조립하는 단계에서 이미 존재하는 기본 AST 노드로 바꿔치기**해 버린다. 그러면 뒤쪽의 타입 검사기와 인터프리터는 단 한 줄도 고치지 않고 새 문법을 완벽하게 지원할 수 있다!
+이 딜레마를 푸는 기법이 <mark>문법적 설탕</mark>(Syntactic Sugar)과 <mark>탈설탕화</mark>(Desugaring)다. 새 문법이 사실 기존 핵심 문법(Core Language)의 조합으로 100% 표현 가능하다면, 파서가 AST를 조립하는 단계에서 이미 있는 기본 AST 노드로 바꿔 버린다. 그러면 뒤쪽의 타입 검사기와 인터프리터는 한 줄도 고치지 않고 새 문법을 지원할 수 있다.
 
 ![설탕 구문(for -> while) 탈설탕화(Desugaring)와 인터프리터 상태(State) 변환 Eval(AST, σ) -> σ'](../../../assets/chapters/programming-languages/03-syntactic-sugar-interpreter.svg)
 
@@ -58,7 +58,7 @@ Stmts doStmt() {                 // do <stmt> while ( <expr> ) ;
 
 ### 상태(State) 스택과 인터프리터 `Eval` / `V`
 
-AST 인터프리터는 트리를 직접 순회하며 프로그램을 실행하는 엔진이다. 실행 도중 변수의 현재 값을 기억하는 메모리 모델을 **상태(State, 기호 $\sigma$)**라고 부른다. Language S의 인터프리터는 중첩 블록(`let ... in ... end`)의 지역 변수 수명을 자연스럽게 지원하기 위해 상태를 `(변수 이름, 값)` 쌍의 **스택(Stack)**으로 구현한다.
+AST 인터프리터는 트리를 직접 순회하며 프로그램을 실행하는 엔진이다. 실행 도중 변수의 현재 값을 기억하는 메모리 모델을 <mark>상태</mark>(State, 기호 $\sigma$)라고 부른다. Language S의 인터프리터는 중첩 블록(`let ... in ... end`)의 지역 변수 수명을 자연스럽게 지원하기 위해 상태를 `(변수 이름, 값)` 쌍의 <mark>스택</mark>(Stack)으로 구현한다.
 
 | `State` 연산 | 동작 | 호출 시점 |
 |---|---|---|
@@ -189,6 +189,6 @@ end
 
 ## 핵심 요약
 
-- **설탕 구문(Syntactic Sugar)**은 파서 단계에서 기존 기본 AST 노드로 변환(탈설탕화)하여 인터프리터 수정 없이 편의 문법을 제공한다(`do-while -> S; while(C) S`, `for -> init; while(C){ S; step; }`).
+- <mark>설탕 구문</mark>(Syntactic Sugar)은 파서 단계에서 기존 기본 AST 노드로 변환(탈설탕화)하여 인터프리터 수정 없이 편의 문법을 제공한다(`do-while -> S; while(C) S`, `for -> init; while(C){ S; step; }`).
 - 인터프리터는 식의 값을 구하는 **`V(Expr, State) -> Value`**와 문장을 실행해 상태를 갱신하는 **`Eval(Stmt, State) -> State`**의 상호 재귀로 동작한다.
-- **상태(`State`)**는 `<변수, 값>` 쌍의 스택이며, 블록 진입 시 `push`, 조회·대입 시 꼭대기부터 탐색(`lookup`/`set`), 종료 시 `pop`으로 지역 변수의 수명과 이름 가림을 자연스럽게 구현한다.
+- <mark>상태</mark>(`State`)는 `<변수, 값>` 쌍의 스택이며, 블록 진입 시 `push`, 조회·대입 시 꼭대기부터 탐색(`lookup`/`set`), 종료 시 `pop`으로 지역 변수의 수명과 이름 가림을 구현한다.
