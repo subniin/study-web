@@ -13,13 +13,22 @@ export function getStaticPaths() {
 const { subject } = Astro.props;
 const chapters = await writtenChapters(subject.slug);
 const quizCounts = new Map((await subjectQuizzes(subject.slug)).map((q) => [q.id, q.data.items.length]));
-const rows = chapters.map((c) => ({
-  key: c.id,
-  slug: chapterSlug(c.id),
-  title: c.data.title,
-  quizCount: quizCounts.get(c.id) ?? 0,
-  ...extractExam(c.body ?? '', c.data.title),
-}));
+/** renderInline escapes HTML. Chapter marks are the only tags we put back. */
+const allowMark = (html: string) =>
+  html.replaceAll('&lt;mark&gt;', '<mark>').replaceAll('&lt;/mark&gt;', '</mark>');
+
+const rows = chapters.map((c) => {
+  const exam = extractExam(c.body ?? '', c.data.title);
+  return {
+    key: c.id,
+    slug: chapterSlug(c.id),
+    title: c.data.title,
+    quizCount: quizCounts.get(c.id) ?? 0,
+    summary: exam.summary.map(allowMark),
+    formulas: exam.formulas,
+    terms: exam.terms.map(allowMark),
+  };
+});
 ---
 
 <Base title={`시험 대비 - ${subject.name}`} description={`${subject.name} 핵심 요약과 점검표`} subject={subject.slug}>
@@ -29,7 +38,7 @@ const rows = chapters.map((c) => ({
     {rows.length === 0 ? (
       <section aria-labelledby="empty-heading">
         <h2 id="empty-heading">시험 대비</h2>
-        <p>이 과목은 아직 작성된 단원이 없다. 단원이 작성되면 핵심 요약, 공식, 용어, 점검표가 여기에 모인다.</p>
+        <p>이 과목은 아직 단원이 없다. 단원이 생기면 핵심 요약, 공식, 용어, 점검표가 여기에 모인다.</p>
       </section>
     ) : (
       <>

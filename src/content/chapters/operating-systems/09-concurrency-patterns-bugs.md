@@ -12,27 +12,27 @@ sources:
 
 ## 이 단원에서 배울 것
 
-- Bounded Buffer, Readers-Writers, Dining Philosophers 고전 문제의 동기화 설계와 기아/데드락 위험을 설명할 수 있다.
-- 비데드락 병행성 버그(Atomicity Violation, Order Violation)와 Deadlock, Livelock, Starvation의 차이를 구분할 수 있다.
-- Deadlock의 4가지 필요조건, RAG 판정 규칙, Prevention, Avoidance(Banker's Algorithm), Detection/Recovery 전략을 적용할 수 있다.
-- Priority Inversion의 발생 메커니즘과 Priority Inheritance/Ceiling 해법을 추적할 수 있다.
+- Bounded Buffer, Readers-Writers, Dining Philosophers 고전 문제의 동기화 설계와 기아/<mark>데드락 위험</mark>을 설명할 수 있다.
+- 비데드락 병행성 버그(Atomicity Violation, Order Violation)와 Deadlock, Livelock, Starvation의 <mark>차이</mark>를 구분할 수 있다.
+- Deadlock의 4가지 필요조건, RAG 판정 규칙, Prevention, Avoidance(Banker's Algorithm), Detection/Recovery <mark>전략</mark>을 적용할 수 있다.
+- Priority Inversion의 발생 메커니즘과 Priority Inheritance/Ceiling <mark>해법</mark>을 추적할 수 있다.
 
 ## 핵심 개념
 
 ### 고전 동기화 패턴 3가지: 락과 조건의 올바른 조합법
 
-8단원에서 배운 뮤텍스, 조건 변수, 세마포어를 실제 문제에 적용할 때, 단순히 도구 문법만 안다고 올바른 동시성 코드가 나오지는 않는다. 호출 순서 한 줄만 바뀌어도 즉시 데드락이나 기아(Starvation)가 터지기 때문이다. 운영체제에서 가장 유명한 세 가지 고전 동기화 패턴을 통해 올바른 설계 원칙을 익힌다.
+8단원에서 배운 뮤텍스, 조건 변수, 세마포어를 실제 문제에 적용할 때, 단순히 도구 문법만 안다고 올바른 동시성 코드가 나오지는 않는다. 호출 순서 한 줄만 바뀌어도 즉시 데드락이나 기아(Starvation)가 터지기 때문이다. 운영체제의 고전 동기화 패턴 세 가지로 설계 원칙을 익힌다.
 
 1. **Bounded Buffer (유한 버퍼 / 생산자-소비자 문제)**
    - 크기 $N$인 공유 원형 버퍼를 두고 생산자(Producer)는 데이터를 넣고 소비자(Consumer)는 꺼낸다.
    - 반드시 해결해야 할 세 가지 조건: (1) 버퍼 포인터와 카운터 수정의 **상호 배제(`mutex`)**, (2) 버퍼가 가득 찼을 때 생산자 대기, (3) 버퍼가 비었을 때 소비자 대기.
-   - **세마포어 구현의 절대 규칙**: `empty`(빈 칸 수, 초기값 $N$), `full`(찬 칸 수, 초기값 $0$), `mutex`(초기값 $1$)를 둔다. 이때 반드시 **`sem_wait(&empty)`(생산자)와 `sem_wait(&full)`(소비자)을 `lock(&mutex)`보다 먼저 호출**해야 한다! 만약 생산자가 `mutex`를 먼저 잠근 채 버퍼가 꽉 차 `sem_wait(&empty)`에서 잠들어 버리면, 소비자가 버퍼를 비워 주려 해도 `mutex`를 얻을 수 없어 즉시 영구 데드락에 빠진다.
-   - **조건 변수(CV) 구현의 절대 규칙**: 조건 변수를 1개만 공유하면 소비자가 다른 소비자를 깨워 버려 모두가 잠드는 버그가 생길 수 있다. 반드시 **생산자가 기다리는 `not_full`과 소비자가 기다리는 `not_empty` 두 개의 조건 변수**를 분리하고, 각 대기를 `while` 루프로 감싼다.
+   - **<mark>세마포어 구현의 절대 규칙</mark>**: `empty`(빈 칸 수, 초기값 $N$), `full`(찬 칸 수, 초기값 $0$), `mutex`(초기값 $1$)를 둔다. 이때 반드시 **`sem_wait(&empty)`(생산자)와 `sem_wait(&full)`(소비자)을 `lock(&mutex)`보다 먼저 호출**해야 한다! 만약 생산자가 `mutex`를 먼저 잠근 채 버퍼가 꽉 차 `sem_wait(&empty)`에서 잠들어 버리면, 소비자가 버퍼를 비워 주려 해도 `mutex`를 얻을 수 없어 즉시 영구 데드락에 빠진다.
+   - **<mark>조건 변수(CV) 구현의 절대 규칙</mark>**: 조건 변수를 1개만 공유하면 소비자가 다른 소비자를 깨워 버려 모두가 잠드는 버그가 생길 수 있다. 반드시 **생산자가 기다리는 `not_full`과 소비자가 기다리는 `not_empty` 두 개의 조건 변수**를 분리하고, 각 대기를 `while` 루프로 감싼다.
 
-2. **Readers-Writers (독자-저자 문제)**
+2. **<mark>Readers-Writers (독자-저자 문제)</mark>**
    - 데이터베이스나 설정 캐시처럼 읽기는 많고 쓰기는 드문 공유 구조에서, 여러 Reader의 동시 읽기는 허용하되 Writer가 쓸 때는 다른 모든 Reader와 Writer를 배제해야 한다.
    - 단순한 **Reader-Preference** 구현은 첫 번째 Reader가 들어올 때 `rw_mutex`를 잠그고 마지막 Reader(`read_count == 0`)가 나갈 때 푼다. 하지만 Reader가 끊임없이 이어 들어오면 `read_count`가 0이 되지 않아 **Writer가 영원히 굶는 Writer Starvation**이 발생한다.
-   - 이를 막기 위해 대기 중인 Writer가 있으면 새로 도착하는 Reader를 뒤로 줄 세우는 회전식 개찰구(**Turnstile 세마포어** 또는 도착 순서 공정 큐)를 추가해 공정성을 확보한다.
+   - 이를 막기 위해 대기 중인 Writer가 있으면 새로 도착하는 Reader를 뒤로 줄 세우는 회전식 개찰구(**<mark>Turnstile 세마포어</mark>** 또는 도착 순서 공정 큐)를 추가해 공정성을 확보한다.
 
 3. **Dining Philosophers (식사하는 철학자 문제)**
    - 원탁에 둘러앉은 $N$명의 철학자 사이에 포크가 1개씩 놓여 있으며, 식사하려면 왼쪽과 오른쪽 포크 2개를 모두 집어야 한다.
@@ -116,7 +116,7 @@ Priority Inversion은 1997년 화성 탐사선 **Mars Pathfinder**의 반복 시
 | T2 | `(3, 0, 2)` | `(6, 1, 4)` | `(3, 1, 2)` |
 | T3 | `(1, 2, 1)` | `(2, 3, 2)` | `(1, 1, 1)` |
 
-**1) 현재 상태의 Safe 여부 검사** (`Work = (3, 2, 2)`):
+**<mark>1) 현재 상태의 Safe 여부 검사</mark>** (`Work = (3, 2, 2)`):
 - `T1`: `Need (1,1,1) <= (3,2,2)` (O) $\to$ 완료 후 반납: `Work = (3,2,2) + (2,1,1) = (5, 3, 3)`.
 - `T3`: `Need (1,1,1) <= (5,3,3)` (O) $\to$ `Work = (5,3,3) + (1,2,1) = (6, 5, 4)`.
 - `T0`: `Need (3,2,2) <= (6,5,4)` (O) $\to$ `Work = (6,5,4) + (1,0,1) = (7, 5, 5)`.
@@ -130,9 +130,9 @@ Priority Inversion은 1997년 화성 탐사선 **Mars Pathfinder**의 반복 시
   - `Available' = (3,2,2) - (2,1,1) = (1, 1, 1)`
   - `Alloc_2' = (5, 1, 3)`, `Need_2' = (1, 0, 1)`
   - `Work = (1, 1, 1)`에서 `T2`의 `Need_2' (1,0,1) <= (1,1,1)` 만족! `T2` 완료 시 `Work = (1,1,1) + (5,1,3) = (6, 2, 4)` $\to$ 이어 `T1 -> T3 -> T0` 순으로 전원 완료 가능.
-  - 따라서 안전 순서열 `<T2, T1, T3, T0>`가 존재하므로 **요청 즉시 승인 가능!**
+  - 따라서 안전 순서열 `<T2, T1, T3, T0>`가 존재하므로 **<mark>요청 즉시 승인 가능!</mark>**
 
-**3) 경계 사례 확인**:
+**<mark>3) 경계 사례 확인</mark>**:
 - 만약 `T0`가 `(3, 2, 2)`를 요청하면 가할당 후 `Available' = (0,0,0)`이지만 `Need_0' = (0,0,0)`이라 `T0`가 즉시 완료해 `(4,2,3)`을 반납하므로 여전히 **Safe**다.
 - 반면 `T2`가 `(2, 2, 2)`를 요청하면 `2 > 1`(B 자원)로 1단계 `Request_2 <= Need_2` 자체가 거짓(최대 선언 초과 오류)이므로 즉시 거부된다.
 
@@ -158,10 +158,10 @@ Priority Inversion은 1997년 화성 탐사선 **Mars Pathfinder**의 반복 시
 
 ## 자주 틀리는 부분
 
-- **Bounded Buffer에서 `lock(mutex)`를 `sem_wait(empty)`보다 먼저 호출**: 버퍼가 꽉 찼을 때 생산자가 `mutex`를 쥔 채 `empty`에서 잠들어 소비자가 들어오지 못하는 전형적인 데드락이다. 세마포어 대기가 항상 바깥(먼저), 뮤텍스가 안쪽(나중)에 와야 한다.
-- **RAG 사이클 존재 = 무조건 데드락으로 단정**: 자원 유형당 인스턴스가 **1개**일 때만 필요충분조건이다. 다중 인스턴스 RAG에서는 사이클이 있어도 여분 인스턴스가 반납되면 풀릴 수 있다.
-- **Unsafe State를 이미 데드락에 걸린 상태로 오해**: Unsafe State는 데드락으로 갈 가능성이 열린 상태일 뿐 이미 정지한 상태가 아니다.
-- **Lock Ordering에서 락 해제(unlock) 순서까지 강제해야 한다고 착각**: 순환 대기를 끊는 데 필수적인 것은 **락을 획득(acquire)하는 전역 순서의 일치**다. 해제 순서는 데드락 예방과 무관하다(다만 관례상 획득의 역순 해제가 깔끔하다).
+- **Bounded Buffer에서 `lock(mutex)`를 `sem_wait(empty)`보다 먼저 <mark>호출</mark>**: 버퍼가 꽉 찼을 때 생산자가 `mutex`를 쥔 채 `empty`에서 잠들어 소비자가 들어오지 못하는 전형적인 데드락이다. 세마포어 대기가 항상 바깥(먼저), 뮤텍스가 안쪽(나중)에 와야 한다.
+- **RAG <mark>사이클 존재</mark> = 무조건 데드락으로 단정**: 자원 유형당 인스턴스가 **1개**일 때만 필요충분조건이다. 다중 인스턴스 RAG에서는 사이클이 있어도 여분 인스턴스가 반납되면 풀릴 수 있다.
+- **Unsafe State를 이미 데드락에 <mark>걸린</mark> 상태로 오해**: Unsafe State는 데드락으로 갈 가능성이 열린 상태일 뿐 이미 정지한 상태가 아니다.
+- **Lock Ordering에서 락 <mark>해제</mark>(unlock) 순서까지 강제해야 한다고 착각**: 순환 대기를 끊는 데 필수적인 것은 **락을 획득(acquire)하는 전역 순서의 일치**다. 해제 순서는 데드락 예방과 무관하다(다만 관례상 획득의 역순 해제가 깔끔하다).
 - **Livelock과 Deadlock 혼동**: 둘 다 작업이 진전되지 않지만, Deadlock은 스레드들이 블록되어 CPU를 전혀 쓰지 않고(0%), Livelock은 스레드들이 계속 상태를 바꾸고 재시도하며 CPU를 태운다는 차이가 있다.
 
 <aside class="supplement">
@@ -172,7 +172,7 @@ Priority Inversion은 1997년 화성 탐사선 **Mars Pathfinder**의 반복 시
 
 ## 핵심 요약
 
-- Bounded Buffer는 `empty`/`full` 세마포어 대기를 `mutex` 획득보다 먼저 호출해야 데드락이 없으며, CV 구현은 `not_full`과 `not_empty` 두 개의 조건 변수를 사용한다.
-- 비데드락 버그에는 Atomicity Violation(검사와 사용을 같은 락으로 묶기)과 Order Violation(CV/세마포어로 실행 순서 강제)이 있다.
-- Deadlock은 상호 배제, 점유 대기, 비선점, 순환 대기 4조건이 모두 필요하며, Lock Ordering(예방), Banker's Algorithm(회피: Safe State 유지), Detection/Recovery(DB), Ignore(범용 OS)로 대응한다.
-- Priority Inversion은 저우선순위 락 보유자가 중우선순위에 선점되어 고우선순위가 지연되는 현상으로, Priority Inheritance나 Priority Ceiling으로 해결한다.
+- Bounded Buffer는 `empty`/`full` 세마포어 대기를 `mutex` 획득보다 먼저 호출해야 데드락이 없으며, CV 구현은 `not_full`과 `not_empty` 두 개의 <mark>조건 변수</mark>를 사용한다.
+- <mark>비데드락</mark> 버그에는 Atomicity Violation(검사와 사용을 같은 락으로 묶기)과 Order Violation(CV/세마포어로 실행 순서 강제)이 있다.
+- Deadlock은 <mark>상호 배제</mark>, 점유 대기, 비선점, 순환 대기 4조건이 모두 필요하며, Lock Ordering(예방), Banker's Algorithm(회피: Safe State 유지), Detection/Recovery(DB), Ignore(범용 OS)로 대응한다.
+- Priority Inversion은 저우선순위 락 보유자가 중우선순위에 <mark>선점되어</mark> 고우선순위가 지연되는 현상으로, Priority Inheritance나 Priority Ceiling으로 해결한다.

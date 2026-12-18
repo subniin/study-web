@@ -73,6 +73,9 @@
   --code-bg: rgba(243, 247, 253, 0.80);
   --magenta: #d62866;
   --success: #168a42;
+  /* Highlighter: translucent amber marker, ink color stays the body text */
+  --mark: rgba(255, 206, 77, 0.62);
+  --mark-edge: rgba(168, 112, 16, 0.28);
 
   /* Shape & elevation tokens */
   --radius-sm: 10px;
@@ -180,6 +183,8 @@
     --code-bg: rgba(12, 18, 30, 0.82);
     --magenta: #ff5c93;
     --success: #34d378;
+    --mark: rgba(112, 214, 228, 0.38);
+    --mark-edge: rgba(168, 236, 246, 0.34);
 
     --shadow-dialog:
       0 32px 84px -16px rgba(0, 0, 0, 0.76),
@@ -259,6 +264,8 @@
   --code-bg: rgba(12, 18, 30, 0.82);
   --magenta: #ff5c93;
   --success: #34d378;
+  --mark: rgba(112, 214, 228, 0.38);
+  --mark-edge: rgba(168, 236, 246, 0.34);
 
   --shadow-dialog:
     0 32px 84px -16px rgba(0, 0, 0, 0.76),
@@ -852,6 +859,24 @@ progress::-moz-progress-bar {
   line-height: 1.6;
   text-align: center;
   text-wrap: pretty;
+}
+
+/* Highlighter. Translucent marker under the glyphs; text color is unchanged. */
+mark,
+.hl-key {
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0.25em;
+  padding: 0.04em 0.22em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background-image: linear-gradient(
+    to top,
+    var(--mark) 0 42%,
+    color-mix(in srgb, var(--mark) 42%, transparent) 72%,
+    transparent 100%
+  );
+  box-shadow: inset 0 -0.11em 0 var(--mark-edge);
 }
 
 /* Source & supplement provenance markers (DESIGN_SPEC Section 7) */

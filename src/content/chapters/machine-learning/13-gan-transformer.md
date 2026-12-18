@@ -11,9 +11,9 @@ sources:
 
 ## 이 단원에서 배울 것
 
-- AutoEncoder의 인코더-잠재공간-디코더 구조와 비선형 차원 축소 시각화 도구인 t-SNE의 역할을 설명할 수 있다.
-- 판별 모델과 생성 모델의 차이, GAN의 생성자(G)와 판별자(D) 목적 함수 및 교대 학습 흐름을 이해한다.
-- RNN 기반 Seq2Seq의 병목 현상과 어텐션(Attention), 그리고 순환 없이 병렬 처리하는 Self-Attention과 Transformer, GPT의 자기회귀 생성을 설명할 수 있다.
+- AutoEncoder의 인코더-잠재공간-디코더 구조와 비선형 차원 축소 시각화 도구인 t-SNE의 <mark>역할</mark>을 설명할 수 있다.
+- <mark>판별</mark> 모델과 생성 모델의 차이, GAN의 생성자(G)와 판별자(D) 목적 함수 및 교대 학습 흐름을 이해한다.
+- RNN 기반 Seq2Seq의 병목 현상과 어텐션(Attention), 그리고 순환 없이 병렬 처리하는 Self-Attention과 Transformer, GPT의 <mark>자기회귀 생성</mark>을 설명할 수 있다.
 
 ## 핵심 개념
 
@@ -21,10 +21,10 @@ sources:
 
 지금까지 다룬 분류기들은 모두 "입력 $\mathbf{x}$가 주어졌을 때 정답 $y$가 무엇인가"를 맞히는 **판별 모델(Discriminative Model, $P(y \mid \mathbf{x})$)**이었다. 이제 시야를 넓혀 레이블 없이 데이터의 본질적 압축 표현을 배우거나, 아예 데이터 분포 $P(\mathbf{x})$ 자체를 학습해 **새로운 이미지와 문장을 창작하는 생성 모델(Generative Model)**의 핵심 구조들을 살펴본다.
 
-1. **AutoEncoder (오토인코더)**:
+1. **<mark>AutoEncoder (오토인코더)</mark>**:
    - 정답 레이블 없이 **자기 자신의 입력 $\mathbf{x}$를 타깃으로 삼아 복원**하는 비지도 신경망이다.
-   - **인코더(Encoder)**가 고차원 입력 $\mathbf{x}$를 좁은 병목인 저차원 **잠재 벡터(Latent Vector) $\mathbf{z}$**로 압축하고, **디코더(Decoder)**가 $\mathbf{z}$로부터 원본에 가까운 $\hat{\mathbf{x}} \approx \mathbf{x}$를 복원하며 복원 오차 $\|\mathbf{x} - \hat{\mathbf{x}}\|^2$를 최소화한다.
-   - 병목 $\mathbf{z}$의 차원이 입력보다 훨씬 작기 때문에 단순 항등 복사를 할 수 없고, 데이터의 핵심 구조만 압축해 담아내는 **비선형 차원 축소(비선형 PCA의 일반화)**와 노이즈 제거(Denoising)에 강력하다.
+   - **<mark>인코더(Encoder)</mark>**가 고차원 입력 $\mathbf{x}$를 좁은 병목인 저차원 **잠재 벡터(Latent Vector) $\mathbf{z}$**로 압축하고, **<mark>디코더(Decoder)</mark>**가 $\mathbf{z}$로부터 원본에 가까운 $\hat{\mathbf{x}} \approx \mathbf{x}$를 복원하며 복원 오차 $\|\mathbf{x} - \hat{\mathbf{x}}\|^2$를 최소화한다.
+   - 병목 $\mathbf{z}$의 차원이 입력보다 훨씬 작기 때문에 단순 항등 복사를 할 수 없고, 데이터의 핵심 구조만 압축해 담아내는 **<mark>비선형 차원 축소(비선형 PCA의 일반화)</mark>**와 노이즈 제거(Denoising)에 강력하다.
 2. **t-SNE (t-Distributed Stochastic Neighbor Embedding)**:
    - 오토인코더나 신경망이 뽑아낸 128차원 잠재 벡터를 사람이 눈으로 확인하려면 2차원 평면에 그려야 한다.
    - 6단원의 PCA는 선형 직교 투영만 가능해 비선형으로 꼬인 군집을 겹쳐 버리는 경우가 많다. **t-SNE**는 고차원 공간에서 이웃할 확률 분포(가우시안)와 2차원 지도에서 이웃할 확률 분포(꼬리가 두꺼운 스튜던트 t-분포) 사이의 **KL 발산을 최소화**해, **고차원에서 가깝던 점들이 2차원에서도 뭉쳐 보이도록** 군집 구조를 선명하게 시각화한다. (단, 새 테스트 점에 바로 곱할 투영 행렬 $\mathbf{W}$를 남기지 않는 **시각화 전용 비모수 기법**이다.)
@@ -100,15 +100,15 @@ $$
    $D$가 진짜(`0.8`)와 가짜(`0.2`)를 잘 가려내고 있어 $V$가 최댓값 `0`에 가깝다.
 2. **생성자 $G$가 실력이 늘어 $D$를 완벽히 속였을 때 ($D(G(\mathbf{z})) = 0.9$)**:
    $$V(D, G) = \ln(0.8) + \ln(1 - 0.9) = \ln(0.8) + \ln(0.1) \approx -0.223 - 2.303 = \mathbf{-2.526}$$
-   $V$가 `-0.446`에서 `-2.526`으로 크게 **감소**했다! 즉 $D$는 $V$를 키우려 하고($\max_D$), $G$는 $V$를 작게 만들려 하는($\min_G$) 적대적 Minimax 구조가 수치로 증명된다.
+   $V$가 `-0.446`에서 `-2.526`으로 크게 **<mark>감소</mark>**했다! 즉 $D$는 $V$를 키우려 하고($\max_D$), $G$는 $V$를 작게 만들려 하는($\min_G$) 적대적 Minimax 구조가 수치로 증명된다.
 3. **이론적 내쉬 평형점 ($D(\mathbf{x}) = D(G(\mathbf{z})) = 0.5$)**:
    $$V^* = \ln(0.5) + \ln(0.5) = -\ln 4 \approx \mathbf{-1.386}$$
 
 ### 예제 2: 2토큰 Scaled Dot-Product Self-Attention과 온도 $T$ 샘플링
 
-**1) Self-Attention 손계산**: $d_k = 4$ ($\sqrt{d_k} = 2$),
+**<mark>1) Self-Attention 손계산</mark>**: $d_k = 4$ ($\sqrt{d_k} = 2$),
 $$\mathbf{Q} = \mathbf{K} = \begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \end{pmatrix}, \qquad \mathbf{V} = \begin{pmatrix} 1 & 3 \\ 5 & 1 \end{pmatrix}$$
-- **스케일된 유사도 점수 행렬**: $\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{4}} = \frac{1}{2}\begin{pmatrix} 4 & 0 \\ 0 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$.
+- **<mark>스케일된 유사도 점수 행렬</mark>**: $\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{4}} = \frac{1}{2}\begin{pmatrix} 4 & 0 \\ 0 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$.
 - **행별 소프트맥스 어텐션 가중치** ($e^2 \approx 7.389$, $e^0 = 1$, 합 $8.389$):
   - 토큰 1 가중치: $(7.389/8.389,\ 1/8.389) \approx (0.881,\ 0.119)$.
   - 토큰 2 가중치: $(0.119,\ 0.881)$.
@@ -131,8 +131,8 @@ $$\mathbf{Q} = \mathbf{K} = \begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \end{
 
 ## 자주 틀리는 부분
 
-- **AutoEncoder를 지도 학습 분류기로 오해**: 기본 AutoEncoder는 클래스 레이블 $y$ 없이 입력 $\mathbf{x}$ 자체를 복원 타깃으로 삼는 **비지도 학습** 모델이다.
-- **GAN에서 $D$와 $G$를 한 번에 같이 갱신한다고 오해**: $D$를 갱신할 때는 $G$를 고정하고, $G$를 갱신할 때는 $D$를 고정해 **교대로** 학습한다. 또한 학습 초기 $D$가 너무 강해 $D(G(\mathbf{z})) \approx 0$일 때 $\log(1-D(G(\mathbf{z})))$의 기울기가 0에 가까워지는 문제를 피하기 위해 실무에서는 $G$의 목적을 $\max \log D(G(\mathbf{z}))$로 대체한다.
+- **AutoEncoder를 지도 학습 분류기로 <mark>오해</mark>**: 기본 AutoEncoder는 클래스 레이블 $y$ 없이 입력 $\mathbf{x}$ 자체를 복원 타깃으로 삼는 **<mark>비지도 학습</mark>** 모델이다.
+- **GAN에서 $D$와 $G$를 한 번에 <mark>같이</mark> 갱신한다고 오해**: $D$를 갱신할 때는 $G$를 고정하고, $G$를 갱신할 때는 $D$를 고정해 **<mark>교대로</mark>** 학습한다. 또한 학습 초기 $D$가 너무 강해 $D(G(\mathbf{z})) \approx 0$일 때 $\log(1-D(G(\mathbf{z})))$의 기울기가 0에 가까워지는 문제를 피하기 위해 실무에서는 $G$의 목적을 $\max \log D(G(\mathbf{z}))$로 대체한다.
 - **GPT와 BERT의 Transformer 블록 혼동**: **GPT는 디코더 전용(단방향 마스크, 생성 특화)**이고, **BERT는 인코더 전용(양방향, 이해 특화)**이다.
 - **t-SNE를 PCA처럼 테스트 데이터 실시간 변환기로 쓰려 함**: PCA는 학습된 투영 행렬 $\mathbf{W}$를 새 데이터에 곱할 수 있지만, t-SNE는 주어진 데이터셋의 2D 좌표 자체를 반복 최적화하는 **시각화 전용** 기법이다.
 
@@ -144,7 +144,7 @@ $$\mathbf{Q} = \mathbf{K} = \begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \end{
 
 ## 핵심 요약
 
-- AutoEncoder는 인코더-병목 잠재 벡터-디코더 구조로 복원 오차를 최소화하는 비지도 표현 학습 모델이며, t-SNE는 고차원 이웃 확률 구조를 보존해 2D로 시각화한다.
-- GAN은 생성자($G$)와 판별자($D$)의 적대적 Minimax 게임으로 교대 학습하며, 이상적 평형에서 $D = 0.5$에 도달한다.
-- Transformer는 RNN 순환을 없애고 스케일 내적 Self-Attention($\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top/\sqrt{d_k})\mathbf{V}$), Multi-Head Attention, 위치 인코딩으로 병렬 학습과 직접 장거리 의존성을 구현한다.
-- GPT는 Transformer 디코더 기반의 자기회귀 언어 모델로 대규모 비지도 다음 토큰 예측으로 사전 학습한 뒤 미세 조정이나 프롬프트로 활용하며, 온도 $T$로 생성 다양성을 조절한다.
+- AutoEncoder는 인코더-병목 잠재 벡터-디코더 구조로 복원 오차를 최소화하는 비지도 표현 학습 모델이며, t-SNE는 고차원 이웃 <mark>확률 구조</mark>를 보존해 2D로 시각화한다.
+- GAN은 <mark>생성자</mark>($G$)와 판별자($D$)의 적대적 Minimax 게임으로 교대 학습하며, 이상적 평형에서 $D = 0.5$에 도달한다.
+- Transformer는 RNN 순환을 없애고 스케일 내적 Self-Attention($\operatorname{softmax}(\mathbf{Q}\mathbf{K}^\top/\sqrt{d_k})\mathbf{V}$), Multi-Head Attention, 위치 인코딩으로 병렬 학습과 직접 <mark>장거리 의존성</mark>을 구현한다.
+- GPT는 Transformer 디코더 기반의 자기회귀 언어 모델로 대규모 비지도 다음 토큰 예측으로 사전 학습한 뒤 미세 조정이나 프롬프트로 활용하며, 온도 $T$로 <mark>생성 다양성</mark>을 조절한다.

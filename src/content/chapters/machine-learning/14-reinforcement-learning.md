@@ -11,25 +11,25 @@ sources:
 
 ## 이 단원에서 배울 것
 
-- 강화학습의 핵심 구성 요소와 마르코프 결정 과정(MDP: $\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma$)을 형식적으로 정의할 수 있다.
-- 벨만 최적 방정식을 이용한 Value Iteration으로 작은 격자 세계의 최적 상태 가치 $V^*(s)$와 최적 정책 $\pi^*(s)$를 손으로 계산할 수 있다.
-- 모델 프리 Q-Learning의 TD 갱신식과 $\varepsilon$-탐욕 정책(탐험 vs 활용)을 여러 에피소드 전이에 걸쳐 단계별로 추적할 수 있다.
-- 대규모 상태 공간의 DQN과 연속 행동 공간의 Policy Gradient(REINFORCE)의 역할을 구분할 수 있다.
+- 강화학습의 <mark>핵심</mark> 구성 요소와 마르코프 결정 과정(MDP: $\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma$)을 형식적으로 정의할 수 있다.
+- 벨만 <mark>최적 방정식</mark>을 이용한 Value Iteration으로 작은 격자 세계의 최적 상태 가치 $V^*(s)$와 최적 정책 $\pi^*(s)$를 손으로 계산할 수 있다.
+- 모델 <mark>프리</mark> Q-Learning의 TD 갱신식과 $\varepsilon$-탐욕 정책(탐험 vs 활용)을 여러 에피소드 전이에 걸쳐 단계별로 추적할 수 있다.
+- 대규모 상태 공간의 DQN과 연속 행동 공간의 Policy Gradient(REINFORCE)의 <mark>역할</mark>을 구분할 수 있다.
 
 ## 핵심 개념
 
 ### 왜 강화학습이 지도 학습과 근본적으로 다른가: MDP와 벨만 최적 방정식
 
-지도 학습에서는 매 입력마다 "이 사진은 고양이야"라고 정답 레이블을 즉각 알려 주는 친절한 선생님이 있다. 하지만 바둑을 두거나 로봇이 걷는 문제에서는 매 수마다 "이게 정답이다"라고 알려 줄 수 없고, 수십~수백 번의 행동을 이어 간 끝에서야 "이겼다(+1) / 졌다(-1)"는 **지연된 보상(Delayed Reward)**만 주어진다. 또한 지금 내린 행동 하나가 미래에 마주할 상태 자체를 바꿔 버린다!
+지도 학습에서는 매 입력마다 "이 사진은 고양이야"라고 정답 레이블을 즉각 알려 주는 친절한 선생님이 있다. 하지만 바둑을 두거나 로봇이 걷는 문제에서는 매 수마다 "이게 정답이다"라고 알려 줄 수 없고, 수십~수백 번의 행동을 이어 간 끝에서야 "이겼다(+1) / 졌다(-1)"는 **<mark>지연된 보상(Delayed Reward)</mark>**만 주어진다. 또한 지금 내린 행동 하나가 미래에 마주할 상태 자체를 바꿔 버린다!
 
-**강화학습(Reinforcement Learning)**은 **에이전트(Agent)**가 **환경(Environment)**과 순차적으로 상호작용하며 현재 상태 $s_t$에서 행동 $a_t$를 선택하고, 보상 $r_{t+1}$과 다음 상태 $s_{t+1}$을 받아 **장기 누적 할인 보상(Return) $G_t = \sum_{k=0}^{\infty} \gamma^k r_{t+k+1}$의 기댓값을 최대화**하는 의사결정 전략을 스스로 학습하는 패러다임이다.
+**강화학습(Reinforcement Learning)**은 **<mark>에이전트(Agent)</mark>**가 **<mark>환경(Environment)</mark>**과 순차적으로 상호작용하며 현재 상태 $s_t$에서 행동 $a_t$를 선택하고, 보상 $r_{t+1}$과 다음 상태 $s_{t+1}$을 받아 **장기 누적 할인 보상(Return) $G_t = \sum_{k=0}^{\infty} \gamma^k r_{t+k+1}$의 기댓값을 최대화**하는 의사결정 전략을 스스로 학습하는 패러다임이다.
 
 ![강화학습 에이전트-환경 MDP 상호작용 순환(상태 S, 행동 A, 보상 R)과 Q-Learning 벨만 갱신식](../../../assets/chapters/machine-learning/14-reinforcement-learning.svg)
 
 이 순차 의사결정 문제를 수학적으로 엄밀하게 정식화한 틀이 **MDP (Markov Decision Process, 마르코프 결정 과정)** 5튜플 $(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$다.
 - **$\mathcal{S}$**: 상태 공간 (에이전트가 놓일 수 있는 모든 상황의 집합).
 - **$\mathcal{A}$**: 행동 공간 (에이전트가 취할 수 있는 모든 선택의 집합).
-- **$\mathcal{P}(s' \mid s, a)$**: 상태 전이 확률. **마르코프 성질(Markov Property)**에 따라 미래 상태 $s'$의 확률은 과거의 긴 이력이 아니라 **오직 현재 상태 $s$와 현재 행동 $a$에만** 의존한다.
+- **$\mathcal{P}(s' \mid s, a)$**: 상태 전이 확률. **<mark>마르코프 성질(Markov Property)</mark>**에 따라 미래 상태 $s'$의 확률은 과거의 긴 이력이 아니라 **오직 현재 상태 $s$와 현재 행동 $a$에만** 의존한다.
 - **$\mathcal{R}(s, a, s')$**: 상태 $s$에서 행동 $a$를 해 $s'$로 이동할 때 환경이 주는 즉시 보상.
 - **$\gamma \in [0, 1]$**: **할인율(Discount Factor)**. 먼 미래의 보상보다 당장의 보상을 얼마나 더 가치 있게 볼지 결정하며, 무한 에피소드에서 누적 보상이 무한대로 발산하지 않도록 수렴을 보장한다($\gamma \to 0$: 근시안적, $\gamma \to 1$: 장기적 안목).
 
@@ -81,7 +81,7 @@ $$
 
 ## 풀이 예제
 
-### 예제 1: 확률적 1차원 MDP의 Value Iteration 2회차 완전 손계산
+### 예제 1: <mark>확률적</mark> 1<mark>차원</mark> MDP의 Value Iteration 2<mark>회차 완전</mark> <mark>손계산</mark>
 
 상태 $S_0, S_1, S_2$ ($S_2$는 목표 종료 상태, $V(S_2) = 0$ 고정), 할인율 $\gamma = 0.9$, 행동 `Right`와 `Stay`.
 - `Right`: 확률 `0.8`로 오른쪽 칸 이동(보상: $S_2$ 도착 시 `+10`, 그 외 `-1`), 확률 `0.2`로 미끄러져 제자리 유지(보상 `-1`).
@@ -131,8 +131,8 @@ $$
 
 ## 자주 틀리는 부분
 
-- **Value Iteration과 Q-Learning의 모델 필요 여부 혼동**: Value Iteration은 전이 확률 $\mathcal{P}$와 보상 $\mathcal{R}$을 모두 아는 **모델 기반(Model-Based)** 계획 기법이고, Q-Learning은 모델 없이 실제 경험 $(s, a, r, s')$만으로 학습하는 **모델 프리(Model-Free)** 기법이다.
-- **$\varepsilon$-greedy에서 $\varepsilon = 0$과 $\varepsilon = 1$의 뜻 혼동**: 표준 정의에서 $\varepsilon$은 **탐험(무작위 행동) 확률**이다. $\varepsilon = 0$은 100% 탐욕적 활용, $\varepsilon = 1$은 100% 무작위 탐험이다(문제에 따라 표기를 반대로 정의한 경우가 없는지 지문을 꼭 확인한다).
+- **Value Iteration과 Q-Learning의 모델 필요 <mark>여부 혼동</mark>**: Value Iteration은 전이 확률 $\mathcal{P}$와 보상 $\mathcal{R}$을 모두 아는 **<mark>모델 기반(Model-Based)</mark>** 계획 기법이고, Q-Learning은 모델 없이 실제 경험 $(s, a, r, s')$만으로 학습하는 **<mark>모델 프리(Model-Free)</mark>** 기법이다.
+- **$\varepsilon$-greedy에서 $\varepsilon = 0$과 $\varepsilon = 1$의 뜻 <mark>혼동</mark>**: 표준 정의에서 $\varepsilon$은 **탐험(무작위 행동) 확률**이다. $\varepsilon = 0$은 100% 탐욕적 활용, $\varepsilon = 1$은 100% 무작위 탐험이다(문제에 따라 표기를 반대로 정의한 경우가 없는지 지문을 꼭 확인한다).
 - **무한 수평선 MDP에서 할인율 $\gamma = 1$ 사용**: 종료 상태가 없는 무한 에피소드에서는 $\gamma = 1$일 때 누적 보상이 무한대로 발산하므로 반드시 $0 \le \gamma < 1$을 써야 가치 함수가 유한하게 수렴한다.
 - **연속 행동 공간에 기본 DQN을 그대로 적용하려 함**: 기본 DQN은 이산 행동 개수만큼 출력 뉴런을 두고 $\max_a Q(s, a)$를 취하는 구조다. 연속 행동(예: 조향각 $-30^\circ \sim +30^\circ$)에는 정책 $\pi_\theta(a \mid s)$를 직접 출력·최적화하는 **Policy Gradient**(또는 Actor-Critic) 계열을 써야 한다.
 
@@ -144,7 +144,7 @@ $$
 
 ## 핵심 요약
 
-- 강화학습은 MDP $(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$ 위에서 지연된 보상을 포함한 장기 누적 할인 보상의 기댓값을 최대화하는 정책을 학습한다.
-- 환경 모델($\mathcal{P}, \mathcal{R}$)을 알 때는 벨만 최적 방정식 기반 Value Iteration으로 $V^*(s)$를 계산하고, 모를 때는 모델 프리 Off-Policy Q-Learning으로 $(s, a, r, s')$ 전이에서 $Q(s, a)$를 TD 갱신한다.
-- $\varepsilon$-greedy 정책은 확률 $\varepsilon$의 탐험과 확률 $1-\varepsilon$의 활용 사이 균형을 맞춘다.
-- 대규모 상태 공간에는 신경망 근사 DQN을, 연속·대규모 행동 공간에는 정책을 직접 최적화하는 Policy Gradient(REINFORCE)를 사용한다.
+- <mark>강화학습</mark>은 MDP $(\mathcal{S}, \mathcal{A}, \mathcal{P}, \mathcal{R}, \gamma)$ 위에서 지연된 보상을 포함한 장기 누적 할인 보상의 기댓값을 최대화하는 정책을 학습한다.
+- <mark>환경</mark> 모델($\mathcal{P}, \mathcal{R}$)을 알 때는 벨만 최적 방정식 기반 Value Iteration으로 $V^*(s)$를 계산하고, 모를 때는 모델 프리 Off-Policy Q-Learning으로 $(s, a, r, s')$ 전이에서 $Q(s, a)$를 TD 갱신한다.
+- $\varepsilon$-greedy 정책은 확률 $\varepsilon$의 탐험과 확률 $1-\varepsilon$의 활용 <mark>사이 균형</mark>을 맞춘다.
+- <mark>대규모 상태</mark> 공간에는 신경망 근사 DQN을, 연속·대규모 행동 공간에는 정책을 직접 최적화하는 Policy Gradient(REINFORCE)를 사용한다.

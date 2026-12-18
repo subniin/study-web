@@ -12,9 +12,9 @@ sources:
 
 ## 이 단원에서 배울 것
 
-- Trap(Mode Switch)과 Context Switch의 목적, 저장 대상, 저장 위치, 복귀 대상을 정확히 구분할 수 있다.
-- `read()` 시스템 콜처럼 커널 진입 후 같은 태스크로 바로 복귀하는 경로와 Context Switch로 이어지는 경로를 비교할 수 있다.
-- `int 0x80`과 `syscall`/`sysret`의 진입 경로 차이 및 x86-64 시스템 콜 인자 레지스터 규약을 설명할 수 있다.
+- Trap(Mode Switch)과 Context Switch의 목적, 저장 대상, 저장 위치, <mark>복귀 대상</mark>을 정확히 구분할 수 있다.
+- `read()` <mark>시스템 콜처럼</mark> 커널 진입 후 같은 태스크로 바로 복귀하는 경로와 Context Switch로 이어지는 경로를 비교할 수 있다.
+- `int 0x80`과 `syscall`/`sysret`의 진입 경로 차이 및 x86-64 시스템 콜 인자 <mark>레지스터 규약</mark>을 설명할 수 있다.
 
 ## 핵심 개념
 
@@ -22,12 +22,12 @@ sources:
 
 운영체제 시험과 실무 면접에서 가장 자주 틀리는 개념 중 하나가 **Trap(Mode Switch)**과 **Context Switch**를 한 덩어리로 뒤섞는 것이다. "시스템 콜을 부르면 문맥 교환이 일어난다"라고 막연히 외우고 있으면, `getpid()`나 커널 캐시 히트 `read()`의 실행 흐름을 완전히 오해하게 된다.
 
-두 사건은 **발생 지점, 목적, 실행 주체의 변화 여부**가 완전히 다르다.
+두 사건은 **<mark>발생 지점, 목적, 실행 주체의 변화 여부</mark>**가 완전히 다르다.
 
-- **Trap (Mode Switch)**: 시스템 콜이나 예외 때문에 CPU의 특권 수준이 **User Mode(Ring 3)에서 Kernel Mode(Ring 0)로 넘어가는 사건**이다. 이때 실행 주체(프로세스/스레드)는 **전혀 바뀌지 않았다**! 목적은 단 하나, 커널 서비스를 안전하게 수행한 뒤 **"중단된 바로 그 사용자 코드의 다음 줄로 정확히 되돌아오는 것"**이다.
-- **Context Switch**: 이미 커널 모드에 들어온 상태에서, 스케줄러가 실행 주체를 **태스크 A에서 다른 태스크 B로 교체하는 작업**이다. 모든 Trap이 Context Switch를 유발하지는 않지만, 반대로 사용자 프로세스가 실행 중에 Context Switch가 일어나려면 반드시 먼저 Trap이나 하드웨어 인터럽트로 커널에 진입(Mode Switch)해야 한다.
+- **Trap (Mode Switch)**: 시스템 콜이나 예외 때문에 CPU의 특권 수준이 **User Mode(Ring 3)에서 Kernel Mode(Ring 0)로 넘어가는 사건**이다. 이때 실행 주체(프로세스/스레드)는 **<mark>전혀 바뀌지 않았다</mark>**! 목적은 단 하나, 커널 서비스를 안전하게 수행한 뒤 **"중단된 바로 그 사용자 코드의 다음 줄로 정확히 되돌아오는 것"**이다.
+- **Context Switch**: 이미 커널 모드에 들어온 상태에서, 스케줄러가 실행 주체를 **<mark>태스크 A에서 다른 태스크 B로 교체하는 작업</mark>**이다. 모든 Trap이 Context Switch를 유발하지는 않지만, 반대로 사용자 프로세스가 실행 중에 Context Switch가 일어나려면 반드시 먼저 Trap이나 하드웨어 인터럽트로 커널에 진입(Mode Switch)해야 한다.
 
-`read(fd, buf, n)` 시스템 콜을 호출했을 때 커널 내부에서 갈라지는 **두 가지 경로**를 따라가면 경계가 한눈에 잡힌다.
+`read(fd, buf, n)` 시스템 콜을 호출했을 때 커널 내부에서 갈라지는 **<mark>두 가지 경로</mark>**를 따라가면 경계가 한눈에 잡힌다.
 
 1. **공통 1단계 (Trap 필수)**: `read()`는 커널 파일 버퍼와 디스크에 접근해야 하므로 반드시 `syscall` 명령으로 **Trap(Mode Switch)**이 발생해 커널에 진입한다.
 2. **갈래 1 (Fast Path: 데이터가 이미 커널 페이지 캐시에 있음)**: 커널이 캐시의 데이터를 사용자 버퍼 `buf`로 복사(`copy_to_user`)한 뒤, **Context Switch 없이** 곧바로 `sysret`으로 같은 프로세스에 복귀한다. 여기서는 Mode Switch만 일어났다!
@@ -95,7 +95,7 @@ x86-64 Linux에서 시스템 콜을 호출할 때 번호와 인자는 메모리�
 
 | 시나리오 | (a) Trap / Interrupt | (b) Context Switch | (c) 주요 상태 저장 위치 및 이유 |
 |---|---|---|---|
-| 1. `getpid()` 호출 후 즉시 PID 반환 | **발생** (`syscall`) | **미발생** | 해당 태스크의 **커널 스택**(Trap Frame만 형성했다가 `sysret`으로 즉시 복원) |
+| 1. `getpid()` 호출 후 즉시 PID 반환 | **<mark>발생</mark>** (`syscall`) | **<mark>미발생</mark>** | 해당 태스크의 **<mark>커널 스택</mark>**(Trap Frame만 형성했다가 `sysret`으로 즉시 복원) |
 | 2. 일반 C 함수 `add(3, 5)` 호출 | **미발생** (User Mode 유지) | **미발생** | 해당 프로세스의 **사용자 스택**(일반 `call`/`ret` 함수 프레임) |
 | 3. 빈 파이프에 `read()` 호출해 잠들고 B 실행 | **발생** (`syscall`) | **발생** (`A -> B`) | A의 사용자 상태는 **A의 커널 스택 Trap Frame**, A의 커널 문맥과 커널 `RSP`는 **A의 PCB/스위치 프레임** |
 | 4. 타이머 인터럽트 발생했으나 A의 타임 슬라이스 잔여로 A 계속 실행 | **발생** (하드웨어 Interrupt) | **미발생** | **A의 커널 스택**에 인터럽트 프레임 저장 후 스케줄러가 A 유지 결정 $\to$ 즉시 복원 |
@@ -126,9 +126,9 @@ x86-64 Linux에서 `SYS_write`의 시스템 콜 번호는 `1`이다. 주소 `0x4
 
 ## 자주 틀리는 부분
 
-- **Trap과 Context Switch를 동의어로 취급**: `getpid()`나 페이지 캐시 적중 `read()`처럼 블록되지 않는 시스템 콜은 **Trap(Mode Switch)만** 일어나고 Context Switch는 일어나지 않는다.
-- **Trap Frame이 PCB에 직접 저장된다고 착각**: 사용자 복귀용 Trap Frame(`pt_regs`)은 해당 태스크의 **커널 스택 상단**에 저장되고, PCB는 그 커널 스택의 포인터와 `switch_to`용 커널 문맥을 가리킨다.
-- **Context Switch에서 모든 레지스터를 전부 다시 저장한다고 오해**: 사용자 범용 레지스터 전체는 이미 커널 진입 시 Trap Frame에 안전히 보존되어 있다. 커널 내부의 `switch_to`는 C 호출 규약상 필요한 **callee-saved 레지스터와 커널 스택 포인터**만 교체한다.
+- **Trap과 Context Switch를 동의어로 <mark>취급</mark>**: `getpid()`나 페이지 캐시 적중 `read()`처럼 블록되지 않는 시스템 콜은 **Trap(Mode Switch)만** 일어나고 Context Switch는 일어나지 않는다.
+- **Trap Frame이 PCB에 <mark>직접</mark> 저장된다고 착각**: 사용자 복귀용 Trap Frame(`pt_regs`)은 해당 태스크의 **<mark>커널 스택 상단</mark>**에 저장되고, PCB는 그 커널 스택의 포인터와 `switch_to`용 커널 문맥을 가리킨다.
+- **Context Switch에서 모든 레지스터를 <mark>전부</mark> 다시 저장한다고 오해**: 사용자 범용 레지스터 전체는 이미 커널 진입 시 Trap Frame에 안전히 보존되어 있다. 커널 내부의 `switch_to`는 C 호출 규약상 필요한 **callee-saved 레지스터와 커널 스택 포인터**만 교체한다.
 - **`syscall`이 `int 0x80`처럼 IDT를 조회한다고 착각**: IDT를 조회하는 것은 32비트의 `int 0x80`이며, 64비트의 `syscall`은 전용 MSR(`LSTAR`)로 직접 점프해 IDT 조회를 생략한다.
 - **x86-64 시스템 콜의 4번째 인자를 `rcx`로 착각**: 일반 C 함수 호출은 4번째 인자가 `rcx`이지만, `syscall` 명령어가 하드웨어적으로 `rcx`에 복귀 `RIP`를 덮어쓰므로 시스템 콜 규약에서는 4번째 인자로 **`r10`**을 쓴다.
 
@@ -140,7 +140,7 @@ x86-64 Linux에서 `SYS_write`의 시스템 콜 번호는 `1`이다. 주소 `0x4
 
 ## 핵심 요약
 
-- Trap(Mode Switch)은 User Mode에서 Kernel Mode로 진입해 같은 태스크로 복귀하기 위한 사건이고, Context Switch는 커널 내부에서 실행 주체를 다른 태스크로 교체하는 사건이다.
-- 사용자 복귀 상태(Trap Frame, 모든 사용자 레지스터)는 현재 태스크의 커널 스택 상단에 저장되고, 태스크 전환용 커널 문맥(callee-saved 레지스터와 커널 `RSP`)은 `switch_to`에서 PCB/스위치 프레임에 저장된다.
-- 잠들었던 태스크가 깨어날 때는 `switch_to`로 커널 스택을 복원한 뒤, 커널 종료 시 그 커널 스택의 Trap Frame을 꺼내 사용자 모드로 복귀하는 2단계 역순 복원이 일어난다.
-- x86-64 `syscall`/`sysret`은 `int 0x80`의 IDT 조회를 생략하고 `LSTAR` MSR로 직행하는 고속 경로이며, `rax`에 번호, `rdi, rsi, rdx, r10, r8, r9`에 인자를 전달한다.
+- Trap(Mode Switch)은 User Mode에서 Kernel Mode로 진입해 같은 태스크로 복귀하기 위한 사건이고, Context Switch는 커널 내부에서 <mark>실행 주체</mark>를 다른 태스크로 교체하는 사건이다.
+- <mark>사용자 복귀</mark> 상태(Trap Frame, 모든 사용자 레지스터)는 현재 태스크의 커널 스택 상단에 저장되고, 태스크 전환용 커널 문맥(callee-saved 레지스터와 커널 `RSP`)은 `switch_to`에서 PCB/스위치 프레임에 저장된다.
+- 잠들었던 태스크가 깨어날 때는 `switch_to`로 <mark>커널 스택</mark>을 복원한 뒤, 커널 종료 시 그 커널 스택의 Trap Frame을 꺼내 사용자 모드로 복귀하는 2단계 역순 복원이 일어난다.
+- x86-64 `syscall`/`sysret`은 `int 0x80`의 IDT 조회를 생략하고 `LSTAR` MSR로 직행하는 고속 경로이며, `rax`에 번호, `rdi, rsi, rdx, r10, r8, r9`에 <mark>인자</mark>를 전달한다.

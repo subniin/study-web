@@ -14,10 +14,10 @@ sources:
 
 ## 이 단원에서 배울 것
 
-- `make_pipeline`, 계층적 K-겹 교차 검증, `GridSearchCV`를 결합해 데이터 누수 없이 하이퍼파라미터를 탐색할 수 있다.
-- 학습 곡선(Learning Curve)과 검증 곡선(Validation Curve)으로 고편향(과소적합)과 고분산(과적합)을 진단할 수 있다.
-- 혼동 행렬에서 Accuracy, Precision, Recall(TPR), FPR, F1 점수를 계산하고 임계값 변화에 따른 ROC 곡선과 AUC를 해석할 수 있다.
-- 앙상블의 다수결 투표, Bagging(부트스트랩, 분산 감소), Boosting(AdaBoost, Gradient Boosting, 편향 감소)의 원리를 비교할 수 있다.
+- `make_pipeline`, <mark>계층적</mark> K-겹 교차 검증, `GridSearchCV`를 결합해 데이터 누수 없이 하이퍼파라미터를 탐색할 수 있다.
+- 학습 <mark>곡선</mark>(Learning Curve)과 검증 곡선(Validation Curve)으로 고편향(과소적합)과 고분산(과적합)을 진단할 수 있다.
+- 혼동 행렬에서 Accuracy, Precision, Recall(TPR), FPR, F1 <mark>점수</mark>를 계산하고 임계값 변화에 따른 ROC 곡선과 AUC를 해석할 수 있다.
+- 앙상블의 다수결 투표, Bagging(부트스트랩, 분산 감소), Boosting(AdaBoost, Gradient Boosting, 편향 감소)의 <mark>원리</mark>를 비교할 수 있다.
 
 ## 핵심 개념
 
@@ -28,11 +28,11 @@ sources:
 - **Stratified K-Fold CV (계층적 K-겹 교차 검증)**: 전체 훈련 데이터를 $K$개 폴드로 나누되, 각 폴드의 클래스 비율이 원본과 동일하도록 유지한 뒤 $K$번 번갈아 검증해 평균 성능과 표준편차를 구한다.
 - **GridSearchCV**: 후보 하이퍼파라미터 조합의 격자(예: `C = [0.01, 0.1, 1, 10]`, `gamma = [0.01, 0.1, 1]` $\to 4 \times 3 = 12$개 조합) 전체에 대해 교차 검증을 자동 실행해 최적 조합을 찾아낸다.
 
-모델의 성능이 기대에 못 미칠 때, "데이터를 더 모아야 하는지" 아니면 "더 복잡한 모델로 바꿔야 하는지"를 감이 아니라 근거로 진단하는 도구가 **학습 곡선**과 **검증 곡선**이다.
+모델의 성능이 기대에 못 미칠 때, "데이터를 더 모아야 하는지" 아니면 "더 복잡한 모델로 바꿔야 하는지"를 감이 아니라 근거로 진단하는 도구가 **<mark>학습 곡선</mark>**과 **<mark>검증 곡선</mark>**이다.
 
 | 진단 곡선 | 가로축 | 세로축 | 진단 패턴과 처방 |
 |---|---|---|---|
-| **학습 곡선** (Learning Curve) | 훈련 샘플 수 $M$ | 훈련 / 검증 점수 | - 두 곡선 모두 **낮은 점수에 수렴** $\implies$ **고편향(과소적합)**. 데이터 추가는 소용없고 **모델 복잡도 증가·특성 추가** 필요.<br>- 훈련은 높고 검증과 **큰 간격 유지** $\implies$ **고분산(과적합)**. **데이터 추가·정규화 강화·차원 축소** 필요. |
+| **<mark>학습 곡선</mark>** (Learning Curve) | 훈련 샘플 수 $M$ | 훈련 / 검증 점수 | - 두 곡선 모두 **<mark>낮은 점수에 수렴</mark>** $\implies$ **고편향(과소적합)**. 데이터 추가는 소용없고 **모델 복잡도 증가·특성 추가** 필요.<br>- 훈련은 높고 검증과 **큰 간격 유지** $\implies$ **고분산(과적합)**. **데이터 추가·정규화 강화·차원 축소** 필요. |
 | **검증 곡선** (Validation Curve) | 하이퍼파라미터 값 (예: `C`, `max_depth`) | 훈련 / 검증 점수 | - 왼쪽(단순): 둘 다 낮음(과소적합).<br>- 오른쪽(복잡): 훈련은 계속 오르지만 검증이 꺾여 하락(과적합).<br>- **검증 곡선의 정점**이 최적 하이퍼파라미터 지점! |
 
 <p class="source">근거: ml-07, 2-13쪽. ml-22, 7주차 파이프라인 및 검증 실습</p>
@@ -94,7 +94,7 @@ $$
 
 ## 풀이 예제
 
-### 예제 1: 혼동 행렬 5대 지표 계산과 FPR 감소를 위한 임계값 조정
+### 예제 1: <mark>혼동 행렬</mark> 5대 <mark>지표</mark> 계산과 FPR 감소를 위한 <mark>임계값 조정</mark>
 
 100명의 환자 검사 결과: 실제 양성 20명, 실제 음성 80명. 모델 예측 결과 `TP = 16`, `FN = 4`, `FP = 8`, `TN = 72`.
 
@@ -106,7 +106,7 @@ $$
    $$F_1 = \frac{2 \times (2/3) \times (4/5)}{2/3 + 4/5} = \frac{16/15}{22/15} = \frac{16}{22} \approx \mathbf{0.727}$$
 6. **FPR을 `0.10`보다 낮추기 위한 임계값 조정**: 양성 판정 임계값을 기본 `0.5`에서 더 **높은 값(예: `0.7~0.8`)으로 올려야** 한다. 기준이 엄격해지므로 확신이 매우 높은 샘플만 양성으로 분류되어 `FP`와 `FPR`이 줄어들고 `Precision`이 상승한다(대신 일부 양성도 놓쳐 `TPR`은 내려갈 수 있다).
 
-### 예제 2: Gradient Boosting의 잔차 적합 1단계 손계산
+### 예제 2: Gradient Boosting의 <mark>잔차 적합</mark> 1단계 손계산
 
 3개 샘플의 실제 타깃 $\mathbf{y} = (10, 14, 21)$, 학습률 $\eta = 0.5$, MSE 손실.
 
@@ -132,9 +132,9 @@ $$
 
 ## 자주 틀리는 부분
 
-- **FPR의 분모를 `TP + FP`로 착각**: `TP + FP`는 예측 양성 전체(Precision 분모)다. **FPR**은 실제 음성 중 오경보 비율이므로 분모가 반드시 **`FP + TN`**이다.
-- **FPR을 낮추려고 임계값을 낮추는 반대 방향 실수**: 임계값을 낮추면 너그럽게 양성을 찍어 `FP`가 늘고 `FPR`이 올라간다. `FPR`을 줄이려면 임계값을 **높여야** 한다.
-- **Bagging과 Boosting의 병렬성과 오차 감소 목표 혼동**: **Bagging = 병렬 + 고분산 깊은 모델 + 분산 감소**, **Boosting = 순차 + 고편향 얕은 모델 + 편향 감소**로 대칭 쌍을 외워 둔다.
+- **<mark>FPR의 분모를 `TP + FP`로 착각</mark>**: `TP + FP`는 예측 양성 전체(Precision 분모)다. **FPR**은 실제 음성 중 오경보 비율이므로 분모가 반드시 **`FP + TN`**이다.
+- **FPR을 낮추려고 임계값을 낮추는 <mark>반대</mark> 방향 실수**: 임계값을 낮추면 너그럽게 양성을 찍어 `FP`가 늘고 `FPR`이 올라간다. `FPR`을 줄이려면 임계값을 **<mark>높여야</mark>** 한다.
+- **Bagging과 Boosting의 병렬성과 <mark>오차</mark> 감소 목표 혼동**: **Bagging = 병렬 + 고분산 깊은 모델 + 분산 감소**, **Boosting = 순차 + 고편향 얕은 모델 + 편향 감소**로 대칭 쌍을 외워 둔다.
 - **불균형 데이터에서 높은 Accuracy만 보고 좋은 모델이라 단정**: 99:1 데이터에서 무조건 음성만 예측해도 Accuracy는 99%지만 Recall과 F1은 `0`이다. 반드시 혼동 행렬과 F1/AUC를 함께 확인한다.
 
 <aside class="supplement">
@@ -145,7 +145,7 @@ $$
 
 ## 핵심 요약
 
-- `make_pipeline`, `StratifiedKFold`, `GridSearchCV`를 결합하면 매 폴드마다 전처리기를 훈련 폴드에만 적합해 데이터 누수 없이 공정하게 검증·튜닝할 수 있다.
-- 학습 곡선과 검증 곡선으로 고편향(과소적합: 둘 다 낮음)과 고분산(과적합: 훈련만 높고 격차 큼)을 진단해 알맞은 처방을 선택한다.
-- 혼동 행렬에서 Precision = `TP/(TP+FP)`, Recall(TPR) = `TP/(TP+FN)`, FPR = `FP/(FP+TN)`, F1은 Precision과 Recall의 조화 평균이며, 임계값을 높이면 FPR은 줄고 Recall도 내려간다.
-- 앙상블은 Majority Voting, 병렬 부트스트랩으로 분산을 줄이는 Bagging(Random Forest), 순차 오차/잔차 보완으로 편향을 줄이는 Boosting(AdaBoost, Gradient Boosting)으로 나뉜다.
+- `make_pipeline`, `StratifiedKFold`, `GridSearchCV`를 <mark>결합하면</mark> 매 폴드마다 전처리기를 훈련 폴드에만 적합해 데이터 누수 없이 공정하게 검증·튜닝할 수 있다.
+- 학습 곡선과 <mark>검증</mark> 곡선으로 고편향(과소적합: 둘 다 낮음)과 고분산(과적합: 훈련만 높고 격차 큼)을 진단해 알맞은 처방을 선택한다.
+- 혼동 행렬에서 Precision = `TP/(TP+FP)`, Recall(TPR) = `TP/(TP+FN)`, FPR = `FP/(FP+TN)`, F1은 Precision과 Recall의 조화 평균이며, <mark>임계값</mark>을 높이면 FPR은 줄고 Recall도 내려간다.
+- <mark>앙상블</mark>은 Majority Voting, 병렬 부트스트랩으로 분산을 줄이는 Bagging(Random Forest), 순차 오차/잔차 보완으로 편향을 줄이는 Boosting(AdaBoost, Gradient Boosting)으로 나뉜다.
