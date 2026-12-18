@@ -22,7 +22,7 @@ sources:
 
 PyTorch의 `nn.Conv2d`와 `nn.MaxPool2d`는 `(배치 크기 N, 채널 C, 높이 H, 너비 W)` 형태의 4차원 텐서를 다룬다. 반면 `nn.Linear`(완전 연결 층)는 `(N, 특징 수)` 형태의 2차원 텐서만 받는다.
 
-**왜 이런 구조인가.** 데이터가 수십만 장이면 한꺼번에 메모리에 올릴 수 없고, 한 장씩 학습하면 GPU가 놀아 느리다. 그래서 필요할 때만 한 장을 읽는 `Dataset`(무엇을 어떻게 읽는가)과 그것을 묶어 미니배치로 공급하는 `DataLoader`(어떤 순서와 묶음으로)를 분리한다. 한 에폭은 전체 데이터를 한 번 훑는 단위이고 반복(iteration)은 배치 하나를 처리하는 단위이다. 데이터가 $50{,}000$장, 배치 크기가 $64$이면 에폭당 반복은 $\lceil 50000/64 \rceil = 782$번이고 마지막 배치는 $50000 - 781 \times 64 = 16$장이다. `drop_last=True`를 주면 부족한 마지막 배치를 버려 $781$번이 된다.
+**왜 이런 구조인가.** 데이터가 수십만 장이면 한꺼번에 메모리에 올릴 수 없고, 한 장씩 학습하면 GPU가 놀아 느리다. 그래서 필요할 때만 한 장을 읽는 `Dataset`(무엇을 어떻게 읽는가)과 그것을 묶어 <mark>미니배치</mark>로 공급하는 `DataLoader`(어떤 순서와 묶음으로)를 분리한다. 한 <mark>에폭</mark>은 전체 데이터를 한 번 훑는 단위이고 반복(iteration)은 배치 하나를 처리하는 단위이다. 데이터가 $50{,}000$장, 배치 크기가 $64$이면 에폭당 반복은 $\lceil 50000/64 \rceil = 782$번이고 마지막 배치는 $50000 - 781 \times 64 = 16$장이다. `drop_last=True`를 주면 부족한 마지막 배치를 버려 $781$번이 된다.
 
 텐서 형상 규칙을 표로 정리한다.
 
@@ -44,11 +44,11 @@ PyTorch의 `nn.Conv2d`와 `nn.MaxPool2d`는 `(배치 크기 N, 채널 C, 높이 
 
 PyTorch에서 데이터를 모델에 공급하는 표준 구조는 두 단계로 나뉜다.
 
-1. **Dataset**: 내장 데이터셋(`torchvision.datasets`)을 쓰거나, `torch.utils.data.Dataset`을 상속해 커스텀 클래스를 만든다. 커스텀 `Dataset`은 세 메서드를 반드시 구현해야 한다.
+1. <mark>**Dataset**</mark>: 내장 데이터셋(`torchvision.datasets`)을 쓰거나, `torch.utils.data.Dataset`을 상속해 커스텀 클래스를 만든다. 커스텀 `Dataset`은 세 메서드를 반드시 구현해야 한다.
    - `__init__`: 이미지 경로 목록, 라벨, 전처리 변환(`transform`)을 초기화한다.
    - `__len__`: 전체 데이터 샘플 개수를 반환한다.
    - `__getitem__(idx)`: 인덱스 `idx`에 해당하는 `(이미지 텐서, 라벨)` 한 쌍을 불러와 전처리 후 반환한다.
-2. **DataLoader**: `Dataset`을 감싸 미니배치 묶기(`batch_size`), 에폭마다 순서 섞기(`shuffle=True`), 병렬 로딩(`num_workers`)을 자동 처리한다.
+2. <mark>**DataLoader**</mark>: `Dataset`을 감싸 미니배치 묶기(`batch_size`), 에폭마다 순서 섞기(`shuffle=True`), 병렬 로딩(`num_workers`)을 자동 처리한다.
 
 <p class="source">근거: cg-04, 21-39쪽(Built-in/Custom Dataset, 3개 필수 메서드, DataLoader Pipeline)</p>
 
@@ -122,7 +122,7 @@ for images, labels in train_loader:
 
 <aside class="supplement">
 
-**보충 설명.** `nn.CrossEntropyLoss()`는 내부에서 `LogSoftmax`와 `NLLLoss`를 함께 수행하므로, 모델의 `forward` 마지막에 `Softmax`를 중복으로 넣지 않고 원시 점수(logits)를 그대로 반환해야 한다.
+**보충 설명.** `nn.CrossEntropyLoss()`는 내부에서 `LogSoftmax`와 `NLLLoss`를 함께 계산하므로, 모델의 `forward` 마지막에 `Softmax`를 중복으로 넣지 않고 원시 점수(logits)를 그대로 반환해야 한다.
 
 </aside>
 
@@ -140,7 +140,7 @@ for images, labels in train_loader:
 6. `x.view(x.size(0), -1)`: `64 * 8 * 8 = 4096` $\Rightarrow$ `(16, 4096)`
 7. `nn.Linear(4096, 10)`: 최종 로짓 `(16, 10)`.
 
-이처럼 `torch.randn(16, 3, 32, 32)` 같은 더미 텐서를 모델에 넣어 출력 형상을 먼저 검증하면 `Linear` 입력 차원 불일치 오류를 즉시 잡을 수 있다.
+이처럼 `torch.randn(16, 3, 32, 32)` 같은 더미 텐서를 모델에 넣어 출력 형상을 먼저 <mark>검증</mark>하면 `Linear` 입력 차원 불일치 오류를 즉시 잡을 수 있다.
 
 ### 예제 2: 커스텀 Dataset과 학습 곡선 진단
 
@@ -165,7 +165,7 @@ class ImageListDataset(Dataset):
         return img, self.labels[idx]
 ```
 
-학습 20에폭 후 훈련 정확도가 98%에 도달했는데 검증 정확도가 82%에서 정체되었다면 **과적합(overfitting)** 신호다. 이때는 데이터 증강(좌우 반전, 랜덤 크롭), 드롭아웃(Dropout), 가중치 감쇠(weight decay), 학습률 스케줄러(LR scheduler)를 조합해 일반화 격차를 줄인다.
+학습 20에폭 후 훈련 정확도가 98%에 도달했는데 검증 정확도가 82%에서 정체되었다면 <mark>**과적합(overfitting)**</mark> 신호다. 이때는 데이터 증강(좌우 반전, 랜덤 크롭), 드롭아웃(Dropout), 가중치 감쇠(weight decay), <mark>학습률</mark> 스케줄러(LR scheduler)를 조합해 일반화 격차를 줄인다.
 
 ### 예제 3: `SmallCNN`의 파라미터 수
 
@@ -197,8 +197,8 @@ class ImageListDataset(Dataset):
 
 ## 자주 틀리는 부분
 
-- **`optimizer.zero_grad()` 누락**: PyTorch는 기본적으로 `.grad`에 기울기를 **누적**한다. 매 배치마다 초기화하지 않으면 이전 배치 기울기가 계속 더해져 학습이 발산한다.
-- **`model.eval()`과 `torch.no_grad()` 혼동**: `model.eval()`은 Dropout과 BatchNorm의 동작 모드만 바꾸고 기울기 계산은 끄지 않는다. 반대로 `torch.no_grad()`는 자동 미분만 끄고 Dropout은 끄지 않는다. 평가 시 둘 다 함께 써야 한다.
+- <mark>**`optimizer.zero_grad()` 누락**</mark>: PyTorch는 기본적으로 `.grad`에 기울기를 <mark>**누적**</mark>한다. 매 배치마다 초기화하지 않으면 이전 배치 기울기가 계속 더해져 학습이 발산한다.
+- <mark>**`model.eval()`과 `torch.no_grad()` 혼동**</mark>: `model.eval()`은 Dropout과 BatchNorm의 동작 모드만 바꾸고 기울기 계산은 끄지 않는다. 반대로 `torch.no_grad()`는 자동 미분만 끄고 Dropout은 끄지 않는다. 평가 시 둘 다 함께 써야 한다.
 - **`CrossEntropyLoss` 앞에 `Softmax` 추가**: `nn.CrossEntropyLoss`가 이미 내부에 `LogSoftmax`를 포함하므로, 모델 끝에 `Softmax`를 넣으면 이중 정규화가 되어 학습이 심각하게 저하된다.
 - **테스트 DataLoader에 `shuffle=True` 습관화**: 평가 시 순서를 섞어도 평균 정확도는 같지만, 예측 결과와 원본 파일명이나 혼동 행렬을 대조할 때 순서가 꼬이므로 테스트 `DataLoader`는 `shuffle=False`로 둔다.
 - **라벨 자료형 불일치**: `CrossEntropyLoss`의 라벨은 정수(`torch.long`) 클래스 번호여야 한다. 실수형이나 원-핫 벡터를 넣으면 오류가 나거나 의도와 다른 계산이 된다.

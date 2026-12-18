@@ -18,13 +18,13 @@ sources:
 
 ### 집합, 부분집합, 멱집합
 
-**집합(set)**은 명확한 기준을 만족하는 서로 다른 대상들의 모임이며, 원소의 순서와 중복은 무시한다. 유한집합 $A$의 원소 개수를 **기수(cardinality)**라 하며 $|A|$로 쓴다.
+<mark>**집합(set)**</mark>은 명확한 기준을 만족하는 서로 다른 대상들의 모임이며, 원소의 순서와 중복은 무시한다. 유한집합 $A$의 원소 개수를 **기수(cardinality)**라 하며 $|A|$로 쓴다.
 
 **왜 집합인가.** 집합은 수학 전체의 공통 언어다. 데이터베이스의 테이블은 튜플의 집합, 프로그래밍 언어의 타입은 값의 집합, 관계와 함수(다음 단원들)는 곱집합의 부분집합으로 정의된다. 기준만 명확하면 어떤 대상이든 한 덩어리로 묶어 다룰 수 있고, 그 덩어리 사이의 포함, 겹침, 합침을 논리와 같은 규칙으로 계산할 수 있다는 점이 강점이다. 집합을 나타내는 방법은 원소 나열법($\{1, 2, 3\}$), 조건 제시법($\{x \mid x \text{는 짝수}\}$), 벤 다이어그램이 있고, 순서와 중복을 무시하므로 $\{1, 2, 2, 3\} = \{3, 1, 2\}$이다.
 
 - **부분집합**: 모든 $x$에 대해 $x \in A \to x \in B$이면 $A \subseteq B$다. $A \subseteq B$이면서 $A \neq B$이면 진부분집합($A \subset B$)이다.
 - **공집합 $\emptyset$**: 원소가 하나도 없는 집합으로, 모든 집합 $A$에 대해 $\emptyset \subseteq A$가 성립한다.
-- **멱집합(power set) $\mathcal{P}(A)$**: 집합 $A$의 모든 부분집합을 원소로 갖는 집합이다. $|A| = n$이면 $|\mathcal{P}(A)| = 2^n$이다.
+- <mark>**멱집합(power set) $\mathcal{P}(A)$**</mark>: 집합 $A$의 모든 부분집합을 원소로 갖는 집합이다. $|A| = n$이면 $|\mathcal{P}(A)| = 2^n$이다.
 
 $|\mathcal{P}(A)| = 2^n$인 이유는 각 원소에 대해 "부분집합에 넣는다 / 넣지 않는다" 두 선택이 독립적으로 있기 때문이다. 원소가 $n$개이면 선택 방법이 $2 \times 2 \times \dots \times 2 = 2^n$가지다. 공집합과 $A$ 자신도 부분집합에 포함되므로 $\emptyset$도 1개로 센다. 원소의 개수에 따른 증가를 표로 보면 지수 증가의 속도가 실감난다.
 
@@ -77,7 +77,7 @@ $$
 
 ### 집합의 분할(Partition)과 포함-배제 원리
 
-공집합이 아닌 집합 $A$의 부분집합들의 모임 $\Pi = \{A_1, A_2, \dots, A_k\}$가 $A$의 **분할(partition)**이 되려면 다음 세 조건을 모두 만족해야 한다.
+공집합이 아닌 집합 $A$의 부분집합들의 모임 $\Pi = \{A_1, A_2, \dots, A_k\}$가 $A$의 <mark>**분할(partition)**</mark>이 되려면 다음 세 조건을 모두 만족해야 한다.
 
 ![집합 연산(합·교·차·여·대칭차), 멱집합 크기 2^n, 분할 3조건 및 포함-배제 원리](../../../assets/chapters/discrete-math/04-sets.svg)
 
@@ -96,7 +96,7 @@ $$
 2. 서로 다른 두 블록은 서로소다: $i \neq j \Rightarrow A_i \cap A_j = \emptyset$.
 3. 모든 블록의 합집합이 전체 집합 $A$다: $\bigcup_{i=1}^{k} A_i = A$.
 
-또한 유한집합의 원소 개수에 대한 **포함-배제 원리(Inclusion-Exclusion Principle)**는 겹친 부분을 빼고 다시 더하는 규칙이다.
+또한 유한집합의 원소 개수에 대한 <mark>**포함-배제 원리(Inclusion-Exclusion Principle)**</mark>는 겹친 부분을 빼고 다시 더하는 규칙이다.
 
 $$
 \begin{aligned}
@@ -121,14 +121,14 @@ $$
 
 $A = \{1, 2\}$, $B = \{x, y, z\}$일 때 다음을 구하자.
 
-1. **멱집합 $\mathcal{P}(A)$**:
+1. <mark>**멱집합 $\mathcal{P}(A)$**</mark>:
    $$
    \mathcal{P}(A) = \{\emptyset, \{1\}, \{2\}, \{1, 2\}\}, \qquad |\mathcal{P}(A)| = 2^2 = 4
    $$
 2. **$\mathcal{P}(\emptyset)$과 $\mathcal{P}(\{\emptyset\})$**:
    - $\mathcal{P}(\emptyset) = \{\emptyset\}$ (원소 1개)
    - $\mathcal{P}(\{\emptyset\}) = \{\emptyset, \{\emptyset\}\}$ (원소 2개)
-3. **카테시안 곱 크기**: $|A \times B| = |A| \cdot |B| = 2 \times 3 = 6$이며, 순서쌍은 $(1,x), (1,y), (1,z), (2,x), (2,y), (2,z)$다.
+3. <mark>**카테시안 곱 크기**</mark>: $|A \times B| = |A| \cdot |B| = 2 \times 3 = 6$이며, 순서쌍은 $(1,x), (1,y), (1,z), (2,x), (2,y), (2,z)$다.
 
 ### 예제 2: 포함-배제 원리 적용
 
@@ -138,7 +138,7 @@ $1$부터 $120$까지의 자연수 중 $3$의 배수이거나 $5$의 배수인 �
 - $B$: $5$의 배수 집합 $\Rightarrow |B| = \lfloor 120 / 5 \rfloor = 24$
 - $A \cap B$: $3$과 $5$의 공배수($15$의 배수) 집합 $\Rightarrow |A \cap B| = \lfloor 120 / 15 \rfloor = 8$
 
-따라서 포함-배제 원리에 의해:
+따라서 <mark>포함-배제</mark> 원리에 따르면:
 
 $$
 |A \cup B| = 40 + 24 - 8 = 56
@@ -182,11 +182,11 @@ $A = \{1, 2, 3, 4\}$, $B = \{3, 4, 5\}$일 때 대칭차 $A \oplus B$를 구하�
 
 - **$\in$와 $\subseteq$ 혼동**: $a \in \{a, b\}$는 참이지만 $a \subseteq \{a, b\}$는 거짓이다. 반대로 $\{a\} \subseteq \{a, b\}$는 참이지만 $\{a\} \in \{a, b\}$는 거짓이다.
 - **$\emptyset$과 $\{\emptyset\}$ 혼동**: $\emptyset$은 원소가 0개인 빈 집합이고, $\{\emptyset\}$은 "공집합"이라는 원소 1개를 담은 집합이다. 따라서 $|\{\emptyset\}| = 1$이다.
-- **분할에 공집합 포함**: $\{\emptyset, \{1, 2\}, \{3\}\}$은 합집합이 $\{1, 2, 3\}$이고 서로소이지만 $\emptyset$이 들어 있어 분할 조건 1을 위반하므로 분할이 아니다.
-- **카테시안 곱의 교환법칙 착각**: 일반적으로 $A \neq B$이고 둘 다 공집합이 아니면 $(a, b) \neq (b, a)$이므로 $A \times B \neq B \times A$다.
+- <mark>**분할에 공집합 포함**</mark>: $\{\emptyset, \{1, 2\}, \{3\}\}$은 합집합이 $\{1, 2, 3\}$이고 서로소이지만 $\emptyset$이 들어 있어 분할 조건 1을 위반하므로 분할이 아니다.
+- <mark>**카테시안 곱의 교환법칙 착각**</mark>: 일반적으로 $A \neq B$이고 둘 다 공집합이 아니면 $(a, b) \neq (b, a)$이므로 $A \times B \neq B \times A$다.
 - **카테시안 곱과 공집합**: $A \times \emptyset = \emptyset$이다. 어느 한쪽이 공집합이면 곱의 원소가 없다. 또 $\lvert A \times B \times C \rvert = \lvert A \rvert \lvert B \rvert \lvert C \rvert$이지만 $A \times (B \times C)$와 $(A \times B) \times C$는 원소의 모양이 다르다.
 - **합집합에서 원소 개수 단순 덧셈**: 겹치는 원소가 있으면 $\lvert A \cup B \rvert \ne \lvert A \rvert + \lvert B \rvert$이다. 서로소일 때만 덧셈이 성립한다.
-- **여집합의 전체집합 누락**: $A^c$는 전체집합 $U$가 정해져야 의미가 있다. 문제에서 $U$를 먼저 확인한다.
+- <mark>**여집합의 전체집합 누락**</mark>: $A^c$는 전체집합 $U$가 정해져야 의미가 있다. 문제에서 $U$를 먼저 확인한다.
 
 <aside class="supplement">
 
