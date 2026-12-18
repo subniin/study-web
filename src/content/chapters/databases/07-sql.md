@@ -22,9 +22,9 @@ SQL(Structured Query Language)은 관계형 데이터베이스와 대화하는 �
 
 **1. `CREATE TABLE`과 5대 무결성 제약 조건**
 테이블을 만들 때 각 열의 자료형(`INT`, `VARCHAR(n)`, `DATE`, `DECIMAL` 등)과 함께 데이터의 정확성을 지킬 제약을 선언한다.
-- **`PRIMARY KEY`**: 기본키 지정(`NOT NULL` + `UNIQUE` 자동 적용, 개체 무결성).
-- **`NOT NULL`**: 해당 열에 널(`NULL`) 입력 금지.
-- **`UNIQUE`**: 기본키는 아니지만 중복 값 금지(대체키 구현; `NULL` 허용 여부는 DBMS별 규칙 따름).
+- <mark>**`PRIMARY KEY`**</mark>: 기본키 지정(`NOT NULL` + `UNIQUE` 자동 적용, 개체 무결성).
+- <mark>**`NOT NULL`**</mark>: 해당 열에 널(`NULL`) 입력 금지.
+- <mark>**`UNIQUE`**</mark>: 기본키는 아니지만 중복 값 금지(대체키 구현; `NULL` 허용 여부는 DBMS별 규칙 따름).
 - **`CHECK (조건)`**: 열 값이 특정 범위나 조건(예: `salary >= 0`, `grade IN ('A','B','C')`)을 만족하도록 강제.
 - **`FOREIGN KEY (...) REFERENCES 부모테이블(기본키)`**: 참조 무결성 선언(`ON DELETE RESTRICT / CASCADE / SET NULL` 옵션 병기).
 
@@ -40,9 +40,9 @@ SQL(Structured Query Language)은 관계형 데이터베이스와 대화하는 �
 
 ### `SELECT`의 논리적 처리 순서: 작성 순서와 실행 순서는 다르다!
 
-SQL에서 초보자가 겪는 문법 오류의 80%는 "SQL을 위에서 아래로 읽는 순서대로 실행된다"고 착각하는 데서 나온다. 예를 들어 `SELECT` 절에 만든 별칭(alias)을 `WHERE` 절에서 쓰면 오류가 나고, `WHERE AVG(salary) > 3000`을 쓰면 오류가 나는 이유는 모두 **논리적 실행 순서** 때문이다.
+SQL에서 초보자가 겪는 문법 오류의 80%는 "SQL을 위에서 아래로 읽는 순서대로 실행된다"고 착각하는 데서 나온다. 예를 들어 `SELECT` 절에 만든 별칭(alias)을 `WHERE` 절에서 쓰면 오류가 나고, `WHERE AVG(salary) > 3000`을 쓰면 오류가 나는 이유는 모두 <mark>**논리적 실행 순서**</mark> 때문이다.
 
-| 실행 순서 | SQL 절 | 수행하는 일 | 주의할 규칙 |
+| 실행 순서 | SQL 절 | 하는 일 | 주의할 규칙 |
 |---|---|---|---|
 | **1** | `FROM` (+ `JOIN`) | 대상 테이블을 결정하고 조인해 작업 집합 생성 | 테이블 별칭(`Emp e`)이 여기서 확정됨 |
 | **2** | `WHERE` | 개별 행 단위로 조건을 검사해 불필요한 행 제거 | 아직 그룹화 전이므로 **집계 함수 사용 불가**, `SELECT` 별칭 사용 불가 |
@@ -62,7 +62,7 @@ SQL에서 초보자가 겪는 문법 오류의 80%는 "SQL을 위에서 아래�
 
 ### 조인, 부속 질의(Subquery), 뷰(View)
 
-1. **조인(JOIN)**:
+1. <mark>**조인(JOIN)**</mark>:
    - **`INNER JOIN`**: 양쪽 테이블에서 `ON` 조건을 만족해 짝이 맞는 행만 결과에 포함.
    - **`LEFT [OUTER] JOIN`**: 왼쪽 테이블의 모든 행을 무조건 보존하고, 오른쪽 테이블에 짝이 없으면 오른쪽 열들을 `NULL`로 채운다. `RIGHT JOIN`과 `FULL OUTER JOIN`도 대칭적으로 동작한다.
 2. **부속 질의(Subquery)**:
@@ -95,12 +95,12 @@ HAVING AVG(salary) > 3200
 ORDER BY avg_sal DESC;
 ```
 
-1. **`FROM Emp`**: 직원 5행 로드. (`WHERE` 없음)
-2. **`GROUP BY dept_id`**: 부서별로 3개 그룹 형성.
+1. <mark>**`FROM Emp`**</mark>: 직원 5행 로드. (`WHERE` 없음)
+2. <mark>**`GROUP BY dept_id`**</mark>: 부서별로 3개 그룹 형성.
    - 부서 `10`: `{Ann(3000), Bob(4000)}` $\to$ 인원 `2`, 평균 `3500`
    - 부서 `20`: `{Cara(3500), Eve(4500)}` $\to$ 인원 `2`, 평균 `4000`
    - 부서 `30`: `{Dan(2800)}` $\to$ 인원 `1`, 평균 `2800`
-3. **`HAVING AVG(salary) > 3200`**: 평균이 `2800`인 부서 `30` 탈락!
+3. <mark>**`HAVING AVG(salary) > 3200`**</mark>: 평균이 `2800`인 부서 `30` 탈락!
 4. **`SELECT` & `ORDER BY avg_sal DESC`**: 최종 결과는 `(20, 2, 4000)`, `(10, 2, 3500)` 순서로 출력된다(`ORDER BY`는 `SELECT` 뒤이므로 별칭 `avg_sal` 사용 가능).
 
 ### 예제 2: `LEFT JOIN`과 `COUNT(*)` vs `COUNT(열)`의 결정적 차이
@@ -151,10 +151,10 @@ WHERE salary > (SELECT AVG(salary) FROM Emp x WHERE x.dept_id = e.dept_id);
 
 ## 자주 틀리는 부분
 
-- **`WHERE` 절에 집계 함수 작성**: `WHERE COUNT(*) >= 2`는 문법 오류다. 개별 행 필터링(`WHERE`)은 그룹을 만들기 전에 실행되므로, 집계 조건은 반드시 **`HAVING`**에 써야 한다. 반대로 집계와 무관한 일반 행 조건(예: `dept_id = 10`)은 `HAVING`보다 `WHERE`에 미리 두는 편이 불필요한 그룹핑을 줄여 훨씬 효율적이다.
-- **`GROUP BY`에 없는 비집계 열을 `SELECT`에 나열**: `SELECT dept_id, name, AVG(salary) FROM Emp GROUP BY dept_id;`처럼 쓰면 부서 10에 `Ann`과 `Bob` 두 이름이 있어 어느 하나를 출력할지 모호하므로 표준 SQL에서 오류가 난다. `SELECT`에는 오직 `GROUP BY`에 적은 열과 집계 함수만 올 수 있다.
+- <mark>**`WHERE` 절에 집계 함수 작성**</mark>: `WHERE COUNT(*) >= 2`는 문법 오류다. 개별 행 필터링(`WHERE`)은 그룹을 만들기 전에 실행되므로, 집계 조건은 반드시 **`HAVING`**에 써야 한다. 반대로 집계와 무관한 일반 행 조건(예: `dept_id = 10`)은 `HAVING`보다 `WHERE`에 미리 두는 편이 불필요한 그룹핑을 줄여 훨씬 효율적이다.
+- <mark>**`GROUP BY`에 없는 비집계 열을 `SELECT`에 나열**</mark>: `SELECT dept_id, name, AVG(salary) FROM Emp GROUP BY dept_id;`처럼 쓰면 부서 10에 `Ann`과 `Bob` 두 이름이 있어 어느 하나를 출력할지 모호하므로 표준 SQL에서 오류가 난다. `SELECT`에는 오직 `GROUP BY`에 적은 열과 집계 함수만 올 수 있다.
 - **`= NULL` 비교와 `NOT IN (NULL 포함 서브쿼리)` 함정**: `col = NULL`은 항상 `UNKNOWN`이므로 반드시 `col IS NULL`을 쓴다. 또한 `x NOT IN (10, 20, NULL)`은 `(x != 10) AND (x != 20) AND (x != NULL)`로 풀려 결과가 항상 `UNKNOWN`(0행 반환!)이 되므로 `NULL`이 섞일 수 있을 때는 `NOT EXISTS`를 쓰거나 서브쿼리에서 `IS NOT NULL`을 걸어야 한다.
-- **`UPDATE`/`DELETE`에서 `WHERE` 생략**: 실수로 `WHERE`를 빼먹으면 조건 없이 전체 행이 덮어쓰이거나 삭제된다.
+- <mark>**`UPDATE`/`DELETE`에서 `WHERE` 생략**</mark>: 실수로 `WHERE`를 빼먹으면 조건 없이 전체 행이 덮어쓰이거나 삭제된다.
 
 <aside class="supplement">
 

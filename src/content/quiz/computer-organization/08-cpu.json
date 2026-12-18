@@ -32,7 +32,7 @@
       "id": "co-08-03",
       "type": "ox",
       "origin": "authored",
-      "question": "0으로 나누기(divide by zero)나 잘못된 연산코드(illegal opcode)에 의해 발생하는 예외는 CPU 외부 장치에서 오는 외부 인터럽트에 해당한다.",
+      "question": "0으로 나누기(divide by zero)나 잘못된 연산코드(illegal opcode) 때문에 생기는 예외는 CPU 외부 장치에서 오는 외부 인터럽트에 해당한다.",
       "answer": false,
       "explanation": "명령어 실행 과정에서 동기적으로 발생하는 오류는 외부 인터럽트가 아니라 내부 인터럽트(트랩, Trap)이다."
     },

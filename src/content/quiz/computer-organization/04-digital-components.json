@@ -48,7 +48,7 @@
         "현재 카운터 값이 1 증가한다."
       ],
       "answer": 2,
-      "explanation": "`Clear=0`이고 `Load`가 `Inc`보다 우선순위가 높으므로 `Load=1`에 의해 병렬 적재가 수행된다."
+      "explanation": "`Clear=0`이고 `Load`가 `Inc`보다 우선순위가 높으므로 `Load=1`이면 병렬 적재가 된다."
     },
     {
       "id": "co-04-05",
