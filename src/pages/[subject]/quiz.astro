@@ -29,7 +29,7 @@ for (const c of subject.chapters) {
     {items.length === 0 ? (
       <section aria-labelledby="empty-heading">
         <h2 id="empty-heading">문제</h2>
-        <p>이 과목에는 아직 등록된 문제가 없다. 단원이 작성되면 단원별 퀴즈가 여기에 모인다.</p>
+        <p>이 과목에는 아직 문제가 없다. 단원이 채워지면 퀴즈가 여기에 모인다.</p>
       </section>
     ) : (
       <>
@@ -43,7 +43,7 @@ for (const c of subject.chapters) {
             </select>
           </div>
           <div class="control-row">
-            <button type="button" class="btn" data-mode="all">선택 단원 전체</button>
+            <button type="button" class="btn" data-mode="all">고른 단원 전부</button>
             <button type="button" class="btn" data-mode="random">무작위 10문항</button>
             <button type="button" class="btn" data-mode="wrong">틀린 문제만 보기</button>
           </div>
