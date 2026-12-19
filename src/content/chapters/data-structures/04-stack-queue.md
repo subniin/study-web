@@ -23,7 +23,7 @@ sources: []
 
 top 값의 의미를 정해 두는 것이 구현의 첫 단계다. 위 코드는 "top은 마지막 원소의 인덱스, 비면 `-1`"이라는 규칙이어서 `push`는 `++top`으로 먼저 올린 뒤 쓰고, `pop`은 읽은 뒤 `top--`로 내린다. 규칙을 "top은 다음에 쓸 칸"으로 바꾸면 쓰기와 증가 순서가 뒤집히므로, 한 구현 안에서 하나의 규칙만 일관되게 쓴다. 가득 참 판정은 `top == CAP-1`, 빈 상태는 `top == -1`이다.
 
-![스택(LIFO)과 원형 <mark>큐</mark>(FIFO, 모듈러 연산) 구조 비교 및 <mark>후위 표기식</mark> 계산 흐름](../../../assets/chapters/data-structures/04-stack-queue.svg)
+![스택(LIFO)과 원형 큐(FIFO, 모듈러 연산) 구조 비교 및 후위 표기식 계산 흐름](../../../assets/chapters/data-structures/04-stack-queue.svg)
 
 ```c
 #define CAP 100

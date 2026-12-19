@@ -63,7 +63,7 @@ P는 경증과 중증 모두에서 Q보다 성공률이 높지만 전체로는 Q
 
 순위 자료나 이상점이 있는 자료에는 값 대신 순위로 상관을 계산하는 스피어만 순위상관계수를 쓰기도 한다.
 
-![산점도와 <mark>최소제곱</mark> 회귀직선(y_hat = b0 + b1 x), 피어슨 상관계수 r 및 <mark>결정계수</mark> R^2 시각화](../../../assets/chapters/statistics/04-bivariate-data.svg)
+![산점도와 최소제곱 회귀직선(y_hat = b0 + b1 x), 피어슨 상관계수 r 및 결정계수 R^2 시각화](../../../assets/chapters/statistics/04-bivariate-data.svg)
 
 $$
 r = \frac{s_{xy}}{s_x s_y} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2}\sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}

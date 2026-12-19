@@ -37,7 +37,7 @@ sources:
 
 특질이론은 성격을 안정된 내적 자질로 보고 개인 간 객관적 비교와 경험적·통계적 연구를 크게 진전시켰다.
 
-![성격 심리학 핵심 이론: Big Five(OCEAN) 5요인 특질 모델과 프로이트(원초아·자아·<mark>초자아</mark>)·에릭슨·아들러 비교](../../../assets/chapters/psychology/10-personality.svg)
+![성격 심리학 핵심 이론: Big Five(OCEAN) 5요인 특질 모델과 프로이트(원초아·자아·초자아)·에릭슨·아들러 비교](../../../assets/chapters/psychology/10-personality.svg)
 
 | 학자 / 모형 | 핵심 개념 및 구분 | 작동 원리 / 측정 특징 |
 |---|---|---|

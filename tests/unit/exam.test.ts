@@ -27,4 +27,17 @@ describe('extractExam terms', () => {
     assert.ok(terms[1].includes('<code>STA</code>'));
     assert.ok(terms.every((t) => !t.includes('$') && !t.includes('`')));
   });
+
+  it('collects mark terms, strips tags before length and period checks', () => {
+    const marked = `## 핵심 개념
+
+**<mark>초기화.</mark>** 그리고 <mark>드롭아웃</mark>과 **<mark>멤버 초기화 리스트(member initializer list)</mark>**
+
+## 핵심 요약
+
+- 요약
+`;
+    const { terms } = extractExam(marked);
+    assert.deepEqual(terms, ['드롭아웃', '멤버 초기화 리스트(member initializer list)']);
+  });
 });

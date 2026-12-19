@@ -32,7 +32,7 @@ export const GET: APIRoute = async () => {
       id: c.id,
       title: c.data.title,
       subjectName: subjects.find((s) => s.slug === c.data.subject)?.name ?? c.data.subject,
-      headings: [...body.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1]).join(' '),
+      headings: [...body.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1].replace(/<[^>]+>/g, '')).join(' '),
       text: `${c.data.summary} ${plain(body)}`,
       href: chapterUrl(c.data.subject, chapterSlug(c.id)),
     });

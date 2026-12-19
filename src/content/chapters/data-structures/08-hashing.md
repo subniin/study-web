@@ -46,7 +46,7 @@ sources: []
 
 각 칸이 연결 리스트의 머리를 가리킨다. 충돌한 키는 같은 리스트에 이어 붙인다.
 
-![해시 테이블의 충돌 해결 기법 비교: 분리 체이닝(Chaining) vs <mark>개방 주소법</mark>(선형·이차·이중 해싱)](../../../assets/chapters/data-structures/08-hashing.svg)
+![해시 테이블의 충돌 해결 기법 비교: 분리 체이닝(Chaining) vs 개방 주소법(선형·이차·이중 해싱)](../../../assets/chapters/data-structures/08-hashing.svg)
 
 ```c
 typedef struct E { int key; struct E *next; } E;

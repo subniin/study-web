@@ -30,7 +30,7 @@ sources:
 
 $n = 4$, $p = 0.5$의 분포를 쓰면 $P(X = 0, 1, 2, 3, 4) = \tfrac{1}{16}, \tfrac{4}{16}, \tfrac{6}{16}, \tfrac{4}{16}, \tfrac{1}{16}$이고 합이 $1$이다. $p = 0.5$이면 좌우 대칭, $p < 0.5$이면 오른쪽 꼬리가 긴 모양, $p > 0.5$이면 왼쪽 꼬리가 긴 모양이다.
 
-![3대 이산 확률분포(이항분포, 초기하분포, 포아송분포) 조건·PMF·<mark>기댓값</mark>·분산 비교](../../../assets/chapters/statistics/06-discrete-distributions.svg)
+![3대 이산 확률분포(이항분포, 초기하분포, 포아송분포) 조건·PMF·기댓값·분산 비교](../../../assets/chapters/statistics/06-discrete-distributions.svg)
 
 $$
 P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x} \qquad (x = 0, 1, \dots, n)

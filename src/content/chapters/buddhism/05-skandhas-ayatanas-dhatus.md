@@ -25,7 +25,7 @@ sources:
 
 붓다가 인간과 세계를 분석한 세 가지 틀을 **삼과설(三科說)**이라 한다.
 
-![불교 존재 분석 삼과설(오온 5, <mark>십이처</mark> 12, <mark>십팔계</mark> 18) 확장 구조와 무아(無我) 통찰 연결](../../../assets/chapters/buddhism/05-skandhas-ayatanas-dhatus.svg)
+![불교 존재 분석 삼과설(오온 5, 십이처 12, 십팔계 18) 확장 구조와 무아(無我) 통찰 연결](../../../assets/chapters/buddhism/05-skandhas-ayatanas-dhatus.svg)
 
 | 분류 체계 | 요소 개수 | 나누는 관점과 구성 공식 | 주된 분석 초점 |
 |---|---|---|---|
