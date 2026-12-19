@@ -57,6 +57,28 @@
       "question": "모든 진릿값 조합에서 항상 참(T)이 되는 합성명제를 무엇이라 부르는가?",
       "answer": "항진명제 (Tautology)",
       "explanation": "구성 명제의 진릿값과 무관하게 항상 참인 명제를 항진명제(tautology)라 한다."
+    },
+    {
+      "id": "dm-02-06",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "$(p \\oplus q) \\oplus p$와 논리적으로 동치인 식은?",
+      "choices": [
+        "$q$",
+        "$p$",
+        "$p \\land q$",
+        "$\\neg q$"
+      ],
+      "answer": 0,
+      "explanation": "배타적 논리합은 결합·교환이 되고 $p \\oplus p$는 항상 거짓이므로 $(p \\oplus p) \\oplus q = q$이다."
+    },
+    {
+      "id": "dm-02-07",
+      "type": "ox",
+      "origin": "past-exam",
+      "question": "$\\forall x\\, P(x)$의 부정은 $\\exists x\\, \\neg P(x)$이다.",
+      "answer": true,
+      "explanation": "전칭 명제가 거짓이려면 성질을 만족하지 않는 원소가 하나라도 있으면 되므로 부정은 존재 한정과 부정이다."
     }
   ]
 }

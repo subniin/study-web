@@ -57,6 +57,34 @@
       "question": "전체집합 $U$의 부분집합 $A$에 대해 원소가 $A$에 속하면 $1$, 속하지 않으면 $0$을 반환하는 함수의 이름을 쓰라.",
       "answer": "특성함수 (Characteristic Function)",
       "explanation": "집합 소속 여부를 1과 0으로 나타내는 함수를 특성함수($\\chi_A$)라 한다."
+    },
+    {
+      "id": "dm-07-06",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "$f:\\mathbb{N}\\to\\mathbb{R}$, $f(n)=\\sqrt{n}+1$의 성질로 옳은 것은? 여기서 $\\mathbb{N}=\\{1,2,3,\\dots\\}$이다.",
+      "choices": [
+        "단사이지만 전사가 아니다.",
+        "단사이고 전사이다.",
+        "전사이지만 단사가 아니다.",
+        "단사도 전사도 아니다."
+      ],
+      "answer": 0,
+      "explanation": "$n$이 다르면 $\\sqrt{n}$도 달라 단사이다. 함숫값은 항상 2 이상이므로 $0$ 같은 실수는 상이 아니어서 전사가 아니다."
+    },
+    {
+      "id": "dm-07-07",
+      "type": "choice",
+      "origin": "past-exam",
+      "question": "$f:\\mathbb{Z}\\to\\mathbb{Z}$, $f(x)=x+3$의 역함수는?",
+      "choices": [
+        "$f^{-1}(x)=x+3$",
+        "$f^{-1}(x)=x-3$",
+        "$f^{-1}(x)=3-x$",
+        "$f^{-1}(x)=3x$"
+      ],
+      "answer": 1,
+      "explanation": "$f$는 모든 정수에 3을 더하므로 되돌리려면 3을 빼야 한다. $f(f^{-1}(x))=x$이다."
     }
   ]
 }
