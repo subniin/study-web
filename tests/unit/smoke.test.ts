@@ -39,6 +39,8 @@ describe('subjects.json invariants', () => {
         name: string;
         subtitle?: string;
         grade: string;
+        year: number | null;
+        semester: number | null;
         chapters: Array<{ slug: string; order: number; title: string }>;
       }>;
     };
@@ -57,5 +59,46 @@ describe('subjects.json invariants', () => {
     const graphics = data.subjects.find((s) => s.slug === 'computer-graphics');
     assert.ok(graphics);
     assert.equal(graphics.subtitle, '이미지 분류와 CNN');
+  });
+
+  it('assigns curriculum year and semester, leaving unmatched subjects ungrouped', async () => {
+    const raw = await readFile(path.join(process.cwd(), 'src', 'data', 'subjects.json'), 'utf8');
+    const data = JSON.parse(raw) as {
+      subjects: Array<{ slug: string; name: string; year: number | null; semester: number | null }>;
+    };
+
+    const expected: Record<string, [number, number] | null> = {
+      'advanced-programming': [1, 2],
+      'discrete-math': [1, 2],
+      'linear-algebra': [1, 2],
+      'computer-organization': [2, 1],
+      'data-structures': [2, 1],
+      statistics: [2, 1],
+      algorithms: [2, 2],
+      'programming-languages': [2, 2],
+      'system-software': [2, 2],
+      databases: [3, 1],
+      'computer-graphics': [3, 1],
+      'operating-systems': [3, 1],
+      'data-comm': [3, 2],
+      'computer-networks': [4, 1],
+      'machine-learning': [4, 1],
+      'deep-learning': [4, 2],
+      psychology: null,
+      buddhism: null,
+      'autonomous-things': null,
+      extras: null,
+    };
+
+    for (const subject of data.subjects) {
+      const want = expected[subject.slug];
+      assert.notEqual(want, undefined, `missing expected mapping for ${subject.slug}`);
+      if (want === null) {
+        assert.equal(subject.year, null, subject.slug);
+        assert.equal(subject.semester, null, subject.slug);
+      } else {
+        assert.deepEqual([subject.year, subject.semester], want, subject.slug);
+      }
+    }
   });
 });

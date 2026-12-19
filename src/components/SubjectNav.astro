@@ -1,5 +1,5 @@
 ---
-import { groups } from '../lib/subjects.ts';
+import { yearGroups } from '../lib/subjects.ts';
 import { subjectUrl } from '../lib/url.ts';
 import Icon from './Icon.astro';
 
@@ -18,7 +18,7 @@ const { current } = Astro.props;
 
   <div class="subject-aside">
     <nav aria-label="과목 탭">
-      {groups.map((g) => (
+      {yearGroups.map((g) => (
         <div class="nav-group">
           <p class="nav-group-label">{g.label}</p>
           <ul>
@@ -39,7 +39,7 @@ const { current } = Astro.props;
       <button type="button" class="btn" id="subject-close"><Icon name="close" /> 닫기</button>
     </div>
     <nav aria-label="과목 목록">
-      {groups.map((g) => (
+      {yearGroups.map((g) => (
         <div class="nav-group">
           <p class="nav-group-label">{g.label}</p>
           <ul>

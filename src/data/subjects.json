@@ -14,6 +14,8 @@
       "name": "데이터통신입문",
       "group": "systems-networks",
       "grade": "A",
+      "year": 3,
+      "semester": 2,
       "description": "물리 계층 신호 해석부터 데이터링크 오류 제어, 다중 접속, Ethernet과 WLAN까지 통신 원리를 다룬다.",
       "coverageNote": "강의 교안 전체와 과제를 바탕으로 정리하고, Fourier 직관, 전송률 계산, CRC, 슬라이딩 윈도우 유도를 보충한다.",
       "chapters": [
@@ -40,6 +42,8 @@
       "name": "컴퓨터네트워크",
       "group": "systems-networks",
       "grade": "A",
+      "year": 4,
+      "semester": 1,
       "description": "응용 계층 프로토콜, 신뢰 전송과 TCP 혼잡 제어, IP 주소와 라우팅, SDN까지 인터넷 구조를 다룬다.",
       "coverageNote": "강의 교안 전체와 과제를 바탕으로 정리하고, 영어 용어 해설과 서브네팅, Dijkstra, cwnd 풀이를 보충한다.",
       "chapters": [
@@ -67,6 +71,8 @@
       "name": "운영체제",
       "group": "systems-networks",
       "grade": "A",
+      "year": 3,
+      "semester": 1,
       "description": "프로세스와 스레드, CPU 스케줄링, 동기화와 데드락, 메모리 가상화와 PintOS 실습을 다룬다.",
       "coverageNote": "강의 교안과 C 과제를 바탕으로 정리하고, 주소 변환, 페이지 교체, MLFQ 추적을 보충한다. 파일 시스템은 원본 자료 범위 밖이다.",
       "chapters": [
@@ -89,6 +95,8 @@
       "name": "컴퓨터구성",
       "group": "systems-networks",
       "grade": "B",
+      "year": 2,
+      "semester": 1,
       "description": "디지털 논리회로, 데이터 표현, 레지스터 전송, 기본 컴퓨터 구조와 CPU, 입출력을 다룬다.",
       "coverageNote": "1~5장 교안과 실습을 바탕으로 작성하며, 8장 CPU와 9장 입출력 설명을 보충한다. 6장과 7장은 원본 자료가 없다.",
       "chapters": [
@@ -108,6 +116,8 @@
       "name": "시스템소프트웨어",
       "group": "systems-networks",
       "grade": "C",
+      "year": 2,
+      "semester": 2,
       "description": "SIC/XE 머신 구조, 명령어와 주소 지정, Two-Pass Assembler, Loader와 Linker, CPU 시뮬레이터를 다룬다.",
       "coverageNote": "주간 실습 5개와 중간/기말 프로젝트를 기준으로 범위를 잡았으며, 이론 설명과 Loader/Linker 단원을 보충한다.",
       "chapters": [
@@ -124,6 +134,8 @@
       "name": "알고리즘",
       "group": "programming-theory",
       "grade": "A",
+      "year": 2,
+      "semester": 2,
       "description": "점근 복잡도, 정렬, 동적 계획법과 그리디, 균형 탐색 트리, 문자열 매칭, 기하, 그래프와 BWT를 다룬다.",
       "coverageNote": "강의 교안과 녹음 정리를 바탕으로 작성하며, DP 점화식, Red-Black 삭제, KMP 실패 함수 추적을 보충한다.",
       "chapters": [
@@ -144,6 +156,8 @@
       "name": "데이터베이스",
       "group": "programming-theory",
       "grade": "A",
+      "year": 3,
+      "semester": 1,
       "description": "데이터 모델링, 관계 모델과 관계 연산, SQL, 정규화, 회복과 병행 제어, 보안과 응용 기술을 다룬다.",
       "coverageNote": "강의 교안 14개 전체를 바탕으로 정리하고, 정규화 판정과 직렬 가능성 판정 절차 및 연습 문제를 새로 작성한다.",
       "chapters": [
@@ -166,6 +180,8 @@
       "name": "자료구조",
       "group": "programming-theory",
       "grade": "C",
+      "year": 2,
+      "semester": 1,
       "description": "재귀와 포인터, 배열과 다항식, 연결 리스트, 스택과 큐, 트리, 힙, 그래프, 해싱을 다룬다.",
       "coverageNote": "과제에서 재귀, 포인터, 다항식 범위가 확인되었으며, 나머지 단원은 일반 교과 순서에 따라 보충한다.",
       "chapters": [
@@ -184,6 +200,8 @@
       "name": "심화프로그래밍",
       "group": "programming-theory",
       "grade": "C",
+      "year": 1,
+      "semester": 2,
       "description": "C++ 입출력과 제어문, 문자열, 함수 중복, 클래스와 동적 메모리, 상속과 다형성, 템플릿과 STL, 파일 입출력을 다룬다.",
       "coverageNote": "입출력, 문자열, 함수 중복, 파일 입출력이 과제에서 확인되었으며, 클래스부터 STL까지는 교과 순서에 따라 보충한다.",
       "chapters": [
@@ -202,6 +220,8 @@
       "name": "프로그래밍언어론",
       "group": "programming-theory",
       "grade": "C",
+      "year": 2,
+      "semester": 2,
       "description": "형식 문법과 파서, AST와 Language S, 인터프리터, 타입 검사, 함수 호출 스택, 스코프와 의미론을 다룬다.",
       "coverageNote": "과제 5개와 Java 구현 코드를 기준으로 범위를 잡았으며, 이론 교안이 없는 EBNF, 스코프, 의미론 설명을 보충한다.",
       "chapters": [
@@ -218,6 +238,8 @@
       "name": "딥러닝입문",
       "group": "ai-data",
       "grade": "A",
+      "year": 4,
+      "semester": 2,
       "description": "신경망 기초와 역전파, 정규화와 최적화, CNN, RNN과 LSTM, Transformer, VAE, GAN과 Diffusion을 다룬다.",
       "coverageNote": "강의 교안 19개와 과제, 중간 분석을 바탕으로 정리하고, 기말 범위(L09~L18) 연습 문제와 핵심 수식 유도를 보충한다.",
       "chapters": [
@@ -246,6 +268,8 @@
       "name": "머신러닝",
       "group": "ai-data",
       "grade": "A",
+      "year": 4,
+      "semester": 1,
       "description": "Python 데이터 도구, 지도/비지도 학습, 앙상블, 텍스트 처리, 신경망과 강화학습 기초를 다룬다.",
       "coverageNote": "강의 교안과 주차별 실습을 바탕으로 정리하고, SVM 마진 유도, MDP와 Q-learning 손계산, 기말 문제를 보충한다.",
       "chapters": [
@@ -271,6 +295,8 @@
       "subtitle": "이미지 분류와 CNN",
       "group": "ai-data",
       "grade": "B",
+      "year": 3,
+      "semester": 1,
       "description": "강의 실제 주제에 맞춰 kNN, 선형 분류기(SVM, Softmax), CNN 구조와 파라미터 계산, PyTorch 실습을 다룬다.",
       "coverageNote": "원본 강의 교안이 렌더링 파이프라인이 아니라 이미지 분류와 CNN을 다루므로 실제 강의 내용에 맞춰 구성하고 kNN 개념과 학습 루프를 보충한다.",
       "chapters": [
@@ -286,6 +312,8 @@
       "name": "이산수학",
       "group": "math",
       "grade": "B",
+      "year": 1,
+      "semester": 2,
       "description": "수의 표현, 명제 논리, 증명 기법, 집합, 행렬, 관계, 함수, 그래프와 트리를 다룬다.",
       "coverageNote": "이미지 교안과 예제를 직접 확인해 정리하며, 증명 전략, 폐포와 동치관계 풀이, 자주 틀리는 유형을 보충한다.",
       "chapters": [
@@ -305,6 +333,8 @@
       "name": "공학선형대수학",
       "group": "math",
       "grade": "C",
+      "year": 1,
+      "semester": 2,
       "description": "행렬과 연립방정식, 행렬식, 벡터공간, 선형변환, 고윳값과 고유벡터, 복소벡터공간, 이차형식을 다룬다.",
       "coverageNote": "강의 범위 미확인, 교재 차례 기준으로 범위를 구성했으며 개념 설명과 새 예제를 보충한다.",
       "chapters": [
@@ -322,6 +352,8 @@
       "name": "확률및통계학입문",
       "group": "math",
       "grade": "C",
+      "year": 2,
+      "semester": 1,
       "description": "기술통계, 확률과 분포, 표본 분포, 추정과 가설검정, 범주형 자료, 회귀와 분산분석을 다룬다.",
       "coverageNote": "강의 범위 미확인, 교재 차례 기준으로 범위를 구성했으며 검정 선택 기준과 새 예제를 보충한다.",
       "chapters": [
@@ -346,6 +378,8 @@
       "name": "사람의 마음 알기",
       "group": "humanities",
       "grade": "A",
+      "year": null,
+      "semester": null,
       "description": "심리학의 관점, 생물학적 기초, 동기와 정서, 공감, 진화심리학, 성격, 학습, 사회적 영향과 중독을 다룬다.",
       "coverageNote": "강의 교안 13개와 01~07 기존 정리본을 대조해 작성하며, 09~14 단원 정리와 연습 문제를 보충한다.",
       "chapters": [
@@ -369,6 +403,8 @@
       "name": "불교와인간",
       "group": "humanities",
       "grade": "B",
+      "year": null,
+      "semester": null,
       "description": "종교의 의미, 부처 당시 인도 사회, 부처의 생애, 사성제, 오온과 12처와 18계를 다룬다.",
       "coverageNote": "요점 교안과 출제 경향을 바탕으로 작성하고, 압축된 개념의 서술형 해설과 원어 및 한자 풀이를 보충한다.",
       "chapters": [
@@ -384,6 +420,8 @@
       "name": "자율사물입문",
       "group": "design-extras",
       "grade": "C",
+      "year": null,
+      "semester": null,
       "description": "로봇과 AI, Arduino 회로 기초, 3D 프린팅, 현미경과 나노 소재, 산업혁명과 설비 예지보전을 다룬다.",
       "coverageNote": "기말 출제 주제를 기준으로 범위를 구성했으며, 각 주제의 개념 설명을 새로 보충한다.",
       "chapters": [
@@ -400,6 +438,8 @@
       "subtitle": "코딩 테스트와 토익",
       "group": "design-extras",
       "grade": "C",
+      "year": null,
+      "semester": null,
       "description": "코딩 테스트 핵심 알고리즘 유형 8개와 토익 시험 구성 및 파트별 학습 전략을 정리한다.",
       "coverageNote": "교재 2권의 차례를 기준으로 범위를 구성했으며, 원문 문장이나 문제를 옮기지 않고 독창적인 예제와 전략으로 작성한다.",
       "chapters": [

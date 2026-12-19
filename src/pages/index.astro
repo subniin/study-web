@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StudyStage from '../components/StudyStage.astro';
 import Icon from '../components/Icon.astro';
-import { groups, subjects } from '../lib/subjects.ts';
+import { subjects, yearGroups } from '../lib/subjects.ts';
 import { chapterUrl, subjectUrl } from '../lib/url.ts';
 import { chapterSlug } from '../lib/content.ts';
 
@@ -42,7 +42,7 @@ const chapterIndex = Object.fromEntries(
 
     <section aria-labelledby="catalog-heading" class="catalog">
       <h2 id="catalog-heading" class="display">과목</h2>
-      {groups.map((g) => (
+      {yearGroups.map((g) => (
         <div class:list={['subject-group', 'block', `block--${g.block}`]}>
           <div class="group-head">
             <p class="eyebrow">{g.items.length}개 과목</p>
@@ -54,6 +54,7 @@ const chapterIndex = Object.fromEntries(
                 <div class="subject-main">
                   <a href={subjectUrl(s.slug)}>{s.name}</a>
                   {s.subtitle && <span> ({s.subtitle})</span>}
+                  {s.semester && <span> {s.semester}학기</span>}
                 </div>
                 <div class="subject-progress">
                   <progress max={s.chapters.length} value="0" aria-label={`${s.name} 학습 진도`}></progress>
