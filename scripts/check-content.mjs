@@ -41,6 +41,8 @@ export const MIN_CHOICE_ITEMS_FOR_BALANCE = 5;
 export const MAX_CHOICE_ANSWER_RATIO = 0.4;
 
 const VALID_GRADES = new Set(['A', 'B', 'C']);
+const VALID_YEARS = new Set([1, 2, 3, 4]);
+const VALID_SEMESTERS = new Set([1, 2]);
 const VALID_COVERAGE = new Set(['source', 'mixed', 'supplement']);
 const VALID_QUIZ_TYPES = new Set(['choice', 'ox', 'short']);
 const VALID_QUIZ_ORIGINS = new Set(['authored', 'past-exam', 'assignment']);
@@ -365,6 +367,20 @@ export async function validateContent(options = {}) {
 
       if (!VALID_GRADES.has(subject.grade)) {
         errors.push(`Invalid grade for ${subject.slug}: ${subject.grade}`);
+      }
+
+      const yearMissing = subject.year === undefined;
+      const semesterMissing = subject.semester === undefined;
+      if (yearMissing || semesterMissing) {
+        errors.push(`Subject ${subject.slug} must include year and semester (use null when unmatched)`);
+      } else if (subject.year === null || subject.semester === null) {
+        if (subject.year !== null || subject.semester !== null) {
+          errors.push(`Subject ${subject.slug} must set both year and semester, or both null`);
+        }
+      } else if (!VALID_YEARS.has(subject.year) || !VALID_SEMESTERS.has(subject.semester)) {
+        errors.push(
+          `Invalid year/semester for ${subject.slug}: ${String(subject.year)}-${String(subject.semester)}`,
+        );
       }
 
       const chapterSlugs = new Set();
