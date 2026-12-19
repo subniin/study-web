@@ -80,6 +80,24 @@ const quizItems = quizData?.items ?? [];
 
   initFigures(document.querySelector('article')!);
   initToc(document.querySelector<HTMLElement>('.toc-list')!);
+
+  const inlineMathLabel = '수식, 가로로 움직여 볼 수 있음';
+  const syncInlineMathScroll = () => {
+    document.querySelectorAll<HTMLElement>('.prose .katex').forEach((el) => {
+      if (el.parentElement?.classList.contains('katex-display')) return;
+      if (el.clientWidth === 0) return;
+      const overflows = el.scrollWidth > el.clientWidth + 1;
+      if (overflows) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', inlineMathLabel);
+      } else if (el.getAttribute('aria-label') === inlineMathLabel) {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    });
+  };
   const figureDialog = document.querySelector<HTMLDialogElement>('#figure-dialog')!;
   figureDialog.addEventListener('click', (e) => {
     if (e.target === figureDialog) figureDialog.close();
@@ -101,13 +119,39 @@ const quizItems = quizData?.items ?? [];
     store.update((p) => toggleComplete(p, key));
     sync();
   });
+
+  syncInlineMathScroll();
+  window.addEventListener('resize', syncInlineMathScroll);
+  document.querySelector('main')?.addEventListener('click', () => {
+    requestAnimationFrame(syncInlineMathScroll);
+  });
+  await document.fonts?.ready;
+  syncInlineMathScroll();
 </script>
 
 <style>
   h1 {
-    font-size: clamp(34px, 4.4vw, 52px);
+    font-size: clamp(28px, 6.4vw, 52px);
   }
   .complete {
     margin: 1.75rem 0 0;
+  }
+  .complete .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  @media (max-width: 639px) {
+    header.block {
+      padding-block: 32px;
+    }
+    header.block h1 {
+      margin-bottom: 0.85rem;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1024px) {
+    header.block h1 {
+      font-size: clamp(30px, 4vw, 44px);
+    }
   }
 </style>

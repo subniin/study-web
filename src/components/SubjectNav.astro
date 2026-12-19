@@ -78,6 +78,28 @@ const { current } = Astro.props;
   .subject-aside {
     display: none;
   }
+  @media (min-width: 640px) {
+    :global(.study-layout--with-toc) .subject-mobile-bar {
+      display: none;
+    }
+    :global(.study-layout--with-toc) .subject-aside {
+      display: block;
+      max-height: calc(100dvh - var(--header-height) - 2rem);
+      padding: 14px 10px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      border-radius: 20px;
+      background-color: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-specular), var(--glass-shadow-sm);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+    }
+    :global(.study-layout--with-toc) .subject-nav-wrap {
+      position: sticky;
+      top: calc(var(--header-height) + 1rem);
+    }
+  }
   @media (min-width: 768px) {
     .subject-mobile-bar {
       display: none;
