@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SubjectHero from '../../components/SubjectHero.astro';
 import Icon from '../../components/Icon.astro';
-import { subjects, GRADE_LABEL } from '../../lib/subjects.ts';
+import { subjects } from '../../lib/subjects.ts';
 import { chapterUrl } from '../../lib/url.ts';
 import { writtenChapters, chapterSlug } from '../../lib/content.ts';
 
@@ -17,13 +17,6 @@ const written = new Map((await writtenChapters(subject.slug)).map((c) => [chapte
 <Base title={subject.name} description={subject.description} subject={subject.slug}>
   <main id="main-content" class="prose prose--wide" data-subject={subject.slug} data-total={subject.chapters.length}>
     <SubjectHero subject={subject} active="study" />
-
-    <section aria-labelledby="coverage-heading" class="coverage">
-      <h2 id="coverage-heading">자료 범위</h2>
-      <p><strong>{GRADE_LABEL[subject.grade]}</strong></p>
-      <p>{subject.coverageNote}</p>
-      <p class="text-muted">{subject.chapters.length}개 단원</p>
-    </section>
 
     <section aria-labelledby="chapters-heading">
       <h2 id="chapters-heading">단원 목록</h2>
@@ -73,9 +66,6 @@ const written = new Map((await writtenChapters(subject.slug)).map((c) => [chapte
 </script>
 
 <style>
-  .coverage p {
-    margin-bottom: 0.5rem;
-  }
   .chapter-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

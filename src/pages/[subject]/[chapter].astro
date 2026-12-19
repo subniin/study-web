@@ -6,14 +6,15 @@ import Toc from '../../components/Toc.astro';
 import Quiz from '../../components/Quiz.astro';
 import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
-import { getGroup, getSubject } from '../../lib/subjects.ts';
+import { getGroup, getSubject, subjects } from '../../lib/subjects.ts';
 import { chapterUrl } from '../../lib/url.ts';
 import { writtenChapters, chapterSlug } from '../../lib/content.ts';
 
 export async function getStaticPaths() {
   const chapters = await getCollection('chapters');
   const quizzes = new Map((await getCollection('quiz')).map((q) => [q.id, q.data]));
-  return chapters.map((entry) => ({
+  const active = new Set(subjects.map((s) => s.slug));
+  return chapters.filter((entry) => active.has(entry.data.subject)).map((entry) => ({
     params: { subject: entry.data.subject, chapter: chapterSlug(entry.id) },
     props: { entry, quizData: quizzes.get(entry.id) ?? null },
   }));

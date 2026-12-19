@@ -24,7 +24,9 @@ export const GET: APIRoute = async () => {
     href: subjectUrl(s.slug),
   }));
 
+  const active = new Set(subjects.map((s) => s.slug));
   for (const c of await getCollection('chapters')) {
+    if (!active.has(c.data.subject)) continue;
     const body = c.body ?? '';
     docs.push({
       id: c.id,

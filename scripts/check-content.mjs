@@ -20,10 +20,6 @@ export const EXPECTED_SUBJECT_SLUGS = [
   'discrete-math',
   'linear-algebra',
   'statistics',
-  'psychology',
-  'buddhism',
-  'autonomous-things',
-  'extras',
 ];
 
 export const EXCLUDED_D_GRADE_SLUGS = [
@@ -34,8 +30,15 @@ export const EXCLUDED_D_GRADE_SLUGS = [
   'meditation',
 ];
 
-export const EXPECTED_SUBJECT_COUNT = 20;
-export const EXPECTED_CHAPTER_COUNT = 204;
+export const EXCLUDED_SUBJECT_SLUGS = [
+  'psychology',
+  'buddhism',
+  'autonomous-things',
+  'extras',
+];
+
+export const EXPECTED_SUBJECT_COUNT = 16;
+export const EXPECTED_CHAPTER_COUNT = 171;
 export const MIN_QUIZ_QUESTIONS = 5;
 export const MIN_CHOICE_ITEMS_FOR_BALANCE = 5;
 export const MAX_CHOICE_ANSWER_RATIO = 0.4;
@@ -357,6 +360,9 @@ export async function validateContent(options = {}) {
       if (EXCLUDED_D_GRADE_SLUGS.includes(subject.slug)) {
         errors.push(`Excluded D-grade subject must not appear in subjects.json: ${subject.slug}`);
       }
+      if (EXCLUDED_SUBJECT_SLUGS.includes(subject.slug)) {
+        errors.push(`Excluded subject must not appear in subjects.json: ${subject.slug}`);
+      }
       if (!expectedSet.has(subject.slug)) {
         errors.push(`Unexpected subject slug in subjects.json: ${subject.slug}`);
       }
@@ -425,12 +431,13 @@ export async function validateContent(options = {}) {
     } else {
       sourcesMap = sourcesJson.sources;
       const expectedSlugSet = new Set(EXPECTED_SUBJECT_SLUGS);
+      const archivedSlugSet = new Set(EXCLUDED_SUBJECT_SLUGS);
       for (const [id, entry] of Object.entries(sourcesMap)) {
         if (!entry || typeof entry !== 'object') {
           errors.push(`sources.json entry "${id}" must be an object`);
           continue;
         }
-        if (!expectedSlugSet.has(entry.subject)) {
+        if (!expectedSlugSet.has(entry.subject) && !archivedSlugSet.has(entry.subject)) {
           errors.push(`sources.json entry "${id}" has unknown subject "${String(entry.subject)}"`);
         }
         if (typeof entry.label !== 'string' || entry.label.trim().length === 0) {
@@ -472,7 +479,10 @@ export async function validateContent(options = {}) {
       errors.push(`Missing quiz JSON for chapter: ${key}`);
     }
     if (plannedChapterKeys.size > 0 && !plannedChapterKeys.has(key)) {
-      errors.push(`Authored chapter not registered in subjects.json: ${key}`);
+      const subjectFromPath = key.split('/')[0];
+      if (!EXCLUDED_SUBJECT_SLUGS.includes(subjectFromPath)) {
+        errors.push(`Authored chapter not registered in subjects.json: ${key}`);
+      }
     }
   }
 

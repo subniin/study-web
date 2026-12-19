@@ -8,7 +8,9 @@ import { chapterUrl, subjectUrl } from '../lib/url.ts';
 import { chapterSlug } from '../lib/content.ts';
 
 const totalChapters = subjects.reduce((n, s) => n + s.chapters.length, 0);
-const written = await getCollection('chapters');
+const written = (await getCollection('chapters')).filter((c) =>
+  subjects.some((s) => s.slug === c.data.subject),
+);
 // key -> display info for "이어서 학습"
 const chapterIndex = Object.fromEntries(
   written.map((c) => [
