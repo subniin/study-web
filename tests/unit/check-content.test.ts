@@ -175,13 +175,13 @@ async function createFixtureRoot(options?: {
 }
 
 describe('scripts/check-content.mjs', () => {
-  it('passes valid incremental fixture and fails --strict until all 204 chapters exist', async () => {
+  it('passes valid incremental fixture and fails --strict until all 171 chapters exist', async () => {
     const tmpDir = await createFixtureRoot();
     try {
       const inc = (await validateContent({ root: tmpDir, strict: false })) as ValidateResult;
       assert.equal(inc.ok, true, `Expected valid fixture to pass, got: ${inc.errors.join('; ')}`);
-      assert.equal(inc.stats.subjects, 20);
-      assert.equal(inc.stats.plannedChapters, 204);
+      assert.equal(inc.stats.subjects, 16);
+      assert.equal(inc.stats.plannedChapters, 171);
       assert.equal(inc.stats.authoredChapters, 1);
 
       const strictRes = (await validateContent({ root: tmpDir, strict: true })) as ValidateResult;

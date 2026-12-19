@@ -31,7 +31,7 @@ describe('url helpers', () => {
 });
 
 describe('subjects.json invariants', () => {
-  it('contains exactly 20 active subjects and 204 chapters without D-grade subjects', async () => {
+  it('contains exactly 16 active subjects and 171 chapters without D-grade subjects', async () => {
     const raw = await readFile(path.join(process.cwd(), 'src', 'data', 'subjects.json'), 'utf8');
     const data = JSON.parse(raw) as {
       subjects: Array<{
@@ -45,16 +45,19 @@ describe('subjects.json invariants', () => {
       }>;
     };
 
-    assert.equal(data.subjects.length, 20);
+    assert.equal(data.subjects.length, 16);
 
     const slugs = new Set(data.subjects.map((s) => s.slug));
-    assert.equal(slugs.size, 20);
+    assert.equal(slugs.size, 16);
     for (const excluded of EXCLUDED_D_GRADE_SLUGS) {
       assert.equal(slugs.has(excluded), false, `D-grade subject ${excluded} must be excluded`);
     }
+    for (const excluded of ['psychology', 'buddhism', 'autonomous-things', 'extras']) {
+      assert.equal(slugs.has(excluded), false, `subject ${excluded} must be excluded`);
+    }
 
     const totalChapters = data.subjects.reduce((sum, s) => sum + s.chapters.length, 0);
-    assert.equal(totalChapters, 204);
+    assert.equal(totalChapters, 171);
 
     const graphics = data.subjects.find((s) => s.slug === 'computer-graphics');
     assert.ok(graphics);
@@ -84,10 +87,6 @@ describe('subjects.json invariants', () => {
       'computer-networks': [4, 1],
       'machine-learning': [4, 1],
       'deep-learning': [4, 2],
-      psychology: null,
-      buddhism: null,
-      'autonomous-things': null,
-      extras: null,
     };
 
     for (const subject of data.subjects) {

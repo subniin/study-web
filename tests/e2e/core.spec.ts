@@ -22,7 +22,7 @@ const SAMPLE_CHAPTERS = [
   '/databases/07-sql/', // A, code/table-heavy
   '/discrete-math/06-relations/', // B, math-heavy
   '/computer-graphics/03-cnn-basics/', // B, code/math
-  '/buddhism/04-four-noble-truths/', // B, humanities
+  '/computer-organization/01-logic-gates-boolean/', // B, systems
   '/linear-algebra/05-eigenvalues-eigenvectors/', // C, math-heavy
   '/statistics/10-hypothesis-testing/', // C, math-heavy
   '/advanced-programming/07-template-stl/', // C, code-heavy
@@ -53,17 +53,17 @@ async function seriousViolations(page: Page) {
     .map((v) => `${v.id}: ${v.nodes[0]?.html}`);
 }
 
-test('all 20 subject tabs open with all 204 chapters authored and sub tabs working', async ({ page }) => {
-  expect(data.subjects).toHaveLength(20);
+test('all 16 subject tabs open with all 171 chapters authored and sub tabs working', async ({ page }) => {
+  expect(data.subjects).toHaveLength(16);
   const totalChapters = data.subjects.reduce((n, s) => n + s.chapters.length, 0);
-  expect(totalChapters).toBe(204);
+  expect(totalChapters).toBe(171);
 
   for (const s of data.subjects) {
     await page.goto(`/${s.slug}/`);
     await expect(page.getByRole('heading', { level: 1, name: s.name })).toBeVisible();
     await expect(page.getByRole('navigation', { name: '과목 탭' }).locator('[aria-current="page"]')).toHaveText(s.name);
     await expect(page.locator('.chapter-row.planned')).toHaveCount(0);
-    await expect(page.getByText(`${s.chapters.length}개 단원`, { exact: true })).toBeVisible();
+    await expect(page.locator('.done-line')).toContainText(`${s.chapters.length}단원`);
     for (const sub of ['quiz', 'exam']) {
       const res = await page.goto(`/${s.slug}/${sub}/`);
       expect(res?.status(), `${s.slug}/${sub}`).toBe(200);
@@ -191,8 +191,8 @@ test('search finds chapters across newly authored A/B/C subjects', async ({ page
   await page.getByRole('searchbox').fill('고윳값을');
   await expect(dialog.getByRole('link', { name: /공학선형대수학/ }).first()).toBeVisible();
 
-  await page.getByRole('searchbox').fill('사성제를');
-  await expect(dialog.getByRole('link', { name: /불교와인간/ }).first()).toBeVisible();
+  await page.getByRole('searchbox').fill('동치관계를');
+  await expect(dialog.getByRole('link', { name: /이산수학/ }).first()).toBeVisible();
 });
 
 test('exam tab derives summary and formulas from chapters', async ({ page }) => {
@@ -442,7 +442,7 @@ const LEFTOVER_PAGES = [
   '/data-comm/05-digital-transmission/',
   '/data-comm/06-analog-transmission/',
   '/linear-algebra/06-complex-vector-spaces/',
-  '/psychology/13-addiction/',
+  '/computer-organization/08-cpu/',
   '/statistics/exam/',
   '/machine-learning/exam/',
   '/deep-learning/exam/',

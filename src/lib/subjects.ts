@@ -66,12 +66,6 @@ export const yearGroups = YEAR_DEFS.flatMap((g) => {
   return [{ id: g.id, label: g.label, block: YEAR_BLOCK[g.id], items }];
 });
 
-export const GRADE_LABEL: Record<Subject['grade'], string> = {
-  A: '출처: 교안과 과제를 바탕으로 충실하게 정리했다.',
-  B: '출처: 교안을 바탕으로 하되 일부 설명을 새로 보충했다.',
-  C: '출처: 교재 차례와 과제로 범위를 잡고 개념은 새로 서술했다.',
-};
-
 export function getSubject(slug: string): Subject {
   const s = subjects.find((x) => x.slug === slug);
   if (!s) throw new Error(`unknown subject: ${slug}`);
