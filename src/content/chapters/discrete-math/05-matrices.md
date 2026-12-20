@@ -34,7 +34,9 @@ $m \times n$ 행렬 $A = [a_{ij}]$는 $m$개의 행과 $n$개의 열로 이루�
 - $c_{21} = 3 \cdot 2 + (-1) \cdot 0 + 2 \cdot 1 = 8$
 - $c_{22} = 3 \cdot 1 + (-1) \cdot 3 + 2 \cdot (-1) = -2$
 
-따라서 $AB = \begin{pmatrix} 2 & 7 \\ 8 & -2 \end{pmatrix}$이고, $BA$는 $3 \times 3$이라 크기부터 다르다. 크기가 같은 정사각행렬이어도 교환법칙은 성립하지 않는다. $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$이면 $AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$이지만 $BA = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$이다.
+따라서 $AB = \begin{pmatrix} 2 & 7 \\ 8 & -2 \end{pmatrix}$이고, $BA$는 $3 \times 3$이라 크기부터 다르다. 크기가 같은 정사각행렬이어도 교환법칙은 성립하지 않는다.
+
+$A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$이면 $AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$이지만 $BA = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$이다.
   $$
   c_{ij} = \sum_{r=1}^{k} a_{ir} b_{rj}
   $$
@@ -47,7 +49,24 @@ $m \times n$ 행렬 $A = [a_{ij}]$는 $m$개의 행과 $n$개의 열로 이루�
 
 성분이 $0$과 $1$로만 이루어진 행렬을 <mark>**부울 행렬**</mark>(또는 영일 행렬)이라 한다. 크기가 같은 두 부울 행렬 $A, B$에 대해 원소별 논리합(join, $A \lor B$)과 논리곱(meet, $A \land B$)을 정의한다.
 
-![부울 행렬 연산(합 ∨, 교 ∧, 부울 곱 ⊙)과 가우스-조단 소거법 역행렬 계산 흐름](../../../assets/chapters/discrete-math/05-matrices.svg)
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. 부울 곱 A ⊙ B</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>두 부울 행렬</h4>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><caption>A</caption><thead><tr><th>A</th><th>c1</th><th>c2</th></tr></thead><tbody><tr><td>r1</td><td>1</td><td>0</td></tr><tr><td>r2</td><td>1</td><td>1</td></tr></tbody></table></div><div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><caption>B</caption><thead><tr><th>B</th><th>c1</th><th>c2</th></tr></thead><tbody><tr><td>r1</td><td>0</td><td>1</td></tr><tr><td>r2</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>원소가 0과 1뿐인 행렬이다.</p>
+</li>
+<li>
+<h4>행과 열을 겹쳐 본다</h4>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><caption>결과</caption><thead><tr><th>A ⊙ B</th><th>c1</th><th>c2</th></tr></thead><tbody><tr><td>r1</td><td>0</td><td class="ok">1</td></tr><tr><td>r2</td><td class="ok">1</td><td class="ok">1</td></tr></tbody></table></div>
+<p>(i, j)는 A의 i행과 B의 j열이 같은 자리에서 모두 1인 곳이 하나라도 있으면 1이다(곱은 AND, 합은 OR).</p>
+</li>
+</ol>
+</div>
+<figcaption>부울 행렬은 관계와 그래프의 도달성을 나타낸다. 실수 행렬은 역행렬을 가우스-조단으로 구한다.</figcaption>
+</figure>
 
 $m \times k$ 부울 행렬 $A$와 $k \times n$ 부울 행렬 $B$의 <mark>**부울곱(Boolean product)**</mark> $C = A \odot B$는 일반 행렬곱에서 덧셈을 $\lor$로, 곱셈을 $\land$로 바꾼 연산이다.
 
@@ -57,7 +76,9 @@ $$
 
 즉 $a_{ir} = 1$이고 $b_{rj} = 1$인 중간 인덱스 $r$이 하나라도 있으면 $c_{ij} = 1$, 없으면 $0$이다. 부울곱은 6장 관계의 합성과 추이 폐포 계산에 그대로 사용된다.
 
-부울곱은 "경로가 있는가"를 묻는 계산이다. 그래프의 인접 행렬 $A$에서 $a_{ij} = 1$은 $i$에서 $j$로 가는 간선이 있다는 뜻이고, $(A \odot A)_{ij} = 1$은 $i$에서 $r$을 거쳐 $j$로 가는 길이 2인 경로가 있다는 뜻이다. 같은 방식으로 $A^{[k]}$는 길이가 정확히 $k$인 경로의 존재를 나타낸다. 정점 $1 \to 2 \to 3 \to 1$이 이어진 순환 그래프를 예로 들면 다음과 같다.
+부울곱은 "경로가 있는가"를 묻는 계산이다. 그래프의 인접 행렬 $A$에서 $a_{ij} = 1$은 $i$에서 $j$로 가는 간선이 있다는 뜻이고, $(A \odot A)_{ij} = 1$은 $i$에서 $r$을 거쳐 $j$로 가는 길이 2인 경로가 있다는 뜻이다. 같은 방식으로 $A^{[k]}$는 길이가 정확히 $k$인 경로의 존재를 나타낸다.
+
+정점 $1 \to 2 \to 3 \to 1$이 이어진 순환 그래프를 예로 들면 다음과 같다.
 
 $$
 \begin{aligned}
@@ -82,7 +103,11 @@ $A^{[2]}$의 $(1,3)$ 성분이 $1$인 것은 $1 \to 2 \to 3$ 경로 때문이고
 
 - <mark>**행렬식(Determinant)**</mark>: $2 \times 2$ 행렬 $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$의 행렬식은 $ad - bc$다. $3 \times 3$ 이상은 특정 행이나 열을 따라 **여인수 전개(cofactor expansion)**로 계산한다. $\det(A) \neq 0$일 때만 역행렬 $A^{-1}$이 존재한다.
 
-2차에서는 역행렬 공식이 직접 나온다. $\det(A) = ad - bc \ne 0$이면 $A^{-1} = \dfrac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$이다. 3차 이상의 여인수 전개는 한 행(열)을 골라 "성분 $\times$ 부호 $(-1)^{i+j}$ $\times$ 그 성분의 행과 열을 지운 작은 행렬식"을 모두 더한다. 0이 많은 행을 고르면 계산이 줄어든다. 예를 들어 $M = \begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & 2 \\ 0 & 1 & 1 \end{pmatrix}$을 첫 행으로 전개하면 다음과 같다.
+2차에서는 역행렬 공식이 직접 나온다. $\det(A) = ad - bc \ne 0$이면 $A^{-1} = \dfrac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$이다.
+
+3차 이상의 여인수 전개는 한 행(열)을 골라 "성분 $\times$ 부호 $(-1)^{i+j}$ $\times$ 그 성분의 행과 열을 지운 작은 행렬식"을 모두 더한다. 0이 많은 행을 고르면 계산이 줄어든다.
+
+예를 들어 $M = \begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & 2 \\ 0 & 1 & 1 \end{pmatrix}$을 첫 행으로 전개하면 다음과 같다.
 
 $$
 \begin{aligned}
@@ -94,7 +119,9 @@ $$
 $\det M = 3 \ne 0$이므로 역행렬이 존재한다. 행렬식이 $0$이면 행(또는 열)들이 서로 종속이라 소거 과정에서 영행이 생기고, 방정식의 해가 없거나 무수히 많다.
 - **가우스 소거법과 가우스-조단 소거법**: 연립일차방정식 $A\mathbf{x} = \mathbf{b}$를 첨가행렬 $[A \mid \mathbf{b}]$로 쓰고 기본행연산(행 교환, 0이 아닌 상수배, 한 행의 배수를 다른 행에 더하기)을 적용한다.
 
-소거법이 왜 해를 보존하는지가 중요하다. 세 가지 기본행연산은 각각 되돌릴 수 있고(교환은 다시 교환, 상수배는 역수배, 더하기는 빼기), 어느 것도 방정식의 해집합을 바꾸지 않는다. 그래서 연산을 거듭해 쉬운 꼴(기약행사다리꼴)로 만든 뒤 읽은 해가 원래 방정식의 해와 같다. 역행렬도 같은 원리다. $A$를 $I$로 바꾸는 행연산열 $E_1, E_2, \dots$이 있다면 같은 연산을 $I$에 적용한 결과가 $A^{-1}$이다.
+소거법이 왜 해를 보존하는지가 중요하다. 세 가지 기본행연산은 각각 되돌릴 수 있고(교환은 다시 교환, 상수배는 역수배, 더하기는 빼기), 어느 것도 방정식의 해집합을 바꾸지 않는다. 그래서 연산을 거듭해 쉬운 꼴(기약행사다리꼴)로 만든 뒤 읽은 해가 원래 방정식의 해와 같다. 역행렬도 같은 원리다.
+
+$A$를 $I$로 바꾸는 행연산열 $E_1, E_2, \dots$이 있다면 같은 연산을 $I$에 적용한 결과가 $A^{-1}$이다.
 
 해의 개수는 기약행사다리꼴의 모양으로 판정한다.
 
@@ -174,6 +201,8 @@ $$
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - <mark>**부울곱에서 성분값이 2 이상 나오는 실수**</mark>: 부울곱의 결과는 반드시 $0$ 또는 $1$만 나온다. $1 \lor 1 = 1$이지 $2$가 아니다.
 - **역행렬/전치의 곱 순서 뒤집기 누락**: $(AB)^T = B^T A^T$, $(AB)^{-1} = B^{-1} A^{-1}$처럼 곱셈 순서가 반대로 바뀐다.
 - **여인수 부호 $(-1)^{i+j}$ 누락**: $3 \times 3$ 행렬식 전개 시 $(1,2)$ 위치와 $(2,1)$ 위치 등은 부호가 음수($-$)임을 잊기 쉽다.
@@ -181,6 +210,8 @@ $$
 - **행렬곱의 크기 확인 생략**: $A$가 $2 \times 3$, $B$가 $2 \times 3$이면 $AB$는 정의되지 않는다. 계산 전에 안쪽 두 차원이 같은지 먼저 본다.
 - <mark>**교환법칙 가정**</mark>: $(A + B)^2 = A^2 + 2AB + B^2$는 $AB = BA$일 때만 성립한다. 일반적으로는 $A^2 + AB + BA + B^2$이다.
 - <mark>**소거 후 해를 읽을 때 자유변수 무시**</mark>: 영행이 생겼다고 해가 없는 것은 아니다. 모순 행 $[0\ 0 \mid c]$가 있어야 해가 없고, $[0\ 0 \mid 0]$이면 자유변수가 있는 무수한 해다.
+
+</div>
 
 <aside class="supplement">
 

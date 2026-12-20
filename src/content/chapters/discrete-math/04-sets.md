@@ -18,7 +18,11 @@ sources:
 
 ### 집합, 부분집합, 멱집합
 
-<mark>**집합(set)**</mark>은 명확한 기준을 만족하는 서로 다른 대상들의 모임이며, 원소의 순서와 중복은 무시한다. 유한집합 $A$의 원소 개수를 **기수(cardinality)**라 하며 $|A|$로 쓴다.
+<div class="callout callout--def" data-label="정의">
+
+<mark>****집합(set)****</mark>은 명확한 기준을 만족하는 서로 다른 대상들의 모임이며, 원소의 순서와 중복은 무시한다. 유한집합 $A$의 원소 개수를 **기수(cardinality)**라 하며 $|A|$로 쓴다.
+
+</div>
 
 **왜 집합인가.** 집합은 수학 전체의 공통 언어다. 데이터베이스의 테이블은 튜플의 집합, 프로그래밍 언어의 타입은 값의 집합, 관계와 함수(다음 단원들)는 곱집합의 부분집합으로 정의된다. 기준만 명확하면 어떤 대상이든 한 덩어리로 묶어 다룰 수 있고, 그 덩어리 사이의 포함, 겹침, 합침을 논리와 같은 규칙으로 계산할 수 있다는 점이 강점이다. 집합을 나타내는 방법은 원소 나열법($\{1, 2, 3\}$), 조건 제시법($\{x \mid x \text{는 짝수}\}$), 벤 다이어그램이 있고, 순서와 중복을 무시하므로 $\{1, 2, 2, 3\} = \{3, 1, 2\}$이다.
 
@@ -79,7 +83,13 @@ $$
 
 공집합이 아닌 집합 $A$의 부분집합들의 모임 $\Pi = \{A_1, A_2, \dots, A_k\}$가 $A$의 <mark>**분할(partition)**</mark>이 되려면 다음 세 조건을 모두 만족해야 한다.
 
-![집합 연산(합·교·차·여·대칭차), 멱집합 크기 2^n, 분할 3조건 및 포함-배제 원리](../../../assets/chapters/discrete-math/04-sets.svg)
+<figure class="viz" data-viz="net">
+<p class="viz-title">그림. 두 집합의 포함-배제 (|A| = 5, |B| = 4, |A ∩ B| = 2)</p>
+<div class="viz-stage">
+<div class="viz-net"><svg viewBox="0 0 400 190" role="img" aria-label="집합 A에만 속한 원소 3개, 둘 다 속한 원소 2개, B에만 속한 원소 2개를 보여 주는 벤 다이어그램" focusable="false"><circle class="g-vA" cx="155" cy="95" r="70"/><circle class="g-vB" cx="245" cy="95" r="70"/><text class="g-label" x="105" y="40" text-anchor="middle">A</text><text class="g-label" x="295" y="40" text-anchor="middle">B</text><text class="g-nt" x="115" y="95">3</text><text class="g-nt" x="200" y="95">2</text><text class="g-nt" x="285" y="95">2</text></svg></div>
+</div>
+<figcaption>A에만 3개, 겹침 2개, B에만 2개다. |A ∪ B| = |A| + |B| − |A ∩ B| = 5 + 4 − 2 = 7이다. 멱집합 |P(A)|은 2^|A|이다.</figcaption>
+</figure>
 
 1. 모든 블록이 공집합이 아니다: $A_i \neq \emptyset$ ($i = 1, \dots, k$).
 
@@ -107,7 +117,9 @@ $$
 
 <p class="source">근거: dm-04, 4.5 집합의 분할 구간</p>
 
-포함-배제 원리가 필요한 이유는 단순히 더하면 겹친 부분을 두 번 세기 때문이다. $|A| + |B|$는 $A \cap B$의 원소를 두 번 세므로 한 번을 빼야 한다. 세 집합이면 세 쌍의 교집합을 모두 뺐을 때 세 집합 모두에 속하는 원소는 세 번 더하고 세 번 뺀 셈이 되어 한 번도 세지 않은 상태가 되므로 마지막에 $|A \cap B \cap C|$를 다시 더한다. 일반적으로 홀수 개 집합의 교집합은 더하고 짝수 개 집합의 교집합은 뺀다.
+포함-배제 원리가 필요한 이유는 단순히 더하면 겹친 부분을 두 번 세기 때문이다. $|A| + |B|$는 $A \cap B$의 원소를 두 번 세므로 한 번을 빼야 한다.
+
+세 집합이면 세 쌍의 교집합을 모두 뺐을 때 세 집합 모두에 속하는 원소는 세 번 더하고 세 번 뺀 셈이 되어 한 번도 세지 않은 상태가 되므로 마지막에 $|A \cap B \cap C|$를 다시 더한다. 일반적으로 홀수 개 집합의 교집합은 더하고 짝수 개 집합의 교집합은 뺀다.
 
 <aside class="supplement">
 
@@ -121,14 +133,14 @@ $$
 
 $A = \{1, 2\}$, $B = \{x, y, z\}$일 때 다음을 구하자.
 
-1. <mark>**멱집합 $\mathcal{P}(A)$**</mark>:
+1. <mark>멱집합 $\mathcal{P}(A)$</mark>:
    $$
    \mathcal{P}(A) = \{\emptyset, \{1\}, \{2\}, \{1, 2\}\}, \qquad |\mathcal{P}(A)| = 2^2 = 4
    $$
-2. **$\mathcal{P}(\emptyset)$과 $\mathcal{P}(\{\emptyset\})$**:
+2. $\mathcal{P}(\emptyset)$과 $\mathcal{P}(\{\emptyset\})$:
    - $\mathcal{P}(\emptyset) = \{\emptyset\}$ (원소 1개)
    - $\mathcal{P}(\{\emptyset\}) = \{\emptyset, \{\emptyset\}\}$ (원소 2개)
-3. <mark>**카테시안 곱 크기**</mark>: $|A \times B| = |A| \cdot |B| = 2 \times 3 = 6$이며, 순서쌍은 $(1,x), (1,y), (1,z), (2,x), (2,y), (2,z)$다.
+3. <mark>카테시안 곱 크기</mark>: $|A \times B| = |A| \cdot |B| = 2 \times 3 = 6$이며, 순서쌍은 $(1,x), (1,y), (1,z), (2,x), (2,y), (2,z)$다.
 
 ### 예제 2: 포함-배제 원리 적용
 
@@ -180,6 +192,8 @@ $A = \{1, 2, 3, 4\}$, $B = \{3, 4, 5\}$일 때 대칭차 $A \oplus B$를 구하�
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **$\in$와 $\subseteq$ 혼동**: $a \in \{a, b\}$는 참이지만 $a \subseteq \{a, b\}$는 거짓이다. 반대로 $\{a\} \subseteq \{a, b\}$는 참이지만 $\{a\} \in \{a, b\}$는 거짓이다.
 - **$\emptyset$과 $\{\emptyset\}$ 혼동**: $\emptyset$은 원소가 0개인 빈 집합이고, $\{\emptyset\}$은 "공집합"이라는 원소 1개를 담은 집합이다. 따라서 $|\{\emptyset\}| = 1$이다.
 - <mark>**분할에 공집합 포함**</mark>: $\{\emptyset, \{1, 2\}, \{3\}\}$은 합집합이 $\{1, 2, 3\}$이고 서로소이지만 $\emptyset$이 들어 있어 분할 조건 1을 위반하므로 분할이 아니다.
@@ -187,6 +201,8 @@ $A = \{1, 2, 3, 4\}$, $B = \{3, 4, 5\}$일 때 대칭차 $A \oplus B$를 구하�
 - **카테시안 곱과 공집합**: $A \times \emptyset = \emptyset$이다. 어느 한쪽이 공집합이면 곱의 원소가 없다. 또 $\lvert A \times B \times C \rvert = \lvert A \rvert \lvert B \rvert \lvert C \rvert$이지만 $A \times (B \times C)$와 $(A \times B) \times C$는 원소의 모양이 다르다.
 - **합집합에서 원소 개수 단순 덧셈**: 겹치는 원소가 있으면 $\lvert A \cup B \rvert \ne \lvert A \rvert + \lvert B \rvert$이다. 서로소일 때만 덧셈이 성립한다.
 - <mark>**여집합의 전체집합 누락**</mark>: $A^c$는 전체집합 $U$가 정해져야 의미가 있다. 문제에서 $U$를 먼저 확인한다.
+
+</div>
 
 <aside class="supplement">
 

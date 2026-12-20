@@ -23,7 +23,86 @@ sources:
 
 **왜 함수인가.** 프로그램의 함수, 수학의 $y = f(x)$, 데이터베이스의 키-값 조회는 모두 "입력 하나에 출력이 정확히 하나"라는 약속에 기대고 있다. 함수는 관계 중에서 이 약속을 지키는 특별한 경우다. 약속에는 두 부분이 있다. 첫째, 정의역의 모든 원소가 출력을 가져야 한다(빠짐 없음). 둘째, 한 원소의 출력이 둘 이상이면 안 된다(유일). 관계 $R = \{(1,a), (1,b), (2,a)\}$는 $1$이 두 값에 대응하므로 함수가 아니고, $\{(1,a)\}$를 $X = \{1, 2\}$에서 보면 $2$에 대응이 없어 함수가 아니다. 함수의 개수도 셀 수 있다. $\lvert X \rvert = m$, $\lvert Y \rvert = n$이면 각 입력에 $n$가지 출력 선택이 독립이므로 함수는 총 $n^m$개이다.
 
-![함수의 단사(일대일), 전사(위로), 전단사(일대일대응) 매핑 비교와 역함수 존재 조건](../../../assets/chapters/discrete-math/07-functions.svg)
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. 함수의 화살표 그림</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>단사 (1-to-1)</h4>
+<svg viewBox="0 0 400 204" role="img" aria-label="a, b, c가 서로 다른 1, 2, 3으로 가고 4는 남는다" focusable="false">
+<line class="g-edge" x1="90" y1="34" x2="310" y2="34"/>
+<polygon class="g-arrow" points="288,34 279,39 279,29"/>
+<line class="g-edge" x1="90" y1="80" x2="310" y2="80"/>
+<polygon class="g-arrow" points="288,80 279,85 279,75"/>
+<line class="g-edge" x1="90" y1="126" x2="310" y2="126"/>
+<polygon class="g-arrow" points="288,126 279,131 279,121"/>
+<circle class="g-node" cx="90" cy="34" r="17"/>
+<text class="g-nt" x="90" y="34">a</text>
+<circle class="g-node" cx="90" cy="80" r="17"/>
+<text class="g-nt" x="90" y="80">b</text>
+<circle class="g-node" cx="90" cy="126" r="17"/>
+<text class="g-nt" x="90" y="126">c</text>
+<circle class="g-node" cx="310" cy="34" r="17"/>
+<text class="g-nt" x="310" y="34">1</text>
+<circle class="g-node" cx="310" cy="80" r="17"/>
+<text class="g-nt" x="310" y="80">2</text>
+<circle class="g-node" cx="310" cy="126" r="17"/>
+<text class="g-nt" x="310" y="126">3</text>
+<circle class="g-node" cx="310" cy="172" r="17"/>
+<text class="g-nt" x="310" y="172">4</text>
+</svg>
+<p>서로 다른 입력은 서로 다른 출력으로 간다. 4가 남아도 된다.</p>
+</li>
+<li>
+<h4>전사 (onto)</h4>
+<svg viewBox="0 0 400 158" role="img" aria-label="a와 b가 모두 1로 가고 c는 2로 간다. 공역 1과 2를 모두 채운다" focusable="false">
+<line class="g-edge" x1="90" y1="34" x2="310" y2="34"/>
+<polygon class="g-arrow" points="288,34 279,39 279,29"/>
+<line class="g-edge" x1="90" y1="80" x2="310" y2="34"/>
+<polygon class="g-arrow" points="288.5,38.5 280.7,45.2 278.6,35.5"/>
+<line class="g-edge" x1="90" y1="126" x2="310" y2="80"/>
+<polygon class="g-arrow" points="288.5,84.5 280.7,91.2 278.6,81.5"/>
+<circle class="g-node" cx="90" cy="34" r="17"/>
+<text class="g-nt" x="90" y="34">a</text>
+<circle class="g-node" cx="90" cy="80" r="17"/>
+<text class="g-nt" x="90" y="80">b</text>
+<circle class="g-node" cx="90" cy="126" r="17"/>
+<text class="g-nt" x="90" y="126">c</text>
+<circle class="g-node" cx="310" cy="34" r="17"/>
+<text class="g-nt" x="310" y="34">1</text>
+<circle class="g-node" cx="310" cy="80" r="17"/>
+<text class="g-nt" x="310" y="80">2</text>
+</svg>
+<p>공역의 모든 원소에 화살표가 닿는다. 1로 두 개가 가도 된다.</p>
+</li>
+<li>
+<h4>전단사</h4>
+<svg viewBox="0 0 400 158" role="img" aria-label="a, b, c가 1, 2, 3으로 하나씩 간다" focusable="false">
+<line class="g-edge" x1="90" y1="34" x2="310" y2="34"/>
+<polygon class="g-arrow" points="288,34 279,39 279,29"/>
+<line class="g-edge" x1="90" y1="80" x2="310" y2="80"/>
+<polygon class="g-arrow" points="288,80 279,85 279,75"/>
+<line class="g-edge" x1="90" y1="126" x2="310" y2="126"/>
+<polygon class="g-arrow" points="288,126 279,131 279,121"/>
+<circle class="g-node" cx="90" cy="34" r="17"/>
+<text class="g-nt" x="90" y="34">a</text>
+<circle class="g-node" cx="90" cy="80" r="17"/>
+<text class="g-nt" x="90" y="80">b</text>
+<circle class="g-node" cx="90" cy="126" r="17"/>
+<text class="g-nt" x="90" y="126">c</text>
+<circle class="g-node" cx="310" cy="34" r="17"/>
+<text class="g-nt" x="310" y="34">1</text>
+<circle class="g-node" cx="310" cy="80" r="17"/>
+<text class="g-nt" x="310" y="80">2</text>
+<circle class="g-node" cx="310" cy="126" r="17"/>
+<text class="g-nt" x="310" y="126">3</text>
+</svg>
+<p>단사이면서 전사다. 역함수가 있는 경우다.</p>
+</li>
+</ol>
+</div>
+<figcaption>유한 집합에서 |A| = |B|이면 단사와 전사는 서로 동치다.</figcaption>
+</figure>
 
 - <mark>**단사함수 (Injective, One-to-One)**</mark>: 서로 다른 입력은 서로 다른 출력으로 간다.
   $$
@@ -57,9 +136,13 @@ $f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \ci
 - $f$와 $g$가 모두 전사이면 $g \circ f$도 전사다.
 - $f$와 $g$가 모두 전단사이면 $g \circ f$도 전단사이며, 역함수는 $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$이다.
 
-합성의 성질은 증명이 짧아서 직접 써 보면 이해가 깊어진다. $g \circ f$가 단사이면 $f$가 단사임을 보이자. $f(a) = f(b)$라 하자. 양변에 $g$를 적용하면 $g(f(a)) = g(f(b))$, 즉 $(g \circ f)(a) = (g \circ f)(b)$이다. $g \circ f$가 단사이므로 $a = b$이다. 따라서 $f$는 단사이다. 같은 방식으로 $g \circ f$가 전사이면 $g$가 전사임도 보일 수 있다. $z \in Z$를 임의로 잡으면 $g(f(x)) = z$인 $x$가 있으므로 $y = f(x)$가 $g(y) = z$를 만족한다.
+합성의 성질은 증명이 짧아서 직접 써 보면 이해가 깊어진다. $g \circ f$가 단사이면 $f$가 단사임을 보이자. $f(a) = f(b)$라 하자. 양변에 $g$를 적용하면 $g(f(a)) = g(f(b))$, 즉 $(g \circ f)(a) = (g \circ f)(b)$이다. $g \circ f$가 단사이므로 $a = b$이다.
 
-역함수는 입력과 출력을 뒤집는 함수이다. $f(x) = 2x + 1$, $g(x) = x^3$이 모두 $\mathbb{R}$에서 전단사이면 $(g \circ f)(x) = (2x+1)^3$이고 역함수는 $y$에서 세제곱근을 취하고 $1$을 뺀 뒤 $2$로 나누는 순서, 즉 $(g \circ f)^{-1}(y) = (\sqrt[3]{y} - 1)/2$이다. 이것은 $f^{-1}(t) = (t-1)/2$와 $g^{-1}(y) = \sqrt[3]{y}$를 $f^{-1} \circ g^{-1}$ 순서로 합성한 결과와 같다. 양말을 신고 신발을 신었다면 벗을 때는 신발을 먼저 벗어야 하는 것과 같은 순서 뒤집기이다.
+따라서 $f$는 단사이다. 같은 방식으로 $g \circ f$가 전사이면 $g$가 전사임도 보일 수 있다. $z \in Z$를 임의로 잡으면 $g(f(x)) = z$인 $x$가 있으므로 $y = f(x)$가 $g(y) = z$를 만족한다.
+
+역함수는 입력과 출력을 뒤집는 함수이다. $f(x) = 2x + 1$, $g(x) = x^3$이 모두 $\mathbb{R}$에서 전단사이면 $(g \circ f)(x) = (2x+1)^3$이고 역함수는 $y$에서 세제곱근을 취하고 $1$을 뺀 뒤 $2$로 나누는 순서, 즉 $(g \circ f)^{-1}(y) = (\sqrt[3]{y} - 1)/2$이다.
+
+이것은 $f^{-1}(t) = (t-1)/2$와 $g^{-1}(y) = \sqrt[3]{y}$를 $f^{-1} \circ g^{-1}$ 순서로 합성한 결과와 같다. 양말을 신고 신발을 신었다면 벗을 때는 신발을 먼저 벗어야 하는 것과 같은 순서 뒤집기이다.
 
 <p class="source">근거: dm-07, 7.3 합성함수 및 7.4.1 항등함수, 7.4.2 역함수 구간</p>
 
@@ -88,7 +171,9 @@ $f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \ci
 
 **보충 설명 (비둘기집 원리와의 연결).** 유한집합에서 $|X| > |Y|$이면 어떤 함수 $f: X \to Y$도 단사가 될 수 없다. 즉 적어도 두 개의 입력이 같은 출력으로 매핑된다. 이것이 바로 이산수학의 비둘기집 원리(Pigeonhole Principle)다.
 
-비둘기집 원리의 일반형은 "$n$개의 대상을 $k$개의 칸에 넣으면 어떤 칸에는 적어도 $\lceil n/k \rceil$개가 들어간다"이다. 예를 들어 사람 13명이 있으면 태어난 달이 같은 두 사람이 반드시 있다($\lceil 13/12 \rceil = 2$). 물건 $25$개를 상자 $6$개에 나누면 어떤 상자에는 $\lceil 25/6 \rceil = 5$개 이상 들어간다. 해시 테이블에서 충돌이 피할 수 없다는 주장도 같은 원리이며, 정의역(키)이 공역(칸)보다 크면 해시 함수는 단사가 될 수 없다.
+비둘기집 원리의 일반형은 "$n$개의 대상을 $k$개의 칸에 넣으면 어떤 칸에는 적어도 $\lceil n/k \rceil$개가 들어간다"이다. 예를 들어 사람 13명이 있으면 태어난 달이 같은 두 사람이 반드시 있다($\lceil 13/12 \rceil = 2$).
+
+물건 $25$개를 상자 $6$개에 나누면 어떤 상자에는 $\lceil 25/6 \rceil = 5$개 이상 들어간다. 해시 테이블에서 충돌이 피할 수 없다는 주장도 같은 원리이며, 정의역(키)이 공역(칸)보다 크면 해시 함수는 단사가 될 수 없다.
 
 </aside>
 
@@ -98,11 +183,11 @@ $f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \ci
 
 함수 $f(x) = 2x + 1$을 두 가지 정의역/공역 설정에서 판별하자.
 
-1. **$f: \mathbb{R} \to \mathbb{R}$**:
+1. $f: \mathbb{R} \to \mathbb{R}$:
    - 단사: $2x_1 + 1 = 2x_2 + 1 \Rightarrow x_1 = x_2$ (참).
    - 전사: 임의의 $y \in \mathbb{R}$에 대해 $x = (y-1)/2 \in \mathbb{R}$가 존재하므로 $f(x) = y$ (참).
    - 결론: <mark>전단사</mark>이며 역함수는 $f^{-1}(y) = (y-1)/2$다.
-2. **$f: \mathbb{Z} \to \mathbb{Z}$**:
+2. $f: \mathbb{Z} \to \mathbb{Z}$:
    - 단사: 여전히 $x_1 = x_2$이므로 단사다.
    - 전사: 공역의 짝수 $y = 4 \in \mathbb{Z}$에 대해 $2x + 1 = 4$를 만족하는 정수 $x$가 없다(거짓).
    - 결론: 단사이지만 전사가 아니므로 전단사도 아니고 역함수도 존재하지 않는다.
@@ -146,6 +231,8 @@ $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3\}$, $B = \{2, 3, 4\}$에서 $x = 2$, 
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - <mark>**음수의 바닥/천장함수 착각**</mark>: $\lfloor -2.3 \rfloor$을 $-2$로 적는 실수가 매우 많다. 수직선에서 $-2.3$의 왼쪽(작은 쪽) 정수는 $-3$이므로 $\lfloor -2.3 \rfloor = -3$, 오른쪽 정수는 $-2$이므로 $\lceil -2.3 \rceil = -2$다.
 - **수식만 보고 공역 무시**: 같은 식 $f(x) = x^2$도 $f: \mathbb{R} \to \mathbb{R}$이면 단사도 전사도 아니지만, $f: [0, \infty) \to [0, \infty)$이면 전단사다. 단사/전사는 항상 정의역과 공역을 함께 보고 판정한다.
 - <mark>**합성함수 순서 반전**</mark>: $(g \circ f)(x)$는 오른쪽 함수 $f$를 먼저 적용한 뒤 그 결과를 $g$에 넣는다.
@@ -153,6 +240,8 @@ $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3\}$, $B = \{2, 3, 4\}$에서 $x = 2$, 
 - <mark>**치역과 공역 혼동**</mark>: 전사 여부는 치역이 공역과 같은지로 판정한다. 같은 함수도 공역을 치역으로 줄이면 전사가 된다.
 - <mark>**역함수와 역수 혼동**</mark>: $f^{-1}(x)$는 역함수이고 $1/f(x)$가 아니다. 역함수는 전단사에서만 존재한다.
 - **함수 정의 조건 놓치기**: 정의역의 모든 원소에 값이 있는지, 한 원소에 값이 둘 이상은 아닌지 먼저 확인한다. 예를 들어 $f(x) = 1/x$는 정의역에 $0$이 있으면 함수가 아니다.
+
+</div>
 
 <aside class="supplement">
 
