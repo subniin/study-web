@@ -21,7 +21,9 @@ sources:
 
 ### 왜 PintOS를 실습하는가: <mark>커널 소스</mark> <mark>구조</mark>와 빌드-실행 <mark>루프</mark>
 
-지금까지 배운 스레드, 문맥 교환, 인터럽트, 스케줄링, 락, 세마포어를 개념으로만 읽으면 "커널이 알아서 해 준다"는 추상적 감각에 머물기 쉽다. **PintOS**는 스탠퍼드 대학에서 개발한 교육용 OS 커널로, 수만 줄 수준의 읽기 쉬운 C 코드로 이루어져 있어 학생이 실제 커널의 스레드 스케줄러와 타이머, 동기화 코드를 직접 뜯어고치고 QEMU/Bochs 에뮬레이터 위에서 부팅해 검증할 수 있다.
+지금까지 배운 스레드, 문맥 교환, 인터럽트, 스케줄링, 락, 세마포어를 개념으로만 읽으면 "커널이 알아서 해 준다"는 추상적 감각에 머물기 쉽다.
+
+**PintOS**는 스탠퍼드 대학에서 개발한 교육용 OS 커널로, 수만 줄 수준의 읽기 쉬운 C 코드로 이루어져 있어 학생이 실제 커널의 스레드 스케줄러와 타이머, 동기화 코드를 직접 뜯어고치고 QEMU/Bochs 에뮬레이터 위에서 부팅해 검증할 수 있다.
 
 핵심 디렉터리 구조와 역할은 다음과 같다.
 - **`threads/`**: 커널 스레드 생성·스케줄링(`thread.c`, `thread.h`), 세마포어·락·조건 변수(`synch.c`, `synch.h`), 인터럽트 진입·제어(`interrupt.c`), 이중 연결 리스트(`lib/kernel/list.c`).
@@ -40,9 +42,9 @@ PintOS에서 모든 커널 스레드는 **정확히 4KB(1페이지, `PGSIZE`) �
 | 주소 영역 (4KB 페이지 내부) | 배치 요소 | 핵심 특징 및 주의점 |
 |---|---|---|
 | **맨 아래 (낮은 주소, `0x...000`)** | `struct thread` (TCB) | `tid`, `enum thread_status`, `priority`, `struct list_elem elem`, 그리고 맨 끝 경계의 **`magic` 카나리 값(`0xcd6abf4b`)** |
-| **맨 위 (높은 주소, `0x...FFF`)** | **커널 스택 (Kernel Stack)** | 위에서 아래(낮은 주소 방향)로 자람. `thread_current()`는 현재 `RSP`의 하위 12비트를 0으로 마스킹해 즉시 자기 `struct thread` 주소를 $O(1)$에 찾아냄! |
+| **맨 위 (높은 주소, `0x...FFF`)** | **커널 스택 (Kernel Stack)** | 위에서 아래(낮은 주소 방향)로 자람. `thread_current()`는 현재 `RSP`의 하위 12비트를 0으로 마스킹해 즉시 자기 `struct thread` 주소를 $O(1)$에 찾아냄. |
 
-이 절묘한 배치 덕분에 `thread_current()`가 매우 빠르지만, 반대로 치명적 제약이 생긴다. 커널 함수 안에 `char buf[4096];` 같은 큰 지역 변수를 선언하면 커널 스택이 아래로 넘쳐 바닥의 `struct thread`와 `magic` 값을 덮어쓰며 즉시 `ASSERT(is_thread(t))` **커널 패닉**이 발생한다!
+이 절묘한 배치 덕분에 `thread_current()`가 매우 빠르지만, 반대로 치명적 제약이 생긴다. 커널 함수 안에 `char buf[4096];` 같은 큰 지역 변수를 선언하면 커널 스택이 아래로 넘쳐 바닥의 `struct thread`와 `magic` 값을 덮어쓰며 즉시 `ASSERT(is_thread(t))` **커널 패닉**이 발생한다.
 
 **`thread_create()`의 4단계 흐름**:
 1. `palloc_get_page(PAL_ZERO)`로 4KB 페이지 할당.
@@ -50,7 +52,9 @@ PintOS에서 모든 커널 스레드는 **정확히 4KB(1페이지, `PGSIZE`) �
 3. 커널 스택 상단에 초기 실행 함수(`kernel_thread`)와 문맥 교환(`switch_threads`)용 초기 스택 프레임 구성.
 4. `thread_unblock()`을 호출해 상태를 `THREAD_READY`로 바꾸고 `ready_list`에 삽입.
 
-PintOS의 스레드 상태는 **`THREAD_RUNNING`, `THREAD_READY`, `THREAD_BLOCKED`, `THREAD_DYING`** 4가지다. `thread_block()`은 현재 스레드의 상태를 `THREAD_BLOCKED`로 바꾸고 `schedule()`을 호출하는데, 함수 첫머리에 **`ASSERT(!intr_context())`**(인터럽트 핸들러 안에서 호출 금지)와 **`ASSERT(intr_get_level() == INTR_OFF)`**(반드시 인터럽트가 꺼진 상태에서 호출) 검사가 들어 있다.
+PintOS의 스레드 상태는 **`THREAD_RUNNING`, `THREAD_READY`, `THREAD_BLOCKED`, `THREAD_DYING`** 4가지다.
+
+`thread_block()`은 현재 스레드의 상태를 `THREAD_BLOCKED`로 바꾸고 `schedule()`을 호출하는데, 함수 첫머리에 **`ASSERT(!intr_context())`**(인터럽트 핸들러 안에서 호출 금지)와 **`ASSERT(intr_get_level() == INTR_OFF)`**(반드시 인터럽트가 꺼진 상태에서 호출) 검사가 들어 있다.
 
 <p class="source">근거: os-11, 14-17쪽 및 35-36쪽</p>
 
@@ -58,7 +62,28 @@ PintOS의 스레드 상태는 **`THREAD_RUNNING`, `THREAD_READY`, `THREAD_BLOCKE
 
 초기 PintOS의 `devices/timer.c`에 구현된 `timer_sleep(int64_t ticks)`는 전형적인 **Busy Waiting**이다.
 
-![PintOS Project 1 Alarm Clock의 Busy Waiting 제거와 sleep_list 정렬 대기 큐 동작](../../../assets/chapters/operating-systems/12-pintos.svg)
+<figure class="viz" data-viz="layers">
+<p class="viz-title">그림. Pintos 스레드 페이지 (4KB, 높은 주소 → 낮은 주소)</p>
+<div class="viz-stage">
+<ol class="viz-layers">
+<li><b>커널 스택</b><span>페이지 위에서 아래로 자란다</span></li>
+<li><b>(빈 공간)</b><span>스택이 넘치면 struct를 덮는다</span></li>
+<li><b>struct thread</b><span>페이지 맨 아래에 있다</span></li>
+</ol>
+</div>
+<figcaption>한 스레드가 4KB 페이지 하나를 쓴다. 스택이 아래로 자라 struct thread에 닿으면 깨지므로 큰 지역 변수를 피한다.</figcaption>
+</figure>
+
+<figure class="viz" data-viz="cmp">
+<p class="viz-title">그림. Alarm Clock: 바쁜 대기와 sleep queue</p>
+<div class="viz-stage">
+<div class="viz-cmp">
+<div class="viz-card"><h4>바쁜 대기 (기존)</h4><ul><li>while (elapsed &lt; ticks) thread_yield()</li><li>READY와 RUNNING을 계속 오간다</li><li>CPU와 문맥 교환 낭비</li></ul></div>
+<div class="viz-card"><h4>sleep queue (개선)</h4><ul><li>깰 시각을 적고 BLOCKED로 둔다</li><li>타이머 인터럽트가 깰 시각을 확인</li><li>때가 되면 READY로 옮긴다</li></ul></div>
+</div>
+</div>
+<figcaption>기다리는 스레드는 CPU를 쓰지 않아야 한다.</figcaption>
+</figure>
 
 ```c
 /* 초기 Busy Waiting 구현 (비효율적: ready_list를 계속 맴돌며 CPU 낭비) */
@@ -77,8 +102,8 @@ void timer_sleep(int64_t ticks) {
 | 단계 | 수정 위치 | 구체적 구현 설계 |
 |---|---|---|
 | **1. 상태 확장** | `threads/thread.h` | `struct thread`에 깨어날 절대 시각을 기록할 `int64_t wakeup_tick;` 필드 추가. 전역 리스트 `static struct list sleep_list;` 선언 및 `thread_init()`에서 초기화 |
-| **2. 재우기** | `devices/timer.c` $\to$ `thread_sleep(int64_t wakeup)` | `timer_sleep(ticks)`에서 **`ticks <= 0`이면 즉시 반환**(`alarm-zero`, `alarm-negative` 통과!). 그 외에는 `wakeup = start + ticks` 계산 후 **`old_level = intr_disable()`**로 인터럽트를 끄고, 현재 스레드가 `idle_thread`가 아니면 `cur->wakeup_tick = wakeup` 기록 $\to$ `sleep_list`에 `wakeup_tick` 오름차순으로 `list_insert_ordered()` 삽입 $\to$ `thread_block()` 호출! 깨어나 복귀하면 `intr_set_level(old_level)`로 인터럽트 복원 |
-| **3. 깨우기** | `devices/timer.c` (`timer_interrupt`) $\to$ `thread_awake(ticks)` | 매 하드웨어 타이머 틱마다 실행되는 `timer_interrupt()`가 `ticks++` 후 `thread_awake(ticks)` 호출. `sleep_list` 맨 앞부터 보며 **`wakeup_tick <= ticks`인 모든 스레드**를 `list_remove()`로 빼내고 `thread_unblock()`으로 `ready_list`에 이동. 정렬되어 있으므로 `wakeup_tick > ticks`인 첫 스레드를 만나면 즉시 루프 종료! |
+| **2. 재우기** | `devices/timer.c` $\to$ `thread_sleep(int64_t wakeup)` | `timer_sleep(ticks)`에서 **`ticks <= 0`이면 즉시 반환**(`alarm-zero`, `alarm-negative` 통과!). 그 외에는 `wakeup = start + ticks` 계산 후 **`old_level = intr_disable()`**로 인터럽트를 끄고, 현재 스레드가 `idle_thread`가 아니면 `cur->wakeup_tick = wakeup` 기록 $\to$ `sleep_list`에 `wakeup_tick` 오름차순으로 `list_insert_ordered()` 삽입 $\to$ `thread_block()` 호출. 깨어나 복귀하면 `intr_set_level(old_level)`로 인터럽트 복원 |
+| **3. 깨우기** | `devices/timer.c` (`timer_interrupt`) $\to$ `thread_awake(ticks)` | 매 하드웨어 타이머 틱마다 실행되는 `timer_interrupt()`가 `ticks++` 후 `thread_awake(ticks)` 호출. `sleep_list` 맨 앞부터 보며 **`wakeup_tick <= ticks`인 모든 스레드**를 `list_remove()`로 빼내고 `thread_unblock()`으로 `ready_list`에 이동. 정렬되어 있으므로 `wakeup_tick > ticks`인 첫 스레드를 만나면 즉시 루프 종료. |
 
 **왜 `sleep_list`를 락이 아니라 `intr_disable()`로 보호해야 할까?**
 `sleep_list`는 일반 스레드 문맥(`timer_sleep`)과 **하드웨어 인터럽트 문맥(`timer_interrupt`)**이 동시에 접근하는 공유 리스트다. 만약 `lock_acquire()`로 보호하려 하면, 일반 스레드가 락을 쥔 순간에 타이머 인터럽트가 터졌을 때 `timer_interrupt()`가 락을 기다리며 `thread_block()`을 시도하게 된다. 그러나 인터럽트 핸들러는 독립 스레드가 아니므로 절대 블록할 수 없고(커널 패닉 + 영구 데드락!), 따라서 단일 코어 PintOS에서는 인터럽트 핸들러와 공유하는 자료구조를 반드시 **`intr_disable()`**로 보호해야 한다.
@@ -107,41 +132,45 @@ PintOS의 락(`struct lock`)은 내부적으로 초기값 `1`인 세마포어(`s
 - `T2`: `timer_sleep(10)` $\to$ `wakeup_tick = 110`
 - `T3`: `timer_sleep(10)` $\to$ `wakeup_tick = 110`
 
-1. **<mark>정렬 삽입 결과</mark>**: `sleep_list`가 `wakeup_tick` 오름차순으로 유지되면 `[T2(110), T3(110), T1(125)]`가 된다. 또한 리스트 맨 앞의 최솟값 `next_tick_to_awake = 110`을 전역 변수에 캐싱해 둘 수 있다.
-2. **`ticks = 101 ~ 109` 구간**: 매 틱마다 `timer_interrupt()`가 `ticks < next_tick_to_awake`임을 확인하고 리스트를 아예 순회하지 않고 $O(1)$에 즉시 빠져나온다. (불필요한 인터럽트 지연 최소화!)
-3. **`ticks = 110` 도달 시점**:
+1. <mark>정렬 삽입 결과</mark>: `sleep_list`가 `wakeup_tick` 오름차순으로 유지되면 `[T2(110), T3(110), T1(125)]`가 된다. 또한 리스트 맨 앞의 최솟값 `next_tick_to_awake = 110`을 전역 변수에 캐싱해 둘 수 있다.
+2. `ticks = 101 ~ 109` 구간: 매 틱마다 `timer_interrupt()`가 `ticks < next_tick_to_awake`임을 확인하고 리스트를 아예 순회하지 않고 $O(1)$에 즉시 빠져나온다. (불필요한 인터럽트 지연 최소화!)
+3. `ticks = 110` 도달 시점:
    - `sleep_list` 맨 앞 `T2(110)`: `110 <= 110` 참 $\to$ `list_remove()` 후 `thread_unblock(T2)` (`ready_list`로 이동).
    - 다음 원소 `T3(110)`: `110 <= 110` 참 $\to$ `list_remove()` 후 `thread_unblock(T3)`.
-   - 다음 원소 `T1(125)`: `125 > 110` $\to$ 오름차순 정렬이므로 뒤쪽은 볼 필요 없이 루프 종료! `next_tick_to_awake = 125`로 갱신.
-4. **<mark>핵심 주의점</mark>**: `T2`와 `T3`처럼 **<mark>같은 틱에 깨어날 스레드가 여러 개</mark>**일 수 있으므로 `if`로 맨 앞 1개만 깨우면 `T3`가 늦게 깨어나 테스트에 실패한다. 반드시 **`while`**로 `wakeup_tick <= ticks`인 모든 스레드를 깨워야 한다.
+   - 다음 원소 `T1(125)`: `125 > 110` $\to$ 오름차순 정렬이므로 뒤쪽은 볼 필요 없이 루프 종료. `next_tick_to_awake = 125`로 갱신.
+4. <mark>핵심 주의점</mark>: `T2`와 `T3`처럼 <mark>같은 틱에 깨어날 스레드가 여러 개</mark>일 수 있으므로 `if`로 맨 앞 1개만 깨우면 `T3`가 늦게 깨어나 테스트에 실패한다. 반드시 `while`로 `wakeup_tick <= ticks`인 모든 스레드를 깨워야 한다.
 
 ### 예제 2: PintOS 동기화 실습에서 세마포어와 락의 역할 분리
 
 동시에 최대 3개의 스레드만 입장할 수 있는 작업 풀(Pool)을 구현하면서, 현재 풀 내부 인원수 `inside`와 역대 최대 동시 입장 수 `max_inside`를 기록하려 한다.
 
-- **세마포어 `tickets` (초기값 `3`)**: 동시에 입장할 수 있는 **허용량(동시성 한도) 제어**. 입장 시 `sema_down(&tickets)`, 퇴장 시 `sema_up(&tickets)`.
-- **락 `counter_lock`**: 3개 스레드가 동시에 풀 안에서 `inside++`, `if (inside > max_inside) max_inside = inside;`, `inside--`를 실행할 때 **공유 통계 변수의 경쟁 조건을 막는 짧은 상호 배제**.
+- 세마포어 `tickets` (초기값 `3`): 동시에 입장할 수 있는 허용량(동시성 한도) 제어. 입장 시 `sema_down(&tickets)`, 퇴장 시 `sema_up(&tickets)`.
+- 락 `counter_lock`: 3개 스레드가 동시에 풀 안에서 `inside++`, `if (inside > max_inside) max_inside = inside;`, `inside--`를 실행할 때 공유 통계 변수의 경쟁 조건을 막는 짧은 상호 배제.
 
-**왜 둘을 섞으면 안 될까?**
+왜 둘을 섞으면 안 될까?
 - `tickets`만으로 `inside++`를 감싸면 동시에 3개 스레드가 임계구역에 들어가므로 `inside` 값이 경쟁 조건으로 깨진다.
 - 반대로 `counter_lock`으로 작업 구간 전체를 감싸면 한 번에 1개 스레드만 실행되어 "최대 3개 동시 입장" 요구사항이 완전히 깨진다.
-- 따라서 **"허용량 제어는 카운팅 세마포어(바깥), 짧은 공유 변수 갱신은 락(안쪽)"**으로 역할을 깔끔히 분리해야 한다.
+- 따라서 "허용량 제어는 카운팅 세마포어(바깥), 짧은 공유 변수 갱신은 락(안쪽)"으로 역할을 깔끔히 분리해야 한다.
 
 <p class="source">근거: os-11, 38-41쪽. os-28, Alarm Clock 설계. os-25, 세마포어와 락 역할 분리 실습 주제</p>
 
 <aside class="supplement">
 
-**보충 설명.** 연습 포인트: PintOS `list.c`에서 리스트를 순회하면서 원소를 삭제(`list_remove(e)`)할 때는, `e = list_next(e)`를 삭제 전에 쓰면 해제/분리된 포인터를 따라가는 버그가 난다. 반드시 `e = list_remove(e)`가 반환하는 **다음 원소 포인터**를 받아 루프를 이어가야 한다.
+보충 설명. 연습 포인트: PintOS `list.c`에서 리스트를 순회하면서 원소를 삭제(`list_remove(e)`)할 때는, `e = list_next(e)`를 삭제 전에 쓰면 해제/분리된 포인터를 따라가는 버그가 난다. 반드시 `e = list_remove(e)`가 반환하는 다음 원소 포인터를 받아 루프를 이어가야 한다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **`intr_disable()` 없이 `sleep_list` <mark>삽입</mark> 및 `thread_block()` 호출**: 스레드가 리스트 포인터를 연결하는 도중 타이머 인터럽트가 끼어들어 같은 리스트를 건드리면 연결 리스트가 깨지고, `thread_block()` 내부의 `ASSERT(intr_get_level() == INTR_OFF)`에서 즉시 커널 패닉이 난다.
 - **<mark>인터럽트 핸들러</mark>(`timer_interrupt`) 안에서 `lock_acquire()` 호출**: PintOS 락은 획득 실패 시 `thread_block()`으로 잠들 수 있는데, 인터럽트 문맥에서는 블록이 금지되어 있다(`ASSERT(!intr_context())`). 인터럽트 핸들러와 공유하는 자료구조는 반드시 `intr_disable()`로 보호해야 한다.
 - **<mark>`ticks <= 0` 예외 미처리</mark>**: `timer_sleep(0)`이나 `timer_sleep(-5)`를 검증 없이 `sleep_list`에 넣고 재우면 `alarm-zero` / `alarm-negative` 테스트에서 즉시 실패하거나 불필요하게 블록된다. 함수 첫머리에서 `if (ticks <= 0) return;`을 반드시 넣는다.
 - **<mark>리스트 순회 중 삭제 시 포인터 유실</mark>**: `list_remove(e)`를 호출하면 `e`의 앞뒤 포인터가 끊어지므로, 삭제 뒤 `list_next(e)`를 부르면 커널 패닉이 난다. 반드시 `e = list_remove(e);`의 반환값(원래 다음 원소)으로 반복 변수를 갱신해야 한다.
 - **커널 스레드 함수에 거대한 지역 배열 선언**: PintOS 스레드 페이지는 4KB뿐이므로 큰 지역 변수를 잡으면 바닥의 `struct thread`를 덮어써 `is_thread` 매직 넘버 어서션이 터진다. 큰 버퍼는 반드시 `malloc()`/`palloc_get_page()`로 동적 할당한다.
+
+</div>
 
 <aside class="supplement">
 

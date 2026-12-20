@@ -64,7 +64,55 @@ $$
 
 MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다음 **5가지 규칙**으로 작업의 성향을 실시간으로 학습한다.
 
-![CPU 스케줄링 정책(FIFO, SJF, STCF, RR) 비교와 MLFQ 다단계 피드백 큐 규칙](../../../assets/chapters/operating-systems/07-cpu-scheduling.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. 같은 작업 셋을 세 정책으로 실행</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 148" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">FIFO, SJF, RR 실행 구간</title>
+<desc id="v1-d">P1은 6, P2는 3, P3은 1만큼 일하고 모두 시간 0에 도착한다. FIFO는 P1, P2, P3 순으로 0~6, 6~9, 9~10. SJF는 P3, P2, P1 순으로 0~1, 1~4, 4~10. 시간 조각 2의 RR은 P1 0~2, P2 2~4, P3 4~5, P1 5~7, P2 7~8, P1 8~10이다.</desc>
+<text class="g-label" x="0" y="23">FIFO</text>
+<rect class="g-ring g-ring0" x="40" y="6" width="208.8" height="26"/>
+<text class="g-label" x="144.4" y="23" text-anchor="middle">P1</text>
+<rect class="g-ring g-ring1" x="248.8" y="6" width="104.4" height="26"/>
+<text class="g-label" x="301" y="23" text-anchor="middle">P2</text>
+<rect class="g-ring g-ring2" x="353.2" y="6" width="34.8" height="26"/>
+<text class="g-label" x="370.6" y="23" text-anchor="middle">P3</text>
+<text class="g-label" x="0" y="63">SJF</text>
+<rect class="g-ring g-ring2" x="40" y="46" width="34.8" height="26"/>
+<text class="g-label" x="57.4" y="63" text-anchor="middle">P3</text>
+<rect class="g-ring g-ring1" x="74.8" y="46" width="104.4" height="26"/>
+<text class="g-label" x="127" y="63" text-anchor="middle">P2</text>
+<rect class="g-ring g-ring0" x="179.2" y="46" width="208.8" height="26"/>
+<text class="g-label" x="283.6" y="63" text-anchor="middle">P1</text>
+<text class="g-label" x="0" y="103">RR</text>
+<rect class="g-ring g-ring0" x="40" y="86" width="69.6" height="26"/>
+<text class="g-label" x="74.8" y="103" text-anchor="middle">P1</text>
+<rect class="g-ring g-ring1" x="109.6" y="86" width="69.6" height="26"/>
+<text class="g-label" x="144.4" y="103" text-anchor="middle">P2</text>
+<rect class="g-ring g-ring2" x="179.2" y="86" width="34.8" height="26"/>
+<text class="g-label" x="196.6" y="103" text-anchor="middle">P3</text>
+<rect class="g-ring g-ring0" x="214" y="86" width="69.6" height="26"/>
+<text class="g-label" x="248.8" y="103" text-anchor="middle">P1</text>
+<rect class="g-ring g-ring1" x="283.6" y="86" width="34.8" height="26"/>
+<text class="g-label" x="301" y="103" text-anchor="middle">P2</text>
+<rect class="g-ring g-ring0" x="318.4" y="86" width="69.6" height="26"/>
+<text class="g-label" x="353.2" y="103" text-anchor="middle">P1</text>
+<polyline class="g-axis" points="40,116 388,116"/>
+<text class="g-tick" x="40" y="132" text-anchor="middle">0</text>
+<text class="g-tick" x="109.6" y="132" text-anchor="middle">2</text>
+<text class="g-tick" x="179.2" y="132" text-anchor="middle">4</text>
+<text class="g-tick" x="248.8" y="132" text-anchor="middle">6</text>
+<text class="g-tick" x="318.4" y="132" text-anchor="middle">8</text>
+<text class="g-tick" x="388" y="132" text-anchor="middle">10</text>
+</svg>
+</div>
+<details>
+<summary>실행 구간을 표로 보기</summary>
+<table><thead><tr><th>정책</th><th>평균 반환 시간</th></tr></thead><tbody><tr><th>FIFO</th><td>(6+9+10)/3 ≈ 8.3</td></tr><tr><th>SJF</th><td>(1+4+10)/3 = 5</td></tr><tr><th>RR (q=2)</th><td>(10+8+5)/3 ≈ 7.7</td></tr></tbody></table>
+</details>
+
+<figcaption>P1(6), P2(3), P3(1)이 모두 시간 0에 도착한 경우다. SJF가 평균 반환 시간이 가장 짧고, RR은 응답 시간이 좋다. MLFQ는 이 정책들을 우선순위 큐로 묶는다.</figcaption>
+</figure>
 
 - **규칙 1**: $\text{Priority}(A) > \text{Priority}(B)$이면 A를 실행한다(B는 실행 불가).
 - **규칙 2**: $\text{Priority}(A) = \text{Priority}(B)$이면 같은 큐 안에서 **Round Robin**으로 번갈아 실행한다.
@@ -76,9 +124,9 @@ MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다
 초기 버전은 "타임 슬라이스를 다 쓰면 강등(4a), 다 쓰기 전에 I/O로 CPU를 양보하면 같은 레벨 유지(4b)"였다. 여기에는 세 가지 치명적 취약점이 드러났다.
 1. **기아(Starvation)**: 짧은 대화형 작업이 계속 들어와 상위 큐를 점유하면, 바닥 큐로 내려간 긴 CPU 작업은 평생 CPU를 받지 못해 굶어 죽는다.
 2. **작업 성향 변화(Phase Change)**: 처음에는 긴 CPU 계산을 해서 바닥 큐로 내려간 작업이 나중에 대화형 입력 단계로 바뀌어도 영원히 바닥 큐에 갇혀 반응이 굼뜨다.
-   - $\implies$ **규칙 5 (Priority Boost)**가 주기 $S$마다 모든 작업을 최상위 큐로 리셋해 기아와 성향 변화 두 문제를 한 번에 해결한다!
+   - $\implies$ **규칙 5 (Priority Boost)**가 주기 $S$마다 모든 작업을 최상위 큐로 리셋해 기아와 성향 변화 두 문제를 한 번에 해결한다.
 3. **스케줄러 악용(Gaming the Scheduler)**: 영악한 프로그램이 타임 슬라이스의 99%를 CPU 계산으로 써먹은 직후 1%를 남기고 엉뚱한 파일에 1바이트 I/O를 호출해 양보하면, 규칙 4b 때문에 강등되지 않고 최고 우선순위 큐를 영원히 독점할 수 있었다.
-   - $\implies$ **개선된 규칙 4 (누적 시간 회계, Accounting)**로 매 레벨에서의 누적 CPU 사용 시간을 합산해 할당량을 넘으면 무조건 강등시킴으로써 악용을 원천 차단했다!
+   - $\implies$ **개선된 규칙 4 (누적 시간 회계, Accounting)**로 매 레벨에서의 누적 CPU 사용 시간을 합산해 할당량을 넘으면 무조건 강등시킴으로써 악용을 원천 차단했다.
 
 <p class="source">근거: os-06, 25-32쪽</p>
 
@@ -101,7 +149,7 @@ MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다
 
 <aside class="supplement">
 
-**보충 설명.** MLFQ의 규칙 4와 규칙 5는 서로 다른 문제를 푼다. 기아(Starvation)와 성향이 바뀐 작업(CPU 집중 -> 대화형)의 구제는 규칙 5(Priority Boost)가 맡고, 타임 슬라이스 직전 I/O 양보로 최고 우선순위를 독점하는 악용(Gaming) 방지는 누적 시간 회계(Accounting, 개선된 규칙 4)가 맡는다.
+**보충 설명.** MLFQ의 규칙 4와 규칙 5는 서로 다른 문제를 푼다. 기아(Starvation)와 성향이 바뀐 작업(CPU 집중 → 대화형)의 구제는 규칙 5(Priority Boost)가 맡고, 타임 슬라이스 직전 I/O 양보로 최고 우선순위를 독점하는 악용(Gaming) 방지는 누적 시간 회계(Accounting, 개선된 규칙 4)가 맡는다.
 
 </aside>
 
@@ -109,38 +157,38 @@ MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다
 
 ### 예제 1: <mark>도착</mark> 시간이 다른 작업의 FIFO, STCF, RR <mark>정량</mark> 비교
 
-세 작업: **A**(도착 `0`, 실행 `8`), **B**(도착 `1`, 실행 `4`), **C**(도착 `2`, 실행 `2`). RR은 $q = 2$, 같은 시각에 새 도착 작업과 타임 슬라이스 만료 복귀 작업이 겹치면 새로 도착한 작업을 먼저 큐에 넣는다.
+세 작업: A(도착 `0`, 실행 `8`), B(도착 `1`, 실행 `4`), C(도착 `2`, 실행 `2`). RR은 $q = 2$, 같은 시각에 새 도착 작업과 타임 슬라이스 만료 복귀 작업이 겹치면 새로 도착한 작업을 먼저 큐에 넣는다.
 
-1. **FIFO**: `A(0~8) -> B(8~12) -> C(12~14)`.
-   - 반환 시간: A `8-0=8`, B `12-1=11`, C `14-2=12` $\implies$ 평균 **`31/3 = 10.33`**.
-   - 응답 시간: A `0-0=0`, B `8-1=7`, C `12-2=10` $\implies$ 평균 **`17/3 = 5.67`**.
-2. **STCF (선점형 SJF)**:
+1. FIFO: `A(0~8) → B(8~12) → C(12~14)`.
+   - 반환 시간: A `8-0=8`, B `12-1=11`, C `14-2=12` $\implies$ 평균 `31/3 = 10.33`.
+   - 응답 시간: A `0-0=0`, B `8-1=7`, C `12-2=10` $\implies$ 평균 `17/3 = 5.67`.
+2. STCF (선점형 SJF):
    - `t=0~1`: A 실행 (남은 7). `t=1`: B 도착(`4 < 7`) $\to$ B 선점.
    - `t=1~2`: B 실행 (남은 3). `t=2`: C 도착(`2 < 3`) $\to$ C 선점.
    - `t=2~4`: C 완료. `t=4~7`: B 완료(남은 3). `t=7~14`: A 완료(남은 7).
-   - 반환 시간: A `14-0=14`, B `7-1=6`, C `4-2=2` $\implies$ 평균 **`22/3 = 7.33`** (최적!).
-   - 응답 시간: A `0`, B `1-1=0`, C `2-2=0` $\implies$ 평균 **`0.00`**.
-3. **Round Robin ($q = 2$)**:
+   - 반환 시간: A `14-0=14`, B `7-1=6`, C `4-2=2` $\implies$ 평균 `22/3 = 7.33` (최적!).
+   - 응답 시간: A `0`, B `1-1=0`, C `2-2=0` $\implies$ 평균 `0.00`.
+3. Round Robin ($q = 2$):
    - `0~2`: A 실행(남은 6). `t=1` B 도착, `t=2` C 도착 후 A 복귀 $\to$ 큐 `[B, C, A]`.
    - `2~4`: B 실행(남은 2) $\to$ 큐 `[C, A, B]`.
    - `4~6`: C 실행(완료!) $\to$ 큐 `[A, B]`.
    - `6~8`: A 실행(남은 4) $\to$ 큐 `[B, A]`.
    - `8~10`: B 실행(완료!) $\to$ 큐 `[A]`.
    - `10~14`: A 실행(완료!).
-   - 반환 시간: A `14-0=14`, B `10-1=9`, C `6-2=4` $\implies$ 평균 **`27/3 = 9.00`**.
-   - 응답 시간: A `0-0=0`, B `2-1=1`, C `4-2=2` $\implies$ 평균 **`3/3 = 1.00`**.
+   - 반환 시간: A `14-0=14`, B `10-1=9`, C `6-2=4` $\implies$ 평균 `27/3 = 9.00`.
+   - 응답 시간: A `0-0=0`, B `2-1=1`, C `4-2=2` $\implies$ 평균 `3/3 = 1.00`.
 
 | 정책 | 평균 반환 시간 | 평균 응답 시간 | 특징 확인 |
 |---|---|---|---|
 | FIFO | `10.33` | `5.67` | A의 호위 효과로 B, C 지연 |
-| STCF | **`7.33`** (최적) | `0.00` | 짧은 작업 선점으로 반환 시간 최소화 |
-| RR ($q=2$) | `9.00` | **`1.00`** | 사전 실행 시간 정보 없이도 우수한 응답성 |
+| STCF | `7.33` (최적) | `0.00` | 짧은 작업 선점으로 반환 시간 최소화 |
+| RR ($q=2$) | `9.00` | `1.00` | 사전 실행 시간 정보 없이도 우수한 응답성 |
 
 ### 예제 2: MLFQ 큐 이동과 Priority Boost <mark>단계별</mark> 추적
 
 3단계 큐 `Q2`(최고, 할당량 `4ms`), `Q1`(중간, 할당량 `8ms`), `Q0`(최저, RR `8ms`), Priority Boost 주기 $S = 20\text{ms}$.
-- **J1** (CPU 집중): `t=0` 도착, 총 CPU `20ms`, I/O 없음.
-- **J2** (대화형): `t=6` 도착, CPU `2ms` 후 `4ms` I/O를 2회 반복(총 CPU `4ms`).
+- J1 (CPU 집중): `t=0` 도착, 총 CPU `20ms`, I/O 없음.
+- J2 (대화형): `t=6` 도착, CPU `2ms` 후 `4ms` I/O를 2회 반복(총 CPU `4ms`).
 
 | 구간(ms) | 실행 작업 | 소속 큐 | 발생 사건 및 누적 할당량 변화 |
 |---|---|---|---|
@@ -156,14 +204,14 @@ MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다
 
 ### 예제 3: Stride <mark>스케줄링 실행</mark> 순서 추적
 
-큰 상수 $M = 10{,}000$, 작업 A(티켓 100), B(티켓 50), C(티켓 250), 초기 Pass `(0, 0, 0)`, 동률 시 `A -> B -> C` 우선.
+큰 상수 $M = 10{,}000$, 작업 A(티켓 100), B(티켓 50), C(티켓 250), 초기 Pass `(0, 0, 0)`, 동률 시 `A → B → C` 우선.
 - 보폭(Stride): $\text{Stride}_A = 10000/100 = 100$, $\text{Stride}_B = 10000/50 = 200$, $\text{Stride}_C = 10000/250 = 40$.
-1. `(0, 0, 0)` $\to$ **A** 선택 $\to$ `(100, 0, 0)`
-2. `(100, 0, 0)` $\to$ **B** 선택 $\to$ `(100, 200, 0)`
-3. `(100, 200, 0)` $\to$ **C** 선택 $\to$ `(100, 200, 40)`
-4. `(100, 200, 40)` $\to$ **C** 선택 $\to$ `(100, 200, 80)`
-5. `(100, 200, 80)` $\to$ **C** 선택 $\to$ `(100, 200, 120)`
-6. `(100, 200, 120)` $\to$ **A** 선택 $\to$ `(200, 200, 120)`
+1. `(0, 0, 0)` $\to$ A 선택 $\to$ `(100, 0, 0)`
+2. `(100, 0, 0)` $\to$ B 선택 $\to$ `(100, 200, 0)`
+3. `(100, 200, 0)` $\to$ C 선택 $\to$ `(100, 200, 40)`
+4. `(100, 200, 40)` $\to$ C 선택 $\to$ `(100, 200, 80)`
+5. `(100, 200, 80)` $\to$ C 선택 $\to$ `(100, 200, 120)`
+6. `(100, 200, 120)` $\to$ A 선택 $\to$ `(200, 200, 120)`
 
 티켓이 가장 많은 C는 보폭이 `40`으로 가장 작아 Pass가 천천히 커지므로, 8회 실행 구간(`A 2, B 1, C 5`)에서 $250/400 = 62.5\%$ 비율을 오차 없이 달성한다.
 
@@ -171,16 +219,20 @@ MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다
 
 <aside class="supplement">
 
-**보충 설명.** 연습 포인트: MLFQ 추적 문제에서는 각 작업의 "현재 소속 큐"와 "해당 큐에서의 누적 사용 시간"을 표로 함께 기록해야 I/O 양보 후 복귀했을 때 강등 시점을 정확히 계산할 수 있다.
+보충 설명. 연습 포인트: MLFQ 추적 문제에서는 각 작업의 "현재 소속 큐"와 "해당 큐에서의 누적 사용 시간"을 표로 함께 기록해야 I/O 양보 후 복귀했을 때 강등 시점을 정확히 계산할 수 있다.
 
 </aside>
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>반환</mark> 시간과 응답 시간에서 도착 시각($T_{\text{arrival}}$) 빼기를 누락**: `t=0`에 모두 도착할 때만 완료 시각 = 반환 시간이 된다. 도착 시각이 `1, 2`처럼 다를 때 완료 시각 그대로를 반환 시간으로 쓰면 오답이다.
 - **<mark>RR이 평균 반환 시간도 좋다고 착각</mark>**: RR은 **<mark>응답 시간</mark>**을 최소화하는 대신 모든 작업을 골고루 늘여 놓아 **<mark>평균 반환 시간은 FIFO보다도 악화</mark>**되는 경우가 많다.
 - **MLFQ에서 I/O를 하면 우선순위가 올라간다고 오해**: I/O로 CPU를 양보한 작업은 누적 할당량을 다 쓰지 않았을 때 **현재 레벨을 유지**할 뿐, 스스로 한 단계 위로 올라가지 않는다. 우선순위가 올라가는 유일한 규칙은 **규칙 5(Priority Boost)**다.
 - **Stride가 클수록 자주 실행된다고 착각**: $\text{Stride} = M / \text{Tickets}$이므로 티켓이 많을수록 Stride가 **작다**. 보폭이 작아야 Pass가 천천히 늘어 "최소 Pass 작업 선택" 규칙에서 더 자주 뽑힌다.
+
+</div>
 
 <aside class="supplement">
 
