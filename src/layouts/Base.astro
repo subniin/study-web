@@ -5,6 +5,7 @@ import '../styles/global.css';
 import SubjectNav from '../components/SubjectNav.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import Icon from '../components/Icon.astro';
+import AiPanel from '../components/AiPanel.astro';
 import { subjects } from '../lib/subjects.ts';
 import { withBase } from '../lib/url.ts';
 
@@ -58,6 +59,9 @@ const pageTitle = title.includes('학습 노트') ? title : `${title} | 학습 �
         <a class="brand" href={withBase('')}>학습 노트</a>
         <div class="header-actions">
           <SearchDialog />
+          <button type="button" class="btn ai-open" id="ai-open" aria-haspopup="dialog" aria-controls="ai-panel" aria-expanded="false">
+            <Icon name="sparkle" /><span class="ai-open-label">AI 도우미</span>
+          </button>
           <button type="button" class="btn btn-icon" id="theme-toggle">
             <span class="theme-ico theme-ico-sun" hidden><Icon name="sun" /></span>
             <span class="theme-ico theme-ico-moon"><Icon name="moon" /></span>
@@ -80,6 +84,7 @@ const pageTitle = title.includes('학습 노트') ? title : `${title} | 학습 �
         <p class="eyebrow">{subjects.length}개 과목 / {chapterCount}개 단원</p>
       </div>
     </footer>
+    <AiPanel />
     <script>
       import { openStore } from '../lib/progress.ts';
 

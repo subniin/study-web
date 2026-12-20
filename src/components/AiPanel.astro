@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog id="ai-panel" aria-labelledby="ai-title">
+  <div class="ai-head">
+    <strong id="ai-title">AI 도우미</strong>
+    <div class="ai-head-actions">
+      <button type="button" class="btn ai-btn" id="ai-new">새 대화</button>
+      <button type="button" class="btn btn-icon" id="ai-close" aria-label="AI 도우미 닫기"><Icon name="close" /></button>
+    </div>
+  </div>
+
+  <div class="ai-view" id="ai-login" hidden>
+    <p>지금 보고 있는 페이지의 글을 바탕으로 질문에 답한다. OpenRouter 계정으로 로그인해서 쓰며, 사용료는 로그인한 본인의 OpenRouter 크레딧에서 나간다.</p>
+    <ul class="ai-notes">
+      <li>로그인하고 질문을 보내기 전에는 아무것도 전송하지 않는다.</li>
+      <li>질문할 때마다 현재 페이지의 글(최대 12,000자)과 선택한 글이 OpenRouter와 선택한 모델 제공사로 전송된다.</li>
+      <li>이 사이트는 서버가 없다. 키는 이 브라우저에만 저장된다.</li>
+    </ul>
+    <p><button type="button" class="btn btn-primary" id="ai-login-btn">OpenRouter로 로그인</button></p>
+    <p id="ai-login-error" class="status-error" role="alert" hidden></p>
+  </div>
+
+  <div class="ai-view" id="ai-chat" hidden>
+    <div class="ai-toolbar">
+      <label for="ai-model" class="visually-hidden">모델</label>
+      <select id="ai-model"></select>
+      <span id="ai-credit" class="text-muted"></span>
+    </div>
+    <div id="ai-log" role="log" aria-label="대화" tabindex="0"></div>
+    <p id="ai-status" role="status" class="visually-hidden"></p>
+    <p id="ai-error" class="status-error" role="alert" hidden></p>
+    <div class="ai-context">
+      <label><input type="checkbox" id="ai-use-page" checked /> 이 페이지 글 함께 보내기</label>
+      <span id="ai-selection" hidden>
+        <span id="ai-selection-info"></span>
+        <button type="button" class="ai-link" id="ai-selection-clear">선택 빼기</button>
+      </span>
+    </div>
+    <form id="ai-form">
+      <label for="ai-input" class="visually-hidden">질문</label>
+      <textarea id="ai-input" rows="2" placeholder="질문을 입력한다 (Enter 전송)"></textarea>
+      <button type="submit" class="btn btn-primary ai-btn" id="ai-send">보내기</button>
+      <button type="button" class="btn ai-btn" id="ai-stop" hidden>중지</button>
+    </form>
+    <p class="ai-privacy text-muted">질문마다 이 페이지의 글이 OpenRouter로 전송된다. 대화는 이 탭에만 임시로 남고, 서버에는 저장하지 않는다.</p>
+    <div class="ai-foot">
+      <button type="button" class="btn ai-btn" id="ai-logout">로그아웃·키 삭제</button>
+      <a class="ai-link" id="ai-revoke" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">OpenRouter에서 키 취소</a>
+    </div>
+    <p class="ai-privacy text-muted">로그아웃은 이 브라우저에서 키를 지운다. 키 자체를 무효로 만들려면 OpenRouter에서 취소한다.</p>
+  </div>
+</dialog>
+
+<script>
+  import { getKey, hasPending } from '../lib/ai/key-store.ts';
+
+  const OPEN = 'study_web_ai_open';
+  const btn = document.querySelector<HTMLButtonElement>('#ai-open')!;
+  let mod: Promise<typeof import('../lib/ai/panel.ts')> | undefined;
+  const load = () => (mod ??= import('../lib/ai/panel.ts'));
+
+  btn.addEventListener('click', () => void load().then((m) => m.toggle()));
+
+  const store = (() => {
+    try {
+      return { s: sessionStorage, l: localStorage };
+    } catch {
+      return null;
+    }
+  })();
+  if (store) {
+    const flag = store.s.getItem(OPEN);
+    if (hasPending(store.s) && new URLSearchParams(location.search).has('code')) {
+      void load().then((m) => m.handleCallback());
+    } else if (flag === 'once' || (flag === '1' && matchMedia('(min-width: 1025px)').matches && getKey(store.l))) {
+      void load().then((m) => m.open());
+    }
+  }
+</script>

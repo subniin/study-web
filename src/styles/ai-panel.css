@@ -1,0 +1,220 @@
+/* Side AI panel. Loaded with the panel code, only after the first open. */
+#ai-panel {
+  position: fixed;
+  z-index: 20;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  flex-direction: column;
+  /* Page text must not show through the glass; it is a reading surface. */
+  background-color: var(--bg);
+  --dialog-from: translateX(24px);
+}
+#ai-panel[open] {
+  display: flex;
+}
+
+/* < 640px: full screen. */
+#ai-panel {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  border-inline: 0;
+}
+/* 640-1024px: modal drawer on the right. */
+@media (min-width: 640px) {
+  #ai-panel {
+    inset: 0 0 0 auto;
+    width: min(420px, 100vw);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    border-inline-end: 0;
+    border-block: 0;
+  }
+}
+/* >= 1025px: docked floating card. The page stays usable beside it. */
+@media (min-width: 1025px) {
+  #ai-panel {
+    inset: calc(var(--header-height) + 12px) 12px 12px auto;
+    width: 400px;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+  }
+}
+
+.ai-open .icon {
+  flex: none;
+}
+@media (max-width: 639px) {
+  .ai-open {
+    width: var(--touch-min);
+    padding: 0;
+  }
+  .ai-open-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--glass-divider);
+  font-size: 18px;
+}
+.ai-head-actions,
+.ai-foot,
+.ai-context {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.ai-btn {
+  font-size: 15px;
+  padding-inline: 14px;
+}
+
+.ai-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 12px 16px 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.ai-view[hidden] {
+  display: none;
+}
+.ai-view p,
+.ai-notes {
+  margin: 0;
+}
+.ai-notes {
+  padding-inline-start: 1.2em;
+}
+.ai-privacy {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ai-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 13px;
+}
+.ai-toolbar select {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-min);
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card-inner);
+  background-color: var(--glass-recessed);
+  color: var(--text);
+}
+
+#ai-log {
+  flex: 1;
+  min-height: 120px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 4px 2px;
+}
+.ai-msg {
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius-card-inner);
+  border: 1px solid var(--glass-edge);
+  background-color: var(--glass-card);
+  overflow-wrap: anywhere;
+}
+.ai-msg--user {
+  align-self: flex-end;
+  max-width: 92%;
+  background-color: var(--glass-control);
+  white-space: pre-wrap;
+}
+.ai-msg--pending .ai-body:empty::before {
+  content: '…';
+  color: var(--text-muted);
+}
+.ai-body > :first-child { margin-top: 0; }
+.ai-body > :last-child { margin-bottom: 0; }
+.ai-body p, .ai-body ul, .ai-body ol, .ai-body h4, .ai-body pre, .ai-body .ai-table { margin: 0 0 0.6em; }
+.ai-body ul, .ai-body ol { padding-inline-start: 1.3em; }
+.ai-body h4 { font-size: 15px; }
+.ai-body pre {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-edge);
+  background-color: var(--code-bg);
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ai-body .ai-table { overflow-x: auto; }
+.ai-body table { border-collapse: collapse; font-size: 13px; }
+.ai-body th, .ai-body td { padding: 4px 8px; border: 1px solid var(--glass-divider); text-align: start; }
+.ai-body .katex-display { overflow-x: auto; overflow-y: hidden; }
+
+.ai-context {
+  font-size: 13px;
+  justify-content: space-between;
+}
+.ai-context label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 28px;
+}
+.ai-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#ai-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+#ai-input {
+  resize: none;
+  min-height: var(--touch-min);
+  max-height: 8rem;
+  field-sizing: content;
+  font-size: 16px; /* 16px keeps iOS from zooming on focus */
+  line-height: 1.5;
+}
+.ai-foot {
+  justify-content: space-between;
+}
+
+#ai-error,
+#ai-login-error {
+  font-size: 14px;
+}
