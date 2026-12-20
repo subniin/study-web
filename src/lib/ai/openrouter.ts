@@ -108,7 +108,7 @@ export async function openChat(key: string, model: string, messages: ChatMessage
     res = await fetch(`${API}/chat/completions`, {
       method: 'POST',
       headers: headers(key),
-      body: JSON.stringify({ model, messages, stream: true, max_tokens: 2000 }),
+      body: JSON.stringify({ model, messages, stream: true, max_tokens: 4000 }),
       signal,
     });
   } catch (e) {
