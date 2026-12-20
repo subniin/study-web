@@ -31,7 +31,18 @@ TensorFlow의 기본 데이터 단위는 GPU 가속을 지원하는 다차원 �
 - **`tf.Variable`**: 학습 도중 `.assign()`이나 `.assign_sub()`으로 값이 지속적으로 갱신되는 가변 텐서(가중치 $\mathbf{W}$, 편향 $\mathbf{b}$).
 - **`tf.GradientTape`**: `with tf.GradientTape() as tape:` 컨텍스트 안에서 일어나는 모든 `tf.Variable` 관련 연산을 카세트테이프처럼 녹화했다가, `tape.gradient(loss, [w, b])`를 부르면 즉시 편미분을 되감아 계산해 돌려준다.
 
-![TensorFlow 계산 그래프 순전파/GradientTape 자동 미분과 Keras Sequential vs Functional API 비교](../../../assets/chapters/machine-learning/11-tensorflow.svg)
+<figure class="viz" data-viz="flow">
+<p class="viz-title">그림. GradientTape 학습 한 걸음</p>
+<div class="viz-stage">
+<ol class="viz-flow">
+<li><b>순전파 기록</b><span>with GradientTape()</span></li>
+<li><b>손실</b><span>loss_fn(y, ŷ)</span></li>
+<li><b>기울기</b><span>tape.gradient</span></li>
+<li><b>갱신</b><span>optimizer.apply_gradients</span></li>
+</ol>
+</div>
+<figcaption>Tape가 순전파 연산을 기록해 두었다가 자동 미분으로 기울기를 계산한다.</figcaption>
+</figure>
 
 ```python
 import tensorflow as tf
@@ -71,7 +82,11 @@ Keras 표준 4단계 워크플로:
 
 ### 경사하강법 최적화 기법의 진화: SGD $\to$ Momentum $\to$ AdaGrad $\to$ Adam
 
-기본 미니배치 SGD($\boldsymbol{\theta}_t = \boldsymbol{\theta}_{t-1} - \alpha \mathbf{g}_t$)는 두 가지 어려움이 있다. (1) 골짜기가 좁고 길쭉한(비등방성) 지형에서 양쪽 벽을 치며 지그재그로 진동하느라 전진이 느리고, (2) 자주 등장하는 특성과 드물게 등장하는 특성에 똑같은 고정 학습률 $\alpha$를 적용한다. 이를 개선하는 두 갈래 핵심 아이디어(**방향 관성** + **파라미터별 적응 학습률**)가 합쳐져 현대 딥러닝의 표준 옵티마이저 **Adam**이 완성된다!
+기본 미니배치 SGD($\boldsymbol{\theta}_t = \boldsymbol{\theta}_{t-1} - \alpha \mathbf{g}_t$)는 두 가지 어려움이 있다.
+
+(1) 골짜기가 좁고 길쭉한(비등방성) 지형에서 양쪽 벽을 치며 지그재그로 진동하느라 전진이 느리고, (2) 자주 등장하는 특성과 드물게 등장하는 특성에 똑같은 고정 학습률 $\alpha$를 적용한다.
+
+이를 개선하는 두 갈래 핵심 아이디어(**방향 관성** + **파라미터별 적응 학습률**)가 합쳐져 현대 딥러닝의 표준 옵티마이저 **Adam**이 완성된다.
 
 | 옵티마이저 | 핵심 아이디어와 갱신 원리 | 장점 | 한계 |
 |---|---|---|---|
@@ -94,43 +109,47 @@ Keras 표준 4단계 워크플로:
 
 함수 $f(x, y, z) = (x + y) \cdot z$, 입력 $x = -2, y = 5, z = -4$. 중간 노드 $q = x + y$.
 
-1. **순전파 (왼쪽 $\to$ 오른쪽)**:
+1. 순전파 (왼쪽 $\to$ 오른쪽):
    - 덧셈 노드: $q = x + y = -2 + 5 = \mathbf{3}$.
    - 곱셈 노드: $f = q \cdot z = 3 \cdot (-4) = \mathbf{-12}$.
-2. **역방향 자동 미분 (오른쪽 $\to$ 왼쪽, 상류 기울기 $\times$ 국소 기울기)**:
+2. 역방향 자동 미분 (오른쪽 $\to$ 왼쪽, 상류 기울기 $\times$ 국소 기울기):
    - 시작: $\frac{\partial f}{\partial f} = 1$.
-   - **곱셈 게이트 ($f = q \cdot z$, 스위치 규칙: 상류 기울기에 '상대방 입력값'을 곱함)**:
+   - 곱셈 게이트 ($f = q \cdot z$, 스위치 규칙: 상류 기울기에 '상대방 입력값'을 곱함):
      - $\frac{\partial f}{\partial q} = 1 \cdot z = \mathbf{-4}$.
      - $\frac{\partial f}{\partial z} = 1 \cdot q = \mathbf{3}$.
-   - **덧셈 게이트 ($q = x + y$, 분배 규칙: 상류 기울기를 양쪽 입력에 그대로 복사)**:
+   - 덧셈 게이트 ($q = x + y$, 분배 규칙: 상류 기울기를 양쪽 입력에 그대로 복사):
      - $\frac{\partial f}{\partial x} = \frac{\partial f}{\partial q} \cdot 1 = \mathbf{-4}$.
      - $\frac{\partial f}{\partial y} = \frac{\partial f}{\partial q} \cdot 1 = \mathbf{-4}$.
-3. **<mark>해석적 검산</mark>**: $f = xz + yz \implies \frac{\partial f}{\partial x} = z = -4$, $\frac{\partial f}{\partial y} = z = -4$, $\frac{\partial f}{\partial z} = x + y = 3$. 완벽히 일치!
+3. <mark>해석적 검산</mark>: $f = xz + yz \implies \frac{\partial f}{\partial x} = z = -4$, $\frac{\partial f}{\partial y} = z = -4$, $\frac{\partial f}{\partial z} = x + y = 3$. 완벽히 일치.
 
 ### 예제 2: Keras 손실 함수 매칭과 Momentum 2스텝 손계산
 
-1. **<mark>손실 함수 선택</mark>**: Fashion-MNIST(10클래스)에서 `y_train.shape == (60000,)` (값 `0~9` 정수), 출력층 `Dense(10, activation="softmax")`.
-   - 정답: **`sparse_categorical_crossentropy`**.
-   - 만약 `to_categorical(y_train)`으로 `(60000, 10)` 원-핫 행렬로 변환했다면 **`categorical_crossentropy`**로 바꾼다.
-2. **<mark>Momentum 2스텝 추적</mark>**: $\theta_0 = 5.0$, 초기 속도 $v_0 = 0.0$, 모멘텀 계수 $\beta = 0.9$, 학습률 $\alpha = 0.1$, 기울기 $g_1 = 4.0$, $g_2 = 2.0$.
-   - **스텝 1**: $v_1 = 0.9(0.0) - 0.1(4.0) = -0.40 \implies \theta_1 = 5.0 + (-0.40) = \mathbf{4.60}$.
-   - **스텝 2**: $v_2 = 0.9(-0.40) - 0.1(2.0) = -0.36 - 0.20 = -0.56 \implies \theta_2 = 4.60 + (-0.56) = \mathbf{4.04}$.
-   - **SGD와 비교**: 일반 SGD였다면 스텝 2에서 `4.60 - 0.20 = 4.40`만큼만 갔을 것을, 1스텝의 관성 `-0.36`이 실려 `4.04`까지 훨씬 빠르게 가속했다!
+1. <mark>손실 함수 선택</mark>: Fashion-MNIST(10클래스)에서 `y_train.shape == (60000,)` (값 `0~9` 정수), 출력층 `Dense(10, activation="softmax")`.
+   - 정답: `sparse_categorical_crossentropy`.
+   - 만약 `to_categorical(y_train)`으로 `(60000, 10)` 원-핫 행렬로 변환했다면 `categorical_crossentropy`로 바꾼다.
+2. <mark>Momentum 2스텝 추적</mark>: $\theta_0 = 5.0$, 초기 속도 $v_0 = 0.0$, 모멘텀 계수 $\beta = 0.9$, 학습률 $\alpha = 0.1$, 기울기 $g_1 = 4.0$, $g_2 = 2.0$.
+   - 스텝 1: $v_1 = 0.9(0.0) - 0.1(4.0) = -0.40 \implies \theta_1 = 5.0 + (-0.40) = \mathbf{4.60}$.
+   - 스텝 2: $v_2 = 0.9(-0.40) - 0.1(2.0) = -0.36 - 0.20 = -0.56 \implies \theta_2 = 4.60 + (-0.56) = \mathbf{4.04}$.
+   - SGD와 비교: 일반 SGD였다면 스텝 2에서 `4.60 - 0.20 = 4.40`만큼만 갔을 것을, 1스텝의 관성 `-0.36`이 실려 `4.04`까지 훨씬 빠르게 가속했다.
 
 <p class="source">근거: ml-11, 9-10쪽, 29-39쪽, 41-44쪽. 모든 수치는 기말 연습용으로 새로 구성</p>
 
 <aside class="supplement">
 
-**보충 설명.** 연습 포인트: 계산 그래프 역전파에서 **덧셈 게이트**는 상류 기울기를 두 입력으로 그대로 복사해 보내고, **곱셈 게이트**는 상류 기울기에 **상대방 입력 값**을 곱해 보낸다는 규칙을 기억하면 복잡한 식도 빠르게 미분할 수 있다.
+보충 설명. 연습 포인트: 계산 그래프 역전파에서 덧셈 게이트는 상류 기울기를 두 입력으로 그대로 복사해 보내고, 곱셈 게이트는 상류 기울기에 상대방 입력 값을 곱해 보낸다는 규칙을 기억하면 복잡한 식도 빠르게 미분할 수 있다.
 
 </aside>
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **`GradientTape`에서 `tf.constant`에 대해 바로 `tape.gradient` <mark>호출</mark>**: `GradientTape`는 메모리 절약을 위해 기본적으로 **<mark>`tf.Variable`만 자동 감시</mark>**한다. 상수 텐서(예: 입력 이미지 $\mathbf{x}$)에 대한 기울기를 구하려면 블록 안에서 **`tape.watch(x)`**를 명시적으로 호출해야 `None`이 반환되지 않는다.
 - **`categorical_crossentropy`와 `sparse_categorical_crossentropy` <mark>혼동</mark>**: 정수 레이블(`0..9`)에 `categorical_crossentropy`를 넣으면 shape 불일치 오류가 터진다. "정수 = `sparse_`"로 기억한다.
 - **`Sequential` API로 분기·<mark>잔차 연결</mark>(Skip Connection) 구현 시도**: 층이 갈라지거나 합쳐지는 모델은 `Sequential`로 절대 만들 수 없으며 **Functional API**나 `Model` 서브클래싱을 써야 한다.
 - **AdaGrad와 Adam의 2차 모멘트 누적 방식 혼동**: AdaGrad는 과거 기울기 제곱을 단순 합산해 $G_t \to \infty$로 커지며 학습이 멈추는 단점이 있고, Adam은 **지수이동평균(EMA)**으로 과거 가중치를 서서히 감쇠시켜 학습 후반에도 학습률이 유지된다.
+
+</div>
 
 <aside class="supplement">
 

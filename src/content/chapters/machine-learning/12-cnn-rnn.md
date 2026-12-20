@@ -20,13 +20,22 @@ sources:
 
 ### 왜 이미지에 일반 MLP 대신 CNN을 쓰는가: 공간 구조와 가중치 공유
 
-$224 \times 224 \times 3$ 크기 컬러 사진 1장을 일반 MLP에 넣으려고 1차원으로 쭉 펼치면 입력 차원만 $150{,}528$개다. 첫 은닉층 유닛을 1,000개만 두어도 첫 층 가중치가 무려 **1억 5천만 개**로 폭발한다! 더 치명적인 문제는 1차원으로 펼치는 순간 위아래로 맞붙어 있던 픽셀들의 **2차원 공간적 인접성**이 완전히 망가지고, 고양이가 왼쪽에서 오른쪽으로 조금만 이동해도 전혀 다른 픽셀 위치가 되어 처음부터 다시 배워야 한다는 점이다.
+$224 \times 224 \times 3$ 크기 컬러 사진 1장을 일반 MLP에 넣으려고 1차원으로 쭉 펼치면 입력 차원만 $150{,}528$개다. 첫 은닉층 유닛을 1,000개만 두어도 첫 층 가중치가 무려 **1억 5천만 개**로 폭발한다. 더 치명적인 문제는 1차원으로 펼치는 순간 위아래로 맞붙어 있던 픽셀들의 **2차원 공간적 인접성**이 완전히 망가지고, 고양이가 왼쪽에서 오른쪽으로 조금만 이동해도 전혀 다른 픽셀 위치가 되어 처음부터 다시 배워야 한다는 점이다.
 
 **CNN(Convolutional Neural Network, 합성곱 신경망)**은 시각 피질의 작동 원리에서 영감을 얻어 두 가지 핵심 원리로 이 문제를 돌파한다.
 1. **국소 수용장(Local Receptive Field)**: 뉴런 하나가 이미지 전체가 아니라 $3 \times 3$ 같은 **<mark>작은 국소 영역</mark>**만 들여다보며 모서리, 질감, 눈·귀 같은 지역 패턴을 계층적으로 추출한다.
-2. **<mark>가중치 공유(Weight Sharing)</mark>**: **<mark>똑같은 필터(커널) 하나</mark>**를 이미지의 왼쪽 위에서 오른쪽 아래로 미끄러뜨리며(합성곱) 재사용한다. 덕분에 파라미터 수가 수천 분의 1로 줄어들고, 고양이가 화면 어디에 나타나든 같은 필터가 반응하는 **이동 등변성(Translation Equivariance)**을 얻는다!
+2. **<mark>가중치 공유(Weight Sharing)</mark>**: **<mark>똑같은 필터(커널) 하나</mark>**를 이미지의 왼쪽 위에서 오른쪽 아래로 미끄러뜨리며(합성곱) 재사용한다. 덕분에 파라미터 수가 수천 분의 1로 줄어들고, 고양이가 화면 어디에 나타나든 같은 필터가 반응하는 **이동 등변성(Translation Equivariance)**을 얻는다.
 
-![CNN 공간 특징 추출(Conv+Pool)과 RNN/LSTM 시간 시퀀스 처리(은닉 상태 순환) 구조 비교](../../../assets/chapters/machine-learning/12-cnn-rnn.svg)
+<figure class="viz" data-viz="cmp">
+<p class="viz-title">그림. CNN과 RNN/LSTM</p>
+<div class="viz-stage">
+<div class="viz-cmp">
+<div class="viz-card"><h4>CNN (이미지, 공간)</h4><ul><li>국소 필터를 밀며 가중치 공유</li><li>출력 크기 ⌊(N + 2P − K)/S⌋ + 1</li><li>Conv 파라미터 F × (K×K×C_in + 1)</li><li>풀링으로 공간을 줄인다</li></ul></div>
+<div class="viz-card"><h4>RNN/LSTM (시계열, 순서)</h4><ul><li>은닉 상태로 이전 문맥을 전달</li><li>시점마다 같은 가중치 공유</li><li>긴 의존성은 기울기 소실</li><li>LSTM의 게이트로 완화</li></ul></div>
+</div>
+</div>
+<figcaption>공간 패턴은 CNN, 순서 패턴은 RNN 계열이 맞다.</figcaption>
+</figure>
 
 **<mark>합성곱 층의 출력 크기와 파라미터 수 핵심 공식</mark>**
 입력 크기 $H \times W$, 입력 채널 $C_{\text{in}}$, 필터 크기 $K \times K$, 제로 패딩 $P$, 스트라이드(보폭) $S$, 출력 필터(채널) 수 $C_{\text{out}}$일 때:
@@ -54,7 +63,9 @@ $$
 
 ### 왜 시퀀스 데이터에 RNN과 LSTM을 쓰는가: BPTT와 셀 상태 고속도로
 
-문장(`"나는 어제 본 영화가 정말 ... 재밌었다"`), 음성 신호, 주가 같은 **시퀀스(Sequence) 데이터**는 길이가 가변적이고 앞선 문맥의 **순서**가 현재 해석을 결정한다. **RNN(Recurrent Neural Network, 순환 신경망)**은 이전 시점까지의 요약 기억인 **은닉 상태(Hidden State) $\mathbf{h}_{t-1}$**를 현재 입력 $\mathbf{x}_t$와 함께 받아 새 은닉 상태 $\mathbf{h}_t$로 갱신하는 순환 구조를 가진다.
+문장(`"나는 어제 본 영화가 정말 ... 재밌었다"`), 음성 신호, 주가 같은 **시퀀스(Sequence) 데이터**는 길이가 가변적이고 앞선 문맥의 **순서**가 현재 해석을 결정한다.
+
+**RNN(Recurrent Neural Network, 순환 신경망)**은 이전 시점까지의 요약 기억인 **은닉 상태(Hidden State) $\mathbf{h}_{t-1}$**를 현재 입력 $\mathbf{x}_t$와 함께 받아 새 은닉 상태 $\mathbf{h}_t$로 갱신하는 순환 구조를 가진다.
 
 $$
 \mathbf{h}_t = \tanh\bigl(\mathbf{W}_{xh}\mathbf{x}_t + \mathbf{W}_{hh}\mathbf{h}_{t-1} + \mathbf{b}_h\bigr)
@@ -101,43 +112,47 @@ RNN/LSTM은 과제에 따라 **Many-to-One**(영화 리뷰 $\to$ 긍정/부정 1
 | 층 | 출력 형태 `(H, W, C)` 계산 과정 | 학습 파라미터 수 계산 |
 |---|---|---|
 | 입력 | `(32, 32, 3)` | `0` |
-| Conv2D #1 (`valid`) | $\lfloor(32+0-3)/1\rfloor+1 = 30 \to$ **`(30, 30, 16)`** | $(3 \times 3 \times 3 + 1) \times 16 = 28 \times 16 = \mathbf{448}$ |
-| MaxPool #1 (`2x2, S=2`) | $30/2 = 15 \to$ **`(15, 15, 16)`** | **`0`** (풀링은 파라미터 없음!) |
-| Conv2D #2 (`same`) | 크기 유지 $\to$ **`(15, 15, 32)`** | $(3 \times 3 \times 16 + 1) \times 32 = 145 \times 32 = \mathbf{4{,}640}$ |
-| MaxPool #2 (`2x2, S=2`) | $\lfloor 15/2 \rfloor = 7 \to$ **`(7, 7, 32)`** | **`0`** |
+| Conv2D #1 (`valid`) | $\lfloor(32+0-3)/1\rfloor+1 = 30 \to$ `(30, 30, 16)` | $(3 \times 3 \times 3 + 1) \times 16 = 28 \times 16 = \mathbf{448}$ |
+| MaxPool #1 (`2x2, S=2`) | $30/2 = 15 \to$ `(15, 15, 16)` | `0` (풀링은 파라미터 없음!) |
+| Conv2D #2 (`same`) | 크기 유지 $\to$ `(15, 15, 32)` | $(3 \times 3 \times 16 + 1) \times 32 = 145 \times 32 = \mathbf{4{,}640}$ |
+| MaxPool #2 (`2x2, S=2`) | $\lfloor 15/2 \rfloor = 7 \to$ `(7, 7, 32)` | `0` |
 | Flatten | $7 \times 7 \times 32 = \mathbf{1{,}568}$ | `0` |
-| Dense(10) | **`(10,)`** | $(1568 + 1) \times 10 = \mathbf{15{,}690}$ |
+| Dense(10) | `(10,)` | $(1568 + 1) \times 10 = \mathbf{15{,}690}$ |
 
-- **<mark>총 파라미터 수</mark>**: $448 + 4{,}640 + 15{,}690 = \mathbf{20{,}778\text{개}}$.
-- **<mark>핵심 관찰</mark>**: 공간 특징을 뽑는 두 합성곱 층은 가중치 공유 덕분에 합쳐서 `5,088개`밖에 안 되지만, 마지막 완전 연결 `Dense(10)` 층 혼자 전체 파라미터의 **75.5%**를 차지한다! (현대 CNN이 `Flatten` 대신 `GlobalAveragePooling2D`를 선호하는 이유다.)
+- <mark>총 파라미터 수</mark>: $448 + 4{,}640 + 15{,}690 = \mathbf{20{,}778\text{개}}$.
+- <mark>핵심 관찰</mark>: 공간 특징을 뽑는 두 합성곱 층은 가중치 공유 덕분에 합쳐서 `5,088개`밖에 안 되지만, 마지막 완전 연결 `Dense(10)` 층 혼자 전체 파라미터의 75.5%를 차지한다. (현대 CNN이 `Flatten` 대신 `GlobalAveragePooling2D`를 선호하는 이유다.)
 
 ### 예제 2: 단순 RNN vs LSTM 파라미터 수 비교 및 시퀀스 길이 독립성
 
 단어 임베딩 차원 $d = 50$, 은닉 상태 차원 $h = 64$, 이진 감성 분류 출력 `Dense(1, activation="sigmoid")` (Many-to-One).
 
-1. **<mark>단순 RNN 층 파라미터 수</mark>**:
+1. <mark>단순 RNN 층 파라미터 수</mark>:
    - 입력 가중치 $\mathbf{W}_{xh}$: $d \times h = 50 \times 64 = 3{,}200$
    - 순환 가중치 $\mathbf{W}_{hh}$: $h \times h = 64 \times 64 = 4{,}096$
    - 은닉 편향 $\mathbf{b}_h$: $h = 64$
-   - **RNN 층 소계**: $(50 + 64 + 1) \times 64 = 115 \times 64 = \mathbf{7{,}360\text{개}}$.
-   - **출력 `Dense(1)`**: $(64 + 1) \times 1 = 65\text{개}$ $\implies$ 전체 **`7,425개`**.
-2. **시퀀스 길이 변화**: 문장 길이가 `20`단어에서 `200`단어로 10배 길어져도 모든 시점이 같은 $\mathbf{W}_{xh}, \mathbf{W}_{hh}$를 공유하므로 **파라미터 수는 여전히 `7,425개`로 불변**이다!
-3. **LSTM 층으로 교체 시**: LSTM은 Forget, Input, Candidate, Output의 **4개 게이트 변환**을 각각 가지므로 같은 $(d=50, h=64)$에서 정확히 단순 RNN의 **4배**: $4 \times 7{,}360 = \mathbf{29{,}440\text{개}}$다.
+   - RNN 층 소계: $(50 + 64 + 1) \times 64 = 115 \times 64 = \mathbf{7{,}360\text{개}}$.
+   - 출력 `Dense(1)`: $(64 + 1) \times 1 = 65\text{개}$ $\implies$ 전체 `7,425개`.
+2. 시퀀스 길이 변화: 문장 길이가 `20`단어에서 `200`단어로 10배 길어져도 모든 시점이 같은 $\mathbf{W}_{xh}, \mathbf{W}_{hh}$를 공유하므로 파라미터 수는 여전히 `7,425개`로 불변이다.
+3. LSTM 층으로 교체 시: LSTM은 Forget, Input, Candidate, Output의 4개 게이트 변환을 각각 가지므로 같은 $(d=50, h=64)$에서 정확히 단순 RNN의 4배: $4 \times 7{,}360 = \mathbf{29{,}440\text{개}}$다.
 
 <p class="source">근거: ml-12, 6-15쪽 및 24-35쪽. 네트워크 크기와 채널 수는 기말 연습용으로 새로 구성</p>
 
 <aside class="supplement">
 
-**보충 설명.** 연습 포인트: 기말 범위 CNN/RNN 문제에서 가장 자주 나오는 계산은 (1) `padding="valid"` vs `"same"`에 따른 Conv2D 출력 크기, (2) 입력 채널 $C_{\text{in}}$과 편향 `+1`을 포함한 Conv2D 파라미터 수, (3) RNN과 LSTM 파라미터 수(4배 관계) 및 시퀀스 길이와 파라미터 수의 무관성이다.
+보충 설명. 연습 포인트: 기말 범위 CNN/RNN 문제에서 가장 자주 나오는 계산은 (1) `padding="valid"` vs `"same"`에 따른 Conv2D 출력 크기, (2) 입력 채널 $C_{\text{in}}$과 편향 `+1`을 포함한 Conv2D 파라미터 수, (3) RNN과 LSTM 파라미터 수(4배 관계) 및 시퀀스 길이와 파라미터 수의 무관성이다.
 
 </aside>
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **Conv2D <mark>파라미터</mark> 수에서 입력 채널 $C_{\text{in}}$ 또는 편향 `+1` 누락**: `Conv2D(32, 3)`이 앞 층의 16채널 출력을 받을 때 필터 1개는 $3 \times 3$이 아니라 $3 \times 3 \times \mathbf{16}$ 입체 커널이며 편향 `+1`까지 더해 $(3 \times 3 \times 16 + 1) \times 32$로 계산해야 한다.
 - **MaxPooling 층에 파라미터가 있다고 <mark>착각</mark>**: 풀링은 정해진 창에서 최댓값(또는 평균)만 고르는 고정 연산이므로 학습 파라미터가 **0개**다.
 - **<mark>문장 길이</mark> $T$가 늘어나면 RNN 파라미터도 $T$배 늘어난다고 오해**: 시간 축 가중치 공유가 RNN의 본질이므로 파라미터 수는 $T$와 무관하다(단, BPTT 실행 시간과 중간 활성값 메모리는 $T$에 비례해 늘어난다).
 - **Dropout을 <mark>테스트</mark>(추론) 시점에도 무작위로 켠다고 착각**: Dropout은 훈련 때만 뉴런을 끄며, 추론 시에는 모든 뉴런을 켠다(Inverted Dropout 구현이 훈련 시 살아남은 뉴런을 $1/(1-p)$배 키워 두므로 추론 시 추가 스케일링이 필요 없다).
+
+</div>
 
 <aside class="supplement">
 
