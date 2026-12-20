@@ -26,7 +26,28 @@ sources:
 
 이 불필요한 문법 장식을 모두 걷어 내고, 프로그램의 실질적 의미(연산자, 피연산자, 제어 흐름 구조)만 압축해 담은 트리가 <mark>추상 구문 트리</mark>(AST, Abstract Syntax Tree)다.
 
-![구체 파스 트리(CST)와 추상 구문 트리(AST) 비교 및 Language S AST 노드 클래스 계층](../../../assets/chapters/programming-languages/02-ast-language-s.svg)
+<figure class="viz" data-viz="net">
+<p class="viz-title">그림. 수식 3 + 4 * 5의 AST</p>
+<div class="viz-stage viz-net">
+<svg viewBox="0 0 400 180" role="img" aria-label="Binary +의 왼쪽이 Int 3, 오른쪽이 Binary *이고 그 아래 Int 4와 Int 5" focusable="false">
+<line class="g-edge" x1="200" y1="24" x2="110" y2="88"/>
+<line class="g-edge" x1="200" y1="24" x2="290" y2="88"/>
+<line class="g-edge" x1="290" y1="88" x2="230" y2="152"/>
+<line class="g-edge" x1="290" y1="88" x2="350" y2="152"/>
+<rect class="g-node" x="166" y="8" width="68" height="32" rx="4"/>
+<text class="g-nt" x="200" y="24">Binary +</text>
+<rect class="g-node" x="76" y="72" width="68" height="32" rx="4"/>
+<text class="g-nt" x="110" y="88">Int 3</text>
+<rect class="g-node" x="256" y="72" width="68" height="32" rx="4"/>
+<text class="g-nt" x="290" y="88">Binary *</text>
+<rect class="g-node" x="196" y="136" width="68" height="32" rx="4"/>
+<text class="g-nt" x="230" y="152">Int 4</text>
+<rect class="g-node" x="316" y="136" width="68" height="32" rx="4"/>
+<text class="g-nt" x="350" y="152">Int 5</text>
+</svg>
+</div>
+<figcaption>파스 트리(CST)는 문법 기호와 괄호까지 모두 담고, AST는 의미에 필요한 노드만 남긴다. Language S의 프로그램은 선언부(Decls)와 문장들(Stmts)로 이루어진다.</figcaption>
+</figure>
 
 | 비교 항목 | 구체 구문 트리 (CST / Parse Tree) | 추상 구문 트리 (AST) |
 |---|---|---|
@@ -35,13 +56,19 @@ sources:
 | 문법 의존성 | EBNF 작성 방식(좌재귀 제거 여부 등)에 민감 | 언어의 의미 구조에 직결 |
 | 주 용도 | 문법 유도 증명, 구문 하이라이터 | **타입 검사, 인터프리터 실행, 최적화, 컴파일** |
 
-예를 들어 `(1 + 2) * x`의 AST를 보자. 괄호 `(`와 `)`는 노드로 남지 않고, 단지 `Binary(+)` 노드가 `Binary(*)` 노드의 왼쪽 자식으로 들어가는 **부모-자식 계층 관계** 속에 완전히 흡수된다. 따라서 파서가 소스 코드를 한 번 AST로 변환해 놓으면, 타입 검사기와 인터프리터는 더 이상 텍스트나 괄호를 신경 쓰지 않고 깔끔한 트리 객체만 재귀적으로 순회하면 된다.
+예를 들어 `(1 + 2) * x`의 AST를 보자. 괄호 `(`와 `)`는 노드로 남지 않고, 단지 `Binary(+)` 노드가 `Binary(*)` 노드의 왼쪽 자식으로 들어가는 **부모-자식 계층 관계** 속에 완전히 흡수된다.
+
+따라서 파서가 소스 코드를 한 번 AST로 변환해 놓으면, 타입 검사기와 인터프리터는 더 이상 텍스트나 괄호를 신경 쓰지 않고 깔끔한 트리 객체만 재귀적으로 순회하면 된다.
 
 <p class="source">근거: pl-04, 파서가 AST를 생성하는 것을 목표로 한 과제 개요</p>
 
 ### Language S의 구성
 
-실습에서 다루는 교육용 명령형 언어 <mark>Language S</mark>는 C/Java의 핵심 골격만 뽑아낸 소형 언어다. 처음부터 거대한 언어를 한꺼번에 구현하지 않고, 최소 핵심(선언·문장·식) 위에 주차별로 기능을 점진적으로 쌓아 올리는 구조다.
+<div class="callout callout--def" data-label="정의">
+
+실습에서 다루는 교육용 명령형 언어 <mark>**Language S**</mark>는 C/Java의 핵심 골격만 뽑아낸 소형 언어다. 처음부터 거대한 언어를 한꺼번에 구현하지 않고, 최소 핵심(선언·문장·식) 위에 주차별로 기능을 점진적으로 쌓아 올리는 구조다.
+
+</div>
 
 - **선언 (`decl`)**: 자료형(`int`, `bool`, `string`, `void`)과 식별자, 선택적 초기식(`= <expr>`) 또는 배열 크기(`[ n ]`).
 - **문장 (`stmt`)**: 대입(`ID = <expr>;`), 복합 블록(`{ <stmts> }`), 조건(`if`), 반복(`while`), 입출력(`read`, `print`), 지역 범위 블록(`let <decls> in <stmts> end`).
@@ -135,8 +162,8 @@ while (n > 0) {
 }
 ```
 
-1. 파서가 `WHILE` 토큰을 보고 `whileStmt()` 진입 -> `(` 소비 -> 조건식 `expr()`이 `Binary(>, Identifier(n), Value(0))` 반환 -> `)` 소비.
-2. 본문에서 `{`를 보고 `stmts()` 진입 -> 두 개의 `Assignment` 노드를 담은 `Stmts` 리스트 생성 -> `}` 소비.
+1. 파서가 `WHILE` 토큰을 보고 `whileStmt()` 진입 → `(` 소비 → 조건식 `expr()`이 `Binary(>, Identifier(n), Value(0))` 반환 → `)` 소비.
+2. 본문에서 `{`를 보고 `stmts()` 진입 → 두 개의 `Assignment` 노드를 담은 `Stmts` 리스트 생성 → `}` 소비.
 3. 최종 조립된 AST 계층:
 
 ```
@@ -184,7 +211,7 @@ Stmt whileStmt() {
 ### 예제 3: `display(int level)` 들여쓰기 추적
 
 `indent(level)`이 공백을 `2 * level`칸 출력한다고 할 때, `n - 1`에 대해 `root.display(0)`을 호출하면 다음 순서로 전위 순회(preorder traversal)가 일어난다.
-1. `Binary.display(0)`: 들여쓰기 0칸 + `"Binary -"` 출력 -> `left.display(1)` 호출 -> `right.display(1)` 호출.
+1. `Binary.display(0)`: 들여쓰기 0칸 + `"Binary -"` 출력 → `left.display(1)` 호출 → `right.display(1)` 호출.
 2. `Identifier.display(1)`: 들여쓰기 2칸 + `"Identifier n"` 출력.
 3. `Value.display(1)`: 들여쓰기 2칸 + `"Value 1"` 출력.
 
@@ -198,11 +225,15 @@ Binary -
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **파스 트리(CST)와 AST 혼동**: 시험이나 과제에서 AST를 그리라고 했는데 괄호 `(`, `)`, 세미콜론 `;`, 중간 논터미널 `<term>`, `<factor>`를 그대로 그려 넣으면 감점 요인이다. 의미에 필요한 연산자·문장·식 노드만 남긴다.
 - **`match` 직전에 토큰 값(어휘소)을 저장하지 않음**: `match(Token.ID)`를 호출하면 내부적으로 다음 토큰으로 넘어가 버린다. 반드시 `String name = tok.value();`로 값을 먼저 확보한 뒤 `match`를 불러야 `new Identifier(name)`에 올바른 이름이 들어간다.
 - **`if`의 선택적 `else` 표현 불일치**: `else` 절이 없는 `if (c) s`에서 `elseStmt` 필드를 `null`로 둘지 빈 문장 객체(`new Empty()`)로 둘지 팀/과제 규칙을 하나로 통일해야 한다. `null`로 두었다면 `display()`와 `Eval()`에서 반드시 `if (elseStmt != null)` 검사를 넣어야 `NullPointerException`을 피한다.
 - **`display(level)`에서 `level + 1` 전달 누락**: 자식 노드에 그대로 `level`을 넘기면 모든 노드가 왼쪽 벽에 일렬로 붙어 계층 구조가 보이지 않는다. 반대로 `++level`을 쓰면 첫 번째 자식과 두 번째 자식의 들여쓰기가 달라지므로 반드시 `level + 1`을 전달한다.
 - **`Stmt`와 `Expr` 상속 계층 혼동**: 어떤 설계에서는 `Expr`이 `Stmt`를 상속(식도 문장으로 쓸 수 있음, 예: C/Java의 함수 호출문)하고, 어떤 설계에서는 완전히 분리한다. 과제에서 제공한 기반 클래스 계층을 먼저 확인하고 따른다.
+
+</div>
 
 <aside class="supplement">
 

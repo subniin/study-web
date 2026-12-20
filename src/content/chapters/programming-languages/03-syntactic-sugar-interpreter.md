@@ -23,9 +23,33 @@ sources:
 
 언어 사용자 입장에서는 `while`만 있는 것보다 `do-while`, `for`, `x += 1` 같은 편의 문법이 많을수록 코드가 읽기 쉽다. 하지만 언어 구현자 입장에서 새 문법을 추가할 때마다 AST 노드 클래스, 타입 검사기(`Check`), 인터프리터(`Eval`), 컴파일러 코드 생성기를 전부 수정하면 코드가 비대해지고 버그가 늘어날 위험이 크다.
 
-이 딜레마를 푸는 기법이 <mark>문법적 설탕</mark>(Syntactic Sugar)과 <mark>탈설탕화</mark>(Desugaring)다. 새 문법이 사실 기존 핵심 문법(Core Language)의 조합으로 100% 표현 가능하다면, 파서가 AST를 조립하는 단계에서 이미 있는 기본 AST 노드로 바꿔 버린다. 그러면 뒤쪽의 타입 검사기와 인터프리터는 한 줄도 고치지 않고 새 문법을 지원할 수 있다.
+이 딜레마를 푸는 기법이 <mark>문법적 설탕</mark>(Syntactic Sugar)과 <mark>탈설탕화</mark>(Desugaring)다. 새 문법이 사실 기존 핵심 문법(Core Language)의 조합으로 100% 표현 가능하다면, 파서가 AST를 조립하는 단계에서 이미 있는 기본 AST 노드로 바꿔 버린다.
 
-![설탕 구문(for -> while) 탈설탕화(Desugaring)와 인터프리터 상태(State) 변환 Eval(AST, σ) -> σ'](../../../assets/chapters/programming-languages/03-syntactic-sugar-interpreter.svg)
+그러면 뒤쪽의 타입 검사기와 인터프리터는 한 줄도 고치지 않고 새 문법을 지원할 수 있다.
+
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. 설탕 구문 풀기와 실행</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>설탕 구문</h4>
+<ol class="viz-flow"><li><b>for (init; cond; step)</b><span>body</span></li></ol>
+<p>읽기 편한 고수준 문법이다.</p>
+</li>
+<li>
+<h4>핵심 구문으로 변환</h4>
+<ol class="viz-flow"><li><b>init;</b></li><li><b>while (cond)</b><span>{ body; step; }</span></li></ol>
+<p>핵심 언어에 없는 for를 while로 바꾼다(desugaring).</p>
+</li>
+<li>
+<h4>상태로 실행</h4>
+<ol class="viz-flow"><li><b>Eval(Stmt, σ)</b><span>→ 새 상태 σ′</span></li><li><b>Eval(Expr, σ)</b><span>→ 값</span></li></ol>
+<p>인터프리터는 변수와 값의 표(상태 σ)를 갱신하며 실행한다.</p>
+</li>
+</ol>
+</div>
+<figcaption>설탕 구문은 핵심 언어를 늘리지 않고 문법만 편하게 한다.</figcaption>
+</figure>
 
 | 설탕 구문 (사용자 표기) | 탈설탕화 결과 (기본 AST 조합) | 핵심 주의점 |
 |---|---|---|
@@ -58,7 +82,9 @@ Stmts doStmt() {                 // do <stmt> while ( <expr> ) ;
 
 ### 상태(State) 스택과 인터프리터 `Eval` / `V`
 
-AST 인터프리터는 트리를 직접 순회하며 프로그램을 실행하는 엔진이다. 실행 도중 변수의 현재 값을 기억하는 메모리 모델을 <mark>상태</mark>(State, 기호 $\sigma$)라고 부른다. Language S의 인터프리터는 중첩 블록(`let ... in ... end`)의 지역 변수 수명을 자연스럽게 지원하기 위해 상태를 `(변수 이름, 값)` 쌍의 <mark>스택</mark>(Stack)으로 구현한다.
+AST 인터프리터는 트리를 직접 순회하며 프로그램을 실행하는 엔진이다. 실행 도중 변수의 현재 값을 기억하는 메모리 모델을 <mark>상태</mark>(State, 기호 $\sigma$)라고 부른다.
+
+Language S의 인터프리터는 중첩 블록(`let ... in ... end`)의 지역 변수 수명을 자연스럽게 지원하기 위해 상태를 `(변수 이름, 값)` 쌍의 <mark>스택</mark>(Stack)으로 구현한다.
 
 | `State` 연산 | 동작 | 호출 시점 |
 |---|---|---|
@@ -107,7 +133,9 @@ State Eval(Let l, State s) {
 
 ### 의미의 정의와의 연결
 
-위 `Eval` 함수의 시그니처 `(Stmt, State) -> State`는 단순한 구현 요령이 아니라, 프로그래밍 언어 이론에서 프로그램의 의미를 수학적으로 정의하는 **작동 의미론(Operational Semantics)**의 상태 전이 규칙 $\langle s, \sigma \rangle \Downarrow \sigma'$를 Java 코드로 1:1 옮긴 것이다. 이 형식 표기법은 마지막 단원(Scope와 의미론)에서 본격적으로 정리한다.
+위 `Eval` 함수의 시그니처 `(Stmt, State) -> State`는 단순한 구현 요령이 아니라, 프로그래밍 언어 이론에서 프로그램의 의미를 수학적으로 정의하는 **작동 의미론(Operational Semantics)**의 상태 전이 규칙 $\langle s, \sigma \rangle \Downarrow \sigma'$를 Java 코드로 1:1 옮긴 것이다.
+
+이 형식 표기법은 마지막 단원(Scope와 의미론)에서 본격적으로 정리한다.
 
 <aside class="supplement">
 
@@ -132,12 +160,12 @@ end
 ```
 
 실행 추적:
-1. `let` 진입: 상태 스택에 `<i, 0>` push -> 상태 `[<i, 0>]`.
-2. `while` 1회차: `V(i < 3) = true` -> `print 0` -> `i = 1` -> 상태 `[<i, 1>]`.
-3. `while` 2회차: `V(i < 3) = true` -> `print 1` -> `i = 2` -> 상태 `[<i, 2>]`.
-4. `while` 3회차: `V(i < 3) = true` -> `print 2` -> `i = 3` -> 상태 `[<i, 3>]`.
-5. `while` 4회차: `V(i < 3) = false` -> 루프 종료.
-6. `end` 도달: `<i, 3>` pop -> 상태 `[]`. 출력은 `0 1 2`이고 루프 밖에서는 `i`에 접근할 수 없다.
+1. `let` 진입: 상태 스택에 `<i, 0>` push → 상태 `[<i, 0>]`.
+2. `while` 1회차: `V(i < 3) = true` → `print 0` → `i = 1` → 상태 `[<i, 1>]`.
+3. `while` 2회차: `V(i < 3) = true` → `print 1` → `i = 2` → 상태 `[<i, 2>]`.
+4. `while` 3회차: `V(i < 3) = true` → `print 2` → `i = 3` → 상태 `[<i, 3>]`.
+5. `while` 4회차: `V(i < 3) = false` → 루프 종료.
+6. `end` 도달: `<i, 3>` pop → 상태 `[]`. 출력은 `0 1 2`이고 루프 밖에서는 `i`에 접근할 수 없다.
 
 ### 예제 2: `do-while`과 `while`의 조건 거짓 시 동작 차이
 
@@ -161,25 +189,29 @@ in
 end
 ```
 
-| 단계 | 실행 문장 | 상태 스택 (바닥 -> 꼭대기) | 출력 / 설명 |
+| 단계 | 실행 문장 | 상태 스택 (바닥 → 꼭대기) | 출력 / 설명 |
 |---|---|---|---|
 | 1 | 바깥 `let int a = 4` | `[<a, 4>]` | 바깥 `a` push |
 | 2 | `a = a + 1` | `[<a, 5>]` | 꼭대기의 `a`를 5로 `set` |
 | 3 | 안쪽 `let int a = 10` | `[<a, 5>, <a, 10>]` | 안쪽 `a` push (바깥 `a`를 가림) |
-| 4 | 안쪽 `print a` | `[<a, 5>, <a, 10>]` | 꼭대기부터 검색 -> **`10`** 출력 |
+| 4 | 안쪽 `print a` | `[<a, 5>, <a, 10>]` | 꼭대기부터 검색 → **`10`** 출력 |
 | 5 | 안쪽 `end` | `[<a, 5>]` | 안쪽 `<a, 10>` pop |
-| 6 | 바깥 `print a` | `[<a, 5>]` | 살아남은 바깥 `a` 검색 -> **`5`** 출력 |
+| 6 | 바깥 `print a` | `[<a, 5>]` | 살아남은 바깥 `a` 검색 → **`5`** 출력 |
 | 7 | 바깥 `end` | `[]` | 바깥 `<a, 5>` pop (이후 `a` 참조 시 오류) |
 
 <p class="source">근거: pl-06, 실행 결과 확인 구간. pl-14, State 스택 push와 pop 동작</p>
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **`do-while` 변환 시 선행 본문 누락**: `do S while (C)`를 그냥 `while (C) S`로 바꿔 버리면 조건이 처음부터 거짓일 때 최소 1회 실행 보장이 깨진다. 반드시 `S; while (C) S`로 구성한다.
 - **`for` 변환 시 증감식(`step`) 위치 실수**: `while (C) { step; S; }`처럼 `step`을 본문 앞에 두면 첫 반복의 초기값이 건너뛰어지고 마지막 값이 한 칸 밀린다. 반드시 `S` 뒤에 `step`을 둔다.
 - **갱신된 상태(`State`) 반환값 무시**: `Eval(s1, state); Eval(s2, state);`처럼 `s1`이 돌려준 새 상태를 받지 않고 옛 `state`를 넘기면 불변 상태 모델에서 앞 문장의 대입 효과가 모두 증발한다. 항상 `state = Eval(stmt, state);`로 체이닝한다.
 - **블록 종료 시 `pop` 누락**: `let ... end` 끝에서 선언 개수만큼 `pop`하지 않으면 지역 변수가 스택에 영구히 쌓여 블록 밖에서도 접근되거나 메모리가 샌다.
 - **`continue`와 탈설탕화의 한계**: `continue`가 있는 언어에서 `for (init; C; step) S`를 단순히 `init; while (C) { S; step; }`로 바꾸면 `S` 안의 `continue`가 `step`까지 건너뛰어 버려 무한 루프가 생긴다. 제어 이탈 구문이 있으면 탈설탕화만으로 처리할 수 없고 별도 AST 노드나 보조 플래그가 필요하다.
+
+</div>
 
 <aside class="supplement">
 
