@@ -97,6 +97,8 @@ export interface PageInput {
 export const LIMITS = { page: 12000, selection: 2000 };
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}\n[… 길이 제한으로 잘림]` : s);
 /** Page text sits between fixed tags; a copy of the closing tag inside it must not end the data block early. */
+/** Values inside <page_info> (title, url, headings) must not carry tags either. */
+const bare = (s: string) => s.replace(/[<>]/g, '');
 const defang = (s: string) => s.replace(/<\/?\s*(page_content|selected_text)[^>]*>/gi, '[tag removed]');
 
 export interface Built {
@@ -109,8 +111,8 @@ export interface Built {
 export function buildUserMessage(question: string, p: PageInput | null): Built {
   if (!p) return { content: question, truncated: false, chars: 0 };
   const body = clip(defang(p.text), LIMITS.page);
-  const parts = ['<page_info>', `주소: ${p.url}`, `제목: ${p.title}`, `단원: ${p.heading}`];
-  if (p.section) parts.push(`화면 상단에 가장 가까운 소제목: ${p.section}`);
+  const parts = ['<page_info>', `주소: ${bare(p.url)}`, `제목: ${bare(p.title)}`, `단원: ${bare(p.heading)}`];
+  if (p.section) parts.push(`화면 상단에 가장 가까운 소제목: ${bare(p.section)}`);
   parts.push('</page_info>', '<page_content>', body, '</page_content>');
   if (p.selection) parts.push('<selected_text>', clip(defang(p.selection), LIMITS.selection), '</selected_text>');
   parts.push(`질문: ${question}`);

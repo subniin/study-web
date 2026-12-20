@@ -14,9 +14,10 @@ import Icon from './Icon.astro';
   <div class="ai-view" id="ai-login" hidden>
     <p>지금 보고 있는 페이지의 글을 바탕으로 질문에 답한다. OpenRouter 계정으로 로그인해서 쓰며, 사용료는 로그인한 본인의 OpenRouter 크레딧에서 나간다.</p>
     <ul class="ai-notes">
-      <li>로그인하고 질문을 보내기 전에는 아무것도 전송하지 않는다.</li>
-      <li>질문할 때마다 현재 페이지의 글(최대 12,000자)과 선택한 글이 OpenRouter와 선택한 모델 제공사로 전송된다.</li>
-      <li>이 사이트는 서버가 없다. 키는 이 브라우저에만 저장된다.</li>
+      <li>로그인하기 전에는 OpenRouter로 아무 요청도 보내지 않는다.</li>
+      <li>로그인한 뒤 패널을 열면 모델 목록과 남은 한도를 조회한다. 이때는 키만 보낸다.</li>
+      <li>질문을 보낼 때만 현재 페이지의 글(최대 12,000자)과 선택한 글이 OpenRouter와 선택한 모델 제공사로 전송된다.</li>
+      <li>이 사이트에는 서버가 없다. 키는 이 브라우저의 localStorage에 저장되며, 같은 github.io 주소를 쓰는 다른 사이트의 스크립트도 읽을 수 있다. 공용 컴퓨터에서는 쓰지 말고, 다 쓰면 로그아웃한다.</li>
     </ul>
     <p><button type="button" class="btn btn-primary" id="ai-login-btn">OpenRouter로 로그인</button></p>
     <p id="ai-login-error" class="status-error" role="alert" hidden></p>
@@ -28,7 +29,7 @@ import Icon from './Icon.astro';
       <select id="ai-model"></select>
       <span id="ai-credit" class="text-muted"></span>
     </div>
-    <div id="ai-log" role="log" aria-label="대화" tabindex="0"></div>
+    <div id="ai-log" role="log" aria-live="off" aria-label="대화" tabindex="0"></div>
     <p id="ai-status" role="status" class="visually-hidden"></p>
     <p id="ai-error" class="status-error" role="alert" hidden></p>
     <div class="ai-context">
@@ -54,8 +55,7 @@ import Icon from './Icon.astro';
 </dialog>
 
 <script>
-  import { getKey, hasPending } from '../lib/ai/key-store.ts';
-
+  // No static imports: closed pages should carry only this loader. Keys match src/lib/ai/key-store.ts.
   const OPEN = 'study_web_ai_open';
   const btn = document.querySelector<HTMLButtonElement>('#ai-open')!;
   let mod: Promise<typeof import('../lib/ai/panel.ts')> | undefined;
@@ -63,19 +63,20 @@ import Icon from './Icon.astro';
 
   btn.addEventListener('click', () => void load().then((m) => m.toggle()));
 
-  const store = (() => {
-    try {
-      return { s: sessionStorage, l: localStorage };
-    } catch {
-      return null;
-    }
-  })();
-  if (store) {
-    const flag = store.s.getItem(OPEN);
-    if (hasPending(store.s) && new URLSearchParams(location.search).has('code')) {
+  try {
+    const flag = sessionStorage.getItem(OPEN);
+    const q = new URLSearchParams(location.search);
+    const pending = sessionStorage.getItem('study_web_ai_oauth') !== null;
+    // Back from OpenRouter (code, or a denial with an error). Stray code/state are cleaned up too.
+    if (q.has('code') || q.has('state') || (pending && q.has('error'))) {
       void load().then((m) => m.handleCallback());
-    } else if (flag === 'once' || (flag === '1' && matchMedia('(min-width: 1025px)').matches && getKey(store.l))) {
+    } else if (
+      flag === 'once' ||
+      (flag === '1' && matchMedia('(min-width: 1025px)').matches && localStorage.getItem('study_web_ai_key'))
+    ) {
       void load().then((m) => m.open());
     }
+  } catch {
+    // Storage blocked: the panel still opens on click.
   }
 </script>

@@ -55,9 +55,21 @@ export async function exchangeCode(code: string, verifier: string, fetcher: type
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ code, code_verifier: verifier, code_challenge_method: 'S256' }),
+    referrerPolicy: 'no-referrer',
   });
   if (!res.ok) throw new Error(`exchange-${res.status}`);
   const { key } = (await res.json()) as { key?: unknown };
   if (typeof key !== 'string' || !key) throw new Error('exchange-empty');
   return key;
+}
+
+/** Same-origin path under the site base, or null. Rejects backslashes and control characters. */
+export function safeReturn(back: string, origin: string, base: string): string | null {
+  if ([...back].some((c) => c === '\\' || c <= '\u001f' || c === '\u007f')) return null;
+  try {
+    const u = new URL(back, origin);
+    return u.origin === origin && u.pathname.startsWith(base) ? u.pathname + u.search : null;
+  } catch {
+    return null;
+  }
 }

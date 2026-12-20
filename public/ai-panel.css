@@ -1,4 +1,4 @@
-/* Side AI panel. Loaded with the panel code, only after the first open. */
+/* Side AI panel. A plain stylesheet that panel.ts links on the first open, so closed pages carry none of it. */
 #ai-panel {
   position: fixed;
   z-index: 20;
@@ -217,4 +217,28 @@
 #ai-error,
 #ai-login-error {
   font-size: 14px;
+}
+
+/* Docked (>= 1025px): make room instead of covering the chapter, its nav and the TOC. */
+@media (min-width: 1025px) {
+  html[data-ai-docked] .site-shell {
+    padding-inline-end: calc(400px + 12px + var(--gutter));
+  }
+  html[data-ai-docked] .toc-aside {
+    display: none;
+  }
+  html[data-ai-docked] .study-layout--with-toc.study-layout--with-nav,
+  html[data-ai-docked] .study-layout--with-nav {
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  }
+}
+/* Below 1280px there is no room for the subject nav as well. */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  html[data-ai-docked] .subject-nav-wrap {
+    display: none;
+  }
+  html[data-ai-docked] .study-layout--with-toc.study-layout--with-nav,
+  html[data-ai-docked] .study-layout--with-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
