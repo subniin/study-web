@@ -49,9 +49,29 @@ Python 머신러닝 생태계는 이 두 마리 토끼를 **<mark>역할 분담(
 
 ### NumPy 다차원 배열, 벡터화, 그리고 축(`axis`)의 정확한 직관
 
-Python 기본 `list`는 각 원소가 메모리의 흩어진 곳에 놓인 객체 포인터를 가리키므로, `[1, 2, 3] + [4, 5, 6]`을 하면 덧셈이 아니라 리스트 이어 붙이기(`[1, 2, 3, 4, 5, 6]`)가 된다. 반면 **NumPy의 `ndarray`**는 동일한 자료형(예: `float64`)의 숫자들을 **물리적으로 연속된 메모리 블록**에 촘촘히 배치한다. 덕분에 CPU의 SIMD 벡터 명령어를 활용해 `for` 루프 없이 배열 전체를 한 번에 계산(**벡터화, Vectorization**)할 수 있어 순수 Python 루프보다 수십~수백 배 빠르다.
+Python 기본 `list`는 각 원소가 메모리의 흩어진 곳에 놓인 객체 포인터를 가리키므로, `[1, 2, 3] + [4, 5, 6]`을 하면 덧셈이 아니라 리스트 이어 붙이기(`[1, 2, 3, 4, 5, 6]`)가 된다.
 
-![NumPy 2차원 배열 axis=0(열 방향) vs axis=1(행 방향) 집계와 브로드캐스팅·Pandas/Matplotlib 생태계](../../../assets/chapters/machine-learning/01-python-libraries.svg)
+반면 **NumPy의 `ndarray`**는 동일한 자료형(예: `float64`)의 숫자들을 **물리적으로 연속된 메모리 블록**에 촘촘히 배치한다. 덕분에 CPU의 SIMD 벡터 명령어를 활용해 `for` 루프 없이 배열 전체를 한 번에 계산(**벡터화, Vectorization**)할 수 있어 순수 Python 루프보다 수십~수백 배 빠르다.
+
+<figure class="viz" data-viz="table">
+<p class="viz-title">그림. NumPy 축(axis)별 합: [[1, 2, 3], [4, 5, 6]]</p>
+<div class="viz-stage">
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th></th><th>col 0</th><th>col 1</th><th>col 2</th><th>axis=1 합</th></tr></thead><tbody><tr><td>row 0</td><td>1</td><td>2</td><td class="ok">3</td><td>6</td></tr><tr><td>row 1</td><td>4</td><td>5</td><td class="ok">6</td><td>15</td></tr><tr><td class="ok">axis=0 합</td><td class="ok">5</td><td class="ok">7</td><td>9</td><td>21</td></tr></tbody></table></div>
+</div>
+<figcaption>axis=0은 행 방향(세로)으로 합쳐 열마다 하나를, axis=1은 열 방향(가로)으로 합쳐 행마다 하나를 얻는다.</figcaption>
+</figure>
+
+<figure class="viz" data-viz="cmp">
+<p class="viz-title">그림. 라이브러리의 역할</p>
+<div class="viz-stage">
+<div class="viz-cmp">
+<div class="viz-card"><h4>NumPy</h4><ul><li>배열 연산, 벡터화</li><li>브로드캐스팅</li></ul></div>
+<div class="viz-card"><h4>Pandas</h4><ul><li>표 형태 데이터</li><li>결측치, 그룹별 집계</li></ul></div>
+<div class="viz-card"><h4>Matplotlib</h4><ul><li>그래프로 시각화</li></ul></div>
+</div>
+</div>
+<figcaption>파이썬 루프 대신 벡터화된 배열 연산을 쓰면 훨씬 빠르다.</figcaption>
+</figure>
 
 - **배열 생성과 형태 확인**:
   - `np.array(...)`, `np.arange(start, stop, step)`, `np.linspace(start, stop, num)`.
@@ -65,8 +85,8 @@ Python 기본 `list`는 각 원소가 메모리의 흩어진 곳에 놓인 객�
 - **축(`axis`) 규칙을 절대 안 헷갈리는 멘탈 모델**:
   **"지정한 `axis` 번호의 차원이 집계로 찌그러져(collapse) 사라진다!"**
   2차원 행렬의 `shape`이 `(M, N)`(0번 축 = 행 $M$개, 1번 축 = 열 $N$개)이라고 하자.
-  - **`axis=0`**: 0번 축(행 인덱스: 위 $\to$ 아래)을 따라 이동하며 합치므로 `M`이 사라지고 **`shape = (N,)`**, 즉 **각 열마다 1개 값(열별 합계/평균)**이 나온다! 머신러닝에서 특성(열)별 평균·표준편차를 구할 때 `X.mean(axis=0)`을 쓰는 이유다.
-  - **`axis=1`**: 1번 축(열 인덱스: 왼쪽 $\to$ 오른쪽)을 따라 이동하며 합치므로 `N`이 사라지고 **`shape = (M,)`**, 즉 **각 행마다 1개 값(샘플별 합계/평균)**이 나온다! 소프트맥스 확률 행렬에서 샘플별 합이 1인지 확인할 때 `probs.sum(axis=1)`을 쓴다.
+  - **`axis=0`**: 0번 축(행 인덱스: 위 $\to$ 아래)을 따라 이동하며 합치므로 `M`이 사라지고 **`shape = (N,)`**, 즉 **각 열마다 1개 값(열별 합계/평균)**이 나온다. 머신러닝에서 특성(열)별 평균·표준편차를 구할 때 `X.mean(axis=0)`을 쓰는 이유다.
+  - **`axis=1`**: 1번 축(열 인덱스: 왼쪽 $\to$ 오른쪽)을 따라 이동하며 합치므로 `N`이 사라지고 **`shape = (M,)`**, 즉 **각 행마다 1개 값(샘플별 합계/평균)**이 나온다. 소프트맥스 확률 행렬에서 샘플별 합이 1인지 확인할 때 `probs.sum(axis=1)`을 쓴다.
 
 <p class="source">근거: ml-01, 27-36쪽. ml-16, 1주차 NumPy 실습</p>
 
@@ -107,47 +127,51 @@ B = np.array([[1, 0],
               [0, 3]])      # shape: (3, 2)
 ```
 
-1. **`A.sum(axis=0)`**: 0번 축(길이 2)이 사라지고 `(3,)`이 남는다(열별 합계).
-   - `[2+1, 4+3, 6+5]` = **`[3, 7, 11]`**, `shape = (3,)`.
-2. **`A.mean(axis=1)`**: 1번 축(길이 3)이 사라지고 `(2,)`가 남는다(행별 평균).
-   - `[(2+4+6)/3, (1+3+5)/3]` = **`[4.0, 3.0]`**, `shape = (2,)`.
-3. **브로드캐스팅으로 행별 중심화(`A - A.mean(axis=1, keepdims=True)`)**:
+1. `A.sum(axis=0)`: 0번 축(길이 2)이 사라지고 `(3,)`이 남는다(열별 합계).
+   - `[2+1, 4+3, 6+5]` = `[3, 7, 11]`, `shape = (3,)`.
+2. `A.mean(axis=1)`: 1번 축(길이 3)이 사라지고 `(2,)`가 남는다(행별 평균).
+   - `[(2+4+6)/3, (1+3+5)/3]` = `[4.0, 3.0]`, `shape = (2,)`.
+3. 브로드캐스팅으로 행별 중심화(`A - A.mean(axis=1, keepdims=True)`):
    - `keepdims=True`를 주면 shape이 `(2, 1)`이 되어 `(2, 3)`에서 각 행의 평균이 정확히 빠진다: `[[-2, 0, 2], [-2, 0, 2]]`. (만약 `keepdims=False`로 `(2,)`를 빼면 뒤쪽 축 `3 != 2`라 `ValueError`가 난다!)
-4. **행렬 곱 `A @ B`** (`(2, 3) @ (3, 2) -> (2, 2)`):
+4. 행렬 곱 `A @ B` (`(2, 3) @ (3, 2) -> (2, 2)`):
    - `(0, 0)`: $2\cdot 1 + 4\cdot 2 + 6\cdot 0 = 10$
    - `(0, 1)`: $2\cdot 0 + 4\cdot 1 + 6\cdot 3 = 22$
    - `(1, 0)`: $1\cdot 1 + 3\cdot 2 + 5\cdot 0 = 7$
    - `(1, 1)`: $1\cdot 0 + 3\cdot 1 + 5\cdot 3 = 18$
-   - 최종 결과: **`[[10, 22], [7, 18]]`**.
+   - 최종 결과: `[[10, 22], [7, 18]]`.
 
 ### 예제 2: Pandas `loc` vs `iloc`과 복합 불리언 필터링
 
 학생 점수표 `df`: 인덱스 `["s1", "s2", "s3", "s4"]`, 열 `["math", "eng"]`, 값:
 - `s1`: `(90, 80)`, `s2`: `(70, 85)`, `s3`: `(85, 95)`, `s4`: `(60, 75)`.
 
-1. **`df.loc["s1":"s3", "math"]`**: 라벨 슬라이싱은 끝점 `"s3"`을 **<mark>포함</mark>**하므로 `s1: 90, s2: 70, s3: 85` (**3개** 원소 Series).
-2. **`df.iloc[0:2, 1]`**: 정수 위치 슬라이싱은 끝점 `2`를 **<mark>제외</mark>**하므로 0번(`s1`), 1번(`s2`) 행의 1번 열(`eng`)인 `80, 85` (**2개** 원소 Series).
-3. **`df[(df["math"] >= 80) & (df["eng"] >= 90)]`**:
+1. `df.loc["s1":"s3", "math"]`: 라벨 슬라이싱은 끝점 `"s3"`을 <mark>포함</mark>하므로 `s1: 90, s2: 70, s3: 85` (3개 원소 Series).
+2. `df.iloc[0:2, 1]`: 정수 위치 슬라이싱은 끝점 `2`를 <mark>제외</mark>하므로 0번(`s1`), 1번(`s2`) 행의 1번 열(`eng`)인 `80, 85` (2개 원소 Series).
+3. `df[(df["math"] >= 80) & (df["eng"] >= 90)]`:
    - 조건 1 (`math >= 80`): `[True, False, True, False]` (`s1, s3`)
    - 조건 2 (`eng >= 90`): `[False, False, True, False]` (`s3`)
-   - 원소별 AND(`&`): `[False, False, True, False]` $\implies$ **`"s3"` 행 (`85, 95`)만 추출**.
-   - **<mark>주의</mark>**: Python 논리 연산자 `and`는 Series 전체의 참/거짓을 한 값으로 판정하려다 `ValueError`를 내며, 비트 연산자 `&`는 `>=`보다 연산자 우선순위가 높으므로 각 조건을 **반드시 소괄호 `(...)`**로 묶어야 한다.
+   - 원소별 AND(`&`): `[False, False, True, False]` $\implies$ `"s3"` 행 (`85, 95`)만 추출.
+   - <mark>주의</mark>: Python 논리 연산자 `and`는 Series 전체의 참/거짓을 한 값으로 판정하려다 `ValueError`를 내며, 비트 연산자 `&`는 `>=`보다 연산자 우선순위가 높으므로 각 조건을 반드시 소괄호 `(...)`로 묶어야 한다.
 
 <p class="source">근거: ml-01, 32-36쪽 및 42-45쪽. 배열과 데이터 표는 새로 구성</p>
 
 <aside class="supplement">
 
-**보충 설명.** 연습 포인트: NumPy 슬라이싱(`sub = arr[0:2]`)은 복사본이 아니라 원본 메모리를 공유하는 **뷰(view)**를 반환한다. `sub[0] = 99`로 바꾸면 원본 `arr`도 바뀌므로, 독립 복사본이 필요하면 반드시 `.copy()`를 호출한다.
+보충 설명. 연습 포인트: NumPy 슬라이싱(`sub = arr[0:2]`)은 복사본이 아니라 원본 메모리를 공유하는 뷰(view)를 반환한다. `sub[0] = 99`로 바꾸면 원본 `arr`도 바뀌므로, 독립 복사본이 필요하면 반드시 `.copy()`를 호출한다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **NumPy `*`와 `@`/`np.dot` 혼동**: 2차원 배열에서 `A * B`는 행렬 곱이 아니라 같은 위치 원소끼리 곱하는 아다마르 곱이다. 형태가 `(2, 3)`과 `(3, 2)`인 배열에 `A * B`를 쓰면 브로드캐스팅 실패 오류가 난다.
 - **`axis=0`을 '<mark>행별 합계</mark>(가로)'로 거꾸로 암기**: `axis=0`은 **<mark>0번 축(행 방향)을 따라 찌그러뜨리므로</mark>** 결과는 **<mark>각 열의 합계</mark>**가 된다. "사라지는 축 번호 = `axis`" 규칙으로 확인하면 절대 틀리지 않는다.
 - **Pandas `loc`과 `iloc`의 <mark>끝점 포함</mark> 여부 혼동**: `loc["a":"c"]`는 `"c"` 포함, `iloc[0:2]`는 `2` 제외다. 특히 행 인덱스가 정수 `0, 1, 2`일 때 `df.loc[0:2]`는 3행, `df.iloc[0:2]`는 2행을 돌려주므로 각별히 주의한다.
 - **Pandas 조건 결합에 `and`/`or` 사용 또는 괄호 누락**: `df[df["a"] > 1 & df["b"] > 2]`처럼 괄호를 빼먹으면 `1 & df["b"]`가 먼저 계산되어 오류가 난다. 항상 `(조건1) & (조건2)` 형태로 쓴다.
 - **NumPy 슬라이스 뷰(View) 수정으로 원본 오염**: `sub = arr[:, 0]`을 수정하면 원본 `arr`도 함께 바뀐다. 훈련 데이터 일부를 가공할 때는 `.copy()`로 명시적 복사를 습관화한다.
+
+</div>
 
 <aside class="supplement">
 
