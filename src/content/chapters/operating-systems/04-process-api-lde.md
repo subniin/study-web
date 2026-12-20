@@ -42,7 +42,7 @@ sources:
 | `WIFSIGNALED(status)` | 자식이 잡지 못한 **시그널로 강제 종료**되었는지 확인 | 참이면 아래 `WTERMSIG` 사용 가능 |
 | `WTERMSIG(status)` | 강제 종료를 유발한 시그널 번호 추출 | 예: `SIGKILL`이면 `9`, `SIGSEGV`이면 `11` |
 
-**셸(Shell)의 실행 루프**: `bash` 같은 셸은 결국 `(1) 프롬프트 출력 -> (2) 명령어 파싱 -> (3) fork() -> (4) 자식은 dup2()로 리다이렉션 후 execvp() -> (5) 부모는 포그라운드면 waitpid(child, &st, 0)로 대기, 명령 끝에 '&'가 붙은 백그라운드면 대기 없이 즉시 다음 프롬프트`를 무한 반복하는 평범한 사용자 프로그램이다.
+**셸(Shell)의 실행 루프**: `bash` 같은 셸은 결국 `(1) 프롬프트 출력 → (2) 명령어 파싱 → (3) fork() → (4) 자식은 dup2()로 리다이렉션 후 execvp() → (5) 부모는 포그라운드면 waitpid(child, &st, 0)로 대기, 명령 끝에 '&'가 붙은 백그라운드면 대기 없이 즉시 다음 프롬프트`를 무한 반복하는 평범한 사용자 프로그램이다.
 
 <p class="source">근거: os-04, 5-17쪽. os-36, os-40 시그널 및 wait status 실습 코드</p>
 
@@ -54,7 +54,29 @@ sources:
 
 이 딜레마를 하드웨어의 도움을 받아 해결한 현대 OS의 핵심 메커니즘이 바로 **제한된 직접 실행(Limited Direct Execution, LDE)**이다.
 
-![제한된 직접 실행(LDE)의 시스템 콜 트랩과 타이머 인터럽트 기반 CPU 제어권 회수 프로토콜](../../../assets/chapters/operating-systems/04-process-api-lde.svg)
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. 제한된 직접 실행(LDE)의 시간 순서</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>직접 실행</h4>
+<ol class="viz-flow"><li><b>프로세스 A</b><span>사용자 모드</span></li><li><b>CPU</b><span>직접 실행</span></li></ol>
+<p>프로세스가 CPU에서 직접 실행되므로 빠르다.</p>
+</li>
+<li>
+<h4>시스템 콜</h4>
+<ol class="viz-flow"><li><b>trap</b><span>레지스터 저장, 커널 모드</span></li><li><b>커널</b><span>서비스 처리</span></li><li><b>return-from-trap</b><span>사용자 모드 복귀</span></li></ol>
+<p>권한이 필요한 일은 trap으로 커널에 맡기고 끝나면 돌아온다.</p>
+</li>
+<li>
+<h4>타이머 인터럽트</h4>
+<ol class="viz-flow"><li><b>타이머</b><span>강제 회수</span></li><li><b>스케줄러</b><span>다음 프로세스 선택</span></li><li><b>switch</b><span>문맥 교환</span></li></ol>
+<p>프로세스가 CPU를 내놓지 않아도 타이머가 커널로 제어를 되돌린다.</p>
+</li>
+</ol>
+</div>
+<figcaption>직접 실행은 성능을, trap과 타이머 인터럽트는 OS의 통제권을 지킨다.</figcaption>
+</figure>
 
 #### 문제 1: 제한된 연산(Restricted Operations)은 어떻게 통제하는가?
 
@@ -89,43 +111,47 @@ sources:
 
 부모 프로세스가 자식 A와 자식 B를 `fork()`했다. 자식 A는 `exit(42)`로 정상 종료했고, 자식 B는 무한 루프 도중 `kill(pid_B, SIGKILL)`을 맞아 강제 종료되었다.
 
-1. **자식 A 수거 (`waitpid(pid_A, &stA, 0)`)**:
-   - `WIFEXITED(stA)` $\to$ 참(0이 아님), **`WEXITSTATUS(stA)` = `42`**.
+1. 자식 A 수거 (`waitpid(pid_A, &stA, 0)`):
+   - `WIFEXITED(stA)` $\to$ 참(0이 아님), `WEXITSTATUS(stA)` = `42`.
    - `WIFSIGNALED(stA)` $\to$ 거짓(`0`).
-   - **<mark>주의</mark>**: 리눅스 비트 레이아웃상 `stA`의 raw 정수 값은 `(42 << 8) = 10752`다! 따라서 `if (stA == 42)`라고 비교하면 거짓이 나오는 치명적 버그가 생기므로 반드시 `WEXITSTATUS(stA)`를 써야 한다. (또한 `exit(300)`처럼 255를 넘기면 하위 8비트인 `300 % 256 = 44`만 전달된다.)
-2. **자식 B 수거 (`waitpid(pid_B, &stB, 0)`)**:
+   - <mark>주의</mark>: 리눅스 비트 레이아웃상 `stA`의 raw 정수 값은 `(42 << 8) = 10752`다. 따라서 `if (stA == 42)`라고 비교하면 거짓이 나오는 치명적 버그가 생기므로 반드시 `WEXITSTATUS(stA)`를 써야 한다. (또한 `exit(300)`처럼 255를 넘기면 하위 8비트인 `300 % 256 = 44`만 전달된다.)
+2. 자식 B 수거 (`waitpid(pid_B, &stB, 0)`):
    - `WIFEXITED(stB)` $\to$ 거짓(`0`).
-   - `WIFSIGNALED(stB)` $\to$ 참, **`WTERMSIG(stB)` = `9` (`SIGKILL`)**.
-3. **자식이 없는 상태에서 `wait(NULL)` 호출**:
-   - 예컨대 자식 A 내부나 모든 자식을 이미 수거한 뒤 부모가 `wait(NULL)`을 한 번 더 부르면, 기다릴 자식이 없으므로 블록되지 않고 즉시 **`-1`**을 반환하며 `errno = ECHILD`가 설정된다.
+   - `WIFSIGNALED(stB)` $\to$ 참, `WTERMSIG(stB)` = `9` (`SIGKILL`).
+3. 자식이 없는 상태에서 `wait(NULL)` 호출:
+   - 예컨대 자식 A 내부나 모든 자식을 이미 수거한 뒤 부모가 `wait(NULL)`을 한 번 더 부르면, 기다릴 자식이 없으므로 블록되지 않고 즉시 `-1`을 반환하며 `errno = ECHILD`가 설정된다.
 
 ### 예제 2: LDE 타이머 인터럽트 기반 문맥 교환 프로토콜 6단계 추적
 
-프로세스 A가 사용자 모드에서 `while (1);` 무한 루프를 도는 중 타이머 인터럽트가 발생해 프로세스 B로 전환되는 과정을 **<mark>하드웨어</mark>**와 **<mark>OS 커널</mark>**의 역할 분담으로 추적하자.
+프로세스 A가 사용자 모드에서 `while (1);` 무한 루프를 도는 중 타이머 인터럽트가 발생해 프로세스 B로 전환되는 과정을 <mark>하드웨어</mark>와 <mark>OS 커널</mark>의 역할 분담으로 추적하자.
 
 | 단계 | 수행 주체 | 구체적 동작 |
 |---|---|---|
-| 1 | **하드웨어** | 타이머 만료로 인터럽트 발생. 현재 A의 사용자 레지스터(`RIP`, `RFLAGS`, `RSP` 등)를 **A의 커널 스택**에 푸시하고 커널 모드로 전환해 IDT의 타이머 핸들러로 점프 |
-| 2 | **OS (스케줄러)** | 타이머 핸들러가 A의 타임 슬라이스 만료를 확인하고 `Ready` 큐에서 다음 실행 대상 B를 선택한 뒤 `switch(A, B)` 호출 |
-| 3 | **OS (`switch`)** | 현재 커널 레지스터를 A의 PCB(또는 A의 커널 스택)에 저장하고, B의 PCB에서 B의 커널 레지스터와 **B의 커널 스택 포인터(`RSP`)**를 CPU에 복원 (이 순간 실행 문맥이 A $\to$ B로 바뀜!) |
-| 4 | **OS** | `switch()`에서 돌아온 뒤 B의 문맥에서 커널 복귀 명령(`iret` 등) 실행 |
-| 5 | **하드웨어** | 현재 `RSP`가 가리키는 **B의 커널 스택**에서 예전에 저장해 두었던 B의 사용자 레지스터(`RIP`, `RFLAGS`, `RSP` 등)를 꺼내 CPU에 복원하고 사용자 모드로 하강 |
-| 6 | **프로세스 B** | 이전에 중단되었던 바로 다음 사용자 명령어부터 정상 실행 재개 |
+| 1 | 하드웨어 | 타이머 만료로 인터럽트 발생. 현재 A의 사용자 레지스터(`RIP`, `RFLAGS`, `RSP` 등)를 A의 커널 스택에 푸시하고 커널 모드로 전환해 IDT의 타이머 핸들러로 점프 |
+| 2 | OS (스케줄러) | 타이머 핸들러가 A의 타임 슬라이스 만료를 확인하고 `Ready` 큐에서 다음 실행 대상 B를 선택한 뒤 `switch(A, B)` 호출 |
+| 3 | OS (`switch`) | 현재 커널 레지스터를 A의 PCB(또는 A의 커널 스택)에 저장하고, B의 PCB에서 B의 커널 레지스터와 B의 커널 스택 포인터(`RSP`)를 CPU에 복원 (이 순간 실행 문맥이 A $\to$ B로 바뀜!) |
+| 4 | OS | `switch()`에서 돌아온 뒤 B의 문맥에서 커널 복귀 명령(`iret` 등) 실행 |
+| 5 | 하드웨어 | 현재 `RSP`가 가리키는 B의 커널 스택에서 예전에 저장해 두었던 B의 사용자 레지스터(`RIP`, `RFLAGS`, `RSP` 등)를 꺼내 CPU에 복원하고 사용자 모드로 하강 |
+| 6 | 프로세스 B | 이전에 중단되었던 바로 다음 사용자 명령어부터 정상 실행 재개 |
 
 <p class="source">근거: os-04, 11쪽, 15-16쪽, 35-38쪽. os-40, wait status 실습 구조</p>
 
 <aside class="supplement">
 
-**보충 설명.** 연습 포인트: LDE 프로토콜에서 "사용자 레지스터를 커널 스택에 저장하는 주체"는 주로 하드웨어(및 진입 스텁)이고, "커널 레지스터와 커널 스택 포인터를 A에서 B로 갈아 끼우는 주체"는 OS의 `switch()` 코드다.
+보충 설명. 연습 포인트: LDE 프로토콜에서 "사용자 레지스터를 커널 스택에 저장하는 주체"는 주로 하드웨어(및 진입 스텁)이고, "커널 레지스터와 커널 스택 포인터를 A에서 B로 갈아 끼우는 주체"는 OS의 `switch()` 코드다.
 
 </aside>
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **`waitpid(&status)`의 `status` 값을 <mark>종료</mark> 코드로 직접 사용**: `status`에는 종료 코드가 상위 바이트로 시프트되어 들어 있고 하위 바이트에는 시그널 번호 등이 섞여 있다. 항상 `WIFEXITED`/`WEXITSTATUS`와 `WIFSIGNALED`/`WTERMSIG` 매크로로 해석한다.
 - **`SIGKILL`(9)이나 `SIGSTOP`(19)에 핸들러를 등록하려는 시도**: 두 시그널은 어떤 프로그램이 폭주하더라도 관리자와 커널이 확실히 멈추거나 죽일 수 있어야 하므로 사용자 핸들러 등록과 무시가 원천 금지되어 있다.
 - **<mark>시스템</mark> 콜을 일반 C 함수 `call`로 오해**: 사용자 코드가 임의의 커널 함수 주소로 직접 점프할 수 있다면 권한 검사를 건너뛸 수 있어 보안이 무너진다. 시스템 콜은 반드시 트랩 번호를 지정해 하드웨어가 **<mark>부팅</mark> 시 고정된 트랩 테이블(IDT/MSR)**로만 커널의 정해진 입구에 들어가게 한다.
 - **OS가 <mark>소프트웨어</mark> 루프로 타이머를 감시한다고 오해**: 사용자 프로세스가 CPU를 쓰고 있는 동안 OS 코드는 실행 중이 아니다. 따라서 외부 **하드웨어 타이머 칩**이 물리적으로 전기 신호(인터럽트)를 보내 CPU 실행을 강제로 가로채 주어야만 OS가 깨어나 제어권을 되찾을 수 있다.
+
+</div>
 
 <aside class="supplement">
 
