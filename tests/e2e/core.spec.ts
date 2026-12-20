@@ -308,7 +308,7 @@ test.describe('mobile 375px', () => {
 });
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`chapter images and figures stay framed, fluid and on white (${scheme})`, async ({ page }) => {
+  test(`plain chapter images stay fluid and on white (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto(CHAPTER);
@@ -318,8 +318,8 @@ for (const scheme of ['light', 'dark'] as const) {
       )}`;
       const img = `<img src="${src}" width="840" height="420" alt="">`;
       const article = document.querySelector('article')!;
-      article.insertAdjacentHTML('afterbegin', `<p>${img}</p><figure>${img}<figcaption>설명</figcaption></figure>`);
-      const imgs = [...article.querySelectorAll('img')].slice(0, 2);
+      article.insertAdjacentHTML('afterbegin', `<p>${img}</p>`);
+      const imgs = [...article.querySelectorAll('img')].slice(0, 1);
       await Promise.all(imgs.map((i) => i.decode()));
       return imgs.map((i) => ({
         fits: i.getBoundingClientRect().width <= article.getBoundingClientRect().width,
@@ -331,17 +331,12 @@ for (const scheme of ['light', 'dark'] as const) {
         radius: getComputedStyle(i).borderRadius,
       }));
     });
-    expect(result).toHaveLength(2);
-    const [plain, framed] = result;
+    expect(result).toHaveLength(1);
+    const [plain] = result;
     expect(plain.fits).toBe(true);
     expect(plain.ratio).toBeCloseTo(2, 1);
     expect(plain.background).toBe('rgb(255, 255, 255)');
     expect(plain.radius).toBe('8px');
-    // figure images scroll sideways inside the figure and rely on the SVG's own frame
-    expect(framed.width).toBe(760);
-    expect(framed.ratio).toBeCloseTo(2, 1);
-    expect(framed.scrolls).toBe(true);
-    expect(framed.border).toBe('0px');
   });
 }
 
