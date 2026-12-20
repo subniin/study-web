@@ -1,5 +1,5 @@
 ---
-title: 1 Python과 라이브러리
+title: Python과 라이브러리
 subject: machine-learning
 order: 1
 summary: Python 기본 컨테이너와 문법, NumPy 배열 연산과 축(axis), Pandas DataFrame 인덱싱, Matplotlib 시각화 기초를 정리한다.

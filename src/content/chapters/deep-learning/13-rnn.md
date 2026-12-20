@@ -1,5 +1,5 @@
 ---
-title: L13 RNN
+title: RNN
 subject: deep-learning
 order: 13
 summary: 순차 데이터의 특성, 자기회귀 분해와 마르코프 가정, 순환 신경망의 은닉 상태와 가중치 공유, 입출력 구성 유형을 정리한다.

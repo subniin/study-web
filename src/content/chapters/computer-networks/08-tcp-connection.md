@@ -1,5 +1,5 @@
 ---
-title: L08 TCP 연결
+title: TCP 연결
 subject: computer-networks
 order: 8
 summary: TCP 세그먼트 구조, 순서 번호와 ACK, RTT 추정과 타임아웃, 흐름 제어, 3-way handshake를 정리한다.

@@ -1,5 +1,5 @@
 ---
-title: L09 Framing
+title: Framing
 subject: data-comm
 order: 9
 summary: 데이터링크 계층의 역할과 서비스 종류, 네 가지 프레이밍 방법(바이트 수, 바이트 스터핑, 비트 스터핑, 부호 위반)을 익힌다.

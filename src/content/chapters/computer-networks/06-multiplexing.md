@@ -1,5 +1,5 @@
 ---
-title: L06 다중화와 역다중화
+title: 다중화와 역다중화
 subject: computer-networks
 order: 6
 summary: 포트 번호로 세그먼트를 소켓에 전달하는 방식과 UDP, TCP 소켓 식별의 차이를 정리한다.

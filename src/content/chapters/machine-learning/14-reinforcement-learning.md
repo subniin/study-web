@@ -1,5 +1,5 @@
 ---
-title: 15 강화학습
+title: 강화학습
 subject: machine-learning
 order: 14
 summary: MDP의 정의와 정책 및 가치 함수, 벨만 최적 방정식과 Value Iteration 손계산, 모델 프리 Q-Learning과 탐험-활용, DQN과 Policy Gradient(REINFORCE)를 이해한다.
@@ -75,7 +75,7 @@ $$
 
 <aside class="supplement">
 
-**보충 설명 (15주차 교안 전반부 VAE/Diffusion 연계).** 원본 `15. Reinforcement Learning` 교안(`ml-14`)의 1~18쪽에는 14단원 생성 모델의 연장선으로 **VAE(변분 오토인코더, Reparameterization Trick)**와 **Diffusion Model(정방향 노이즈 추가 및 역방향 노이즈 예측 $\epsilon_\theta(x_t, t)$, CLIP, DALL-E 2)**의 핵심 개요가 함께 수록되어 있다. VAE의 ELBO 유도와 Diffusion 수식 심화는 [딥러닝입문 L17 VAE](../../deep-learning/17-vae/)와 [딥러닝입문 L18 GAN과 Diffusion](../../deep-learning/18-gan-diffusion/)에서 자세히 확인할 수 있다.
+**보충 설명 (15주차 교안 전반부 VAE/Diffusion 연계).** 원본 `15. Reinforcement Learning` 교안(`ml-14`)의 1~18쪽에는 14장 생성 모델의 연장선으로 **VAE(변분 오토인코더, Reparameterization Trick)**와 **Diffusion Model(정방향 노이즈 추가 및 역방향 노이즈 예측 $\epsilon_\theta(x_t, t)$, CLIP, DALL-E 2)**의 핵심 개요가 함께 수록되어 있다. VAE의 ELBO 유도와 Diffusion 수식 심화는 [딥러닝입문 17장 VAE](../../deep-learning/17-vae/)와 [딥러닝입문 18장 GAN과 Diffusion](../../deep-learning/18-gan-diffusion/)에서 자세히 확인할 수 있다.
 
 </aside>
 

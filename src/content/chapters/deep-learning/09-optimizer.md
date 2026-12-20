@@ -1,5 +1,5 @@
 ---
-title: L09 Optimizer
+title: Optimizer
 subject: deep-learning
 order: 9
 summary: 학습률의 영향, 모멘텀과 NAG, RMSProp과 Adam, AdamW의 갱신식을 비교하고 손으로 몇 걸음 따라간다.
@@ -24,7 +24,7 @@ sources:
 
 $\boldsymbol{\theta}\leftarrow\boldsymbol{\theta}-\eta\nabla L(\boldsymbol{\theta})$에서 학습률 $\eta$가 너무 작으면 수렴이 느리고 너무 크면 발산하거나 진동한다. 학습 초반에는 크게, 뒤로 갈수록 작게 줄이는 학습률 감쇠가 흔한 절충이다. 깊은 망의 손실은 국소 최소, 안장점, 평평한 구간, 방향마다 곡률이 다른 골짜기가 뒤섞인 비볼록 지형이다. 모든 파라미터에 같은 $\eta$를 쓰면 어떤 방향은 부드럽게 수렴하고 다른 방향은 진동하거나 발산한다.
 
-한 번의 갱신에 쓰는 데이터 양은 배치 GD(안정적이지만 느림), SGD(빠르지만 잡음), 미니배치(절충)로 나뉜다는 점은 3단원과 같다.
+한 번의 갱신에 쓰는 데이터 양은 배치 GD(안정적이지만 느림), SGD(빠르지만 잡음), 미니배치(절충)로 나뉜다는 점은 3장과 같다.
 
 <p class="source">근거: dl-09, 배치 크기와 학습률 문제 구간</p>
 

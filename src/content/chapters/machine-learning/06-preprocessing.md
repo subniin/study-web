@@ -1,5 +1,5 @@
 ---
-title: 6 전처리
+title: 전처리
 subject: machine-learning
 order: 6
 summary: 결측치 처리, 범주형 인코딩(순서형 vs 원-핫), 정규화와 표준화, 특성 선택, 그리고 PCA와 LDA 차원 축소의 수학적 원리와 투영 계산을 이해한다.

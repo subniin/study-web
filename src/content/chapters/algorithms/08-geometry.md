@@ -1,5 +1,5 @@
 ---
-title: Lec8 기하
+title: 기하
 subject: algorithms
 order: 8
 summary: 점, 선분, 다각형 표현, 외적 방향 판정, 선분 교차 판정, 다각형 면적, 볼록 껍질을 정리한다.

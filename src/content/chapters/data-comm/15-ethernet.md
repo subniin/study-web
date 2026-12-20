@@ -1,5 +1,5 @@
 ---
-title: L15 Ethernet
+title: Ethernet
 subject: data-comm
 order: 15
 summary: Ethernet 프레임과 MAC 주소, 고전 접근 방식, 허브와 브리지와 스위치, 학습 브리지, STP, VLAN을 정리한다.

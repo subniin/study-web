@@ -1,5 +1,5 @@
 ---
-title: L13 NAT와 IPv6
+title: NAT와 IPv6
 subject: computer-networks
 order: 13
 summary: NAT의 변환 표 동작과 한계, IPv6 헤더와 주소 표기, IPv4에서 IPv6로의 전환 방식(터널링)을 정리한다.

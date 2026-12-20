@@ -4,6 +4,7 @@ import { buildIndex, type SearchDoc } from '../lib/search.ts';
 import { subjects } from '../lib/subjects.ts';
 import { chapterUrl, subjectUrl } from '../lib/url.ts';
 import { chapterSlug } from '../lib/content.ts';
+import { chapterLabel } from '../lib/chapter-label.ts';
 
 const plain = (md: string) =>
   md
@@ -19,7 +20,7 @@ export const GET: APIRoute = async () => {
     id: `s:${s.slug}`,
     title: s.name,
     subjectName: s.subtitle ? `${s.name} ${s.subtitle}` : s.name,
-    headings: s.chapters.map((c) => c.title).join(' '),
+    headings: s.chapters.map(chapterLabel).join(' '),
     text: s.description,
     href: subjectUrl(s.slug),
   }));
@@ -30,7 +31,7 @@ export const GET: APIRoute = async () => {
     const body = c.body ?? '';
     docs.push({
       id: c.id,
-      title: c.data.title,
+      title: chapterLabel(c.data),
       subjectName: subjects.find((s) => s.slug === c.data.subject)?.name ?? c.data.subject,
       headings: [...body.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1].replace(/<[^>]+>/g, '')).join(' '),
       text: `${c.data.summary} ${plain(body)}`,

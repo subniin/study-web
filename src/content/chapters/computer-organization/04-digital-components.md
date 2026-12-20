@@ -1,5 +1,5 @@
 ---
-title: 2 디지털 부품
+title: 디지털 부품
 subject: computer-organization
 order: 4
 summary: 디코더, 인코더, 멀티플렉서(MUX) 및 트리 확장, 병렬 로드 레지스터와 시프트 레지스터, 이진 카운터, 그리고 메모리(RAM/ROM) 구조를 정리한다.

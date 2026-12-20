@@ -1,5 +1,5 @@
 ---
-title: 10 회복과 병행 제어
+title: 회복과 병행 제어
 subject: databases
 order: 10
 summary: 트랜잭션의 ACID, 로그 기반 회복, 동시 실행의 문제, 충돌 직렬 가능성 판정(선행 그래프), 2단계 로킹과 교착 상태를 정리한다.

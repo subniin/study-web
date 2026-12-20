@@ -1,5 +1,5 @@
 ---
-title: L01 네트워크 개요
+title: 네트워크 개요
 subject: data-comm
 order: 1
 summary: 데이터통신이 다루는 범위와 네트워크의 종류, 규모, 링크 형태를 구분한다.

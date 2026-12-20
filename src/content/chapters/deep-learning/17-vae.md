@@ -1,5 +1,5 @@
 ---
-title: L17 VAE
+title: VAE
 subject: deep-learning
 order: 17
 summary: 생성 모델과 잠재 변수, 오토인코더의 한계, 변분 하한(ELBO)의 유도, 재매개변수화와 KL 항의 닫힌 식을 계산과 함께 다룬다.

@@ -1,5 +1,5 @@
 ---
-title: L17 SDN과 ICMP
+title: SDN과 ICMP
 subject: computer-networks
 order: 17
 summary: SDN 제어 평면 구조와 OpenFlow, ICMP 메시지와 traceroute, 네트워크 관리 프로토콜을 정리한다.

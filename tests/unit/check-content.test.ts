@@ -20,7 +20,7 @@ interface ValidateResult {
 }
 
 const VALID_CHAPTER = `---
-title: L01 소개
+title: 소개
 subject: deep-learning
 order: 1
 summary: 딥러닝 기초 개념을 정리한다.
@@ -222,6 +222,17 @@ describe('scripts/check-content.mjs', () => {
       const res = (await validateContent({ root: tmpDir })) as ValidateResult;
       assert.equal(res.ok, false);
       assert.ok(res.errors.some((e) => e.includes('section "## 핵심 개념" must include')));
+    } finally {
+      await rm(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('catches a number typed into a chapter title', async () => {
+    const tmpDir = await createFixtureRoot({ chapterMd: VALID_CHAPTER.replace('title: 소개', 'title: L01 소개') });
+    try {
+      const res = (await validateContent({ root: tmpDir })) as ValidateResult;
+      assert.equal(res.ok, false);
+      assert.ok(res.errors.some((e) => e.includes('typed number')));
     } finally {
       await rm(tmpDir, { recursive: true, force: true });
     }

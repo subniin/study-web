@@ -1,5 +1,5 @@
 ---
-title: L05 Deep NN
+title: Deep NN
 subject: deep-learning
 order: 5
 summary: 신경망을 합성해 깊은 망을 만드는 과정, 행렬 표기, 파라미터 수 세기, 깊이와 너비의 차이를 정리한다.

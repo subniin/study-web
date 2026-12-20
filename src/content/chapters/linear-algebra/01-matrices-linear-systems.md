@@ -1,5 +1,5 @@
 ---
-title: 1 행렬과 연립방정식
+title: 행렬과 연립방정식
 subject: linear-algebra
 order: 1
 summary: 행렬 연산과 특수 행렬, Gauss-Jordan 소거법과 기약행사다리꼴(RREF), 가역행렬 조건과 역행렬, 그리고 LU/LDU 분해를 정리한다.

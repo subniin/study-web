@@ -1,5 +1,5 @@
 ---
-title: L12 GBN과 SR
+title: GBN과 SR
 subject: data-comm
 order: 12
 summary: 파이프라이닝으로 이용률을 높이는 Go-Back-N과 Selective Repeat의 동작, 윈도우 크기 제한 유도, 재전송 횟수를 비교한다.

@@ -1,5 +1,5 @@
 ---
-title: Lec10 초고속 매칭과 BWT
+title: 초고속 매칭과 BWT
 subject: algorithms
 order: 10
 summary: 참조 게놈에 짧은 읽기를 매핑하는 문제에서 비둘기집 원리와 인덱스로 시간을 줄이는 과정과 BWT의 기본 개념을 정리한다.

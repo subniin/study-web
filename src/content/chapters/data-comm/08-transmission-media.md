@@ -1,5 +1,5 @@
 ---
-title: L08 전송 매체
+title: 전송 매체
 subject: data-comm
 order: 8
 summary: 유선 매체(꼬임쌍선, 동축, 광섬유)와 무선 스펙트럼, 위성 궤도를 성능 지표로 비교한다.

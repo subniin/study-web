@@ -1,5 +1,5 @@
 ---
-title: L11 CNN
+title: CNN
 subject: deep-learning
 order: 11
 summary: 합성곱의 국소 연결과 가중치 공유, 패딩과 보폭과 팽창, 수용 영역, 다채널 합성곱의 출력 크기와 파라미터 수를 계산한다.

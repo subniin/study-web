@@ -1,5 +1,5 @@
 ---
-title: L03 Web과 Email
+title: Web과 Email
 subject: computer-networks
 order: 3
 summary: HTTP의 요청과 응답, persistent 연결, 쿠키와 캐시, SMTP와 메일 접근 프로토콜을 정리한다.

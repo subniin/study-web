@@ -1,5 +1,5 @@
 ---
-title: L04 DNS
+title: DNS
 subject: computer-networks
 order: 4
 summary: 도메인 이름이 IP 주소로 바뀌는 계층형 구조, 재귀와 반복 질의, 캐싱과 리소스 레코드를 정리한다.

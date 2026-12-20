@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import cursor from '@phosphor-icons/core/assets/fill/cursor-fill.svg?raw';
 import diagram from '../assets/chapters/deep-learning/04-perceptron-shallow-nn.svg?raw';
 import { renderInline } from '../lib/math.ts';
+import { chapterLabel } from '../lib/chapter-label.ts';
 import { getGroup, getSubject } from '../lib/subjects.ts';
 import Icon from './Icon.astro';
 
@@ -47,7 +48,7 @@ const beats = [
         <div class="page page-from">
           <div class:list={['head', `block--${getGroup(from).block}`]}>
             <span class="eb">{from.name}</span>
-            <span class="ttl">{from.chapters[6].title}</span>
+            <span class="ttl">{chapterLabel(from.chapters[6])}</span>
           </div>
           <i style="width:78%"></i><i style="width:64%"></i><i style="width:71%"></i><i style="width:42%"></i><i style="width:74%;margin-top:18px"></i><i style="width:58%"></i><i style="width:66%"></i><i style="width:80%"></i><i style="width:35%"></i>
         </div>
@@ -56,7 +57,7 @@ const beats = [
             <div class="page">
               <div class:list={['head', `block--${getGroup(to).block}`]}>
                 <span class="eb">{to.name}</span>
-                <span class="ttl">{chapter.title}</span>
+                <span class="ttl">{chapterLabel(chapter)}</span>
                 <span class="done" data-k="done">
                   <span data-k="done-off">학습 완료로 표시</span>
                   <span class="done-on" data-k="done-on"><Icon name="check-circle" /> 학습 완료됨</span>

@@ -1,5 +1,5 @@
 ---
-title: L07 UDP와 rdt
+title: UDP와 rdt
 subject: computer-networks
 order: 7
 summary: UDP 세그먼트와 체크섬, 신뢰 전송(rdt) 프로토콜의 발전 과정, Go-Back-N과 Selective Repeat를 정리한다.

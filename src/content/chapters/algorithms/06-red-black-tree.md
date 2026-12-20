@@ -1,5 +1,5 @@
 ---
-title: Lec6 Red-Black Tree
+title: Red-Black Tree
 subject: algorithms
 order: 6
 summary: Red-Black Tree의 성질, 삽입과 삭제 때의 재조정 경우, 회전과 recolor를 단계별로 정리한다.

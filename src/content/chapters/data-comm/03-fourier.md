@@ -1,5 +1,5 @@
 ---
-title: L03 Fourier 분석
+title: Fourier 분석
 subject: data-comm
 order: 3
 summary: 신호의 시간 영역과 주파수 영역 표현, 대역폭, 푸리에 급수로 사각파를 분해하는 직관을 익힌다.

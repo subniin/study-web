@@ -1,5 +1,5 @@
 ---
-title: L14 Generalized Forwarding
+title: Generalized Forwarding
 subject: computer-networks
 order: 14
 summary: 목적지 기반 포워딩을 match plus action으로 일반화한 OpenFlow 방식과 미들박스의 역할을 정리한다.

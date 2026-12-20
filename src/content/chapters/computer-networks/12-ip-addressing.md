@@ -1,5 +1,5 @@
 ---
-title: L12 IP 주소
+title: IP 주소
 subject: computer-networks
 order: 12
 summary: IPv4 데이터그램과 단편화, CIDR 서브네팅 계산, DHCP를 정리한다.

@@ -1,5 +1,5 @@
 ---
-title: 12 응용 기술
+title: 응용 기술
 subject: databases
 order: 12
 summary: 분산 데이터베이스(단편화와 중복), 멀티미디어, 웹 데이터베이스, 데이터 웨어하우스의 핵심 개념을 정리한다.

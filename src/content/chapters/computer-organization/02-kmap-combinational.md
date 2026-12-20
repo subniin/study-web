@@ -1,5 +1,5 @@
 ---
-title: 1-2 Karnaugh Map과 조합회로
+title: Karnaugh Map과 조합회로
 subject: computer-organization
 order: 2
 summary: 최소항(minterm)과 SOP/POS 표준형, 카르노 맵(K-map) 간소화와 무관 조건(don't-care), NAND/NOR 전용 구현, 반가산기와 전가산기 설계를 정리한다.

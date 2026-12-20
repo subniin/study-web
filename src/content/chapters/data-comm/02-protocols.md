@@ -1,5 +1,5 @@
 ---
-title: L02 프로토콜
+title: 프로토콜
 subject: data-comm
 order: 2
 summary: 네트워크 설계 목표, 계층화와 캡슐화, 연결 지향과 비연결 서비스, OSI와 TCP/IP 모델을 정리한다.

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import SubjectHero from '../../components/SubjectHero.astro';
 import { subjects } from '../../lib/subjects.ts';
 import { chapterUrl } from '../../lib/url.ts';
+import { chapterLabel } from '../../lib/chapter-label.ts';
 import { extractExam } from '../../lib/exam.ts';
 import { writtenChapters, subjectQuizzes, chapterSlug } from '../../lib/content.ts';
 
@@ -18,11 +19,11 @@ const allowMark = (html: string) =>
   html.replaceAll('&lt;mark&gt;', '<mark>').replaceAll('&lt;/mark&gt;', '</mark>');
 
 const rows = chapters.map((c) => {
-  const exam = extractExam(c.body ?? '', c.data.title);
+  const exam = extractExam(c.body ?? '', chapterLabel(c.data));
   return {
     key: c.id,
     slug: chapterSlug(c.id),
-    title: c.data.title,
+    title: chapterLabel(c.data),
     quizCount: quizCounts.get(c.id) ?? 0,
     summary: exam.summary.map(allowMark),
     formulas: exam.formulas,

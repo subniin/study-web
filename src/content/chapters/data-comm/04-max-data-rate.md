@@ -1,5 +1,5 @@
 ---
-title: L04 최대 전송률
+title: 최대 전송률
 subject: data-comm
 order: 4
 summary: 감쇠, 잡음, dB, SNR을 이해하고 Nyquist와 Shannon 공식으로 최대 전송률을 단계별로 계산한다.

@@ -1,5 +1,5 @@
 ---
-title: Lec9 그래프
+title: 그래프
 subject: algorithms
 order: 9
 summary: 그래프 표현과 BFS, DFS, NP-완비 개념, 해밀턴 경로와 오일러 경로, SBH 문제를 두 가지 그래프 모델로 푸는 방법을 정리한다.

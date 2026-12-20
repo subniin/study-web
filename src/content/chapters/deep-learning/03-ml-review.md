@@ -1,5 +1,5 @@
 ---
-title: L03 ML 복습
+title: ML 복습
 subject: deep-learning
 order: 3
 summary: 모델, 손실, 최적화기의 세 요소로 지도 학습을 정리하고 선형 회귀와 로지스틱 회귀, 경사 하강 변형을 계산한다.
@@ -111,7 +111,7 @@ for _ in range(1):
 
 <aside class="supplement">
 
-**보충 설명.** 잡음이 섞인 SGD 기울기는 평균적으로는 내리막을 향하므로 얕은 국소 최소를 벗어나는 데 도움이 될 수 있다. 다만 항상 그렇다는 보장은 없다. 위 코드의 `opt.zero_grad()`를 빼면 기울기가 반복마다 누적된다는 점도 기억해 둔다. 경사 하강과 로지스틱 회귀의 기초 전개는 [머신러닝 3단원 경사하강](../../machine-learning/03-gradient-descent/)과 [4단원 로지스틱 회귀](../../machine-learning/04-logistic-regression/)에서도 이어서 복습할 수 있다.
+**보충 설명.** 잡음이 섞인 SGD 기울기는 평균적으로는 내리막을 향하므로 얕은 국소 최소를 벗어나는 데 도움이 될 수 있다. 다만 항상 그렇다는 보장은 없다. 위 코드의 `opt.zero_grad()`를 빼면 기울기가 반복마다 누적된다는 점도 기억해 둔다. 경사 하강과 로지스틱 회귀의 기초 전개는 [머신러닝 3장 경사하강](../../machine-learning/03-gradient-descent/)과 [4장 로지스틱 회귀](../../machine-learning/04-logistic-regression/)에서도 이어서 복습할 수 있다.
 
 </aside>
 

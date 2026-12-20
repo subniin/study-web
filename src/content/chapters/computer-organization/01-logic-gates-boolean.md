@@ -1,5 +1,5 @@
 ---
-title: 1-1 논리 게이트와 Boolean Algebra
+title: 논리 게이트와 Boolean Algebra
 subject: computer-organization
 order: 1
 summary: 컴퓨터 구조와 구성의 차이, 기본 논리 게이트와 진리표, 부울 대수의 기본 법칙 및 대수적 논리식 간소화 절차를 정리한다.

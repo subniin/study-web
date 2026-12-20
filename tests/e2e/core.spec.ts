@@ -75,9 +75,9 @@ test('chapter navigation, TOC, cross-links, and focusable display math', async (
   await page.goto('/');
   await page.getByRole('link', { name: '딥러닝입문', exact: true }).first().click();
   await expect(page).toHaveURL(/\/deep-learning\/$/);
-  await page.getByRole('link', { name: /L01 소개/ }).click();
+  await page.getByRole('link', { name: /1장 소개/ }).click();
   await expect(page).toHaveURL(new RegExp(`${CHAPTER}$`));
-  await expect(page.getByRole('heading', { level: 1, name: 'L01 소개' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: '1장 소개' })).toBeVisible();
   await expect(page.locator('.katex').first()).toBeVisible();
   const displayMath = page.locator('.katex-display').first();
   await expect(displayMath).toHaveAttribute('tabindex', '0');
@@ -88,12 +88,12 @@ test('chapter navigation, TOC, cross-links, and focusable display math', async (
 
   // Bidirectional cross-links between machine-learning and deep-learning
   await page.goto('/machine-learning/10-mlp/');
-  await page.getByRole('link', { name: /딥러닝입문 L04/ }).click();
+  await page.getByRole('link', { name: /딥러닝입문 4장/ }).click();
   await expect(page).toHaveURL(/\/deep-learning\/04-perceptron-shallow-nn\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
   await page.goto('/deep-learning/03-ml-review/');
-  await page.getByRole('link', { name: /머신러닝 3단원 경사하강/ }).click();
+  await page.getByRole('link', { name: /머신러닝 3장 경사하강/ }).click();
   await expect(page).toHaveURL(/\/machine-learning\/03-gradient-descent\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
@@ -116,7 +116,7 @@ test('progress persists across reload and shows on home', async ({ page }) => {
 
   await page.goto('/');
   await expect(page.locator('[data-subject="deep-learning"] .count')).toHaveText('1 / 18단원');
-  await expect(page.locator('#continue-anchor')).toHaveText(/딥러닝입문: L01 소개/);
+  await expect(page.locator('#continue-anchor')).toHaveText(/딥러닝입문: 1장 소개/);
 
   await page.goto('/deep-learning/');
   await expect(page.locator('.done-mark:not([hidden])')).toHaveCount(1);
@@ -214,7 +214,7 @@ test('search loads lazily, finds Korean with particles and navigates by keyboard
   await expect(page.getByRole('searchbox')).toBeFocused();
   await expect(page.locator('#search-status')).toHaveText('검색어를 입력한다.');
   await page.getByRole('searchbox').fill('표현 학습을');
-  await expect(dialog.getByRole('link', { name: /L01 소개/ })).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /1장 소개/ })).toBeVisible();
   expect(requested.filter((u) => u.includes('search-index.json'))).toHaveLength(1);
 
   await page.getByRole('searchbox').fill('zzzqqqxx');

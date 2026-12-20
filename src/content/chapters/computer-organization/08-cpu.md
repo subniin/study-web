@@ -1,5 +1,5 @@
 ---
-title: 8 CPU
+title: CPU
 subject: computer-organization
 order: 8
 summary: 범용 레지스터와 스택 기반 CPU 구조, 3/2/1/0-주소 명령어 형식, 주소 지정 모드, 상태 비트 조건과 인터럽트 유형, CISC와 RISC 아키텍처 비교를 정리한다.

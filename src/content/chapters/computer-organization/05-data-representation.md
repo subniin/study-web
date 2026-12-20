@@ -1,5 +1,5 @@
 ---
-title: 3 데이터 표현
+title: 데이터 표현
 subject: computer-organization
 order: 5
 summary: 진법과 BCD/Gray/ASCII 코드, (r-1)의 보수와 r의 보수 뺄셈, 고정 소수점 음수 표현과 오버플로 판별, IEEE 754 부동 소수점, 패리티 오류 탐지 코드를 정리한다.

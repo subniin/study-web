@@ -1,5 +1,5 @@
 ---
-title: 14 GAN과 Transformer
+title: GAN과 Transformer
 subject: machine-learning
 order: 13
 summary: AutoEncoder와 t-SNE 시각화, GAN의 생성자-판별자 적대적 학습, Seq2Seq와 Attention, Self-Attention과 Transformer, GPT의 자기회귀 생성을 이해한다.
@@ -27,7 +27,7 @@ sources:
    - 병목 $\mathbf{z}$의 차원이 입력보다 훨씬 작기 때문에 단순 항등 복사를 할 수 없고, 데이터의 핵심 구조만 압축해 담아내는 **<mark>비선형 차원 축소(비선형 PCA의 일반화)</mark>**와 노이즈 제거(Denoising)에 강력하다.
 2. **t-SNE (t-Distributed Stochastic Neighbor Embedding)**:
    - 오토인코더나 신경망이 뽑아낸 128차원 잠재 벡터를 사람이 눈으로 확인하려면 2차원 평면에 그려야 한다.
-   - 6단원의 PCA는 선형 직교 투영만 가능해 비선형으로 꼬인 군집을 겹쳐 버리는 경우가 많다. **t-SNE**는 고차원 공간에서 이웃할 확률 분포(가우시안)와 2차원 지도에서 이웃할 확률 분포(꼬리가 두꺼운 스튜던트 t-분포) 사이의 **KL 발산을 최소화**해, **고차원에서 가깝던 점들이 2차원에서도 뭉쳐 보이도록** 군집 구조를 선명하게 시각화한다. (단, 새 테스트 점에 바로 곱할 투영 행렬 $\mathbf{W}$를 남기지 않는 **시각화 전용 비모수 기법**이다.)
+   - 6장의 PCA는 선형 직교 투영만 가능해 비선형으로 꼬인 군집을 겹쳐 버리는 경우가 많다. **t-SNE**는 고차원 공간에서 이웃할 확률 분포(가우시안)와 2차원 지도에서 이웃할 확률 분포(꼬리가 두꺼운 스튜던트 t-분포) 사이의 **KL 발산을 최소화**해, **고차원에서 가깝던 점들이 2차원에서도 뭉쳐 보이도록** 군집 구조를 선명하게 시각화한다. (단, 새 테스트 점에 바로 곱할 투영 행렬 $\mathbf{W}$를 남기지 않는 **시각화 전용 비모수 기법**이다.)
 
 <p class="source">근거: ml-13, 2-9쪽</p>
 
@@ -57,7 +57,7 @@ $$
 
 ### Seq2Seq의 병목에서 Attention, Transformer, 그리고 GPT까지
 
-12단원의 RNN/LSTM이 현대 거대 언어 모델(LLM)의 **Transformer**로 대체된 역사적 인과관계를 3단계로 이해하면 전체 아키텍처가 한 번에 꿰인다.
+12장의 RNN/LSTM이 현대 거대 언어 모델(LLM)의 **Transformer**로 대체된 역사적 인과관계를 3단계로 이해하면 전체 아키텍처가 한 번에 꿰인다.
 
 1. **RNN 기반 Seq2Seq의 두 가지 병목**:
    - 기계 번역처럼 가변 길이 문장을 받아 가변 길이 문장을 내는 **Seq2Seq**는 인코더 RNN이 입력 문장을 끝까지 읽은 뒤 **단 하나의 고정 길이 마지막 은닉 벡터**에 문장 전체 의미를 압축해 디코더에 넘긴다. 문장이 50단어, 100단어로 길어지면 앞부분 정보가 짓눌려 소실되는 **정보 병목(Information Bottleneck)**이 심각하다.
@@ -85,7 +85,7 @@ $$
 
 <aside class="supplement">
 
-**보충 설명 (딥러닝입문 연계).** 이 단원의 Seq2Seq, 스케일 내적 어텐션 손계산, 인과 마스크, BERT vs GPT 비교, GAN과 Diffusion의 상세 수식은 `딥러닝입문` 탭에서 더욱 심도 있게 다룬다. 심화 내용은 [딥러닝입문 L15 Seq2Seq](../../deep-learning/15-seq2seq/), [딥러닝입문 L16 Transformer](../../deep-learning/16-transformer/), [딥러닝입문 L18 GAN과 Diffusion](../../deep-learning/18-gan-diffusion/)을 참고할 수 있다.
+**보충 설명 (딥러닝입문 연계).** 이 단원의 Seq2Seq, 스케일 내적 어텐션 손계산, 인과 마스크, BERT vs GPT 비교, GAN과 Diffusion의 상세 수식은 `딥러닝입문` 탭에서 더욱 심도 있게 다룬다. 심화 내용은 [딥러닝입문 15장 Seq2Seq](../../deep-learning/15-seq2seq/), [딥러닝입문 16장 Transformer](../../deep-learning/16-transformer/), [딥러닝입문 18장 GAN과 Diffusion](../../deep-learning/18-gan-diffusion/)을 참고할 수 있다.
 
 </aside>
 

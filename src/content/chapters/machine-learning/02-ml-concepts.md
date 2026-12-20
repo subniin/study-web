@@ -1,5 +1,5 @@
 ---
-title: 2 ML 개념
+title: ML 개념
 subject: machine-learning
 order: 2
 summary: 지도/비지도/강화학습의 분류, 데이터 표기와 파이프라인, 과적합과 하이퍼파라미터, Scikit-learn fit/predict 기본 흐름을 이해한다.

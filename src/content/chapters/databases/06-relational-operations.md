@@ -1,5 +1,5 @@
 ---
-title: 6 관계 연산
+title: 관계 연산
 subject: databases
 order: 6
 summary: 선택, 프로젝션, 합병, 차집합, 카티션 곱, 조인, 나누기 같은 관계 대수 연산을 작은 표로 직접 계산한다.

@@ -1,5 +1,5 @@
 ---
-title: L11 Router
+title: Router
 subject: computer-networks
 order: 11
 summary: 네트워크 계층의 데이터 평면과 제어 평면, 라우터 구조, 최장 접두어 일치, 스위칭 구조와 큐잉을 정리한다.

@@ -1,5 +1,5 @@
 ---
-title: L06 손실 함수와 MLE
+title: 손실 함수와 MLE
 subject: deep-learning
 order: 6
 summary: 손실 함수를 최대 우도 추정으로 유도하고 회귀의 MSE, 분류의 교차 엔트로피, 소프트맥스의 성질을 계산한다.

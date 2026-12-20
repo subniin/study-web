@@ -1,5 +1,5 @@
 ---
-title: L13 ALOHA
+title: ALOHA
 subject: data-comm
 order: 13
 summary: 채널 할당 문제, 정적 할당의 한계, Pure ALOHA와 Slotted ALOHA의 취약 시간과 처리량 공식을 익힌다.

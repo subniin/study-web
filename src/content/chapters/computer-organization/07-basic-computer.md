@@ -1,5 +1,5 @@
 ---
-title: 5 기본 컴퓨터 구조
+title: 기본 컴퓨터 구조
 subject: computer-organization
 order: 7
 summary: Mano 기본 컴퓨터의 4096x16 메모리와 8개 레지스터, 3종 명령어 형식, 하드와이어드 제어와 명령어 사이클(Fetch-Decode-Indirect-Execute), 입출력 및 인터럽트 사이클을 정리한다.

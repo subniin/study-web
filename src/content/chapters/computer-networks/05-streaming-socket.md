@@ -1,5 +1,5 @@
 ---
-title: L05 Streaming과 Socket
+title: Streaming과 Socket
 subject: computer-networks
 order: 5
 summary: 비디오 스트리밍의 DASH와 CDN, UDP와 TCP 소켓 프로그래밍의 호출 순서를 정리한다.

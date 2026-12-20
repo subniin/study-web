@@ -1,5 +1,5 @@
 ---
-title: 9 트리
+title: 트리
 subject: discrete-math
 order: 9
 summary: 트리의 정의와 성질, 이진트리의 배열/연결리스트 구현과 전위/중위/후위 순회 및 수식 트리, 이진탐색트리, 최소신장트리(Prim, Kruskal), 허프만 코딩을 정리한다.

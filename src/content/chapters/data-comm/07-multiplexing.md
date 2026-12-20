@@ -1,5 +1,5 @@
 ---
-title: L07 다중화
+title: 다중화
 subject: data-comm
 order: 7
 summary: FDM, WDM, 동기식과 통계적 TDM, 대역 확산과 CDM, OFDM의 원리를 비교하고 대역폭과 프레임 계산을 연습한다.

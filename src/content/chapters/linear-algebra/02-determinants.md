@@ -1,5 +1,5 @@
 ---
-title: 2 행렬식
+title: 행렬식
 subject: linear-algebra
 order: 2
 summary: 행렬식의 정의와 기본행연산에 따른 변화 성질, 여인수 전개와 수반행렬을 이용한 역행렬 공식, 그리고 크래머(Cramer) 공식을 정리한다.

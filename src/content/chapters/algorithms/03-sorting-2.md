@@ -1,5 +1,5 @@
 ---
-title: Lec3 정렬 2
+title: 정렬 2
 subject: algorithms
 order: 3
 summary: 합병, 힙, 계수, 기수, 버킷 정렬의 동작과 비교 기반 정렬의 하한을 정리한다.

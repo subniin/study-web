@@ -8,6 +8,7 @@ import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { getGroup, getSubject, subjects } from '../../lib/subjects.ts';
 import { chapterUrl } from '../../lib/url.ts';
+import { chapterLabel, chapterNo } from '../../lib/chapter-label.ts';
 import { writtenChapters, chapterSlug } from '../../lib/content.ts';
 
 export async function getStaticPaths() {
@@ -27,7 +28,7 @@ const { Content, headings } = await render(entry);
 const siblings = await writtenChapters(subject.slug);
 const at = siblings.findIndex((c) => c.id === entry.id);
 const link = (c?: (typeof siblings)[number]) =>
-  c ? { href: chapterUrl(subject.slug, chapterSlug(c.id)), title: c.data.title } : null;
+  c ? { href: chapterUrl(subject.slug, chapterSlug(c.id)), title: chapterLabel(c.data) } : null;
 
 const tocHeadings = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
 if (quizData) tocHeadings.push({ slug: 'quiz', text: '퀴즈' });
@@ -35,11 +36,11 @@ if (quizData) tocHeadings.push({ slug: 'quiz', text: '퀴즈' });
 const quizItems = quizData?.items ?? [];
 ---
 
-<Base title={`${entry.data.title} - ${subject.name}`} description={entry.data.summary} subject={subject.slug} toc>
+<Base title={`${chapterLabel(entry.data)} - ${subject.name}`} description={entry.data.summary} subject={subject.slug} toc>
   <main id="main-content" class="prose" data-chapter-key={entry.id}>
     <header class:list={['block', `block--${getGroup(subject).block}`]}>
       <p class="eyebrow">{subject.name}</p>
-      <h1>{entry.data.title}</h1>
+      <h1><span class="chapter-no">{chapterNo(entry.data.order)}</span> {entry.data.title}</h1>
       <p class="lead">{entry.data.summary}</p>
       <p class="complete">
         <button type="button" class="btn" id="complete-btn" aria-pressed="false">

@@ -1,5 +1,5 @@
 ---
-title: Lec2 정렬 1
+title: 정렬 1
 subject: algorithms
 order: 2
 summary: 선택, 버블, 삽입, 쉘, 퀵 정렬의 동작과 시간 복잡도를 직접 추적하며 비교한다.

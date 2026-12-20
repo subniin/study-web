@@ -1,5 +1,5 @@
 ---
-title: Lec4 선택, 외부 정렬, DP, Greedy
+title: 선택, 외부 정렬, DP, Greedy
 subject: algorithms
 order: 4
 summary: 선택 문제, 외부 정렬, 동적 계획법의 점화식 설계, 탐욕 알고리즘의 기본 형태를 정리한다.

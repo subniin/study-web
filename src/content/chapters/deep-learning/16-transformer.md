@@ -1,5 +1,5 @@
 ---
-title: L16 Transformer
+title: Transformer
 subject: deep-learning
 order: 16
 summary: 질의, 키, 값으로 쓰는 어텐션, 스케일 내적 어텐션과 멀티헤드, 위치 인코딩, 인코더 디코더 블록, BERT와 GPT의 차이를 손계산과 함께 정리한다.

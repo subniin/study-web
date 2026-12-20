@@ -1,5 +1,5 @@
 ---
-title: 7 평가와 앙상블
+title: 평가와 앙상블
 subject: machine-learning
 order: 7
 summary: 파이프라인과 계층적 K-겹 교차 검증, 편향-분산과 학습/검증 곡선, 혼동 행렬과 Precision/Recall/F1/ROC-AUC, 앙상블(Voting, Bagging, AdaBoost, Gradient Boosting)을 이해한다.
@@ -23,7 +23,7 @@ sources:
 
 ### 파이프라인, 교차 검증, 그리고 편향-분산 진단 곡선
 
-6단원에서 훈련 세트에만 스케일러와 PCA를 `fit`해야 한다는 원칙을 배웠다. 그런데 K-겹 교차 검증을 돌릴 때 사람이 매 폴드마다 수동으로 `fit`/`transform`을 코딩하면 번거롭고 실수하기 쉽다. Scikit-learn의 **`make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression())`**은 전처리 단계와 모델을 하나의 추정기 객체로 묶어, 교차 검증의 **매 폴드마다 훈련 폴드에만 전처리기를 자동 `fit`하고 검증 폴드에는 `transform`만 적용**함으로써 데이터 누수를 원천 차단한다.
+6장에서 훈련 세트에만 스케일러와 PCA를 `fit`해야 한다는 원칙을 배웠다. 그런데 K-겹 교차 검증을 돌릴 때 사람이 매 폴드마다 수동으로 `fit`/`transform`을 코딩하면 번거롭고 실수하기 쉽다. Scikit-learn의 **`make_pipeline(StandardScaler(), PCA(n_components=2), LogisticRegression())`**은 전처리 단계와 모델을 하나의 추정기 객체로 묶어, 교차 검증의 **매 폴드마다 훈련 폴드에만 전처리기를 자동 `fit`하고 검증 폴드에는 `transform`만 적용**함으로써 데이터 누수를 원천 차단한다.
 
 - **Stratified K-Fold CV (계층적 K-겹 교차 검증)**: 전체 훈련 데이터를 $K$개 폴드로 나누되, 각 폴드의 클래스 비율이 원본과 동일하도록 유지한 뒤 $K$번 번갈아 검증해 평균 성능과 표준편차를 구한다.
 - **GridSearchCV**: 후보 하이퍼파라미터 조합의 격자(예: `C = [0.01, 0.1, 1, 10]`, `gamma = [0.01, 0.1, 1]` $\to 4 \times 3 = 12$개 조합) 전체에 대해 교차 검증을 자동 실행해 최적 조합을 찾아낸다.

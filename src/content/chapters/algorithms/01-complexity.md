@@ -1,5 +1,5 @@
 ---
-title: Lec1 복잡도
+title: 복잡도
 subject: algorithms
 order: 1
 summary: 알고리즘의 시간 복잡도를 점근 표기(O, Ω, Θ)로 나타내고 반복문과 점화식에서 계산하는 방법을 정리한다.

@@ -1,5 +1,5 @@
 ---
-title: L15 LS와 DV
+title: LS와 DV
 subject: computer-networks
 order: 15
 summary: 링크 상태(Dijkstra)와 거리 벡터(Bellman-Ford) 라우팅 알고리즘의 동작을 단계별로 추적하고 비교한다.

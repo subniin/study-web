@@ -1,5 +1,5 @@
 ---
-title: L02 수학 기초
+title: 수학 기초
 subject: deep-learning
 order: 2
 summary: 텐서와 행렬 곱, 기울기, 확률의 기본 규칙, 엔트로피를 딥러닝 계산에 필요한 만큼 정리한다.
@@ -62,7 +62,7 @@ $$
 \mathbf{x} \leftarrow \mathbf{x} - \eta \nabla f(\mathbf{x})
 $$
 
-$f:\mathbb{R}^n \to \mathbb{R}$이면 $\nabla f$는 $\mathbb{R}^n \to \mathbb{R}^n$으로 가는 함수라는 점에 주의한다. 자주 쓰는 공식은 $\nabla_{\mathbf{x}}(\mathbf{b}^\top \mathbf{x}) = \mathbf{b}$, $\nabla_{\mathbf{x}}(\mathbf{x}^\top \mathbf{A}\mathbf{x}) = (\mathbf{A}+\mathbf{A}^\top)\mathbf{x}$이다. 합성 함수는 연쇄 법칙 $\frac{dz}{dx} = \frac{dz}{dy}\frac{dy}{dx}$로 미분하며, 이 규칙이 7단원 역전파의 뼈대다.
+$f:\mathbb{R}^n \to \mathbb{R}$이면 $\nabla f$는 $\mathbb{R}^n \to \mathbb{R}^n$으로 가는 함수라는 점에 주의한다. 자주 쓰는 공식은 $\nabla_{\mathbf{x}}(\mathbf{b}^\top \mathbf{x}) = \mathbf{b}$, $\nabla_{\mathbf{x}}(\mathbf{x}^\top \mathbf{A}\mathbf{x}) = (\mathbf{A}+\mathbf{A}^\top)\mathbf{x}$이다. 합성 함수는 연쇄 법칙 $\frac{dz}{dx} = \frac{dz}{dy}\frac{dy}{dx}$로 미분하며, 이 규칙이 7장 역전파의 뼈대다.
 
 <p class="source">근거: dl-02, 행렬 미분과 기울기 구간. dl-22, 과제 1 이차 함수 최적화 유형</p>
 

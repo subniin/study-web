@@ -1,5 +1,5 @@
 ---
-title: 3 경사하강법
+title: 경사하강법
 subject: machine-learning
 order: 3
 summary: 선형 회귀의 MSE 비용 함수, 경사하강법과 학습률, 다중 선형 회귀 벡터 갱신과 정규방정식, 다항 회귀와 L2/L1 정규화를 이해한다.

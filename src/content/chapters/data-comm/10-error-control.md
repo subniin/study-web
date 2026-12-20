@@ -1,5 +1,5 @@
 ---
-title: L10 오류 제어
+title: 오류 제어
 subject: data-comm
 order: 10
 summary: 패리티, 체크섬, CRC로 오류를 검출하고 해밍 거리와 해밍 부호로 정정하는 원리를 계산 절차와 함께 익힌다.

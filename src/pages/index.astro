@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import { subjects, yearGroups } from '../lib/subjects.ts';
 import { chapterUrl, subjectUrl } from '../lib/url.ts';
 import { chapterSlug } from '../lib/content.ts';
+import { chapterLabel } from '../lib/chapter-label.ts';
 
 const totalChapters = subjects.reduce((n, s) => n + s.chapters.length, 0);
 const written = (await getCollection('chapters')).filter((c) =>
@@ -16,7 +17,7 @@ const chapterIndex = Object.fromEntries(
   written.map((c) => [
     c.id,
     {
-      title: c.data.title,
+      title: chapterLabel(c.data),
       subject: subjects.find((s) => s.slug === c.data.subject)?.name ?? c.data.subject,
       href: chapterUrl(c.data.subject, chapterSlug(c.id)),
     },

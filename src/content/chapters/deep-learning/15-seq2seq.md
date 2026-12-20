@@ -1,5 +1,5 @@
 ---
-title: L15 Seq2Seq
+title: Seq2Seq
 subject: deep-learning
 order: 15
 summary: 층을 쌓고 양방향으로 읽는 RNN 확장, 인코더 디코더 구조와 문맥 벡터의 병목, 교사 강요와 디코딩 전략, 어텐션의 손계산을 다룬다.

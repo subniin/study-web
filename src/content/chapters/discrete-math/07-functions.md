@@ -1,5 +1,5 @@
 ---
-title: 7 함수
+title: 함수
 subject: discrete-math
 order: 7
 summary: 함수의 정의와 단사/전사/전단사 함수, 합성함수와 역함수의 존재 조건, 특성함수, 바닥함수와 천장함수의 성질을 정리한다.

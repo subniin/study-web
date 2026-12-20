@@ -1,5 +1,5 @@
 ---
-title: L06 아날로그 전송
+title: 아날로그 전송
 subject: data-comm
 order: 6
 summary: 반송파 변조(ASK, FSK, PSK, QPSK, QAM)와 성상도, Gray 부호, AM과 FM을 이해하고 보율과 비트율을 계산한다.

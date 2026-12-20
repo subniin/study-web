@@ -1,5 +1,5 @@
 ---
-title: 6 복소벡터공간
+title: 복소벡터공간
 subject: linear-algebra
 order: 6
 summary: 복소행렬의 켤레전치, 유니터리 공간과 복소 내적, 에르미트(Hermitian)와 유니터리(Unitary) 행렬, 그리고 대각화 불가능한 행렬을 위한 조르당(Jordan) 표준형을 정리한다.

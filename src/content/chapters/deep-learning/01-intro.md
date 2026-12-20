@@ -1,5 +1,5 @@
 ---
-title: L01 소개
+title: 소개
 subject: deep-learning
 order: 1
 summary: 규칙 기반 프로그램, 전통적 머신러닝, 딥러닝의 차이와 표현 학습의 역할을 이해한다.

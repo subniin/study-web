@@ -1,5 +1,5 @@
 ---
-title: 12 TensorFlow
+title: TensorFlow
 subject: machine-learning
 order: 11
 summary: 계산 그래프와 자동 미분(GradientTape), TensorFlow 텐서와 변수, Keras Sequential 및 Functional API 모델 구축, SGD/Momentum/AdaGrad/Adam 최적화 기법을 이해한다.
@@ -20,7 +20,7 @@ sources:
 
 ### 왜 계산 그래프와 자동 미분이 딥러닝 학습의 전제가 되었는가 (`tf.GradientTape`)
 
-10단원에서 겨우 2층짜리 MLP의 역전파를 손으로 유도하는 데도 행렬 전치와 연쇄 법칙을 꼼꼼히 따져야 했다. 만약 50층 ResNet이나 수억 파라미터의 Transformer를 매번 손으로 미분해 코드를 짜야 한다면 구조 하나를 바꿀 때마다 며칠씩 걸리고 버그가 쏟아질 것이다.
+10장에서 겨우 2층짜리 MLP의 역전파를 손으로 유도하는 데도 행렬 전치와 연쇄 법칙을 꼼꼼히 따져야 했다. 만약 50층 ResNet이나 수억 파라미터의 Transformer를 매번 손으로 미분해 코드를 짜야 한다면 구조 하나를 바꿀 때마다 며칠씩 걸리고 버그가 쏟아질 것이다.
 
 TensorFlow, PyTorch 같은 현대 딥러닝 프레임워크의 핵심 엔진은 **<mark>계산 그래프(Computational Graph)</mark>**와 **역방향 자동 미분(Reverse-Mode Automatic Differentiation)**이다.
 - **<mark>계산 그래프</mark>**: 복잡한 신경망 수식을 덧셈(`+`), 곱셈(`*`), 행렬 곱(`@`), `ReLU`, `exp` 같은 아주 단순한 기본 연산 노드들의 방향 비순환 그래프(DAG)로 분해해 기록한다.
@@ -84,7 +84,7 @@ Keras 표준 4단계 워크플로:
 
 <aside class="supplement">
 
-**보충 설명 (딥러닝입문 연계).** Momentum, RMSProp, Adam의 편향 보정 수식과 안장점 탈출 메커니즘에 대한 더 상세한 유도와 손계산은 [딥러닝입문 L09 Optimizer](../../deep-learning/09-optimizer/)에서 이어서 확인할 수 있다.
+**보충 설명 (딥러닝입문 연계).** Momentum, RMSProp, Adam의 편향 보정 수식과 안장점 탈출 메커니즘에 대한 더 상세한 유도와 손계산은 [딥러닝입문 9장 Optimizer](../../deep-learning/09-optimizer/)에서 이어서 확인할 수 있다.
 
 </aside>
 

@@ -1,5 +1,5 @@
 ---
-title: L02 성능과 계층
+title: 성능과 계층
 subject: computer-networks
 order: 2
 summary: 네 가지 지연, 처리량과 병목 링크, 프로토콜 계층과 캡슐화를 정리한다.

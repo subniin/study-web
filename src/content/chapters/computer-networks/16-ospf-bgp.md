@@ -1,5 +1,5 @@
 ---
-title: L16 OSPF와 BGP
+title: OSPF와 BGP
 subject: computer-networks
 order: 16
 summary: 자율 시스템(AS)과 AS 내부 라우팅(OSPF), AS 간 라우팅(BGP)의 경로 선택 규칙과 hot potato 라우팅을 정리한다.

@@ -1,5 +1,5 @@
 ---
-title: L11 기본 데이터링크 프로토콜
+title: 기본 데이터링크 프로토콜
 subject: data-comm
 order: 11
 summary: Utopia에서 정지 대기, ARQ, 1비트 슬라이딩 윈도우까지 단계별로 오류와 흐름을 다루는 방식과 링크 이용률 계산을 익힌다.

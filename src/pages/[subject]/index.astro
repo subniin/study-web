@@ -4,6 +4,7 @@ import SubjectHero from '../../components/SubjectHero.astro';
 import Icon from '../../components/Icon.astro';
 import { subjects } from '../../lib/subjects.ts';
 import { chapterUrl } from '../../lib/url.ts';
+import { chapterNo } from '../../lib/chapter-label.ts';
 import { writtenChapters, chapterSlug } from '../../lib/content.ts';
 
 export function getStaticPaths() {
@@ -31,13 +32,13 @@ const written = new Map((await writtenChapters(subject.slug)).map((c) => [chapte
             <li data-chapter={`${subject.slug}/${c.slug}`}>
               {entry ? (
                 <a class="chapter-row" href={chapterUrl(subject.slug, c.slug)}>
-                  <span class="chapter-title">{c.title}</span>
+                  <span class="chapter-title"><span class="chapter-no">{chapterNo(c.order)}</span> {c.title}</span>
                   <span class="chapter-summary">{entry.data.summary}</span>
                   <span class="done-mark" hidden><Icon name="check-circle" /> 학습 완료</span>
                 </a>
               ) : (
                 <div class="chapter-row planned">
-                  <span class="chapter-title">{c.title}</span>
+                  <span class="chapter-title"><span class="chapter-no">{chapterNo(c.order)}</span> {c.title}</span>
                   <span>준비 중</span>
                 </div>
               )}

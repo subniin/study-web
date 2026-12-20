@@ -1,5 +1,5 @@
 ---
-title: L04 Perceptron과 Shallow NN
+title: Perceptron과 Shallow NN
 subject: deep-learning
 order: 4
 summary: 퍼셉트론의 학습 규칙과 한계, 은닉층 하나짜리 신경망이 구간별 선형 함수를 만드는 방식을 이해한다.

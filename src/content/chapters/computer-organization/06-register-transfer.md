@@ -1,5 +1,5 @@
 ---
-title: 4 레지스터 전송과 마이크로연산
+title: 레지스터 전송과 마이크로연산
 subject: computer-organization
 order: 6
 summary: 레지스터 전송 언어(RTL)와 조건부 제어 함수, 공통 버스와 3-상태 버퍼, 산술(리플 캐리와 CLA 가산기)/논리/시프트 마이크로연산과 ALU 구조를 정리한다.

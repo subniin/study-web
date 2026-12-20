@@ -1,5 +1,5 @@
 ---
-title: 1 기본 개념
+title: 기본 개념
 subject: databases
 order: 1
 summary: 데이터와 정보, 데이터베이스의 네 가지 정의 요소와 특징, 파일 시스템 방식과의 차이를 정리한다.

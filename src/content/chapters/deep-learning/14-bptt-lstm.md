@@ -1,5 +1,5 @@
 ---
-title: L14 BPTT와 LSTM
+title: BPTT와 LSTM
 subject: deep-learning
 order: 14
 summary: 시간 방향으로 펼친 역전파(BPTT)와 기울기 소실과 폭발, 게이트를 가진 LSTM과 GRU의 구조와 파라미터를 계산한다.

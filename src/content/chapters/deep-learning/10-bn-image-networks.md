@@ -1,5 +1,5 @@
 ---
-title: L10 Batch Normalization과 이미지 네트워크
+title: Batch Normalization과 이미지 네트워크
 subject: deep-learning
 order: 10
 summary: 깊은 망의 학습 안정성을 위한 초기화와 배치 정규화, 그리고 이미지에 완전 연결 망을 쓰기 어려운 이유를 정리한다.

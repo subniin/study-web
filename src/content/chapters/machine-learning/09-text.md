@@ -1,5 +1,5 @@
 ---
-title: 10 텍스트 분석
+title: 텍스트 분석
 subject: machine-learning
 order: 9
 summary: 텍스트 전처리(정규표현식, 토큰화, 어간 추출, 불용어, 한국어 형태소 분석, BPE), BoW와 TF-IDF, N-gram, 코사인 유사도와 Word2Vec 임베딩을 이해한다.

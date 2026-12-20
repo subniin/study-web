@@ -1,5 +1,5 @@
 ---
-title: 4 선형변환
+title: 선형변환
 subject: linear-algebra
 order: 4
 summary: 선형변환의 정의와 핵(Kernel)/치역(Range), 차원 정리와 단사/전사/동형 판별, 표준행렬과 일반 기저에 대한 행렬표현 및 닮음 관계를 정리한다.

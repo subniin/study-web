@@ -1,5 +1,5 @@
 ---
-title: L10 TCP 혼잡 제어
+title: TCP 혼잡 제어
 subject: computer-networks
 order: 10
 summary: AIMD, slow start, Tahoe와 Reno, cwnd 변화 추적, TCP 처리량 식과 공정성을 정리한다.

@@ -1,5 +1,5 @@
 ---
-title: 7 SQL
+title: SQL
 subject: databases
 order: 7
 summary: DDL, 기본 SELECT, 조인, 그룹과 집계, 부속 질의, 뷰와 DML을 작은 예제 표의 결과로 확인한다.
@@ -18,7 +18,7 @@ sources:
 
 ### 데이터 정의(DDL)와 조작(DML): 테이블 생성부터 행 수정까지
 
-SQL(Structured Query Language)은 관계형 데이터베이스와 대화하는 국제 표준 선언적 언어다. 5단원의 관계 모델과 무결성 제약 조건이 실제 코드로 어떻게 구현되는지 DDL과 DML 기본 구문으로 확인해 보자.
+SQL(Structured Query Language)은 관계형 데이터베이스와 대화하는 국제 표준 선언적 언어다. 5장의 관계 모델과 무결성 제약 조건이 실제 코드로 어떻게 구현되는지 DDL과 DML 기본 구문으로 확인해 보자.
 
 **1. `CREATE TABLE`과 5대 무결성 제약 조건**
 테이블을 만들 때 각 열의 자료형(`INT`, `VARCHAR(n)`, `DATE`, `DECIMAL` 등)과 함께 데이터의 정확성을 지킬 제약을 선언한다.

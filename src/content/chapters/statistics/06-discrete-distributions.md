@@ -1,5 +1,5 @@
 ---
-title: 6 이산 확률분포
+title: 이산 확률분포
 subject: statistics
 order: 6
 summary: 베르누이 시행과 이항분포 B(n, p), 비복원 추출의 초기하분포, 단위 시간/공간 사건 횟수의 포아송분포와 근사 조건을 정리한다.

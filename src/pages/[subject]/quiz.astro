@@ -5,6 +5,7 @@ import Quiz from '../../components/Quiz.astro';
 import type { QuizItemData } from '../../components/Quiz.astro';
 import { subjects } from '../../lib/subjects.ts';
 import { subjectQuizzes } from '../../lib/content.ts';
+import { chapterLabel } from '../../lib/chapter-label.ts';
 
 export function getStaticPaths() {
   return subjects.map((subject) => ({ params: { subject: subject.slug }, props: { subject } }));
@@ -17,8 +18,8 @@ const chapterOptions: { slug: string; title: string }[] = [];
 for (const c of subject.chapters) {
   const data = quizzes.get(c.slug);
   if (!data) continue;
-  chapterOptions.push({ slug: c.slug, title: c.title });
-  for (const item of data.items) items.push({ ...item, chapter: c.slug, chapterTitle: c.title });
+  chapterOptions.push({ slug: c.slug, title: chapterLabel(c) });
+  for (const item of data.items) items.push({ ...item, chapter: c.slug, chapterTitle: chapterLabel(c) });
 }
 ---
 

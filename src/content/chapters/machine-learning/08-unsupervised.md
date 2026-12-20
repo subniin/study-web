@@ -1,5 +1,5 @@
 ---
-title: 9 비지도 학습
+title: 비지도 학습
 subject: machine-learning
 order: 8
 summary: K-means와 K-means++, 엘보우 기법과 실루엣 계수, 병합 계층적 군집화와 덴드로그램, 밀도 기반 DBSCAN과 이상치 탐지를 이해한다.

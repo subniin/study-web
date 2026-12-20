@@ -1,5 +1,5 @@
 ---
-title: L07 Backpropagation
+title: Backpropagation
 subject: deep-learning
 order: 7
 summary: 순전파로 중간값을 저장하고 역전파로 연쇄 법칙을 되짚어 모든 파라미터의 기울기를 구하는 과정을 손으로 따라간다.

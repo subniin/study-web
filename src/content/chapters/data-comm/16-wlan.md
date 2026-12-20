@@ -1,5 +1,5 @@
 ---
-title: L16 WLAN
+title: WLAN
 subject: data-comm
 order: 16
 summary: 802.11 구조, CSMA/CA와 IFS와 백오프, 은닉 및 노출 국, RTS/CTS와 NAV, 프레임 주소, 성능, Bluetooth를 정리한다.

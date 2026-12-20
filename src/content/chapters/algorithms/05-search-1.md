@@ -1,5 +1,5 @@
 ---
-title: Lec5 탐색 1
+title: 탐색 1
 subject: algorithms
 order: 5
 summary: 순차 탐색, 이진 탐색, 이진 탐색 트리의 삽입과 삭제, 균형이 깨질 때의 성능을 정리한다.

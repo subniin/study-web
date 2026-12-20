@@ -1,5 +1,5 @@
 ---
-title: 11 MLP
+title: MLP
 subject: machine-learning
 order: 10
 summary: 단층 퍼셉트론의 한계와 다층 퍼셉트론(MLP) 순전파, 소프트맥스와 교차 엔트로피 및 KL 발산, 역전파 벡터 미분, 미니배치 SGD와 Scikit-learn MLPClassifier를 이해한다.
@@ -78,7 +78,7 @@ MNIST($60{,}000$장, $28 \times 28 = 784$픽셀)처럼 대규모 데이터셋을
 
 <aside class="supplement">
 
-**보충 설명 (딥러닝입문 연계).** 이 단원의 퍼셉트론, 얕은 신경망, 손실 함수와 역전파는 `딥러닝입문` 탭에서 더 깊은 수학적 유도와 함께 다룬다. 심화 내용은 [딥러닝입문 L04 Perceptron과 Shallow NN](../../deep-learning/04-perceptron-shallow-nn/)과 [딥러닝입문 L07 Backpropagation](../../deep-learning/07-backprop/)에서 이어서 복습할 수 있다.
+**보충 설명 (딥러닝입문 연계).** 이 단원의 퍼셉트론, 얕은 신경망, 손실 함수와 역전파는 `딥러닝입문` 탭에서 더 깊은 수학적 유도와 함께 다룬다. 심화 내용은 [딥러닝입문 4장 Perceptron과 Shallow NN](../../deep-learning/04-perceptron-shallow-nn/)과 [딥러닝입문 7장 Backpropagation](../../deep-learning/07-backprop/)에서 이어서 복습할 수 있다.
 
 </aside>
 
@@ -150,4 +150,4 @@ $$
 - MLP는 비선형 활성화 함수(ReLU 등)를 <mark>가진 은닉층</mark>을 추가해 단층 퍼셉트론의 선형 분리 한계(XOR 등)를 극복한다.
 - <mark>다중 분류</mark> 출력층의 소프트맥스 + 범주형 교차 엔트로피는 KL 발산 최소화와 동치이며, 출력층 오차 신호가 $\boldsymbol{\delta}^{(2)} = \hat{\mathbf{y}} - \mathbf{y}$로 깔끔히 정리된다.
 - 역전파는 연쇄 법칙으로 <mark>출력 오차</mark>를 앞쪽 층으로 전파해 모든 가중치 기울기를 한 번의 역방향 패스로 계산한다.
-- <mark>대규모</mark> 데이터 학습에는 미니배치 SGD를 쓰며, 심화 이론은 `딥러닝입문` 탭 L04~L07 단원과 연계해 학습할 수 있다.
+- <mark>대규모</mark> 데이터 학습에는 미니배치 SGD를 쓰며, 심화 이론은 `딥러닝입문` 탭 4~7장과 연계해 학습할 수 있다.

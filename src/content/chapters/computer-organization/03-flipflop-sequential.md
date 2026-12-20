@@ -1,5 +1,5 @@
 ---
-title: 1-3 Flip-Flop과 순차회로
+title: Flip-Flop과 순차회로
 subject: computer-organization
 order: 3
 summary: SR, D, JK, T 플립플롭의 특성표와 여기표(excitation table), 엣지 트리거링, 그리고 상태표와 상태도를 이용한 동기식 순차회로 설계 절차를 정리한다.

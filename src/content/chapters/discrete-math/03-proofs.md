@@ -1,5 +1,5 @@
 ---
-title: 3 증명
+title: 증명
 subject: discrete-math
 order: 3
 summary: 직접 증명, 대우 증명, 귀류법(모순 증명), 존재 증명과 반례, 그리고 수학적 귀납법의 구조와 증명 전략 선택 기준을 정리한다.

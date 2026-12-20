@@ -1,5 +1,5 @@
 ---
-title: Lec7 문자열
+title: 문자열
 subject: algorithms
 order: 7
 summary: 직선적 알고리즘, Rabin-Karp 해시 매칭, KMP의 실패 함수와 매칭 과정을 추적한다.

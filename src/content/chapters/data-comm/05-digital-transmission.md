@@ -1,5 +1,5 @@
 ---
-title: L05 디지털 전송
+title: 디지털 전송
 subject: data-comm
 order: 5
 summary: 선로 부호화(NRZ, RZ, Manchester, AMI), 블록 부호화, PCM과 전송 모드를 비교하고 필요한 대역폭을 계산한다.

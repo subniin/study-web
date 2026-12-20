@@ -98,7 +98,7 @@ $$\frac{\langle c, \sigma \rangle \Downarrow \text{false}}{\langle \text{while }
   - 조건이 참일 때 (본문 1회 실행 후 갱신된 상태 $\sigma_1$에서 `while` 재귀 적용):
 $$\frac{\langle c, \sigma \rangle \Downarrow \text{true} \qquad \langle s, \sigma \rangle \Downarrow \sigma_1 \qquad \langle \text{while }(c)\; s, \sigma_1 \rangle \Downarrow \sigma_2}{\langle \text{while }(c)\; s, \sigma \rangle \Downarrow \sigma_2}$$
 
-3단원에서 구현한 Java 코드 `State Eval(While w, State s)`를 다시 떠올려 보면, 바로 위 `while` 추론 규칙의 세 전제를 그대로 `if (V(w.test, s).boolValue()) return Eval(w, Eval(w.body, s)); return s;`로 번역해 놓은 것임을 알 수 있다!
+3장에서 구현한 Java 코드 `State Eval(While w, State s)`를 다시 떠올려 보면, 바로 위 `while` 추론 규칙의 세 전제를 그대로 `if (V(w.test, s).boolValue()) return Eval(w, Eval(w.body, s)); return s;`로 번역해 놓은 것임을 알 수 있다!
 
 <aside class="supplement">
 

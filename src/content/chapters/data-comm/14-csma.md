@@ -1,5 +1,5 @@
 ---
-title: L14 CSMA
+title: CSMA
 subject: data-comm
 order: 14
 summary: 반송파 감지 방식(1-persistent, non-persistent, p-persistent), CSMA/CD의 최소 프레임과 BEB, 충돌 없는 접근 프로토콜을 비교한다.

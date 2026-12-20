@@ -1,5 +1,5 @@
 ---
-title: 2 명제와 논리
+title: 명제와 논리
 subject: discrete-math
 order: 2
 summary: 명제와 논리 연산자, 조건명제와 역/이/대우, 진리표와 동치법칙, 술어 논리의 한정자 부정, 그리고 유효 추론 규칙을 정리한다.

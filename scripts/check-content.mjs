@@ -2,6 +2,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
+import { TYPED_NUMBER_RE } from '../src/lib/chapter-label.ts';
 
 export const EXPECTED_SUBJECT_SLUGS = [
   'data-comm',
@@ -536,6 +537,9 @@ export async function validateContent(options = {}) {
 
     if (!data.title || typeof data.title !== 'string') {
       errors.push(`${rel}: missing frontmatter title`);
+    }
+    if (typeof data.title === 'string' && !EXCLUDED_SUBJECT_SLUGS.includes(subjectFromPath) && TYPED_NUMBER_RE.test(data.title)) {
+      errors.push(`${rel}: title must not start with a typed number (it is generated from order): ${data.title}`);
     }
     if (!data.subject || data.subject !== subjectFromPath) {
       errors.push(

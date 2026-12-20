@@ -1,5 +1,5 @@
 ---
-title: 9 정규화와 함수 종속
+title: 정규화와 함수 종속
 subject: databases
 order: 9
 summary: 이상 현상, 함수 종속과 속성 폐포, 후보키 찾기, 1NF부터 BCNF까지의 단계별 판정 절차와 분해 방법을 정리한다.

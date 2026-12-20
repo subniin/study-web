@@ -1,5 +1,5 @@
 ---
-title: 11 데이터베이스 보안
+title: 데이터베이스 보안
 subject: databases
 order: 11
 summary: 데이터베이스 보안의 목표, 접근 통제, GRANT와 REVOKE 권한 관리, 역할, 뷰를 이용한 제한을 정리한다.

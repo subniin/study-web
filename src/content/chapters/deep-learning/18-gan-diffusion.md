@@ -1,5 +1,5 @@
 ---
-title: L18 GAN과 Diffusion
+title: GAN과 Diffusion
 subject: deep-learning
 order: 18
 summary: 생성자와 판별자의 적대적 학습, 최적 판별자와 비포화 손실, 모드 붕괴, 노이즈 예측 확산 모델의 순방향과 역방향 과정을 계산과 함께 정리한다.

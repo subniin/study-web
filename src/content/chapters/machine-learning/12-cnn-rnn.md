@@ -1,5 +1,5 @@
 ---
-title: 13 CNN과 RNN
+title: CNN과 RNN
 subject: machine-learning
 order: 12
 summary: 합성곱 신경망(CNN)의 출력 크기와 파라미터 수, 풀링, Dropout과 Batch Normalization, 순환 신경망(RNN)의 BPTT와 LSTM 구조를 이해한다.
@@ -83,7 +83,7 @@ RNN/LSTM은 과제에 따라 **Many-to-One**(영화 리뷰 $\to$ 긍정/부정 1
 
 <aside class="supplement">
 
-**보충 설명 (딥러닝입문 연계).** 이 단원의 CNN, Batch Normalization, RNN과 LSTM의 수학적 세부 전개는 `딥러닝입문` 탭에서 더 깊이 다룬다. 심화 학습은 [딥러닝입문 L10 Batch Normalization과 이미지 네트워크](../../deep-learning/10-bn-image-networks/), [딥러닝입문 L11 CNN](../../deep-learning/11-cnn/), [딥러닝입문 L13 RNN](../../deep-learning/13-rnn/), [딥러닝입문 L14 BPTT와 LSTM](../../deep-learning/14-bptt-lstm/)에서 이어서 확인할 수 있다.
+**보충 설명 (딥러닝입문 연계).** 이 단원의 CNN, Batch Normalization, RNN과 LSTM의 수학적 세부 전개는 `딥러닝입문` 탭에서 더 깊이 다룬다. 심화 학습은 [딥러닝입문 10장 Batch Normalization과 이미지 네트워크](../../deep-learning/10-bn-image-networks/), [딥러닝입문 11장 CNN](../../deep-learning/11-cnn/), [딥러닝입문 13장 RNN](../../deep-learning/13-rnn/), [딥러닝입문 14장 BPTT와 LSTM](../../deep-learning/14-bptt-lstm/)에서 이어서 확인할 수 있다.
 
 </aside>
 
@@ -150,4 +150,4 @@ RNN/LSTM은 과제에 따라 **Many-to-One**(영화 리뷰 $\to$ 긍정/부정 1
 - CNN은 국소 수용장과 가중치 공유로 2D <mark>공간 특징</mark>을 효율적으로 추출하며, 출력 크기는 $\lfloor(H+2P-K)/S\rfloor+1$, 파라미터 수는 $(K^2 C_{\text{in}}+1)C_{\text{out}}$이다.
 - Max Pooling은 <mark>파라미터</mark> 없이 공간 크기를 줄이고, Dropout(앙상블 효과)과 Batch Normalization(분포 안정화)은 일반화와 수렴 속도를 크게 높인다.
 - RNN은 은닉 상태를 순환 전달하고 시간 축 가중치를 공유해 가변 <mark>길이 시퀀스</mark>를 처리하지만, 긴 시퀀스에서 BPTT 기울기 소실/폭발이 발생한다.
-- LSTM은 <mark>덧셈</mark> 경로의 셀 상태 $\mathbf{c}_t$와 Forget/Input/Output 세 게이트로 장기 의존성을 보존하며, CNN/RNN 심화 내용은 `딥러닝입문` 탭 L10~L14와 연계된다.
+- LSTM은 <mark>덧셈</mark> 경로의 셀 상태 $\mathbf{c}_t$와 Forget/Input/Output 세 게이트로 장기 의존성을 보존하며, CNN/RNN 심화 내용은 `딥러닝입문` 탭 10~14장과 연계된다.

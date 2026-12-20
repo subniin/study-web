@@ -1,5 +1,5 @@
 ---
-title: L08 Regularization
+title: Regularization
 subject: deep-learning
 order: 8
 summary: 과적합과 일반화 간격, 편향과 분산의 분해, L1과 L2 규제, 드롭아웃과 조기 종료 등 규제 기법을 계산과 함께 정리한다.

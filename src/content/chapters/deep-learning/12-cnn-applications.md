@@ -1,5 +1,5 @@
 ---
-title: L12 CNN 응용
+title: CNN 응용
 subject: deep-learning
 order: 12
 summary: AlexNet, VGG, ResNet의 설계 원리와 인코더 디코더 분할 구조, IoU, 전이 학습의 선택 기준을 정리한다.
