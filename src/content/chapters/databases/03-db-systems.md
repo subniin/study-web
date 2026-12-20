@@ -53,7 +53,19 @@ sources:
 - **외부/개념 사상 (응용 인터페이스)**: 외부 뷰의 요청을 개념 스키마의 실제 테이블로 변환한다. 개념 스키마가 바뀌어도 이 사상(뷰 정의)만 고치면 외부 스키마와 응용 프로그램을 그대로 둘 수 있어 **논리적 데이터 독립성**을 보장한다.
 - **개념/내부 사상 (저장 인터페이스)**: 개념 스키마의 논리적 테이블을 디스크 상의 물리적 파일·인덱스로 연결한다. 내부 저장 구조나 인덱스를 바꿔도 이 사상만 수정하면 개념 스키마에 영향이 없어 **물리적 데이터 독립성**을 보장한다.
 
-![ANSI/SPARC 3단계 데이터베이스 구조(외부, 개념, 내부 스키마)와 두 단계 사상(Mapping)](../../../assets/chapters/databases/03-db-systems.svg)
+<figure class="viz" data-viz="layers">
+<p class="viz-title">그림. ANSI/SPARC 3단계 구조 (위에서 아래로)</p>
+<div class="viz-stage">
+<ol class="viz-layers">
+<li><b>외부 단계</b><span>사용자별 뷰, 여러 개</span></li>
+<li><b>외부/개념 사상</b><span>논리적 데이터 독립성</span></li>
+<li><b>개념 단계</b><span>조직 전체의 논리 구조, 1개</span></li>
+<li><b>개념/내부 사상</b><span>물리적 데이터 독립성</span></li>
+<li><b>내부 단계</b><span>물리적 저장 구조</span></li>
+</ol>
+</div>
+<figcaption>사상(mapping)이 단계 사이를 이어 주므로 한 단계를 바꿔도 위 단계에 영향이 적다.</figcaption>
+</figure>
 
 <p class="source">근거: db-03, 3단계 데이터베이스 구조 구간</p>
 
@@ -91,20 +103,20 @@ sources:
 
 `Emp(emp_id, name, salary)` 테이블이 처음에 직원 행이 3개 있다가 하루 뒤 5명이 되었고, 다음 주에 `email` 열을 추가했다.
 
-1. **초기 상태**: 테이블 이름 `Emp`, 열 목록 `(emp_id, name, salary)`, 각 열의 자료형과 기본키 지정은 **스키마**다. 저장된 3개의 직원 행은 첫날 시점의 **인스턴스**다.
-2. **하루 뒤 (행 3개 -> 5개)**: `INSERT`로 새 직원 2명이 들어오면서 **인스턴스**가 바뀌었지만, 테이블의 틀인 **스키마**는 그대로다.
-3. **다음 주 (`ALTER TABLE Emp ADD email ...`)**: 테이블 구조 자체에 새 열이 생겼으므로 이제 **스키마**가 바뀐 것이다.
+1. 초기 상태: 테이블 이름 `Emp`, 열 목록 `(emp_id, name, salary)`, 각 열의 자료형과 기본키 지정은 스키마다. 저장된 3개의 직원 행은 첫날 시점의 인스턴스다.
+2. 하루 뒤 (행 3개 → 5개): `INSERT`로 새 직원 2명이 들어오면서 인스턴스가 바뀌었지만, 테이블의 틀인 스키마는 그대로다.
+3. 다음 주 (`ALTER TABLE Emp ADD email ...`): 테이블 구조 자체에 새 열이 생겼으므로 이제 스키마가 바뀐 것이다.
 
 ### 예제 2: SQL 명령의 데이터 언어 분류
 
 각 SQL 문이 DDL, DML, DCL 중 어디에 속하는지 이유와 함께 분류하자.
 
-1. `CREATE TABLE Dept (dept_id INT PRIMARY KEY, dname VARCHAR(20));` $\to$ 새 테이블 스키마 정의(**DDL**).
-2. `SELECT name FROM Emp WHERE salary > 3000;` $\to$ 조건에 맞는 행 검색(**DML**).
-3. `GRANT SELECT ON Emp TO user1;` $\to$ 사용자 접근 권한 부여(**DCL**).
-4. `UPDATE Emp SET salary = salary + 100 WHERE emp_id = 1;` $\to$ 저장된 인스턴스 값 수정(**DML**).
-5. `DROP TABLE Dept;` $\to$ 행만 비우는 것이 아니라 테이블 구조 자체를 제거(**DDL**).
-6. `DELETE FROM Dept WHERE dept_id = 40;` $\to$ 구조는 남기고 조건에 맞는 행만 삭제(**DML**).
+1. `CREATE TABLE Dept (dept_id INT PRIMARY KEY, dname VARCHAR(20));` $\to$ 새 테이블 스키마 정의(DDL).
+2. `SELECT name FROM Emp WHERE salary > 3000;` $\to$ 조건에 맞는 행 검색(DML).
+3. `GRANT SELECT ON Emp TO user1;` $\to$ 사용자 접근 권한 부여(DCL).
+4. `UPDATE Emp SET salary = salary + 100 WHERE emp_id = 1;` $\to$ 저장된 인스턴스 값 수정(DML).
+5. `DROP TABLE Dept;` $\to$ 행만 비우는 것이 아니라 테이블 구조 자체를 제거(DDL).
+6. `DELETE FROM Dept WHERE dept_id = 40;` $\to$ 구조는 남기고 조건에 맞는 행만 삭제(DML).
 
 ### 예제 3: 하나의 표를 3단계 스키마로 바라보기
 
@@ -112,23 +124,27 @@ sources:
 
 | 단계 | 대표 명령 | 역할과 시야 |
 |---|---|---|
-| **개념 스키마** | `CREATE TABLE Emp (emp_id INT PRIMARY KEY, name VARCHAR(30), salary INT);` | 조직 전체의 통합 논리 구조 (1개) |
-| <mark>**외부 스키마**</mark> | `CREATE VIEW EmpPublic AS SELECT emp_id, name FROM Emp;` | 일반 직원에게 민감한 급여(`salary`)를 숨긴 부분 뷰 (여러 개 가능) |
-| **내부 스키마** | `CREATE INDEX idx_emp_name ON Emp(name);` | 이름 검색 속도를 높이기 위한 물리적 B+트리 인덱스 저장 구조 |
+| 개념 스키마 | `CREATE TABLE Emp (emp_id INT PRIMARY KEY, name VARCHAR(30), salary INT);` | 조직 전체의 통합 논리 구조 (1개) |
+| <mark>외부 스키마</mark> | `CREATE VIEW EmpPublic AS SELECT emp_id, name FROM Emp;` | 일반 직원에게 민감한 급여(`salary`)를 숨긴 부분 뷰 (여러 개 가능) |
+| 내부 스키마 | `CREATE INDEX idx_emp_name ON Emp(name);` | 이름 검색 속도를 높이기 위한 물리적 B+트리 인덱스 저장 구조 |
 
 1. 일반 사용자는 `EmpPublic` 뷰만 조회하므로 원본 테이블에 `salary` 열이 존재한다는 사실조차 알지 못한다(외부 스키마의 보안·추상화).
-2. 성능 튜닝을 위해 `idx_emp_name` 인덱스를 삭제하거나 해시 인덱스로 바꾸어도 `Emp`의 열 구조와 `EmpPublic`의 결과는 전혀 변하지 않는다(<mark>**물리적 독립성**</mark>).
-3. `Emp` 테이블에 `phone` 열을 `ALTER TABLE`로 추가하더라도 `EmpPublic` 뷰 정의가 그대로이면 일반 사용자가 보는 결과와 응용 코드는 전혀 영향받지 않는다(<mark>**논리적 독립성**</mark>).
-4. 위 세 명령 모두 구조(테이블, 뷰, 인덱스)를 정의하므로 **DDL**에 속한다(`CREATE INDEX` 세부 옵션은 DBMS 방언마다 다름).
+2. 성능 튜닝을 위해 `idx_emp_name` 인덱스를 삭제하거나 해시 인덱스로 바꾸어도 `Emp`의 열 구조와 `EmpPublic`의 결과는 전혀 변하지 않는다(<mark>물리적 독립성</mark>).
+3. `Emp` 테이블에 `phone` 열을 `ALTER TABLE`로 추가하더라도 `EmpPublic` 뷰 정의가 그대로이면 일반 사용자가 보는 결과와 응용 코드는 전혀 영향받지 않는다(<mark>논리적 독립성</mark>).
+4. 위 세 명령 모두 구조(테이블, 뷰, 인덱스)를 정의하므로 DDL에 속한다(`CREATE INDEX` 세부 옵션은 DBMS 방언마다 다름).
 
 <p class="source">근거: db-03, 데이터 언어 구간. 예시는 새로 작성</p>
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **각 스키마의 개수 착각**: 하나의 데이터베이스에서 <mark>**외부 스키마는 여러 개**</mark>(사용자/응용 집단별), <mark>**개념 스키마는 오직 1개**</mark>, <mark>**내부 스키마도 오직 1개**</mark>다. "개념 스키마도 사용자마다 여러 개다"라는 선지는 대표적인 오답이다.
 - **`DROP`과 `DELETE`의 언어 분류 혼동**: 둘 다 "삭제"라는 한국어 뜻 때문에 헷갈리기 쉽다. **`DELETE`**는 테이블 틀은 그대로 두고 안의 데이터 행(인스턴스)만 지우므로 **DML**이고, **`DROP`**은 테이블 자체의 틀(스키마)을 데이터 사전에서 완전히 없애 버리므로 **DDL**이다.
 - **사상과 독립성의 짝 뒤바뀜**: 외부-개념 사상이 **논리적 독립성**, 개념-내부 사상이 **물리적 독립성**을 제공한다. 물리 저장(내부) 쪽 사상이 물리적 독립성이라고 연결하면 절대 틀리지 않는다.
 - **SQL을 절차적 언어로 오해**: SQL은 반복문이나 탐색 알고리즘(인덱스 스캔 vs 풀 스캔)을 직접 짜지 않고 원하는 결과의 조건만 선언하므로 <mark>**비절차적(선언적) DML**</mark>이다.
+
+</div>
 
 <aside class="supplement">
 
