@@ -29,7 +29,7 @@ sources: []
 |------|----|------|
 | 루트 | `A` | 부모가 없는 노드 |
 | 리프 | `D`, `E`, `F` | 자식이 없는 노드 |
-| `D`의 깊이 | 2 | `A -> B -> D`, 간선 2개 |
+| `D`의 깊이 | 2 | `A → B → D`, 간선 2개 |
 | 트리 높이 | 2 | 루트에서 가장 깊은 리프까지 |
 | `A`의 차수 | 2 | 자식의 수 |
 | `B`와 `C` | 형제 | 부모가 같은 노드 |
@@ -77,7 +77,44 @@ void inorder(TNode *t) {
 - 레벨 순회는 큐에 루트를 넣고, 꺼낼 때 자식을 넣는 방식으로 위에서 아래, 왼쪽에서 오른쪽 순으로 방문한다.
 - 모두 노드를 한 번씩 방문하므로 `O(n)`이다. <mark>이진 탐색 트리</mark>를 중위 순회하면 키가 오름차순으로 나온다.
 
-![이진 트리 4가지 순회(전위 VLR, 중위 LVR, 후위 LRV, 레벨 순회) 순서 비교](../../../assets/chapters/data-structures/05-tree.svg)
+<figure class="viz" data-viz="net">
+<p class="viz-title">그림. 순회 예제 트리</p>
+<div class="viz-stage viz-net">
+<svg viewBox="0 0 400 156" role="img" aria-label="A의 왼쪽 B, 오른쪽 C. B의 자식 D, E. C의 오른쪽 자식 F" focusable="false">
+<line class="g-edge" x1="228.3" y1="24" x2="115" y2="76"/>
+<line class="g-edge" x1="228.3" y1="24" x2="285" y2="76"/>
+<line class="g-edge" x1="115" y1="76" x2="58.3" y2="128"/>
+<line class="g-edge" x1="115" y1="76" x2="171.7" y2="128"/>
+<line class="g-edge" x1="285" y1="76" x2="341.7" y2="128"/>
+<circle class="g-node" cx="228.3" cy="24" r="17"/>
+<text class="g-nt" x="228.3" y="24">A</text>
+<circle class="g-node" cx="115" cy="76" r="17"/>
+<text class="g-nt" x="115" y="76">B</text>
+<circle class="g-node" cx="285" cy="76" r="17"/>
+<text class="g-nt" x="285" y="76">C</text>
+<circle class="g-node" cx="58.3" cy="128" r="17"/>
+<text class="g-nt" x="58.3" y="128">D</text>
+<circle class="g-node" cx="171.7" cy="128" r="17"/>
+<text class="g-nt" x="171.7" y="128">E</text>
+<circle class="g-node" cx="341.7" cy="128" r="17"/>
+<text class="g-nt" x="341.7" y="128">F</text>
+</svg>
+</div>
+<figcaption>같은 트리를 네 가지 순서로 방문한다.</figcaption>
+</figure>
+
+<figure class="viz" data-viz="cmp">
+<p class="viz-title">그림. 네 가지 순회 결과</p>
+<div class="viz-stage">
+<div class="viz-cmp">
+<div class="viz-card"><h4>전위 (V-L-R)</h4><ul><li>A B D E C F</li></ul></div>
+<div class="viz-card"><h4>중위 (L-V-R)</h4><ul><li>D B E A C F</li></ul></div>
+<div class="viz-card"><h4>후위 (L-R-V)</h4><ul><li>D E B F C A</li></ul></div>
+<div class="viz-card"><h4>레벨 (층별)</h4><ul><li>A B C D E F</li></ul></div>
+</div>
+</div>
+<figcaption>BST를 중위로 돌면 정렬된 순서가 나온다. 전위는 트리 복제에, 후위는 하위를 먼저 처리해야 할 때 쓴다.</figcaption>
+</figure>
 
 <aside class="supplement">
 
@@ -95,7 +132,9 @@ void inorder(TNode *t) {
 
 비용은 높이에 비례한다. 키가 정렬된 상태로 들어오면 한쪽으로 치우쳐 높이가 `n`이 되고 `O(n)`까지 나빠진다. 높이를 `O(log n)`으로 유지하도록 회전으로 균형을 맞춘 것이 AVL 트리, 레드 블랙 트리다.
 
-탐색 한 번이 높이만큼의 비교인 이유를 보자. 매 비교마다 현재 노드의 왼쪽이나 오른쪽 한쪽 부분 트리는 통째로 버려진다. 균형 잡힌 트리에서는 버려지는 쪽이 대략 절반이라 `log2 n`번 안에 끝난다. 반면 한쪽으로 치우친 트리에서는 한 번에 노드 하나씩만 버려져 `n`번이 걸린다. 같은 키 집합이라도 삽입 순서에 따라 모양이 달라지므로, `1, 2, 3, 4, 5`를 순서대로 넣으면 오른쪽으로만 이어지는 사슬이 되지만 `3, 1, 4, 2, 5`를 넣으면 높이 2의 균형 잡힌 트리가 된다.
+탐색 한 번이 높이만큼의 비교인 이유를 보자. 매 비교마다 현재 노드의 왼쪽이나 오른쪽 한쪽 부분 트리는 통째로 버려진다. 균형 잡힌 트리에서는 버려지는 쪽이 대략 절반이라 `log2 n`번 안에 끝난다. 반면 한쪽으로 치우친 트리에서는 한 번에 노드 하나씩만 버려져 `n`번이 걸린다.
+
+같은 키 집합이라도 삽입 순서에 따라 모양이 달라지므로, `1, 2, 3, 4, 5`를 순서대로 넣으면 오른쪽으로만 이어지는 사슬이 되지만 `3, 1, 4, 2, 5`를 넣으면 높이 2의 균형 잡힌 트리가 된다.
 
 | 구조 | 탐색 | 삽입 | 삭제 | 비고 |
 |------|------|------|------|------|
@@ -162,12 +201,16 @@ void inorder(TNode *t) {
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **순회 이름과 방문 위치**: "전, 중, 후"는 루트의 위치를 가리킨다.
 - **삭제 후속자 선택**: 오른쪽 부분 트리의 최솟값 또는 왼쪽 부분 트리의 최댓값 중 하나를 일관되게 쓴다.
 - **BST 판정**: 왼쪽 자식이 부모보다 작고 오른쪽 자식이 부모보다 큰 것만으로 부족하다. 부분 트리 전체가 범위를 만족해야 한다.
 - **정렬된 입력**: 정렬된 순서로 삽입하면 연결 리스트처럼 퇴화한다.
 - **높이 정의 혼동**: 노드가 하나뿐인 트리의 높이를 0으로 세는 기준과 1로 세는 기준이 있다. 최대 노드 수 공식(`2^(h+1) - 1` 대 `2^h - 1`)이 함께 바뀐다.
 - **중위 순회로 복원하려 할 때 <mark>전위</mark>나 <mark>후위</mark> 없이**: 중위 하나만으로는 트리 모양이 유일하게 정해지지 않는다. 중위에 전위나 후위를 더해야 복원된다.
+
+</div>
 
 <aside class="supplement">
 

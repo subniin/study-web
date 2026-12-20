@@ -21,9 +21,38 @@ sources: []
 
 **왜 접근을 일부러 제한하는가.** 배열이나 리스트는 아무 위치나 읽고 쓸 수 있는데 굳이 한쪽 끝만 열어 둔 구조를 쓰는 이유는, 그 제한이 알고리즘의 의도를 코드에 박아 넣어 주기 때문이다. "가장 최근 것부터 처리한다"는 규칙이 있는 문제(함수 호출이 끝나면 직전 호출로 돌아간다, 직전 편집을 취소한다, 가장 안쪽 <mark>괄호</mark>부터 닫는다)는 모두 스택으로 자연스럽게 표현된다. 접근 방식이 단순하니 구현도 `O(1)`이고 오류 가능성도 적다. 접시 더미를 떠올리면 된다. 맨 위에 올린 접시만 꺼낼 수 있다.
 
-top 값의 의미를 정해 두는 것이 구현의 첫 단계다. 위 코드는 "top은 마지막 원소의 인덱스, 비면 `-1`"이라는 규칙이어서 `push`는 `++top`으로 먼저 올린 뒤 쓰고, `pop`은 읽은 뒤 `top--`로 내린다. 규칙을 "top은 다음에 쓸 칸"으로 바꾸면 쓰기와 증가 순서가 뒤집히므로, 한 구현 안에서 하나의 규칙만 일관되게 쓴다. 가득 참 판정은 `top == CAP-1`, 빈 상태는 `top == -1`이다.
+top 값의 의미를 정해 두는 것이 구현의 첫 단계다. 위 코드는 "top은 마지막 원소의 인덱스, 비면 `-1`"이라는 규칙이어서 `push`는 `++top`으로 먼저 올린 뒤 쓰고, `pop`은 읽은 뒤 `top--`로 내린다. 규칙을 "top은 다음에 쓸 칸"으로 바꾸면 쓰기와 증가 순서가 뒤집히므로, 한 구현 안에서 하나의 규칙만 일관되게 쓴다.
 
-![스택(LIFO)과 원형 큐(FIFO, 모듈러 연산) 구조 비교 및 후위 표기식 계산 흐름](../../../assets/chapters/data-structures/04-stack-queue.svg)
+가득 참 판정은 `top == CAP-1`, 빈 상태는 `top == -1`이다.
+
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. 스택과 큐의 연산</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>스택 push 1, 2, 3</h4>
+<div class="viz-cellrow"><span>스택</span><ul class="viz-cells"><li>1</li><li>2</li><li class="hi">3<small>top</small></li></ul></div>
+<p>한쪽 끝(top)에서만 넣고 뺀다.</p>
+</li>
+<li>
+<h4>스택 pop</h4>
+<div class="viz-cellrow"><span>스택</span><ul class="viz-cells"><li>1</li><li class="hi">2<small>top</small></li><li class="out">3</li></ul></div>
+<p>마지막에 넣은 3이 먼저 나온다(LIFO).</p>
+</li>
+<li>
+<h4>큐 enqueue 1, 2, 3</h4>
+<div class="viz-cellrow"><span>큐</span><ul class="viz-cells"><li class="hi">1<small>front</small></li><li>2</li><li>3<small>rear</small></li></ul></div>
+<p>뒤(rear)로 넣고 앞(front)에서 뺀다.</p>
+</li>
+<li>
+<h4>큐 dequeue</h4>
+<div class="viz-cellrow"><span>큐</span><ul class="viz-cells"><li class="out">1</li><li class="hi">2<small>front</small></li><li>3<small>rear</small></li></ul></div>
+<p>먼저 넣은 1이 먼저 나온다(FIFO).</p>
+</li>
+</ol>
+</div>
+<figcaption>연산은 모두 O(1)이다. 스택은 괄호 검사와 후위 표기 계산에, 큐는 BFS에 쓰인다.</figcaption>
+</figure>
 
 ```c
 #define CAP 100
@@ -109,7 +138,9 @@ int dequeue(int *out) { if (cnt == 0) return 0;
 
 괄호 검사는 여는 괄호를 push하고 닫는 괄호를 만나면 pop한 것과 종류가 맞는지 확인한다. 끝에 스택이 비어 있어야 올바른 문자열이다.
 
-괄호 검사가 스택이어야 하는 이유는 괄호가 "가장 나중에 열린 것이 가장 먼저 닫혀야" 하는 중첩 구조이기 때문이다. 단순히 여는 괄호와 닫는 괄호의 개수만 세면 `([)]`처럼 종류가 엇갈리는 문자열을 잡지 못한다. 실패하는 경우는 세 가지다. (1) 닫는 괄호를 만났는데 스택이 비어 있다(짝이 없는 닫는 괄호). (2) top의 여는 괄호와 종류가 다르다. (3) 문자열이 끝났는데 스택에 여는 괄호가 남아 있다(닫히지 않은 괄호).
+괄호 검사가 스택이어야 하는 이유는 괄호가 "가장 나중에 열린 것이 가장 먼저 닫혀야" 하는 중첩 구조이기 때문이다. 단순히 여는 괄호와 닫는 괄호의 개수만 세면 `([)]`처럼 종류가 엇갈리는 문자열을 잡지 못한다. 실패하는 경우는 세 가지다. (1) 닫는 괄호를 만났는데 스택이 비어 있다(짝이 없는 닫는 괄호).
+
+(2) top의 여는 괄호와 종류가 다르다. (3) 문자열이 끝났는데 스택에 여는 괄호가 남아 있다(닫히지 않은 괄호).
 
 <aside class="supplement">
 
@@ -170,12 +201,16 @@ int dequeue(int *out) { if (cnt == 0) return 0;
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **pop 순서와 피연산자 방향**: 뺄셈과 나눗셈은 먼저 꺼낸 값이 오른쪽이다. 순서를 바꾸면 부호가 틀린다.
 - **빈 스택 pop, 가득 찬 큐 enqueue**: 상태 검사를 빼먹어 배열 밖을 접근한다.
 - **<mark>원형 큐</mark> 판정**: `front == rear` 하나로 빈 상태와 가득 참을 모두 판정할 수 없다. 개수 변수나 빈 칸 하나가 필요하다.
 - **스택과 큐 혼동**: 깊이 우선은 스택, 너비 우선은 큐다.
 - **중위에서 <mark>후위 변환</mark>의 우선순위 비교**: 같은 우선순위일 때 꺼내는지(왼쪽 결합 연산자) 아닌지를 틀리기 쉽다. `a - b - c`는 `a b - c -`가 되어야 하므로 같은 우선순위는 먼저 꺼낸다.
 - **원형 큐에서 `%` 누락**: `rear = rear + 1`만 쓰면 `CAP`을 넘어 배열 밖에 쓴다.
+
+</div>
 
 <aside class="supplement">
 
