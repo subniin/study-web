@@ -51,7 +51,29 @@ sources:
 
 전원이 켜진 CPU는 정지 명령(`HALT`)을 만날 때까지 <mark>인출(Fetch), 해독(Decode), 실행(Execute)</mark> 3단계 사이클을 반복한다.
 
-![CPU 시뮬레이터의 Fetch-Decode-Execute-Writeback 루프와 Big/Little Endian 메모리 배치 비교](../../../assets/chapters/system-software/06-cpu-simulator.svg)
+<figure class="viz" data-viz="flow">
+<p class="viz-title">그림. 시뮬레이터 명령 사이클</p>
+<div class="viz-stage">
+<ol class="viz-flow">
+<li><b>Fetch</b><span>IR = mem[PC++]</span></li>
+<li><b>Decode</b><span>opcode, reg 분리</span></li>
+<li><b>Execute</b><span>ALU, 분기 계산</span></li>
+<li><b>Update</b><span>레지스터, 메모리, 플래그</span></li>
+</ol>
+</div>
+<figcaption>이 네 단계를 루프로 반복한다.</figcaption>
+</figure>
+
+<figure class="viz" data-viz="cmp">
+<p class="viz-title">그림. 0x12345678의 바이트 배치</p>
+<div class="viz-stage">
+<div class="viz-cmp">
+<div class="viz-card"><h4>Big-Endian</h4><ul><li>낮은 주소부터 12 34 56 78</li><li>SIC, 네트워크 바이트 순서</li></ul></div>
+<div class="viz-card"><h4>Little-Endian</h4><ul><li>낮은 주소부터 78 56 34 12</li><li>x86</li></ul></div>
+</div>
+</div>
+<figcaption>가장 높은 자리(MSB)를 낮은 주소에 두면 Big, 가장 낮은 자리를 먼저 두면 Little이다.</figcaption>
+</figure>
 
 1. **Fetch (명령어 인출)**: `PC`가 가리키는 메모리 주소에서 2바이트(16비트)를 읽어 `IR`에 적재하고, 곧바로 <mark>PC를 2 증가</mark>시켜 다음 명령어를 가리키게 한다. (실행 단계에서 분기 명령이 `PC`를 덮어쓸 수도 있으므로 Fetch 직후 미리 올려 두는 것이 표준이다.)
 2. **Decode (명령어 해독)**: 비트 마스크(`&`)와 비트 시프트(`>>`)를 사용해 16비트 `IR`을 4비트 `opcode`와 12비트 `operand`로 쪼갠다.
@@ -119,7 +141,7 @@ switch (op) {                          // 3. Execute: opcode별 분기
 
 ### 예제 1: 비트 연산으로 기계어 디코딩 & 인코딩
 
-1. **디코딩**:
+1. 디코딩:
    - `IR = 0x2007`:
      - `op = (0x2007 & 0xF000) >> 12 = 0x2000 >> 12 = 0x2` (ADD 즉치)
      - `x = 0x2007 & 0x0FFF = 0x007` (7)
@@ -127,7 +149,7 @@ switch (op) {                          // 3. Execute: opcode별 분기
    - `IR = 0x1102`:
      - `op = 0x1` (STA), `x = 0x102`
      - 동작: `Memory[0x102..0x103] <- AC`.
-2. **인코딩**:
+2. 인코딩:
    - `STA 0x102` (`op = 0x1`, `x = 0x102`): `(0x1 << 12) | (0x102 & 0x0FFF) = 0x1000 | 0x0102 = 0x1102`.
 
 ### 예제 2: 4사이클 프로그램 실행 추적
@@ -146,19 +168,23 @@ switch (op) {                          // 3. Execute: opcode별 분기
 ### 예제 3: 빅 엔디안 vs 리틀 엔디안 메모리 배치 비교
 
 `writeAt(0x10, 0xABCD)` 실행 시 두 바이트 칸의 값은 다음과 같이 갈린다.
-- **빅 엔디안**: `data[0x10] = 0xAB`, `data[0x11] = 0xCD`.
-- **리틀 엔디안**: `data[0x10] = 0xCD`, `data[0x11] = 0xAB`.
-- **읽기 복원 검증(빅 엔디안)**: `(0xAB << 8) | 0xCD = 0xAB00 | 0x00CD = 0xABCD`.
+- 빅 엔디안: `data[0x10] = 0xAB`, `data[0x11] = 0xCD`.
+- 리틀 엔디안: `data[0x10] = 0xCD`, `data[0x11] = 0xAB`.
+- 읽기 복원 검증(빅 엔디안): `(0xAB << 8) | 0xCD = 0xAB00 | 0x00CD = 0xABCD`.
 
 <p class="source">근거: ss-02, 프로그램 적재와 실행, 메모리 보기 기능의 동작 흐름</p>
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **PC 증가 단위 오류**: 명령어가 16비트(2바이트)이므로 Fetch마다 `pc += 1`이 아니라 반드시 `pc += 2`를 해야 한다. `pc += 1`을 하면 앞 명령어의 하위 바이트와 다음 명령어의 상위 바이트가 뒤섞인 엉뚱한 명령어를 읽게 된다.
 - **시프트 누락 또는 부호 확장**: `ir & 0xF000`만 하고 `>> 12`를 빼먹으면 `0x2`가 아니라 `0x2000`이 되어 `switch`의 모든 `case`에 걸리지 않는다. 또한 `int16_t`(부호 있는 16비트)에 대해 오른쪽 시프트를 하면 최상위 비트가 1일 때 산술 시프트(부호 확장)가 일어나 음수가 될 수 있으므로, 비트 연산 대상은 반드시 <mark>부호 없는 정수</mark>(`uint16_t`, `uint8_t`)를 쓴다.
-- **엔디안 불일치**: `writeAt`은 빅 엔디안으로 쓰고 `readAt`은 리틀 엔디안으로 읽으면 상위·하위 바이트가 뒤바뀐다(`0x0020` -> `0x2000`).
+- **엔디안 불일치**: `writeAt`은 빅 엔디안으로 쓰고 `readAt`은 리틀 엔디안으로 읽으면 상위·하위 바이트가 뒤바뀐다(`0x0020` → `0x2000`).
 - **마지막 주소 경계 검사 누락**: 16비트 접근은 `a`와 `a + 1` 두 바이트를 읽으므로 `a < 4096`이 아니라 `a + 1 < 4096`(즉 `a <= 4094`)으로 검사해야 한다.
 - **종료 조건(HALT) 미정의**: 프로그램 끝 뒤의 빈 메모리 `0x0000`을 만나면 `opcode = 0x0 (LDA 0x000)`으로 해석되어 무한 실행될 수 있다. 별도의 `HALT` opcode(예: `0xF`)를 정의하거나 프로그램 끝 주소(`pc >= programEnd`)를 종료 조건으로 명확히 둔다.
+
+</div>
 
 <aside class="supplement">
 
@@ -169,5 +195,5 @@ switch (op) {                          // 3. Execute: opcode별 분기
 ## 핵심 요약
 
 - 16비트 단순 CPU는 상위 4비트 `opcode`와 하위 12비트 `operand`(4096바이트 주소 공간)로 명령어를 표현하며, `Register`(`PC`, `IR`, `AC`), `Memory`, `ALU`, `ControlUnit` 클래스로 모듈화해 설계한다.
-- 실행 루프는 **Fetch**(`mem.readAt(pc); pc += 2`) -> **Decode**(`(ir & 0xF000) >> 12`, `ir & 0x0FFF`) -> **Execute**(`switch` 분기)의 반복이다.
+- 실행 루프는 **Fetch**(`mem.readAt(pc); pc += 2`) → **Decode**(`(ir & 0xF000) >> 12`, `ir & 0x0FFF`) → **Execute**(`switch` 분기)의 반복이다.
 - <mark>빅 엔디안</mark>은 상위 바이트를 낮은 주소에 배치하며, 읽기·쓰기 시 부호 없는 정수(`uint8_t`/`uint16_t`)와 `a + 1 < 4096` 경계 검사가 필수다.
