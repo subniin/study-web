@@ -51,7 +51,9 @@ P는 경증과 중증 모두에서 Q보다 성공률이 높지만 전체로는 Q
 
 표본 공분산 $s_{xy} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})$는 두 변수가 함께 커지면 양수, 반대로 움직이면 음수가 되지만 측정 단위에 따라 크기가 달라진다. 이를 각 변수의 표준편차로 나누어 단위를 없앤 값이 **피어슨 상관계수(Pearson correlation coefficient) $r$**이다.
 
-상관계수가 이상점 하나에 얼마나 민감한지 작은 예로 확인하자. $(1, 1), (2, 2), (3, 3), (4, 4)$는 모든 점이 직선 위에 있어 $r = 1$이다. 점 $(5, 0)$을 추가하면 $\bar{x} = 3$, $\bar{y} = 2$이고 $S_{xy} = (-2)(-1) + (-1)(0) + 0 \cdot 1 + 1 \cdot 2 + 2 \cdot (-2) = 2 + 0 + 0 + 2 - 4 = 0$이므로 $r = 0$이 된다. 한 점이 상관계수를 $1$에서 $0$으로 바꾸므로 산점도를 먼저 그려야 한다.
+상관계수가 이상점 하나에 얼마나 민감한지 작은 예로 확인하자. $(1, 1), (2, 2), (3, 3), (4, 4)$는 모든 점이 직선 위에 있어 $r = 1$이다.
+
+점 $(5, 0)$을 추가하면 $\bar{x} = 3$, $\bar{y} = 2$이고 $S_{xy} = (-2)(-1) + (-1)(0) + 0 \cdot 1 + 1 \cdot 2 + 2 \cdot (-2) = 2 + 0 + 0 + 2 - 4 = 0$이므로 $r = 0$이 된다. 한 점이 상관계수를 $1$에서 $0$으로 바꾸므로 산점도를 먼저 그려야 한다.
 
 | $r$의 범위 | 대략적인 해석(분야마다 다름) |
 |--------------|-------------------------------|
@@ -63,7 +65,42 @@ P는 경증과 중증 모두에서 Q보다 성공률이 높지만 전체로는 Q
 
 순위 자료나 이상점이 있는 자료에는 값 대신 순위로 상관을 계산하는 스피어만 순위상관계수를 쓰기도 한다.
 
-![산점도와 최소제곱 회귀직선(y_hat = b0 + b1 x), 피어슨 상관계수 r 및 결정계수 R^2 시각화](../../../assets/chapters/statistics/04-bivariate-data.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. 산점도와 최소제곱 회귀직선</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">점 여섯 개와 그 사이를 지나는 오르는 직선</title>
+<desc id="v1-d">점 (1,2), (2,3), (3,5), (4,4), (5,6), (6,8)이 오른쪽 위로 오르며 직선 ŷ = 0.87 + 1.09x가 그 사이를 지난다.</desc>
+<line class="g-grid" x1="40" y1="216" x2="388" y2="216"/>
+<line class="g-grid" x1="40" y1="149.3" x2="388" y2="149.3"/>
+<line class="g-grid" x1="40" y1="82.7" x2="388" y2="82.7"/>
+<line class="g-grid" x1="40" y1="16" x2="388" y2="16"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<circle class="g-dot1" cx="89.7" cy="171.6" r="5"/><circle class="g-dot1" cx="139.4" cy="149.3" r="5"/><circle class="g-dot1" cx="189.1" cy="104.9" r="5"/><circle class="g-dot1" cx="238.9" cy="127.1" r="5"/><circle class="g-dot1" cx="288.6" cy="82.7" r="5"/><circle class="g-dot1" cx="338.3" cy="38.2" r="5"/>
+<polyline class="g-s2" points="64.9,184.7 363.1,39.9"/>
+<text class="g-tick" x="34" y="220" text-anchor="end">0</text>
+<text class="g-tick" x="34" y="153.3" text-anchor="end">3</text>
+<text class="g-tick" x="34" y="86.7" text-anchor="end">6</text>
+<text class="g-tick" x="34" y="20" text-anchor="end">9</text>
+<text class="g-tick" x="40" y="236" text-anchor="middle">0</text>
+<text class="g-tick" x="139.4" y="236" text-anchor="middle">2</text>
+<text class="g-tick" x="238.9" y="236" text-anchor="middle">4</text>
+<text class="g-tick" x="338.3" y="236" text-anchor="middle">6</text>
+<text class="g-label" x="46" y="10">반응변수 y</text>
+<text class="g-label" x="388" y="254" text-anchor="end">설명변수 x</text>
+</svg>
+<ul class="viz-legend">
+<li><i class=""></i>자료</li>
+<li><i class="s2"></i>ŷ = 0.87 + 1.09x</li>
+</ul>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><th>y</th><td>2</td><td>3</td><td>5</td><td>4</td><td>6</td><td>8</td></tr></tbody></table>
+</details>
+
+<figcaption>직선은 잔차 제곱합(SSE)을 가장 작게 만든다. 피어슨 상관계수 r은 −1에서 1 사이이며 직선 관계의 강도와 방향을 나타낸다.</figcaption>
+</figure>
 
 $$
 r = \frac{s_{xy}}{s_x s_y} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2}\sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}
@@ -77,7 +114,9 @@ $$
 
 주어진 점 $(x_i, y_i)$들에 대해 잔차 제곱합 $\sum_{i=1}^n (y_i - (b_0 + b_1 x_i))^2$을 최소화하는 회귀직선 $\hat{y} = b_0 + b_1 x$의 기울기와 절편은 다음과 같다.
 
-최소제곱 직선의 공식이 어디서 나오는지 보자. 잔차 제곱합 $\text{SSE}(b_0, b_1) = \sum(y_i - b_0 - b_1x_i)^2$을 $b_0$, $b_1$로 편미분해 $0$으로 놓으면 정규방정식 $\sum(y_i - b_0 - b_1x_i) = 0$, $\sum x_i(y_i - b_0 - b_1x_i) = 0$을 얻는다. 첫 식에서 $b_0 = \bar{y} - b_1\bar{x}$이고 이를 둘째 식에 넣으면 $b_1 = S_{xy}/S_{xx}$이다. 첫 식 자체가 잔차 합이 $0$이라는 뜻이기도 하다. 총 변동은 설명된 변동과 설명되지 않은 변동으로 분해된다.
+최소제곱 직선의 공식이 어디서 나오는지 보자. 잔차 제곱합 $\text{SSE}(b_0, b_1) = \sum(y_i - b_0 - b_1x_i)^2$을 $b_0$, $b_1$로 편미분해 $0$으로 놓으면 정규방정식 $\sum(y_i - b_0 - b_1x_i) = 0$, $\sum x_i(y_i - b_0 - b_1x_i) = 0$을 얻는다.
+
+첫 식에서 $b_0 = \bar{y} - b_1\bar{x}$이고 이를 둘째 식에 넣으면 $b_1 = S_{xy}/S_{xx}$이다. 첫 식 자체가 잔차 합이 $0$이라는 뜻이기도 하다. 총 변동은 설명된 변동과 설명되지 않은 변동으로 분해된다.
 
 $$
 \begin{aligned}
@@ -86,7 +125,9 @@ $$
 \end{aligned}
 $$
 
-기울기의 의미도 기억하자. $b_1$은 $X$가 $1$단위 늘 때 $Y$의 예측값이 변하는 양이고, $b_0$는 $X = 0$에서의 예측값인데 $X = 0$이 자료 범위 밖이면 해석이 의미 없을 수 있다. 식 $b_1 = r s_y/s_x$를 표준화하면 $\hat{z}_y = r z_x$이므로 $\lvert r \rvert < 1$에서는 예측된 표준화 값이 항상 $x$의 표준화 값보다 $0$에 가깝다. 이것이 **평균으로의 회귀**이다. 키가 매우 큰 부모의 자녀가 평균적으로 부모보다는 덜 크다는 현상이 그 예이다.
+기울기의 의미도 기억하자. $b_1$은 $X$가 $1$단위 늘 때 $Y$의 예측값이 변하는 양이고, $b_0$는 $X = 0$에서의 예측값인데 $X = 0$이 자료 범위 밖이면 해석이 의미 없을 수 있다.
+
+식 $b_1 = r s_y/s_x$를 표준화하면 $\hat{z}_y = r z_x$이므로 $\lvert r \rvert < 1$에서는 예측된 표준화 값이 항상 $x$의 표준화 값보다 $0$에 가깝다. 이것이 **평균으로의 회귀**이다. 키가 매우 큰 부모의 자녀가 평균적으로 부모보다는 덜 크다는 현상이 그 예이다.
 
 $$
 b_1 = \frac{s_{xy}}{s_x^2} = r \frac{s_y}{s_x}, \qquad b_0 = \bar{y} - b_1 \bar{x}
@@ -140,15 +181,17 @@ $$
 
 위 예제에서 만약 $X$와 $Y$의 역할을 바꾸어 $Y$로 $X$를 예측하는 회귀직선 $\hat{x} = a_0 + a_1 y$를 구하면:
 - 상관계수 $r$은 여전히 $0.965$로 동일하다.
-- 하지만 기울기는 $a_1 = S_{xy} / S_{yy} = 11/26 \approx 0.423$으로, 원래 기울기의 역수($1/2.2 \approx 0.455$)와 **다르다**($b_1 \cdot a_1 = r^2 \neq 1$). 즉 회귀직선은 어떤 변수를 반응변수로 두느냐에 따라 달라진다.
+- 하지만 기울기는 $a_1 = S_{xy} / S_{yy} = 11/26 \approx 0.423$으로, 원래 기울기의 역수($1/2.2 \approx 0.455$)와 다르다($b_1 \cdot a_1 = r^2 \neq 1$). 즉 회귀직선은 어떤 변수를 반응변수로 두느냐에 따라 달라진다.
 
 <aside class="supplement">
 
-**보충 설명.** $b_1 = r (s_y / s_x)$ 식을 기억해 두면 문제에서 원자료 대신 요약 통계량($\bar{x}, \bar{y}, s_x, s_y, r$)만 주어졌을 때도 10초 만에 회귀직선 $\hat{y} = b_0 + b_1 x$를 구할 수 있다.
+보충 설명. $b_1 = r (s_y / s_x)$ 식을 기억해 두면 문제에서 원자료 대신 요약 통계량($\bar{x}, \bar{y}, s_x, s_y, r$)만 주어졌을 때도 10초 만에 회귀직선 $\hat{y} = b_0 + b_1 x$를 구할 수 있다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **<mark>상관관계</mark>를 인과관계로 오해**: 아이스크림 판매량과 익사 사고 건수는 강한 양의 상관($r > 0$)을 보이지만, 원인은 둘 다에 영향을 미치는 제3의 교란변수(여름 기온)다. 상관관계는 인과관계를 증명하지 않는다.
 - **$r = 0$을 "아무 관계도 없다"로 오해**: $r = 0$은 **선형** 관계가 없다는 뜻일 뿐, 2차 곡선이나 주기 함수 같은 강한 비선형 관계가 존재할 수 있다. 반드시 산점도를 함께 확인한다.
@@ -156,6 +199,8 @@ $$
 - **회귀직선의 역산 오류**: $\hat{y} = b_0 + b_1 x$를 $x$에 대해 정리한 직선은 $y$로 $x$를 예측하는 최소제곱 회귀직선과 다르다($r = \pm 1$일 때만 일치).
 - **절편의 무리한 해석**: $X = 0$이 자료 범위 밖이면 절편은 수식의 일부일 뿐 실제 의미가 없다. 예를 들어 키 $0$cm의 몸무게는 존재하지 않는다.
 - **집단 합산의 오류**: 층별로 나누지 않고 전체 비율만 비교하면 교란변수 때문에 결론이 뒤집힐 수 있다(심프슨의 역설).
+
+</div>
 
 <aside class="supplement">
 

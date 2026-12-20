@@ -30,7 +30,59 @@ sources:
 
 $n = 4$, $p = 0.5$의 분포를 쓰면 $P(X = 0, 1, 2, 3, 4) = \tfrac{1}{16}, \tfrac{4}{16}, \tfrac{6}{16}, \tfrac{4}{16}, \tfrac{1}{16}$이고 합이 $1$이다. $p = 0.5$이면 좌우 대칭, $p < 0.5$이면 오른쪽 꼬리가 긴 모양, $p > 0.5$이면 왼쪽 꼬리가 긴 모양이다.
 
-![3대 이산 확률분포(이항분포, 초기하분포, 포아송분포) 조건·PMF·기댓값·분산 비교](../../../assets/chapters/statistics/06-discrete-distributions.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. 이항분포 B(10, 0.3)의 확률질량</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">k가 3일 때 가장 높은 막대를 가진 이항분포</title>
+<desc id="v1-d">10번 시행에서 성공 확률이 0.3일 때 성공 횟수 k의 확률이다. k=3에서 약 0.267로 가장 높고 양쪽으로 줄어 k=10에서 거의 0이다. 평균은 np=3이다.</desc>
+<line class="g-grid" x1="40" y1="216" x2="388" y2="216"/>
+<line class="g-grid" x1="40" y1="149.3" x2="388" y2="149.3"/>
+<line class="g-grid" x1="40" y1="82.7" x2="388" y2="82.7"/>
+<line class="g-grid" x1="40" y1="16" x2="388" y2="16"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<rect class="g-b1" x="44.7" y="197.3" width="22.1" height="18.7"/>
+<rect class="g-b1" x="76.4" y="135.3" width="22.1" height="80.7"/>
+<rect class="g-b1" x="108" y="60.7" width="22.1" height="155.3"/>
+<rect class="g-b1" x="139.7" y="38" width="22.1" height="178"/>
+<rect class="g-b1" x="171.3" y="82.7" width="22.1" height="133.3"/>
+<rect class="g-b1" x="202.9" y="147.3" width="22.1" height="68.7"/>
+<rect class="g-b1" x="234.6" y="191.3" width="22.1" height="24.7"/>
+<rect class="g-b1" x="266.2" y="210" width="22.1" height="6"/>
+<rect class="g-b1" x="297.8" y="215.3" width="22.1" height="0.7"/>
+<rect class="g-b1" x="329.5" y="216" width="22.1" height="0"/>
+<rect class="g-b1" x="361.1" y="216" width="22.1" height="0"/>
+<text class="g-tick" x="34" y="220" text-anchor="end">0</text>
+<text class="g-tick" x="34" y="153.3" text-anchor="end">0.1</text>
+<text class="g-tick" x="34" y="86.7" text-anchor="end">0.2</text>
+<text class="g-tick" x="34" y="20" text-anchor="end">0.3</text>
+<text class="g-tick" x="55.8" y="236" text-anchor="middle">0</text>
+<text class="g-tick" x="87.5" y="236" text-anchor="middle">1</text>
+<text class="g-tick" x="119.1" y="236" text-anchor="middle">2</text>
+<text class="g-tick" x="150.7" y="236" text-anchor="middle">3</text>
+<text class="g-tick" x="182.4" y="236" text-anchor="middle">4</text>
+<text class="g-tick" x="214" y="236" text-anchor="middle">5</text>
+<text class="g-tick" x="245.6" y="236" text-anchor="middle">6</text>
+<text class="g-tick" x="277.3" y="236" text-anchor="middle">7</text>
+<text class="g-tick" x="308.9" y="236" text-anchor="middle">8</text>
+<text class="g-tick" x="340.5" y="236" text-anchor="middle">9</text>
+<text class="g-tick" x="372.2" y="236" text-anchor="middle">10</text>
+<text class="g-label" x="46" y="10">P(X = k)</text>
+<text class="g-label" x="388" y="254" text-anchor="end">성공 횟수 k</text>
+</svg>
+<ul class="viz-legend">
+<li><i class=""></i>B(10, 0.3)</li>
+</ul>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>성공 횟수 k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
+<tr><th>B(10, 0.3)</th><td>0.028</td><td>0.121</td><td>0.233</td><td>0.267</td><td>0.2</td><td>0.103</td><td>0.037</td><td>0.009</td><td>0.001</td><td>0</td><td>0</td></tr>
+</tbody></table>
+</details>
+
+<figcaption>E(X) = np = 3, Var(X) = np(1−p) = 2.1이다. 초기하분포는 비복원 추출, 포아송분포는 단위 시간의 드문 사건 수에 쓴다.</figcaption>
+</figure>
 
 $$
 P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x} \qquad (x = 0, 1, \dots, n)
@@ -50,7 +102,13 @@ $$
 
 $p = K/N$이라 두면 기댓값은 이항분포와 같지만, 분산에는 **유한모집단 수정계수** $\frac{N - n}{N - 1} < 1$이 곱해져 분산이 더 작아진다.
 
-초기하분포를 예로 확인하자. 학생 $20$명 중 여학생이 $8$명이고 위원 $5$명을 뽑을 때 여학생이 정확히 $2$명일 확률은 $P(X = 2) = \dfrac{\binom{8}{2}\binom{12}{3}}{\binom{20}{5}} = \dfrac{28 \cdot 220}{15504} = \dfrac{6160}{15504} \approx 0.397$이다. 평균은 $5 \cdot \tfrac{8}{20} = 2$이고 분산은 $5(0.4)(0.6)\dfrac{15}{19} \approx 0.947$이다. 같은 조건에서 복원추출(이항)이라면 분산이 $5(0.4)(0.6) = 1.2$이므로 비복원일 때 더 작다. 이미 뽑힌 대상이 다시 뽑히지 않아 결과가 평균 근처에 더 모이기 때문이다. 수정계수 $\dfrac{N - n}{N - 1}$는 $n = 1$이면 $1$이고 $n = N$이면 $0$(전수 추출이므로 변동 없음)이다.
+초기하분포를 예로 확인하자.
+
+학생 $20$명 중 여학생이 $8$명이고 위원 $5$명을 뽑을 때 여학생이 정확히 $2$명일 확률은 $P(X = 2) = \dfrac{\binom{8}{2}\binom{12}{3}}{\binom{20}{5}} = \dfrac{28 \cdot 220}{15504} = \dfrac{6160}{15504} \approx 0.397$이다.
+
+평균은 $5 \cdot \tfrac{8}{20} = 2$이고 분산은 $5(0.4)(0.6)\dfrac{15}{19} \approx 0.947$이다. 같은 조건에서 복원추출(이항)이라면 분산이 $5(0.4)(0.6) = 1.2$이므로 비복원일 때 더 작다. 이미 뽑힌 대상이 다시 뽑히지 않아 결과가 평균 근처에 더 모이기 때문이다.
+
+수정계수 $\dfrac{N - n}{N - 1}$는 $n = 1$이면 $1$이고 $n = N$이면 $0$(전수 추출이므로 변동 없음)이다.
 
 $$
 E(X) = np, \qquad \operatorname{Var}(X) = np(1 - p)\cdot\frac{N - n}{N - 1}
@@ -72,7 +130,9 @@ $$
 
 포아송분포는 **평균과 분산이 모두 $\lambda$로 같다**는 특징이 있다. 또한 이항분포 $B(n, p)$에서 $n$이 크고 $p$가 매우 작으면(보통 $n \ge 20, p \le 0.05$ 또는 $n \ge 100, np \le 10$) $\lambda = np$인 포아송분포로 매우 정확하게 근사된다.
 
-포아송분포가 이항분포의 극한인 이유는 다음과 같다. 구간을 $n$개의 아주 작은 조각으로 쪼개 각 조각에 사건이 일어날 확률을 $p = \lambda/n$이라 하면 $n \to \infty$에서 $B(n, \lambda/n)$의 확률이 $e^{-\lambda}\lambda^x/x!$로 수렴한다. 수치로 확인하면 $n = 1000$, $p = 0.003$($\lambda = 3$)일 때 $P(X = 2)$는 이항으로 약 $0.2242$이고 포아송으로 $e^{-3} \cdot 9/2 \approx 0.2240$으로 거의 같다.
+포아송분포가 이항분포의 극한인 이유는 다음과 같다. 구간을 $n$개의 아주 작은 조각으로 쪼개 각 조각에 사건이 일어날 확률을 $p = \lambda/n$이라 하면 $n \to \infty$에서 $B(n, \lambda/n)$의 확률이 $e^{-\lambda}\lambda^x/x!$로 수렴한다.
+
+수치로 확인하면 $n = 1000$, $p = 0.003$($\lambda = 3$)일 때 $P(X = 2)$는 이항으로 약 $0.2242$이고 포아송으로 $e^{-3} \cdot 9/2 \approx 0.2240$으로 거의 같다.
 
 $\lambda = 2$의 확률을 표로 정리하면 분포 모양을 알 수 있다.
 
@@ -156,12 +216,16 @@ $\lambda$가 작으면 오른쪽으로 치우친 모양이고 $\lambda$가 커�
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>비복원</mark> 추출에 무조건 이항분포 적용**: $N=10$개 중 $3$개를 비복원으로 뽑을 때는 시행 간 독립이 깨지므로 반드시 초기하분포를 써야 한다.
 - **포아송분포에서 시간 단위 변환 누락**: "분당 평균 0.5건"인데 "10분간 발생 횟수"를 물으면 $\lambda = 0.5 \times 10 = 5$로 환산한 뒤 공식에 넣어야 한다.
 - **<mark>여사건</mark> 활용 누락**: "$X \ge 1$(적어도 1회)" 확률을 구할 때 $x=1,2,\dots$를 일일이 더하지 말고 반드시 $1 - P(X = 0)$을 사용한다.
 - **이항분포 분산에서 $(1-p)$ 누락**: $E(X) = np$이고 $\operatorname{Var}(X) = np(1-p)$다. 표준편차는 $\sqrt{np(1-p)}$다.
 - **표본 비율이 크면 이항으로 근사**: $n/N$이 $0.05$를 넘으면 비복원 효과가 크므로 초기하를 쓴다. 예제 1에서 $n/N = 0.3$일 때 두 확률이 크게 달랐다.
 - **포아송의 독립성 가정 점검 생략**: 사건이 몰려서 발생하는 경우(전염병 군집)는 평균과 분산이 다르게 되어 포아송이 맞지 않는다.
+
+</div>
 
 <aside class="supplement">
 
