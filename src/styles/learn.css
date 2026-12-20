@@ -654,3 +654,100 @@ h1 .chapter-no {
     font-size: 12.5px;
   }
 }
+
+/* ---- Layers: stacked bands, top to bottom ---- */
+.viz-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.viz-layers > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-card-inner);
+  background-color: var(--glass-control);
+  line-height: 1.4;
+}
+.viz-layers b {
+  font-size: 16px;
+}
+.viz-layers span {
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+/* ---- Cards: 2-3 side by side, one column on phones ---- */
+.viz-cmp {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.viz-card {
+  padding: 10px 14px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-card-inner);
+  background-color: var(--glass-control);
+}
+.viz-card h4 {
+  margin: 0 0 0.35rem;
+  font-size: 16px;
+}
+.viz-card ul {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 14.5px;
+}
+.viz-card li {
+  margin: 0 0 0.2rem;
+}
+
+/* ---- Bars and rings (cross-section) ---- */
+.g-b1 {
+  fill: var(--s1);
+}
+.g-b2 {
+  fill: none;
+  stroke: var(--s2);
+  stroke-width: 2.25;
+}
+.viz-rings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.viz-rings svg {
+  flex: 0 1 220px;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.viz-rings .viz-notes {
+  flex: 1 1 220px;
+}
+.g-ring {
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+}
+.g-ring0 {
+  fill: var(--glass-control);
+}
+.g-ring1 {
+  fill: var(--glass-divider);
+}
+.g-ring2 {
+  fill: var(--glass-control);
+}
+.g-ring3 {
+  fill: var(--glass-divider);
+}

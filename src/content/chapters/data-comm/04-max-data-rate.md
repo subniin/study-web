@@ -67,7 +67,9 @@ $$
 | 비트율 | bps | 초당 전송 비트 | 보율 × 기호당 비트 수 |
 | 기호당 비트 수 | 비트 | $\log_2 V$ | 신호 레벨 수 $V$ |
 
-Nyquist의 뜻은 "대역폭 $B$인 채널에서는 초당 $2B$번까지만 신호를 구별해서 보낼 수 있다"는 것이다. 그보다 빨리 바꾸면 기호들이 서로 겹쳐 구별되지 않는다(기호 간 간섭). 기호율에 한계가 있으므로 비트율을 올리려면 기호당 비트 수를 늘려야 한다. 그러나 레벨을 늘리면 인접 레벨 사이 전압 차가 줄고, 잡음이 있으면 판정이 틀린다. Shannon은 이 균형이 어디서 끊기는지 SNR로 알려 주는 상한이다.
+Nyquist의 뜻은 "대역폭 $B$인 채널에서는 초당 $2B$번까지만 신호를 구별해서 보낼 수 있다"는 것이다. 그보다 빨리 바꾸면 기호들이 서로 겹쳐 구별되지 않는다(기호 간 간섭). 기호율에 한계가 있으므로 비트율을 올리려면 기호당 비트 수를 늘려야 한다. 그러나 레벨을 늘리면 인접 레벨 사이 전압 차가 줄고, 잡음이 있으면 판정이 틀린다.
+
+Shannon은 이 균형이 어디서 끊기는지 SNR로 알려 주는 상한이다.
 
 | 구분 | Nyquist | Shannon |
 |---|---|---|
@@ -79,7 +81,44 @@ Nyquist의 뜻은 "대역폭 $B$인 채널에서는 초당 $2B$번까지만 신�
 
 신호 레벨이 $V$개이면 한 기호(심볼)가 담는 비트는 $\log_2 V$이다. 초당 기호 수가 보율(baud rate)이고 초당 비트 수가 비트율이다. 레벨이 많을수록 레벨 간격이 좁아져 오류 확률이 커진다.
 
-![Nyquist 무잡음 채널 한계와 Shannon 잡음 채널 용량(SNR) 비교 곡선](../../../assets/chapters/data-comm/04-max-data-rate.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. SNR이 커질 때 채널 용량(Shannon)</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">SNR에 따른 Shannon 용량 그래프</title>
+<desc id="v1-d">대역폭 3kHz와 6kHz에서 SNR이 0dB에서 40dB로 커질 때 용량 C=B log2(1+SNR)이 완만하게 늘어난다. 6kHz 곡선이 3kHz 곡선의 정확히 2배다. 40dB에서 3kHz는 약 39.9kbps, 6kHz는 약 79.7kbps다.</desc>
+<line class="g-grid" x1="40" y1="216" x2="388" y2="216"/>
+<line class="g-grid" x1="40" y1="116" x2="388" y2="116"/>
+<line class="g-grid" x1="40" y1="16" x2="388" y2="16"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<polyline class="g-s1" points="40,208.5 57.4,205.7 74.8,202.4 92.2,198.6 109.6,194.5 127,190.1 144.4,185.5 161.8,180.7 179.2,175.9 196.6,171 214,166.1 231.4,161.1 248.8,156.2 266.2,151.2 283.6,146.2 301,141.3 318.4,136.3 335.8,131.3 353.2,126.3 370.6,121.3 388,116.4"/>
+<polyline class="g-s2" points="40,201 57.4,195.5 74.8,188.8 92.2,181.3 109.6,173 127,164.1 144.4,154.9 161.8,145.4 179.2,135.7 196.6,126 214,116.1 231.4,106.3 248.8,96.3 266.2,86.4 283.6,76.5 301,66.5 318.4,56.5 335.8,46.6 353.2,36.6 370.6,26.7 388,16.7"/>
+<text class="g-tick" x="34" y="220" text-anchor="end">0</text>
+<text class="g-tick" x="34" y="120" text-anchor="end">40</text>
+<text class="g-tick" x="34" y="20" text-anchor="end">80</text>
+<text class="g-tick" x="40" y="236" text-anchor="middle">0</text>
+<text class="g-tick" x="127" y="236" text-anchor="middle">10</text>
+<text class="g-tick" x="214" y="236" text-anchor="middle">20</text>
+<text class="g-tick" x="301" y="236" text-anchor="middle">30</text>
+<text class="g-tick" x="388" y="236" text-anchor="middle">40</text>
+<text class="g-label" x="46" y="10">C (kbps)</text>
+<text class="g-label" x="388" y="254" text-anchor="end">SNR (dB)</text>
+</svg>
+<ul class="viz-legend">
+<li><i class=""></i>B = 3 kHz</li>
+<li><i class="s2"></i>B = 6 kHz</li>
+</ul>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>SNR (dB)</th><th>0</th><th>10</th><th>20</th><th>30</th><th>40</th></tr></thead><tbody>
+<tr><th>B = 3 kHz</th><td>3</td><td>10.38</td><td>19.97</td><td>29.9</td><td>39.86</td></tr>
+<tr><th>B = 6 kHz</th><td>6</td><td>20.76</td><td>39.95</td><td>59.8</td><td>79.73</td></tr>
+</tbody></table>
+</details>
+
+<figcaption>C = Blog2(1+SNR). 대역폭은 용량에 비례하고, SNR은 로그로만 영향을 준다. SNR이 10dB 늘어도 용량은 같은 비율로 늘지 않는다.</figcaption>
+</figure>
 
 **<mark>Nyquist (잡음 없는 채널)</mark>**: 대역폭 $B$ Hz, 신호 레벨 $V$이면 최대 비트율은
 
@@ -107,7 +146,9 @@ $$
 
 전파 지연은 거리를 전파 속도로, 전송 지연은 데이터 크기를 비트율로 나눈 값이다. 대역폭-지연 곱(BDP)은 링크를 가득 채우는 비트 수다.
 
-성능 지표를 도로에 비유하면 대역폭은 차선 수(통과 가능한 최대 차량 수), 처리량은 실제로 통과한 차량 수, 지연은 한 대가 출발점에서 도착점까지 걸리는 시간이다. 차선이 많아도(대역폭이 커도) 거리가 멀면(전파 지연이 길면) 도착은 늦다. BDP는 "도로가 가득 찼을 때 도로 위에 있는 차의 수"에 해당한다. 송신자가 응답을 기다리지 않고 보내려면 BDP만큼의 비트를 한꺼번에 내보내야 링크를 낭비하지 않는다.
+성능 지표를 도로에 비유하면 대역폭은 차선 수(통과 가능한 최대 차량 수), 처리량은 실제로 통과한 차량 수, 지연은 한 대가 출발점에서 도착점까지 걸리는 시간이다. 차선이 많아도(대역폭이 커도) 거리가 멀면(전파 지연이 길면) 도착은 늦다. BDP는 "도로가 가득 찼을 때 도로 위에 있는 차의 수"에 해당한다.
+
+송신자가 응답을 기다리지 않고 보내려면 BDP만큼의 비트를 한꺼번에 내보내야 링크를 낭비하지 않는다.
 
 <p class="source">근거: dc-04, Performance Measurements 구간</p>
 
@@ -180,6 +221,8 @@ $$
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>SNR을 dB 그대로 대입</mark>**: Shannon 공식에는 선형 비율을 넣는다. 30 dB는 30이 아니라 1000이다.
 - **<mark>Nyquist에서 2를 빠뜨림</mark>**: 최대 비트율은 $B\log_2 V$가 아니라 $2B\log_2 V$이다.
 - **<mark>Shannon에는 레벨이 없다</mark>**: Shannon 용량은 레벨 수와 무관한 이론적 상한이다. 레벨은 Nyquist 단계에서 정한다.
@@ -187,6 +230,8 @@ $$
 - **처리량과 대역폭**: 처리량이 대역폭보다 클 수는 없다.
 - **dB 변환에서 10과 20의 혼동**: 전력비는 $10\log_{10}$, 전압이나 전류비는 $20\log_{10}$이다. 이 과목의 SNR 변환은 전력비라 10을 쓴다.
 - **보율과 비트율의 동일시**: 한 기호가 여러 비트를 담으면 비트율은 보율보다 크다. 레벨이 2일 때만 같다.
+
+</div>
 
 <p class="source">근거: dc-04, Nyquist와 Shannon 예제 구간</p>
 
