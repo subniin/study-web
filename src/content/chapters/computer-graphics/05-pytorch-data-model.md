@@ -34,7 +34,9 @@ PyTorch의 `nn.Conv2d`와 `nn.MaxPool2d`는 `(배치 크기 N, 채널 C, 높이 
 | 평탄화 후 | `(N, C*H*W)` | `nn.Linear` 입력 |
 | 손실의 입력 | 로짓 `(N, K)`, 라벨 `(N,)` 정수 | 라벨은 원-핫이 아니라 클래스 번호 |
 
-따라서 합성곱 블록 끝에서 `x = x.view(x.size(0), -1)` 또는 `x = x.view(-1, C * H * W)`를 호출해 각 이미지를 1차원 벡터로 펼쳐야 한다. 여기서 `-1`은 전체 원소 수에 맞춰 배치 차원을 PyTorch가 자동으로 추론하라는 뜻이다. 예를 들어 출력이 `(32, 64, 8, 8)`이면 `x.view(-1, 64 * 8 * 8)`은 `(32, 4096)`이 된다.
+따라서 합성곱 블록 끝에서 `x = x.view(x.size(0), -1)` 또는 `x = x.view(-1, C * H * W)`를 호출해 각 이미지를 1차원 벡터로 펼쳐야 한다. 여기서 `-1`은 전체 원소 수에 맞춰 배치 차원을 PyTorch가 자동으로 추론하라는 뜻이다.
+
+예를 들어 출력이 `(32, 64, 8, 8)`이면 `x.view(-1, 64 * 8 * 8)`은 `(32, 4096)`이 된다.
 
 `view`는 메모리에 연속으로 놓인 텐서의 모양만 바꾸고 데이터를 복사하지 않는다. 연속이 아닌 텐서(`transpose` 직후 등)에는 `view`가 오류를 내므로 `reshape`나 `.contiguous().view(...)`를 쓴다. `nn.Flatten()`을 층으로 넣어 `Sequential` 안에서 같은 일을 하는 방법도 있다. 평탄화 크기를 직접 계산하지 않고 더미 입력 `torch.zeros(1, 3, 32, 32)`을 특징 추출 부분에 통과시켜 출력 `numel()`을 읽으면 `Linear` 입력 차원 실수를 막는다.
 
@@ -56,7 +58,19 @@ PyTorch에서 데이터를 모델에 공급하는 표준 구조는 두 단계로
 
 모델은 `nn.Module`을 상속해 `__init__`에서 층을 선언하고 `forward`에서 순전파 경로를 정의한다. 학습과 평가의 표준 흐름은 다음과 같다.
 
-![PyTorch Dataset -> DataLoader -> nn.Module -> 5단계 학습 루프(zero_grad, forward, loss, backward, step)](../../../assets/chapters/computer-graphics/05-pytorch-data-model.svg)
+<figure class="viz" data-viz="flow">
+<p class="viz-title">그림. PyTorch 학습 루프</p>
+<div class="viz-stage">
+<ol class="viz-flow">
+<li><b>DataLoader</b><span>배치, 셔플</span></li>
+<li><b>forward</b><span>모델 통과</span></li>
+<li><b>loss</b><span>손실 계산</span></li>
+<li><b>backward</b><span>기울기 계산</span></li>
+<li><b>step</b><span>가중치 갱신</span></li>
+</ol>
+</div>
+<figcaption>반복마다 optimizer.zero_grad()로 기울기를 비운다. 이미지는 (B, C, H, W) 텐서로 다루고, 완전연결층 앞에서는 x.view(B, -1)로 편다.</figcaption>
+</figure>
 
 ```python
 import torch
@@ -81,9 +95,11 @@ class SmallCNN(nn.Module):
         return self.classifier(x)
 ```
 
-학습 1스텝은 반드시 **기울기 초기화 -> 순전파 -> 손실 계산 -> 역전파 -> 가중치 갱신** 순서로 진행한다.
+학습 1스텝은 반드시 **기울기 초기화 → 순전파 → 손실 계산 → 역전파 → 가중치 갱신** 순서로 진행한다.
 
-각 줄이 하는 일을 의미로 읽어 두자. `zero_grad`는 이전 배치의 기울기를 지운다. 순전파는 계산 그래프를 만든다. 손실은 정답과의 차이를 숫자 하나로 만든다. `backward`는 그래프를 거슬러 올라가며 모든 파라미터의 $\partial L/\partial w$를 `.grad`에 채운다. `step`은 옵티마이저 규칙(가장 단순한 SGD는 $w \leftarrow w - \eta \cdot \partial L/\partial w$)으로 파라미터를 바꾼다. 순서가 바뀌면 안 되는 이유는 `step`이 가장 최근 `backward`의 기울기를 쓰기 때문이다.
+각 줄이 하는 일을 의미로 읽어 두자. `zero_grad`는 이전 배치의 기울기를 지운다. 순전파는 계산 그래프를 만든다. 손실은 정답과의 차이를 숫자 하나로 만든다. `backward`는 그래프를 거슬러 올라가며 모든 파라미터의 $\partial L/\partial w$를 `.grad`에 채운다.
+
+`step`은 옵티마이저 규칙(가장 단순한 SGD는 $w \leftarrow w - \eta \cdot \partial L/\partial w$)으로 파라미터를 바꾼다. 순서가 바뀌면 안 되는 이유는 `step`이 가장 최근 `backward`의 기울기를 쓰기 때문이다.
 
 평가 루프에서 정확도를 세는 형태는 다음과 같다.
 
@@ -197,12 +213,16 @@ class ImageListDataset(Dataset):
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - <mark>**`optimizer.zero_grad()` 누락**</mark>: PyTorch는 기본적으로 `.grad`에 기울기를 <mark>**누적**</mark>한다. 매 배치마다 초기화하지 않으면 이전 배치 기울기가 계속 더해져 학습이 발산한다.
 - <mark>**`model.eval()`과 `torch.no_grad()` 혼동**</mark>: `model.eval()`은 Dropout과 BatchNorm의 동작 모드만 바꾸고 기울기 계산은 끄지 않는다. 반대로 `torch.no_grad()`는 자동 미분만 끄고 Dropout은 끄지 않는다. 평가 시 둘 다 함께 써야 한다.
 - **`CrossEntropyLoss` 앞에 `Softmax` 추가**: `nn.CrossEntropyLoss`가 이미 내부에 `LogSoftmax`를 포함하므로, 모델 끝에 `Softmax`를 넣으면 이중 정규화가 되어 학습이 심각하게 저하된다.
 - **테스트 DataLoader에 `shuffle=True` 습관화**: 평가 시 순서를 섞어도 평균 정확도는 같지만, 예측 결과와 원본 파일명이나 혼동 행렬을 대조할 때 순서가 꼬이므로 테스트 `DataLoader`는 `shuffle=False`로 둔다.
 - **라벨 자료형 불일치**: `CrossEntropyLoss`의 라벨은 정수(`torch.long`) 클래스 번호여야 한다. 실수형이나 원-핫 벡터를 넣으면 오류가 나거나 의도와 다른 계산이 된다.
 - **`Linear` 입력 차원 계산 오류**: 평탄화 크기는 `C * H * W`이다. 풀링과 합성곱으로 줄어든 최종 `H`, `W`로 계산해야 한다. 더미 입력으로 한 번 통과시켜 확인한다.
+
+</div>
 
 <aside class="supplement">
 
