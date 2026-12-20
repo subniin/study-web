@@ -19,7 +19,9 @@ sources:
 
 ### 순서 번호와 ACK
 
-TCP가 번호를 바이트 단위로 붙이는 이유는 응용이 보내는 데이터를 하나의 긴 바이트 줄(스트림)로 보기 때문이다. <mark>세그먼트</mark>는 그 줄을 적당한 크기로 자른 조각일 뿐이므로, "이 조각이 줄의 몇 번째 바이트부터인가"를 알려 주면 수신자가 순서대로 맞출 수 있다. 책을 쪽수가 아니라 글자 위치로 가리키는 것과 같다. 수신자가 ACK로 보내는 번호는 "여기까지는 확실히 받았으니 다음에 120번째부터 보내 달라"는 뜻이다.
+TCP가 번호를 바이트 단위로 붙이는 이유는 응용이 보내는 데이터를 하나의 긴 바이트 줄(스트림)로 보기 때문이다. <mark>세그먼트</mark>는 그 줄을 적당한 크기로 자른 조각일 뿐이므로, "이 조각이 줄의 몇 번째 바이트부터인가"를 알려 주면 수신자가 순서대로 맞출 수 있다. 책을 쪽수가 아니라 글자 위치로 가리키는 것과 같다.
+
+수신자가 ACK로 보내는 번호는 "여기까지는 확실히 받았으니 다음에 120번째부터 보내 달라"는 뜻이다.
 
 TCP의 순서 번호는 세그먼트 번호가 아니라 세그먼트 데이터 첫 바이트의 바이트 번호다. ACK 번호는 상대에게서 받기를 기대하는 다음 바이트 번호이며 누적 방식이다. 번호 97번까지 받았다면 ACK는 98이다. 순서가 어긋나서 도착한 세그먼트의 처리 방식은 표준이 정하지 않았고 구현마다 버퍼링하거나 버린다.
 
@@ -27,9 +29,17 @@ TCP의 순서 번호는 세그먼트 번호가 아니라 세그먼트 데이터 
 
 ### RTT와 타임아웃
 
-타임아웃을 어떻게 정하는지 고민해 보자. 너무 짧으면 ACK가 오는 중인데 재전송해서 불필요한 중복이 생긴다. 너무 길면 실제 손실이 났을 때 오래 멈춰 있는다. 그래서 RTT의 평균(EstimatedRTT)에 변동폭(DevRTT)의 여유를 얹는다. EWMA에서 α = 0.125는 새 샘플을 12.5%, 과거 추정을 87.5% 반영한다는 뜻이다. 한 번의 튀는 샘플에 추정이 흔들리지 않으면서도 오래된 정보는 지수적으로 잊힌다. DevRTT는 샘플이 평균에서 얼마나 벗어나는지를 따로 추적해 RTT가 불안정할 때 타임아웃에 큰 여유를 주게 한다.
+타임아웃을 어떻게 정하는지 고민해 보자. 너무 짧으면 ACK가 오는 중인데 재전송해서 불필요한 중복이 생긴다. 너무 길면 실제 손실이 났을 때 오래 멈춰 있는다. 그래서 RTT의 평균(EstimatedRTT)에 변동폭(DevRTT)의 여유를 얹는다. EWMA에서 α = 0.125는 새 샘플을 12.5%, 과거 추정을 87.5% 반영한다는 뜻이다.
 
-<mark>타임아웃</mark>은 RTT보다 길어야 하지만 너무 길면 손실 반응이 느리다. 샘플 RTT에서 지수 가중 이동 평균으로 추정한다. EstimatedRTT = (1 - α)·EstimatedRTT + α·SampleRTT, α는 0.125가 권장값이다. DevRTT = (1 - β)·DevRTT + β·|SampleRTT - EstimatedRTT|, β는 0.25다. TimeoutInterval = EstimatedRTT + 4·DevRTT이다. 재전송된 세그먼트는 샘플로 쓰지 않는다.
+한 번의 튀는 샘플에 추정이 흔들리지 않으면서도 오래된 정보는 지수적으로 잊힌다. DevRTT는 샘플이 평균에서 얼마나 벗어나는지를 따로 추적해 RTT가 불안정할 때 타임아웃에 큰 여유를 주게 한다.
+
+<div class="callout callout--def" data-label="정의">
+
+<mark>**타임아웃**</mark>은 RTT보다 길어야 하지만 너무 길면 손실 반응이 느리다. 샘플 RTT에서 지수 가중 이동 평균으로 추정한다. EstimatedRTT = (1 - α)·EstimatedRTT + α·SampleRTT, α는 0.125가 권장값이다.
+
+</div>
+
+DevRTT = (1 - β)·DevRTT + β·|SampleRTT - EstimatedRTT|, β는 0.25다. TimeoutInterval = EstimatedRTT + 4·DevRTT이다. 재전송된 세그먼트는 샘플로 쓰지 않는다.
 
 | 변수 | 의미 | 갱신 | 쓰임 |
 |---|---|---|---|
@@ -44,13 +54,45 @@ TCP의 순서 번호는 세그먼트 번호가 아니라 세그먼트 데이터 
 
 ### 흐름 제어와 연결 관리
 
-<mark>흐름 제어</mark>는 "느린 수신자가 빠른 송신자에게 압도되지 않게 하는" 장치다. 수신 TCP는 받은 데이터를 버퍼에 넣고 응용이 읽어 가기를 기다린다. 응용이 바쁘면 버퍼가 차므로 송신자에게 남은 공간(rwnd)을 알려 더 보내지 말라고 한다. 이는 네트워크의 혼잡을 막는 혼잡 제어와 다른 문제다. 흐름 제어는 종단 두 호스트 사이의 속도 맞춤이다.
+<div class="callout callout--def" data-label="정의">
+
+<mark>**흐름 제어**</mark>는 "느린 수신자가 빠른 송신자에게 압도되지 않게 하는" 장치다. 수신 TCP는 받은 데이터를 버퍼에 넣고 응용이 읽어 가기를 기다린다. 응용이 바쁘면 버퍼가 차므로 송신자에게 남은 공간(rwnd)을 알려 더 보내지 말라고 한다. 이는 네트워크의 혼잡을 막는 혼잡 제어와 다른 문제다. 흐름 제어는 종단 두 호스트 사이의 속도 맞춤이다.
+
+</div>
 
 연결 설정이 왜 3-way인지도 짚어 두자. 클라이언트가 SYN을 보내고 서버가 SYN+ACK를 보낸 시점에 서버는 클라이언트가 자기 응답을 받았는지 모른다. 클라이언트의 마지막 ACK가 와야 양쪽이 서로 상대의 초기 순서 번호를 확인했다고 확신한다. 두 번이면 옛 SYN이 늦게 도착한 경우 서버가 유령 연결을 열어 둘 수 있다.
 
-<mark>수신자</mark>는 버퍼의 남은 공간 rwnd를 헤더로 알리고 송신자는 미확인 바이트 수를 rwnd 이하로 유지한다. 수신자는 `rwnd = RcvBuffer - (LastByteRcvd - LastByteRead)`로 계산하고, 송신자는 `LastByteSent - LastByteAcked <= rwnd`를 지킨다. rwnd가 0이면 송신자는 1바이트짜리 세그먼트를 보내 재개 시점을 확인한다. 연결 설정은 3-way handshake다. 클라이언트가 SYN(순서 번호 x)을 보내고, 서버가 SYN+ACK(자기 순서 번호 y, ACK x+1)로 답하고, 클라이언트가 ACK(y+1)를 보낸다. 종료는 양쪽이 FIN을 보내고 ACK로 확인한다.
+<div class="callout callout--def" data-label="정의">
 
-![TCP 3-Way Handshake 연결 수립, 바이트 순서 번호 교환, 4-Way 종료 시퀀스](../../../assets/chapters/computer-networks/08-tcp-connection.svg)
+<mark>**수신자**</mark>는 버퍼의 남은 공간 rwnd를 헤더로 알리고 송신자는 미확인 바이트 수를 rwnd 이하로 유지한다. 수신자는 `rwnd = RcvBuffer - (LastByteRcvd - LastByteRead)`로 계산하고, 송신자는 `LastByteSent - LastByteAcked <= rwnd`를 지킨다.
+
+</div>
+
+rwnd가 0이면 송신자는 1바이트짜리 세그먼트를 보내 재개 시점을 확인한다. 연결 설정은 3-way handshake다. 클라이언트가 SYN(순서 번호 x)을 보내고, 서버가 SYN+ACK(자기 순서 번호 y, ACK x+1)로 답하고, 클라이언트가 ACK(y+1)를 보낸다. 종료는 양쪽이 FIN을 보내고 ACK로 확인한다.
+
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. TCP 연결의 시작, 전송, 종료</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>연결 열기 (3-way)</h4>
+<ol class="viz-flow"><li><b>클라이언트</b><span>SYN, seq=x</span></li><li><b>서버</b><span>SYN+ACK, seq=y, ack=x+1</span></li><li><b>클라이언트</b><span>ACK, ack=y+1</span></li></ol>
+<p>세 번째 메시지로 연결이 성립한다. 이 메시지에는 데이터를 실을 수 있다.</p>
+</li>
+<li>
+<h4>데이터 전송</h4>
+<ol class="viz-flow"><li><b>송신</b><span>seq=x+1, len=L</span></li><li><b>수신</b><span>ack=x+1+L</span></li></ol>
+<p>seq는 세그먼트 첫 바이트의 번호이고, ack는 다음에 기대하는 바이트 번호다.</p>
+</li>
+<li>
+<h4>연결 닫기 (4-way)</h4>
+<ol class="viz-flow"><li><b>FIN</b></li><li><b>ACK</b></li><li><b>FIN</b></li><li><b>ACK</b><span>TIME_WAIT 2MSL</span></li></ol>
+<p>양쪽이 각자 FIN을 보내 닫는다. 마지막 ACK를 보낸 쪽은 TIME_WAIT 동안 기다린다.</p>
+</li>
+</ol>
+</div>
+<figcaption>타임아웃은 EstRTT + 4·DevRTT로 잡고, 수신 버퍼가 넘치지 않도록 rwnd로 흐름을 제어한다.</figcaption>
+</figure>
 
 <aside class="supplement">
 
@@ -60,7 +102,9 @@ TCP의 순서 번호는 세그먼트 번호가 아니라 세그먼트 데이터 
 
 ### 연결 종료와 빠른 재전송
 
-종료는 네 단계다. 먼저 끝내려는 쪽이 FIN을 보내고, 상대가 ACK로 답한다. 상대도 보낼 데이터를 마치면 FIN을 보내고, 처음 쪽이 ACK로 답한다. 마지막 ACK를 보낸 쪽은 TIME_WAIT 상태로 일정 시간(2MSL, 구현마다 수십 초에서 수 분) 기다린다. 마지막 ACK가 손실되어 상대가 FIN을 다시 보내면 응답해야 하고, 이전 연결의 늦은 세그먼트가 같은 4-튜플의 새 연결에 섞이는 것도 막기 위해서다.
+종료는 네 단계다. 먼저 끝내려는 쪽이 FIN을 보내고, 상대가 ACK로 답한다. 상대도 보낼 데이터를 마치면 FIN을 보내고, 처음 쪽이 ACK로 답한다. 마지막 ACK를 보낸 쪽은 TIME_WAIT 상태로 일정 시간(2MSL, 구현마다 수십 초에서 수 분) 기다린다.
+
+마지막 ACK가 손실되어 상대가 FIN을 다시 보내면 응답해야 하고, 이전 연결의 늦은 세그먼트가 같은 4-튜플의 새 연결에 섞이는 것도 막기 위해서다.
 
 송신자가 같은 ACK 번호를 세 번 더 받으면(중복 ACK 3개, 같은 번호의 ACK는 모두 4번) 타임아웃을 기다리지 않고 해당 세그먼트를 바로 다시 보낸다. 이것이 빠른 재전송이다.
 
@@ -142,11 +186,15 @@ EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>ACK 번호 방향</mark>**: 받은 마지막 바이트 번호가 아니라 기다리는 다음 번호다.
 - **<mark>세그먼트 번호 착각</mark>**: 순서 번호는 바이트 단위라 데이터 길이만큼 늘어난다.
 - **<mark>타임아웃 두 배 규칙</mark>**: 타임아웃이 발생하면 간격을 두 배로 늘리고, 정상 ACK가 오면 공식으로 되돌린다.
 - **<mark>rwnd와 cwnd의 혼동</mark>**: rwnd는 수신자가 알려 주는 버퍼 여유이고 cwnd는 송신자가 혼잡을 보고 정하는 값이다. 실제 전송 가능량은 두 값의 최솟값이다(다음 단원).
 - **SYN과 FIN의 순서 번호 소비**: 데이터가 0바이트여도 SYN과 FIN은 순서 번호를 1 소비하므로 다음 ack가 1 커진다.
+
+</div>
 
 <aside class="supplement">
 

@@ -21,7 +21,9 @@ sources:
 
 웹이 처음 설계될 때의 목표는 단순했다. 어느 컴퓨터에 있든 문서를 이름(URL)으로 불러올 수 있게 하자는 것이다. 이를 위해 HTTP는 "달라고 요청하면 주는" 식당 주문 같은 구조를 택했다. 손님(클라이언트)이 메뉴를 말하면 종업원(서버)이 가져다주고, 종업원은 손님이 지난번에 무엇을 시켰는지 기억하지 않는다. 기억하지 않기 때문에 서버가 단순해지고 수많은 클라이언트를 처리하기 쉽다.
 
-HTTP는 클라이언트가 요청하고 서버가 응답하는 응용 계층 프로토콜이며 TCP 위에서 동작한다. <mark>서버</mark>는 이전 요청을 기억하지 않는 stateless 방식이다. 비영속(non-persistent) HTTP는 객체 하나마다 TCP 연결을 새로 맺고 닫는다. 객체 하나의 소요는 TCP 연결 설정 1 RTT, 요청과 응답 1 RTT, 그리고 전송 시간이다. 영속(persistent) HTTP는 연결을 유지해 첫 객체 뒤에는 연결 설정 RTT가 사라진다. 파이프라이닝이나 병렬 연결을 쓰면 더 줄어든다.
+HTTP는 클라이언트가 요청하고 서버가 응답하는 응용 계층 프로토콜이며 TCP 위에서 동작한다. <mark>서버</mark>는 이전 요청을 기억하지 않는 stateless 방식이다. 비영속(non-persistent) HTTP는 객체 하나마다 TCP 연결을 새로 맺고 닫는다.
+
+객체 하나의 소요는 TCP 연결 설정 1 RTT, 요청과 응답 1 RTT, 그리고 전송 시간이다. 영속(persistent) HTTP는 연결을 유지해 첫 객체 뒤에는 연결 설정 RTT가 사라진다. 파이프라이닝이나 병렬 연결을 쓰면 더 줄어든다.
 
 HTTP 메시지는 사람이 읽을 수 있는 텍스트다. 요청 메시지의 첫 줄(request line)은 메서드, URL, 버전으로 이루어지고, 이어서 Host, User-Agent 같은 헤더 줄들이 나온다. 응답 메시지의 첫 줄(status line)은 상태 코드를 담는다. 자주 보이는 코드를 정리하면 다음과 같다.
 
@@ -43,7 +45,29 @@ HTTP 메시지는 사람이 읽을 수 있는 텍스트다. 요청 메시지의 
 
 비영속의 비용은 RTT뿐만이 아니다. 연결마다 서버가 버퍼와 변수를 할당해야 하고 TCP 슬로 스타트가 처음부터 다시 시작된다. 이 때문에 현대 브라우저는 영속 연결과 여러 개의 병렬 연결을 함께 쓴다.
 
-![비지속(Non-persistent) HTTP와 지속(Persistent) HTTP의 RTT 비교 및 웹 캐시 동작](../../../assets/chapters/computer-networks/03-web-email.svg)
+<figure class="viz" data-viz="cmp">
+<p class="viz-title">그림. HTTP 연결 방식</p>
+<div class="viz-stage">
+<div class="viz-cmp">
+<div class="viz-card"><h4>비지속 (HTTP/1.0)</h4><ul><li>객체마다 TCP 연결을 새로 수립</li><li>객체 1개: 2 RTT + 전송 시간</li><li>객체 N개(직렬): 2(N+1) RTT</li><li>연결 오버헤드가 큼</li></ul></div>
+<div class="viz-card"><h4>지속 (HTTP/1.1, 2)</h4><ul><li>한 TCP 연결을 재사용</li><li>연결 수립은 처음 1 RTT만</li><li>객체 N개: 1 RTT + N RTT</li><li>파이프라이닝 시 약 2 RTT</li></ul></div>
+</div>
+</div>
+<figcaption>지속 연결은 3-way handshake를 한 번만 치른다. HTTP는 상태가 없어서 쿠키로 상태를 보완한다.</figcaption>
+</figure>
+
+<figure class="viz" data-viz="flow">
+<p class="viz-title">그림. 이메일 전달 경로</p>
+<div class="viz-stage">
+<ol class="viz-flow">
+<li><b>보내는 UA</b><span>메일 작성</span></li>
+<li><b>보내는 메일 서버</b><span>SMTP</span></li>
+<li><b>받는 메일 서버</b><span>SMTP로 도착</span></li>
+<li><b>받는 UA</b><span>IMAP/POP3로 읽기</span></li>
+</ol>
+</div>
+<figcaption>서버 사이는 SMTP로 밀어 보내고(push), 받는 사람은 IMAP이나 POP3로 가져온다(pull).</figcaption>
+</figure>
 
 <p class="source">근거: cn-03, HTTP 개요와 persistent/non-persistent 구간</p>
 
@@ -60,9 +84,13 @@ HTTP 메시지는 사람이 읽을 수 있는 텍스트다. 요청 메시지의 
 
 편리한 만큼 같은 식별자로 사이트 안의 행동을 추적할 수 있어 개인정보 문제가 따른다.
 
-쿠키는 서버가 Set-Cookie 헤더로 식별자를 내려 주고 브라우저가 이후 요청에 Cookie 헤더로 되돌려 보내 stateless 서버 위에서 상태를 유지하게 한다. 웹 캐시(proxy)는 가까운 곳에 사본을 두어 응답을 줄이고 접속 링크 부하를 낮춘다. 조건부 GET은 If-Modified-Since 헤더로 사본이 최신인지 묻고, 서버가 304 Not Modified를 응답하면 본문 없이 사본을 쓴다.
+쿠키는 서버가 Set-Cookie 헤더로 식별자를 내려 주고 브라우저가 이후 요청에 Cookie 헤더로 되돌려 보내 stateless 서버 위에서 상태를 유지하게 한다. 웹 캐시(proxy)는 가까운 곳에 사본을 두어 응답을 줄이고 접속 링크 부하를 낮춘다.
 
-웹 캐시가 효과를 내는 이유는 두 가지다. 첫째, 가까운 캐시에서 응답하므로 사용자가 느끼는 응답 시간이 줄어든다. 둘째, 기관의 접속 링크를 지나는 트래픽이 줄어 링크를 증설하지 않고도 혼잡을 낮춘다. 캐시의 적중률(hit rate)이 h라면 평균 접근 지연은 h × (캐시 지연) + (1 - h) × (원 서버 지연)으로 계산한다. 캐시가 가진 사본이 오래되었을 위험은 조건부 GET이 해결한다. 서버는 If-Modified-Since에 담긴 날짜 이후 바뀌지 않았다면 본문 없이 304만 돌려주므로 확인 비용은 RTT 한 번뿐이다.
+조건부 GET은 If-Modified-Since 헤더로 사본이 최신인지 묻고, 서버가 304 Not Modified를 응답하면 본문 없이 사본을 쓴다.
+
+웹 캐시가 효과를 내는 이유는 두 가지다. 첫째, 가까운 캐시에서 응답하므로 사용자가 느끼는 응답 시간이 줄어든다. 둘째, 기관의 접속 링크를 지나는 트래픽이 줄어 링크를 증설하지 않고도 혼잡을 낮춘다. 캐시의 적중률(hit rate)이 h라면 평균 접근 지연은 h × (캐시 지연) + (1 - h) × (원 서버 지연)으로 계산한다.
+
+캐시가 가진 사본이 오래되었을 위험은 조건부 GET이 해결한다. 서버는 If-Modified-Since에 담긴 날짜 이후 바뀌지 않았다면 본문 없이 304만 돌려주므로 확인 비용은 RTT 한 번뿐이다.
 
 <p class="source">근거: cn-03, cookies와 web caching 구간</p>
 
@@ -129,11 +157,15 @@ RTT 50 ms, 객체 전송 시간 5 ms, HTML 1개와 이미지 8개. HTML을 받�
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>웹메일의 경로</mark>**: 보내는 사람 호스트에서 자기 서버까지는 HTTP, 서버에서 서버는 SMTP, 받는 쪽이 IMAP으로 가져오면 마지막 구간은 IMAP이다.
 - **<mark>쿠키는 서버 상태가 아님</mark>**: 상태는 클라이언트가 들고 다니는 식별자와 서버 DB의 조합이다.
 - **<mark>304 응답</mark>**: 본문이 없다. 캐시 적중이어도 서버에 확인하는 RTT는 든다.
 - **<mark>POP3와 IMAP의 방향</mark>**: 둘 다 받는 쪽이 가져오는 pull이다. SMTP로 "받는다"고 말하지 않도록 주의한다. SMTP는 항상 push다.
 - **HTTP가 stateless라는 말의 의미**: 서버가 요청 사이에 아무것도 저장하지 못한다는 뜻이 아니라, 프로토콜 자체가 이전 요청을 참조하지 않는다는 뜻이다. 상태는 쿠키 같은 응용 수준 장치가 얹는다.
+
+</div>
 
 <aside class="supplement">
 
