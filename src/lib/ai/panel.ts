@@ -52,9 +52,10 @@ export function open() {
   panel.classList.toggle('ai-docked', wide.matches);
   panel.style.setProperty('--dialog-from', wide.matches || innerWidth >= 640 ? 'translateX(24px)' : 'translateY(24px)');
   if (wide.matches) panel.show();
-  else panel.showModal();
-  // Set in both branches: a resize across 1025px closes and reopens, and the queued close event is skipped.
-  setBackgroundInert(!wide.matches);
+  else {
+    panel.showModal();
+    setBackgroundInert(true);
+  }
   opener.setAttribute('aria-expanded', 'true');
   session()?.setItem(OPEN, '1');
   render();

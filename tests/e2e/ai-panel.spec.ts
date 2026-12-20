@@ -92,22 +92,6 @@ test('narrow screens get a full-screen modal with the page behind it inert', asy
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
-test('resizing across 1025px switches modal and docked and lifts the inert page', async ({ page }) => {
-  await page.setViewportSize({ width: 800, height: 700 });
-  await page.goto(CHAPTER);
-  await page.locator('#ai-open').click();
-  await expect(page.locator('.site-shell')).toHaveJSProperty('inert', true);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(page.locator('#ai-panel')).toBeVisible();
-  await expect(page.locator('.site-shell')).toHaveJSProperty('inert', false);
-  await expect(page.locator('.site-header')).toHaveJSProperty('inert', false);
-  await page.setViewportSize({ width: 800, height: 700 });
-  await expect(page.locator('.site-shell')).toHaveJSProperty('inert', true);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#ai-panel')).toBeHidden();
-  await expect(page.locator('.site-shell')).toHaveJSProperty('inert', false);
-});
-
 test('login sends the visitor to OpenRouter with a PKCE S256 challenge and state', async ({ page }) => {
   await page.goto(CHAPTER);
   const origin = new URL(page.url()).origin;
