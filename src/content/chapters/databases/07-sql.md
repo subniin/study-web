@@ -34,11 +34,11 @@ SQL(Structured Query Language)은 관계형 데이터베이스와 대화하는 �
 - 삽입: `INSERT INTO 테이블(열목록) VALUES (값목록);`
 - 수정: `UPDATE 테이블 SET 열 = 새값 WHERE 조건;`
 - 삭제: `DELETE FROM 테이블 WHERE 조건;`
-- 실무에서 가장 무서운 실수가 `UPDATE`나 `DELETE`에서 **`WHERE` 절을 빼먹는 것**이다. `WHERE`가 없으면 테이블의 **모든 행**이 한꺼번에 수정되거나 삭제된다!
+- 실무에서 가장 무서운 실수가 `UPDATE`나 `DELETE`에서 **`WHERE` 절을 빼먹는 것**이다. `WHERE`가 없으면 테이블의 **모든 행**이 한꺼번에 수정되거나 삭제된다.
 
 <p class="source">근거: db-07, 데이터 정의와 조작 구간</p>
 
-### `SELECT`의 논리적 처리 순서: 작성 순서와 실행 순서는 다르다!
+### `SELECT`의 논리적 처리 순서: 작성 순서와 실행 순서는 다르다.
 
 SQL에서 초보자가 겪는 문법 오류의 80%는 "SQL을 위에서 아래로 읽는 순서대로 실행된다"고 착각하는 데서 나온다. 예를 들어 `SELECT` 절에 만든 별칭(alias)을 `WHERE` 절에서 쓰면 오류가 나고, `WHERE AVG(salary) > 3000`을 쓰면 오류가 나는 이유는 모두 <mark>**논리적 실행 순서**</mark> 때문이다.
 
@@ -52,11 +52,43 @@ SQL에서 초보자가 겪는 문법 오류의 80%는 "SQL을 위에서 아래�
 | **6** | `ORDER BY` | 최종 결과 행을 오름차순(`ASC`)·내림차순(`DESC`) 정렬 | `SELECT` 이후이므로 **`SELECT` 별칭 사용 가능!** |
 
 **집계 함수와 `NULL`의 중요한 규칙**
-- `COUNT(열)`, `SUM(열)`, `AVG(열)`, `MAX(열)`, `MIN(열)`은 모두 **`NULL` 값을 제외하고 계산**한다. 예를 들어 값이 `(100, 200, NULL)`이면 `AVG`는 $300 / 3 = 100$이 아니라 $300 / 2 = \mathbf{150}$이다!
+- `COUNT(열)`, `SUM(열)`, `AVG(열)`, `MAX(열)`, `MIN(열)`은 모두 **`NULL` 값을 제외하고 계산**한다. 예를 들어 값이 `(100, 200, NULL)`이면 `AVG`는 $300 / 3 = 100$이 아니라 $300 / 2 = \mathbf{150}$이다.
 - 오직 **`COUNT(*)`**만 `NULL` 포함 여부와 상관없이 **그룹의 전체 행 개수**를 센다.
 - SQL은 3치 논리(`TRUE`, `FALSE`, `UNKNOWN`)를 쓰므로 `salary = NULL`이나 `salary != NULL`은 결과가 항상 `UNKNOWN`(거짓 취급)이다. 널 여부는 반드시 **`IS NULL`** 또는 **`IS NOT NULL`**로 검사해야 한다.
 
-![SQL SELECT 구문의 실제 논리적 실행 순서(FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY)](../../../assets/chapters/databases/07-sql.svg)
+<figure class="viz" data-viz="flow">
+<p class="viz-title">그림. SELECT의 논리적 실행 순서</p>
+<div class="viz-stage">
+<ol class="viz-flow">
+<li><b>FROM</b><span>테이블, JOIN</span></li>
+<li><b>WHERE</b><span>행 거르기</span></li>
+<li><b>GROUP BY</b><span>묶기</span></li>
+<li><b>HAVING</b><span>묶음 거르기</span></li>
+<li><b>SELECT</b><span>열 고르기</span></li>
+<li><b>ORDER BY</b><span>정렬</span></li>
+</ol>
+</div>
+<figcaption>작성 순서와 실행 순서가 다르다. WHERE는 그룹화 전이라 집계 함수를 못 쓰고, HAVING은 집계 조건에 쓴다.</figcaption>
+</figure>
+
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. INNER JOIN 결과 만들기</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>두 테이블</h4>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><caption>학생</caption><thead><tr><th>학번</th><th>이름</th></tr></thead><tbody><tr><td>1</td><td>김</td></tr><tr><td>2</td><td>이</td></tr></tbody></table></div><div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><caption>수강</caption><thead><tr><th>학번</th><th>과목</th></tr></thead><tbody><tr><td>1</td><td>DB</td></tr><tr><td>1</td><td>OS</td></tr><tr><td>3</td><td>DB</td></tr></tbody></table></div>
+<p>학번이 같은 행끼리 짝을 짓는다.</p>
+</li>
+<li>
+<h4>일치한 행만 결합</h4>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><caption>JOIN 결과</caption><thead><tr><th>학번</th><th>이름</th><th>과목</th></tr></thead><tbody><tr><td class="ok">1</td><td>김</td><td>DB</td></tr><tr><td class="ok">1</td><td>김</td><td>OS</td></tr></tbody></table></div>
+<p>학번 1만 양쪽에 있다. 2는 수강이 없고 3은 학생이 없어 결과에서 빠진다.</p>
+</li>
+</ol>
+</div>
+<figcaption>INNER JOIN은 조건이 맞는 쌍만 남긴다. OUTER JOIN은 맞지 않는 쪽도 NULL로 채워 남긴다.</figcaption>
+</figure>
 
 <p class="source">근거: db-07, SELECT 기본 구문과 그룹 질의 구간</p>
 
@@ -95,13 +127,13 @@ HAVING AVG(salary) > 3200
 ORDER BY avg_sal DESC;
 ```
 
-1. <mark>**`FROM Emp`**</mark>: 직원 5행 로드. (`WHERE` 없음)
-2. <mark>**`GROUP BY dept_id`**</mark>: 부서별로 3개 그룹 형성.
+1. <mark>`FROM Emp`</mark>: 직원 5행 로드. (`WHERE` 없음)
+2. <mark>`GROUP BY dept_id`</mark>: 부서별로 3개 그룹 형성.
    - 부서 `10`: `{Ann(3000), Bob(4000)}` $\to$ 인원 `2`, 평균 `3500`
    - 부서 `20`: `{Cara(3500), Eve(4500)}` $\to$ 인원 `2`, 평균 `4000`
    - 부서 `30`: `{Dan(2800)}` $\to$ 인원 `1`, 평균 `2800`
-3. <mark>**`HAVING AVG(salary) > 3200`**</mark>: 평균이 `2800`인 부서 `30` 탈락!
-4. **`SELECT` & `ORDER BY avg_sal DESC`**: 최종 결과는 `(20, 2, 4000)`, `(10, 2, 3500)` 순서로 출력된다(`ORDER BY`는 `SELECT` 뒤이므로 별칭 `avg_sal` 사용 가능).
+3. <mark>`HAVING AVG(salary) > 3200`</mark>: 평균이 `2800`인 부서 `30` 탈락.
+4. `SELECT` & `ORDER BY avg_sal DESC`: 최종 결과는 `(20, 2, 4000)`, `(10, 2, 3500)` 순서로 출력된다(`ORDER BY`는 `SELECT` 뒤이므로 별칭 `avg_sal` 사용 가능).
 
 ### 예제 2: `LEFT JOIN`과 `COUNT(*)` vs `COUNT(열)`의 결정적 차이
 
@@ -113,48 +145,52 @@ FROM Dept d LEFT JOIN Emp e ON d.dept_id = e.dept_id
 GROUP BY d.dname;
 ```
 
-1. **`LEFT JOIN` 중간 결과(6행)**:
+1. `LEFT JOIN` 중간 결과(6행):
    - `(10, Sales, 1, Ann, ...)`, `(10, Sales, 2, Bob, ...)`
    - `(20, Dev, 3, Cara, ...)`, `(20, Dev, 5, Eve, ...)`
    - `(30, HR, 4, Dan, ...)`
-   - `(40, Legal, NULL, NULL, NULL, NULL)` $\leftarrow$ 짝이 없어 오른쪽 열이 `NULL`로 보존됨!
-2. **`GROUP BY d.dname` & `COUNT(e.emp_id)`**:
+   - `(40, Legal, NULL, NULL, NULL, NULL)` $\leftarrow$ 짝이 없어 오른쪽 열이 `NULL`로 보존됨.
+2. `GROUP BY d.dname` & `COUNT(e.emp_id)`:
    - `Legal` 그룹에는 행이 1개 있지만 `e.emp_id`가 `NULL`이다.
-   - `COUNT(e.emp_id)`는 `NULL`을 세지 않으므로 `Legal`의 직원 수가 정확히 **`0`**이 된다!
+   - `COUNT(e.emp_id)`는 `NULL`을 세지 않으므로 `Legal`의 직원 수가 정확히 `0`이 된다.
    - 만약 실수로 `COUNT(*)`를 썼다면 `NULL` 행도 1행으로 세어 `Legal: 1`이라는 치명적 오답이 나온다.
-3. **최종 결과**: `Sales: 2`, `Dev: 2`, `HR: 1`, `Legal: 0`.
+3. 최종 결과: `Sales: 2`, `Dev: 2`, `HR: 1`, `Legal: 0`.
 
 ### 예제 3: 비상관 부속 질의 vs 상관 부속 질의
 
-**1) 비상관 부속 질의: 전사 평균 급여보다 많이 받는 직원**
+1) 비상관 부속 질의: 전사 평균 급여보다 많이 받는 직원
 ```sql
 SELECT name FROM Emp
 WHERE salary > (SELECT AVG(salary) FROM Emp);
 ```
 - 안쪽 질의를 딱 1번 계산: $(3000 + 4000 + 3500 + 2800 + 4500) / 5 = 17800 / 5 = \mathbf{3560}$.
-- 바깥 질의에서 `salary > 3560`인 행 필터링 $\to$ **`Bob`(4000), `Eve`(4500)**.
+- 바깥 질의에서 `salary > 3560`인 행 필터링 $\to$ `Bob`(4000), `Eve`(4500).
 
-**2) 상관 부속 질의: 자기 소속 부서의 평균 급여보다 많이 받는 직원**
+2) 상관 부속 질의: 자기 소속 부서의 평균 급여보다 많이 받는 직원
 ```sql
 SELECT name FROM Emp e
 WHERE salary > (SELECT AVG(salary) FROM Emp x WHERE x.dept_id = e.dept_id);
 ```
 - 각 행마다 `e.dept_id`에 해당하는 부서 평균과 비교한다:
   - `Ann(10, 3000)` vs 부서 10 평균 `3500` (탈락)
-  - `Bob(10, 4000)` vs 부서 10 평균 `3500` (**합격**)
+  - `Bob(10, 4000)` vs 부서 10 평균 `3500` (합격)
   - `Cara(20, 3500)` vs 부서 20 평균 `4000` (탈락)
   - `Dan(30, 2800)` vs 부서 30 평균 `2800` (동일하므로 탈락)
-  - `Eve(20, 4500)` vs 부서 20 평균 `4000` (**합격**)
-- 최종 결과: **`Bob`, `Eve`**.
+  - `Eve(20, 4500)` vs 부서 20 평균 `4000` (합격)
+- 최종 결과: `Bob`, `Eve`.
 
 <p class="source">근거: db-07, GROUP BY, 조인, 부속 질의 구간. 표와 질의는 새로 작성</p>
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - <mark>**`WHERE` 절에 집계 함수 작성**</mark>: `WHERE COUNT(*) >= 2`는 문법 오류다. 개별 행 필터링(`WHERE`)은 그룹을 만들기 전에 실행되므로, 집계 조건은 반드시 **`HAVING`**에 써야 한다. 반대로 집계와 무관한 일반 행 조건(예: `dept_id = 10`)은 `HAVING`보다 `WHERE`에 미리 두는 편이 불필요한 그룹핑을 줄여 훨씬 효율적이다.
 - <mark>**`GROUP BY`에 없는 비집계 열을 `SELECT`에 나열**</mark>: `SELECT dept_id, name, AVG(salary) FROM Emp GROUP BY dept_id;`처럼 쓰면 부서 10에 `Ann`과 `Bob` 두 이름이 있어 어느 하나를 출력할지 모호하므로 표준 SQL에서 오류가 난다. `SELECT`에는 오직 `GROUP BY`에 적은 열과 집계 함수만 올 수 있다.
 - **`= NULL` 비교와 `NOT IN (NULL 포함 서브쿼리)` 함정**: `col = NULL`은 항상 `UNKNOWN`이므로 반드시 `col IS NULL`을 쓴다. 또한 `x NOT IN (10, 20, NULL)`은 `(x != 10) AND (x != 20) AND (x != NULL)`로 풀려 결과가 항상 `UNKNOWN`(0행 반환!)이 되므로 `NULL`이 섞일 수 있을 때는 `NOT EXISTS`를 쓰거나 서브쿼리에서 `IS NOT NULL`을 걸어야 한다.
 - <mark>**`UPDATE`/`DELETE`에서 `WHERE` 생략**</mark>: 실수로 `WHERE`를 빼먹으면 조건 없이 전체 행이 덮어쓰이거나 삭제된다.
+
+</div>
 
 <aside class="supplement">
 
@@ -165,5 +201,5 @@ WHERE salary > (SELECT AVG(salary) FROM Emp x WHERE x.dept_id = e.dept_id);
 ## 핵심 요약
 
 - `CREATE TABLE`에서 `PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `CHECK`, `FOREIGN KEY`로 무결성을 강제하며, `UPDATE`/`DELETE`는 `WHERE` 절 누락에 각별히 주의한다.
-- `SELECT`의 논리적 실행 순서는 `FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY`이며, 행 조건은 `WHERE`, 그룹 집계 조건은 `HAVING`에 쓴다.
+- `SELECT`의 논리적 실행 순서는 `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`이며, 행 조건은 `WHERE`, 그룹 집계 조건은 `HAVING`에 쓴다.
 - 집계 함수는 `NULL`을 제외하고 계산하며(`COUNT(*)`만 예외), `LEFT JOIN`에서 0건 그룹을 셀 때는 반드시 `COUNT(오른쪽_기본키)`를 사용한다.

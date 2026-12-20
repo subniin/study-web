@@ -50,7 +50,7 @@ GRANT 권한목록 ON 객체명 TO 사용자목록 [WITH GRANT OPTION];
 ```sql
 REVOKE [GRANT OPTION FOR] 권한목록 ON 객체명 FROM 사용자목록 {CASCADE | RESTRICT};
 ```
-권한이 `DBA -> A -> B -> C`처럼 여러 단계로 재부여되었을 때, 중간의 `A`로부터 권한을 회수하면 `B`와 `C`의 권한을 어떻게 처리할지 결정해야 한다.
+권한이 `DBA → A → B → C`처럼 여러 단계로 재부여되었을 때, 중간의 `A`로부터 권한을 회수하면 `B`와 `C`의 권한을 어떻게 처리할지 결정해야 한다.
 - **`CASCADE` (연쇄 회수)**: `A`의 권한을 회수하면서, **`A`를 유일한 근거로 하여 연쇄적으로 재부여된 `B`와 `C`의 권한도 함께 모두 회수**한다. (단, 만약 `B`가 `A`뿐 아니라 `DBA`나 다른 독립된 경로 `D`로부터도 같은 권한을 따로 받았다면 `B`의 권한은 살아남는다!)
 - **`RESTRICT` (제한 회수)**: `A`가 다른 사람(`B`)에게 재부여한 의존 권한이 하나라도 남아 있으면 **회수 명령 자체를 거부(오류 발생)**하여 의도치 않은 대량 권한 상실을 막는다.
 
@@ -59,9 +59,34 @@ REVOKE [GRANT OPTION FOR] 권한목록 ON 객체명 FROM 사용자목록 {CASCAD
 1. 역할 생성: `CREATE ROLE dev_role;`
 2. 역할에 권한 부여: `GRANT SELECT, INSERT ON Orders TO dev_role;`
 3. 사용자에게 역할 부여: `GRANT dev_role TO u1, u2, u3;`
-이제 개발팀의 권한 정책이 바뀌어도 `dev_role`의 권한만 한 번 고치면 해당 역할을 가진 100명의 권한이 즉시 일괄 반영된다!
+이제 개발팀의 권한 정책이 바뀌어도 `dev_role`의 권한만 한 번 고치면 해당 역할을 가진 100명의 권한이 즉시 일괄 반영된다.
 
-![데이터베이스 보안 3대 통제와 SQL GRANT / WITH GRANT OPTION / REVOKE CASCADE 권한 전파 구조](../../../assets/chapters/databases/11-security.svg)
+<figure class="viz" data-viz="net">
+<p class="viz-title">그림. WITH GRANT OPTION 권한 전파</p>
+<div class="viz-stage viz-net">
+<svg viewBox="0 0 400 170" role="img" aria-label="DBA가 A에게, A가 B와 D에게, B가 C에게 권한을 부여한다" focusable="false">
+<line class="g-edge" x1="44" y1="90" x2="140" y2="90"/>
+<polygon class="g-arrow" points="118,90 109,95 109,85"/>
+<line class="g-edge" x1="140" y1="90" x2="250" y2="44"/>
+<polygon class="g-arrow" points="229.7,52.5 223.3,60.6 219.5,51.3"/>
+<line class="g-edge" x1="250" y1="44" x2="350" y2="44"/>
+<polygon class="g-arrow" points="328,44 319,49 319,39"/>
+<line class="g-edge" x1="140" y1="90" x2="250" y2="136"/>
+<polygon class="g-arrow" points="229.7,127.5 219.5,128.7 223.3,119.4"/>
+<circle class="g-node" cx="44" cy="90" r="17"/>
+<text class="g-nt" x="44" y="90">DBA</text>
+<circle class="g-node" cx="140" cy="90" r="17"/>
+<text class="g-nt" x="140" y="90">A</text>
+<circle class="g-node" cx="250" cy="44" r="17"/>
+<text class="g-nt" x="250" y="44">B</text>
+<circle class="g-node" cx="350" cy="44" r="17"/>
+<text class="g-nt" x="350" y="44">C</text>
+<circle class="g-node" cx="250" cy="136" r="17"/>
+<text class="g-nt" x="250" y="136">D</text>
+</svg>
+</div>
+<figcaption>화살표는 GRANT다. DBA가 A의 권한을 REVOKE하면 A가 준 B, D와 B가 준 C의 권한까지 연쇄로 회수된다. 보안 목표는 기밀성, 무결성, 가용성이다.</figcaption>
+</figure>
 
 <p class="source">근거: db-12, 권한 관리와 역할 구간</p>
 
@@ -92,16 +117,16 @@ GRANT UPDATE(salary) ON Emp TO u2 WITH GRANT OPTION;
 ### 예제 2: 권한 전파 그래프와 `CASCADE` vs `RESTRICT` 회수 추적
 
 상황:
-1. `DBA`가 `u2`에게 `UPDATE(salary) ON Emp`를 `WITH GRANT OPTION`으로 부여 (`DBA -> u2`).
-2. `u2`가 `u3`에게 같은 권한을 `WITH GRANT OPTION`으로 부여 (`u2 -> u3`).
-3. `u3`가 `u4`에게 같은 권한을 부여 (`u3 -> u4`).
+1. `DBA`가 `u2`에게 `UPDATE(salary) ON Emp`를 `WITH GRANT OPTION`으로 부여 (`DBA → u2`).
+2. `u2`가 `u3`에게 같은 권한을 `WITH GRANT OPTION`으로 부여 (`u2 → u3`).
+3. `u3`가 `u4`에게 같은 권한을 부여 (`u3 → u4`).
 
 이제 `DBA`가 `u2`의 권한을 회수하려 한다.
-- **`REVOKE UPDATE(salary) ON Emp FROM u2 CASCADE;`** 실행:
-  - `u2`의 권한이 회수되고, `u2`에서 파생된 `u3`와 그 아래 `u4`의 권한까지 <mark>**모두 연쇄 회수**</mark>된다.
-- **`REVOKE UPDATE(salary) ON Emp FROM u2 RESTRICT;`** 실행:
-  - `u2`에 의존하는 `u3`의 권한이 존재하므로 <mark>**회수 자체가 거부**</mark>되고 `u2, u3, u4`의 권한이 모두 그대로 남는다.
-- **변형(독립 경로가 있을 때)**: 만약 2번 직후에 `DBA`가 `u3`에게 직접 `GRANT UPDATE(salary) ON Emp TO u3 WITH GRANT OPTION;`을 따로 주었다면(`DBA -> u3`), `REVOKE ... FROM u2 CASCADE`를 실행해도 `u2`만 사라지고 `u3`와 `u4`는 `DBA`로부터 받은 독립 경로가 살아 있으므로 <mark>**권한이 유지**</mark>된다!
+- `REVOKE UPDATE(salary) ON Emp FROM u2 CASCADE;` 실행:
+  - `u2`의 권한이 회수되고, `u2`에서 파생된 `u3`와 그 아래 `u4`의 권한까지 <mark>모두 연쇄 회수</mark>된다.
+- `REVOKE UPDATE(salary) ON Emp FROM u2 RESTRICT;` 실행:
+  - `u2`에 의존하는 `u3`의 권한이 존재하므로 <mark>회수 자체가 거부</mark>되고 `u2, u3, u4`의 권한이 모두 그대로 남는다.
+- 변형(독립 경로가 있을 때): 만약 2번 직후에 `DBA`가 `u3`에게 직접 `GRANT UPDATE(salary) ON Emp TO u3 WITH GRANT OPTION;`을 따로 주었다면(`DBA → u3`), `REVOKE ... FROM u2 CASCADE`를 실행해도 `u2`만 사라지고 `u3`와 `u4`는 `DBA`로부터 받은 독립 경로가 살아 있으므로 <mark>권한이 유지</mark>된다.
 
 ### 예제 3: 뷰(View)를 이용한 열·행 수준 접근 통제
 
@@ -125,10 +150,14 @@ GRANT SELECT ON DevEmp TO dev_mgr;
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - <mark>**`WITH GRANT OPTION`의 권한 범위 오해**</mark>: 이 옵션은 특정 `GRANT` 문에 지정한 바로 그 권한(및 열)에 대해서만 재부여를 허용한다. 예를 들어 `SELECT`는 옵션 없이, `UPDATE(salary)`는 옵션과 함께 받았다면 `SELECT`는 남에게 줄 수 없다.
 - <mark>**독립 경로가 있을 때 `CASCADE` 회수 착각**</mark>: 권한 회수 추적은 트리 구조가 아니라 **방향 그래프**로 그려야 정확하다. `DBA`(루트)에서 출발해 살아남은 화살표 경로가 여전히 도달할 수 있는 사용자는 권한을 유지한다.
 - <mark>**뷰를 만들면 원본 테이블 접근이 자동 차단된다는 착각**</mark>: 뷰는 원본 테이블의 보안 창구일 뿐, 원본 테이블 `Emp`에 이미 `GRANT SELECT ON Emp TO PUBLIC`이 열려 있다면 사용자는 뷰를 우회해 `Emp`를 직접 조회할 수 있다. 반드시 원본 테이블 권한을 먼저 회수해야 한다.
 - **`GRANT`와 `REVOKE`의 전치사 혼동**: 부여는 `GRANT 권한 ON 객체 TO 사용자`, 회수는 `REVOKE 권한 ON 객체 FROM 사용자`다(`TO` vs `FROM`).
+
+</div>
 
 <aside class="supplement">
 
