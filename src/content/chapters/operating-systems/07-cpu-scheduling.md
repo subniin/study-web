@@ -69,7 +69,7 @@ MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다
 <div class="viz-stage viz-plot">
 <svg viewBox="0 0 400 148" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
 <title id="v1-t">FIFO, SJF, RR 실행 구간</title>
-<desc id="v1-d">P1은 6, P2는 3, P3은 1만큼 일하고 모두 시간 0에 도착한다. FIFO는 P1, P2, P3 순으로 0~6, 6~9, 9~10. SJF는 P3, P2, P1 순으로 0~1, 1~4, 4~10. 시간 조각 2의 RR은 P1 0~2, P2 2~4, P3 4~5, P1 5~7, P2 7~8, P1 8~10이다.</desc>
+<desc id="v1-d">P1은 6, P2는 3, P3은 1만큼 일하고 모두 시간 0에 도착한다. FIFO는 P1, P2, P3 순으로 0~6, 6~9, 9~10. SJF는 P3, P2, P1 순으로 0~1, 1~4, 4~10. 시간 조각 3의 RR은 P1 0~3, P2 3~6, P3 6~7, P1 7~10이다.</desc>
 <text class="g-label" x="0" y="23">FIFO</text>
 <rect class="g-ring g-ring0" x="40" y="6" width="208.8" height="26"/>
 <text class="g-label" x="144.4" y="23" text-anchor="middle">P1</text>
@@ -85,32 +85,24 @@ MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다
 <rect class="g-ring g-ring0" x="179.2" y="46" width="208.8" height="26"/>
 <text class="g-label" x="283.6" y="63" text-anchor="middle">P1</text>
 <text class="g-label" x="0" y="103">RR</text>
-<rect class="g-ring g-ring0" x="40" y="86" width="69.6" height="26"/>
-<text class="g-label" x="74.8" y="103" text-anchor="middle">P1</text>
-<rect class="g-ring g-ring1" x="109.6" y="86" width="69.6" height="26"/>
-<text class="g-label" x="144.4" y="103" text-anchor="middle">P2</text>
-<rect class="g-ring g-ring2" x="179.2" y="86" width="34.8" height="26"/>
-<text class="g-label" x="196.6" y="103" text-anchor="middle">P3</text>
-<rect class="g-ring g-ring0" x="214" y="86" width="69.6" height="26"/>
-<text class="g-label" x="248.8" y="103" text-anchor="middle">P1</text>
-<rect class="g-ring g-ring1" x="283.6" y="86" width="34.8" height="26"/>
-<text class="g-label" x="301" y="103" text-anchor="middle">P2</text>
-<rect class="g-ring g-ring0" x="318.4" y="86" width="69.6" height="26"/>
-<text class="g-label" x="353.2" y="103" text-anchor="middle">P1</text>
+<rect class="g-ring g-ring0" x="40" y="86" width="104.4" height="26"/>
+<text class="g-label" x="92.2" y="103" text-anchor="middle">P1</text>
+<rect class="g-ring g-ring1" x="144.4" y="86" width="104.4" height="26"/>
+<text class="g-label" x="196.6" y="103" text-anchor="middle">P2</text>
+<rect class="g-ring g-ring2" x="248.8" y="86" width="34.8" height="26"/>
+<text class="g-label" x="266.2" y="103" text-anchor="middle">P3</text>
+<rect class="g-ring g-ring0" x="283.6" y="86" width="104.4" height="26"/>
+<text class="g-label" x="335.8" y="103" text-anchor="middle">P1</text>
 <polyline class="g-axis" points="40,116 388,116"/>
 <text class="g-tick" x="40" y="132" text-anchor="middle">0</text>
-<text class="g-tick" x="109.6" y="132" text-anchor="middle">2</text>
-<text class="g-tick" x="179.2" y="132" text-anchor="middle">4</text>
-<text class="g-tick" x="248.8" y="132" text-anchor="middle">6</text>
-<text class="g-tick" x="318.4" y="132" text-anchor="middle">8</text>
+<text class="g-tick" x="214" y="132" text-anchor="middle">5</text>
 <text class="g-tick" x="388" y="132" text-anchor="middle">10</text>
 </svg>
 </div>
 <details>
 <summary>실행 구간을 표로 보기</summary>
-<table><thead><tr><th>정책</th><th>평균 반환 시간</th></tr></thead><tbody><tr><th>FIFO</th><td>(6+9+10)/3 ≈ 8.3</td></tr><tr><th>SJF</th><td>(1+4+10)/3 = 5</td></tr><tr><th>RR (q=2)</th><td>(10+8+5)/3 ≈ 7.7</td></tr></tbody></table>
+<table><thead><tr><th>정책</th><th>평균 반환 시간</th></tr></thead><tbody><tr><th>FIFO</th><td>(6+9+10)/3 ≈ 8.3</td></tr><tr><th>SJF</th><td>(1+4+10)/3 = 5</td></tr><tr><th>RR (q=3)</th><td>(10+6+7)/3 ≈ 7.7</td></tr></tbody></table>
 </details>
-
 <figcaption>P1(6), P2(3), P3(1)이 모두 시간 0에 도착한 경우다. SJF가 평균 반환 시간이 가장 짧고, RR은 응답 시간이 좋다. MLFQ는 이 정책들을 우선순위 큐로 묶는다.</figcaption>
 </figure>
 

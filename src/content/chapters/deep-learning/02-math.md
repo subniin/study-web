@@ -74,7 +74,6 @@ sources:
 <tr><th>x=2의 접선 (기울기 4)</th><td>-</td><td>-</td><td>-</td><td>4</td><td>8</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>다변수 함수에서는 기울기가 벡터(∇f)이고, 등고선에 수직이며 가장 가파르게 오르는 방향을 가리킨다.</figcaption>
 </figure>
 

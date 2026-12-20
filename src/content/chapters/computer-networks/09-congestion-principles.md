@@ -96,7 +96,6 @@ sources:
 <tr><th>혼잡 붕괴</th><td>0</td><td>0.214</td><td>0.268</td><td>0.184</td><td>0.082</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>혼잡의 비용: 큐잉 지연의 급증, 버퍼 손실과 조기 재전송, 하류에서 버려진 패킷에 쓴 상류 전송 용량의 낭비.</figcaption>
 </figure>
 

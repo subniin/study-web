@@ -70,7 +70,6 @@ sources:
 <tr><th>검증 오차</th><td>2.3</td><td>1.28</td><td>1.02</td><td>1.2</td><td>1.66</td><td>2.34</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>규제는 이 간격을 줄인다. L2(가중치 감쇠), L1, 드롭아웃, 조기 종료, 데이터 증강이 대표적이다. 편향과 분산 사이의 균형이 핵심이다.</figcaption>
 </figure>
 

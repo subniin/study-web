@@ -80,7 +80,6 @@ $$
 <summary>그래프 값을 표로 보기</summary>
 <table><thead><tr><th>꼭짓점</th><th>(0,0)</th><th>(1,0)</th><th>(1,1)</th><th>(0,1)</th></tr></thead><tbody><tr><th>T 적용 후</th><td>(0,0)</td><td>(1,0)</td><td>(2,1)</td><td>(1,1)</td></tr></tbody></table>
 </details>
-
 <figcaption>표준행렬의 j열은 T(e_j)다. 직선과 원점은 직선과 원점으로 가므로 선형이다. 정의역의 차원은 dim Ker T + dim Im T(차원 정리)다.</figcaption>
 </figure>
 

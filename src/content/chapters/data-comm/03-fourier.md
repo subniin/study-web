@@ -95,7 +95,6 @@ $A$는 최대 진폭(전압 단위, 신호가 싣는 에너지에 비례), $f$�
 <tr><th>f + 3f + 5f</th><td>0</td><td>1.02</td><td>1.1</td><td>1.02</td><td>0</td><td>-1</td><td>-1.1</td><td>-1.02</td><td>0</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>고조파를 더할수록 모서리가 가파르다. 채널이 높은 고조파를 통과시키지 못하면(대역폭이 좁으면) 사각파가 둥글게 무뎌진다.</figcaption>
 </figure>
 

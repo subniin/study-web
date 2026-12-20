@@ -59,7 +59,6 @@ sources:
 <summary>그래프 값을 표로 보기</summary>
 <table><thead><tr><th>꼭짓점</th><th>(0,0)</th><th>(1,0)</th><th>(1,1)</th><th>(0,1)</th></tr></thead><tbody><tr><th>A 적용 후</th><td>(0,0)</td><td>(2,0)</td><td>(3,2)</td><td>(1,2)</td></tr></tbody></table>
 </details>
-
 <figcaption>|det A| = 2·2 − 1·0 = 4는 넓이가 변하는 배율이다. det = 0이면 평행사변형이 선으로 찌그러져 역행렬이 없다. 행 교환은 부호를 바꾼다.</figcaption>
 </figure>
 

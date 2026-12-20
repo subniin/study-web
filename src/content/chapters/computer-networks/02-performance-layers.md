@@ -90,7 +90,6 @@ sources:
 <tr><th>큐잉 지연</th><td>0</td><td>0.25</td><td>1</td><td>4</td><td>9</td><td>19</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>La/R ≈ 0은 거의 지연이 없고, La/R > 1이면 버퍼가 넘쳐 패킷을 버린다. 곡선은 모식도다.</figcaption>
 </figure>
 

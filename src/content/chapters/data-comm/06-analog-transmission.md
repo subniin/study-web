@@ -80,7 +80,6 @@ QPSK가 I와 Q 두 반송파로 나뉘는 이유는 사인과 코사인이 직�
 <summary>파형 규칙을 표로 보기</summary>
 <table><thead><tr><th>방식</th><th>1 비트</th><th>0 비트</th></tr></thead><tbody><tr><th>ASK</th><td>진폭 큼</td><td>진폭 작음</td></tr><tr><th>FSK</th><td>주파수 높음</td><td>주파수 낮음</td></tr><tr><th>PSK</th><td>위상 0°</td><td>위상 180°</td></tr></tbody></table>
 </details>
-
 <figcaption>반송파의 진폭, 주파수, 위상 중 하나에 비트를 싣는다. 잡음에 가장 강한 쪽은 위상에 싣는 PSK다.</figcaption>
 </figure>
 

@@ -92,7 +92,6 @@ $$
 <summary>그래프 값을 표로 보기</summary>
 <table><thead><tr><th>등고선</th><th>x 방향 반지름</th><th>y 방향 반지름</th></tr></thead><tbody><tr><th>Q = 1</th><td>0.71</td><td>1</td></tr><tr><th>Q = 2</th><td>1</td><td>1.41</td></tr></tbody></table>
 </details>
-
 <figcaption>Q = xᵀAx에서 A = diag(2, 1)이고 고윳값이 모두 양수라서 양의 정부호이며 등고선이 타원이다. 교차항 xy가 있으면 주축 정리로 회전해 없앤다.</figcaption>
 </figure>
 

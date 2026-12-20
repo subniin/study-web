@@ -82,7 +82,6 @@ $$
 <summary>그래프 값을 표로 보기</summary>
 <table><thead><tr><th>스텝</th><th>SGD (w1, w2)</th><th>Momentum (w1, w2)</th></tr></thead><tbody><tr><th>0</th><td>-3.5, 1</td><td>-3.5, 1</td></tr><tr><th>1</th><td>-3.24, -0.87</td><td>-3.39, 0.25</td></tr><tr><th>2</th><td>-2.99, 0.77</td><td>-3.24, -0.31</td></tr><tr><th>3</th><td>-2.77, -0.67</td><td>-3.07, -0.36</td></tr><tr><th>4</th><td>-2.56, 0.59</td><td>-2.89, -0.11</td></tr><tr><th>5</th><td>-2.37, -0.51</td><td>-2.71, 0.09</td></tr><tr><th>6</th><td>-2.19, 0.45</td><td>-2.54, 0.13</td></tr></tbody></table>
 </details>
-
 <figcaption>손실 f = ½(w1² + 25·w2²)에서 같은 출발점(−3.5, 1)에서 14스텝 돌린 결과다(SGD 학습률 0.075, Momentum 학습률 0.03, β 0.5). Momentum은 이전 방향을 누적해 진동을 줄인다. RMSProp과 Adam은 파라미터마다 학습률을 조절한다.</figcaption>
 </figure>
 

@@ -86,7 +86,6 @@ sources:
 <tr><th>검증 오차</th><td>8.3</td><td>4.35</td><td>2.59</td><td>2</td><td>2.07</td><td>2.54</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>훈련 오차만 보고 모델을 고르면 과적합을 못 본다. 그래서 검증 데이터를 따로 둔다.</figcaption>
 </figure>
 

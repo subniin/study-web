@@ -91,7 +91,6 @@ $n = 1{,}000$일 때 $\log_2 n \approx 10$, $n = 10^3$, $n \log_2 n \approx 10^4
 <tr><th>2ⁿ (100 넘으면 잘림)</th><td>2</td><td>4</td><td>16</td><td>64.1</td><td>-</td><td>-</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>n이 커질수록 2ⁿ은 순식간에 벗어나고, n²은 n log n을 앞지른다. 알고리즘을 고를 때 상수보다 증가율이 먼저다.</figcaption>
 </figure>
 

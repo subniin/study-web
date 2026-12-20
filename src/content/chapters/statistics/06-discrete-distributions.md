@@ -53,7 +53,6 @@ $n = 4$, $p = 0.5$의 분포를 쓰면 $P(X = 0, 1, 2, 3, 4) = \tfrac{1}{16}, \t
 <rect class="g-b1" x="329.5" y="216" width="22.1" height="0"/>
 <rect class="g-b1" x="361.1" y="216" width="22.1" height="0"/>
 <text class="g-tick" x="34" y="220" text-anchor="end">0</text>
-<text class="g-tick" x="34" y="153.3" text-anchor="end">0.1</text>
 <text class="g-tick" x="34" y="86.7" text-anchor="end">0.2</text>
 <text class="g-tick" x="34" y="20" text-anchor="end">0.3</text>
 <text class="g-tick" x="55.8" y="236" text-anchor="middle">0</text>
@@ -80,7 +79,6 @@ $n = 4$, $p = 0.5$의 분포를 쓰면 $P(X = 0, 1, 2, 3, 4) = \tfrac{1}{16}, \t
 <tr><th>B(10, 0.3)</th><td>0.028</td><td>0.121</td><td>0.233</td><td>0.267</td><td>0.2</td><td>0.103</td><td>0.037</td><td>0.009</td><td>0.001</td><td>0</td><td>0</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>E(X) = np = 3, Var(X) = np(1−p) = 2.1이다. 초기하분포는 비복원 추출, 포아송분포는 단위 시간의 드문 사건 수에 쓴다.</figcaption>
 </figure>
 

@@ -122,7 +122,6 @@ sources:
 <tr><th>U = 1/(1+2a)</th><td>1</td><td>0.333</td><td>0.2</td><td>0.091</td><td>0.048</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>U = (1) / (1+2a). 링크가 길거나 빠를수록 a가 커져 정지 대기는 대역폭을 거의 쓰지 못한다.</figcaption>
 </figure>
 

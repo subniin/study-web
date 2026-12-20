@@ -63,3 +63,29 @@ test('graph visual has a text alternative and a data table', async ({ page }) =>
   await expect(svg).toHaveAccessibleName('라운드별 cwnd 그래프');
   await expect(page.locator('figure[data-viz="graph"] details table')).toBeAttached();
 });
+
+// One page per figure type added in the rollout: a11y and no horizontal overflow on phones and desktop.
+const ROLLOUT = [
+  '/data-comm/05-digital-transmission/',
+  '/data-comm/07-multiplexing/',
+  '/data-comm/08-transmission-media/',
+  '/operating-systems/07-cpu-scheduling/',
+  '/computer-organization/02-kmap-combinational/',
+  '/algorithms/06-red-black-tree/',
+  '/databases/04-data-modeling/',
+  '/data-structures/08-hashing/',
+  '/deep-learning/09-optimizer/',
+  '/statistics/09-estimation/',
+];
+
+for (const path of ROLLOUT) {
+  test(`rollout ${path}: no serious a11y violations, no horizontal overflow`, async ({ page }) => {
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}px`).toBeLessThanOrEqual(0);
+    }
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+  });
+}

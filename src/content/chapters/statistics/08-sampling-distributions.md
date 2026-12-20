@@ -78,7 +78,6 @@ $n$이 변할 때 $\bar{X}$의 표준오차는 $\sigma$, $\sigma/2$, $\sigma/4$,
 <tr><th>표본평균, n = 25 (σ/√n = 0.2)</th><td>0</td><td>0.088</td><td>1.995</td><td>0.088</td><td>0</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>중심극한정리: 모집단 분포와 무관하게 n이 크면(보통 n ≥ 30) 표본평균은 정규분포에 가깝다. E(X̄) = μ, 표준오차는 σ/√n이다. t, χ², F 분포는 여기서 파생된다.</figcaption>
 </figure>
 

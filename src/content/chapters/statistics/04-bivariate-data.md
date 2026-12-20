@@ -98,7 +98,6 @@ P는 경증과 중증 모두에서 Q보다 성공률이 높지만 전체로는 Q
 <summary>그래프 값을 표로 보기</summary>
 <table><thead><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><th>y</th><td>2</td><td>3</td><td>5</td><td>4</td><td>6</td><td>8</td></tr></tbody></table>
 </details>
-
 <figcaption>직선은 잔차 제곱합(SSE)을 가장 작게 만든다. 피어슨 상관계수 r은 −1에서 1 사이이며 직선 관계의 강도와 방향을 나타낸다.</figcaption>
 </figure>
 

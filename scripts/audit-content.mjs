@@ -14,6 +14,7 @@ const textOf = (s) => s.replace(/<[^>]+>/g, '').replace(/[*_`]/g, '');
 export function measure(md, svg) {
   const body = noCode(md.replace(/^---[\s\S]*?\n---\n/, ''));
   const paras = body
+    .replace(/\n(?=\s*([-*]|\d+\.)\s)/g, '\n\n')
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter((p) => p && !/^(#|\||```|<|!\[|\$\$)/.test(p) && !/^\s*([-*]|\d+\.)\s/.test(p))

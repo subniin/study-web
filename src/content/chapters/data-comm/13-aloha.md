@@ -102,7 +102,6 @@ ALOHA는 지상 무선 방송에서 시작했다. 순수 ALOHA는 보낼 데이�
 <tr><th>Pure: S = G e^(−2G)</th><td>0.184</td><td>0.135</td><td>0.037</td><td>0.007</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>부하를 무작정 올리면 충돌이 늘어 처리율이 오히려 떨어진다.</figcaption>
 </figure>
 

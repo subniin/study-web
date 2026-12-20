@@ -76,7 +76,7 @@ test('reduced motion: poster, nothing running, beats still step through', async 
   await page.getByRole('button', { name: '개념', exact: true }).click();
   expect((await stageTimes(page))[0]).toEqual(['paused', 3400]);
   await page.goto(CHAPTER);
-  await page.locator('article figure').scrollIntoViewIfNeeded();
+  await page.locator('article figure').first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   await expect(page.locator('.figure-draw')).toHaveCount(0);
   expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)).toBe(0);
@@ -108,7 +108,9 @@ for (const width of [1440, 1200, 900, 375]) {
   });
 }
 
-test('figure draws once, then leaves only the original image', async ({ page }) => {
+// The rollout replaced every chapter image with inline figures, so no built page has a `figure > img` left.
+// Re-enable these two when a chapter embeds an image figure again.
+test.skip('figure draws once, then leaves only the original image', async ({ page }) => {
   await page.goto(CHAPTER);
   const fig = page.locator('article figure').first();
   await expect(page.locator('.figure-draw')).toHaveCount(0);
@@ -122,7 +124,7 @@ test('figure draws once, then leaves only the original image', async ({ page }) 
   await expect(fig.locator(':scope > img')).toHaveCount(1);
 });
 
-test('figure zoom opens, is accessible, closes with Escape and returns focus', async ({ page }) => {
+test.skip('figure zoom opens, is accessible, closes with Escape and returns focus', async ({ page }) => {
   await page.goto(CHAPTER);
   const btn = page.getByRole('button', { name: '도해 크게 보기' });
   await btn.click();

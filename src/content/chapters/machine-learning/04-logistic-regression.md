@@ -66,7 +66,6 @@ sources:
 <tr><th>p = 0.5</th><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>선형 점수 z를 확률로 바꾼다. 손실은 이진 교차 엔트로피(BCE)이고, log(p/(1−p))는 로짓이다.</figcaption>
 </figure>
 

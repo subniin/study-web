@@ -62,7 +62,6 @@ sources:
 <tr><th>±2σ (95.4%)</th><td>-</td><td>0</td><td>0.1</td><td>0.1</td><td>0.1</td><td>0.05399096651318806</td><td>-</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>표준화 Z = (X − μ)/σ로 어떤 정규분포든 표준정규로 바꿔 표를 쓴다. 평균 ±3σ 안에 99.7%가 든다.</figcaption>
 </figure>
 

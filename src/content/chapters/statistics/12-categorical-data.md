@@ -96,7 +96,6 @@ $$
 <tr><th>기각역 (x &gt; 9.49)</th><td>-</td><td>-</td><td>-</td><td>-</td><td>0.021</td><td>0</td><td>0.001</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>χ² = Σ (관측 − 기대)² / 기대. 적합도, 독립성, 동질성 세 가지 검정이 같은 통계량을 쓴다.</figcaption>
 </figure>
 

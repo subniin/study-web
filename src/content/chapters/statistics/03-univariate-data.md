@@ -81,7 +81,6 @@ sources:
 <tr><th>밀도 f(x) = x·e^(−x)</th><td>0</td><td>0.368</td><td>0.271</td><td>0.073</td><td>0.015</td><td>0.003</td></tr>
 </tbody></table>
 </details>
-
 <figcaption>꼬리가 긴 쪽으로 평균이 끌려간다(양의 왜도). 그래서 치우친 자료는 평균보다 중앙값이 대표값으로 낫다.</figcaption>
 </figure>
 
