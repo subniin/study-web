@@ -858,3 +858,16 @@ h1 .chapter-no {
 .g-nt-b {
   fill: var(--bg);
 }
+
+/* ---- Venn ---- */
+.g-vA {
+  fill: none;
+  stroke: var(--s1);
+  stroke-width: 2.5;
+}
+.g-vB {
+  fill: none;
+  stroke: var(--s2);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
