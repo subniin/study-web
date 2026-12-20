@@ -21,7 +21,7 @@ sources:
 
 <div class="callout callout--def" data-label="정의">
 
-집합 $A$에서 $B$로의 <mark>****이항관계(binary relation)****</mark>는 카테시안 곱의 부분집합 $R \subseteq A \times B$다. 특히 $A$ 위의 관계 $R \subseteq A \times A$는 원소 개수가 $n$일 때 $n \times n$ 부울 행렬 $M_R$ 또는 정점 $n$개의 방향그래프로 나타낸다.
+집합 $A$에서 $B$로의 <mark>**이항관계(binary relation)**</mark>는 카테시안 곱의 부분집합 $R \subseteq A \times B$다. 특히 $A$ 위의 관계 $R \subseteq A \times A$는 원소 개수가 $n$일 때 $n \times n$ 부울 행렬 $M_R$ 또는 정점 $n$개의 방향그래프로 나타낸다.
 
 </div>
 
@@ -135,7 +135,7 @@ $$
    M_R^{[2]} = M_R \odot M_R = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}, \quad
    M_R^{[3]} = M_R^{[2]} \odot M_R = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
    $$
-   세 행렬의 논리합 $M_{R^+} = M_R \lor M_R^{[2]} \lor M_R^{[3]}$은 모든 성분이 $1$인 행렬이다. 즉 $R^+ = A \times A$다(1->2->3->1 순환이 있어 모든 정점이 모든 정점에 도달 가능).
+   세 행렬의 논리합 $M_{R^+} = M_R \lor M_R^{[2]} \lor M_R^{[3]}$은 모든 성분이 $1$인 행렬이다. 즉 $R^+ = A \times A$다(1→2→3→1 순환이 있어 모든 정점이 모든 정점에 도달 가능).
 
 ### 예제 2: 합동 관계의 동치관계 증명과 동치류 분할
 

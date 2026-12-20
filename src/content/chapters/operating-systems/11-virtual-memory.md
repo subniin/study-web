@@ -40,8 +40,8 @@ sources:
 </li>
 <li>
 <h4>디스크에서 적재</h4>
-<ol class="viz-flow"><li><b>스왑 → 프레임</b><span>디스크 I/O</span></li><li><b>프로세스</b><span>Blocked</span></li></ol>
-<p>I/O가 끝날 때까지 프로세스는 Blocked다.</p>
+<ol class="viz-flow"><li><b>스왑 → 프레임</b><span>디스크 I/O</span></li><li><b>프로세스</b><span>Waiting</span></li></ol>
+<p>I/O가 끝날 때까지 프로세스는 Waiting(Blocked) 상태다.</p>
 </li>
 <li>
 <h4>재실행</h4>

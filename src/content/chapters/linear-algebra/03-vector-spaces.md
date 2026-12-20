@@ -76,10 +76,6 @@ $\mathbb{R}^2$의 기저 $\mathcal{B} = \{(1, 1)^T, (1, -1)^T\}$에서 $\mathbf{
 
 같은 벡터라도 어떤 기저를 쓰느냐에 따라 좌표가 달라진다는 점은 이후 고유벡터 기저로 행렬을 대각화하는 아이디어의 바탕이다.
 
-### 내적공간, 그람-슈미트 정규직교화, 최소제곱법
-
-일차독립인 기저 $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$로부터 직교기저 $\{\mathbf{w}_1, \dots, \mathbf{w}_k\}$와 정규직교기저 $\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$를 차례로 구성하는 절차가 **<mark>그람-슈미트</mark>(Gram-Schmidt) 과정**이다.
-
 <figure class="viz" data-viz="graph">
 <p class="viz-title">그림. 기저 b1 = (1, 0), b2 = (1, 1)로 (3, 2) 나타내기</p>
 <div class="viz-stage viz-plot">
@@ -117,8 +113,12 @@ $\mathbb{R}^2$의 기저 $\mathcal{B} = \{(1, 1)^T, (1, -1)^T\}$에서 $\mathbf{
 <summary>그래프 값을 표로 보기</summary>
 <div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>단계</th><th>위치</th></tr></thead><tbody><tr><th>b1 한 번</th><td>(1, 0)</td></tr><tr><th>b2 한 번 더</th><td>(2, 1)</td></tr><tr><th>b2 또 한 번</th><td>(3, 2)</td></tr></tbody></table></div>
 </details>
-<figcaption>기저는 일차독립이면서 공간을 생성하는 벡터들이고, 그 개수가 차원이다. 그람-슈미트는 기저를 정규직교 기저로 바꾸고, 최소제곱법은 투영으로 가장 가까운 해를 구한다.</figcaption>
+<figcaption>기저는 일차독립이면서 공간을 생성하는 벡터들이고, 그 개수가 차원이다. 같은 벡터도 기저를 바꾸면 좌표가 달라진다.</figcaption>
 </figure>
+
+### 내적공간, 그람-슈미트 정규직교화, 최소제곱법
+
+일차독립인 기저 $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$로부터 직교기저 $\{\mathbf{w}_1, \dots, \mathbf{w}_k\}$와 정규직교기저 $\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$를 차례로 구성하는 절차가 **<mark>그람-슈미트</mark>(Gram-Schmidt) 과정**이다.
 
 $$
 \begin{aligned}

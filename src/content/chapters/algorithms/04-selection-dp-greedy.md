@@ -24,7 +24,7 @@ sources:
 
 <div class="callout callout--def" data-label="정의">
 
-<mark>****선택 문제(Selection Problem)****</mark>는 정렬 없이 $O(n)$ 시간에 원하는 순위의 원소를 찾는 기법이다.
+<mark>**선택 문제(Selection Problem)**</mark>는 정렬 없이 $O(n)$ 시간에 원하는 순위의 원소를 찾는 기법이다.
 
 </div>
 

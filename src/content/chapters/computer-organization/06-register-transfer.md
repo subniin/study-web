@@ -23,7 +23,7 @@ sources:
 
 <div class="callout callout--def" data-label="정의">
 
-<mark>****마이크로연산(microoperation)****</mark>은 레지스터에 저장된 데이터에 대해 한 클록 펄스 동안 수행되는 기본 연산이다. <mark>**RTL(Register Transfer Language)**</mark>은 이를 간결한 기호로 적는다.
+<mark>**마이크로연산(microoperation)**</mark>은 레지스터에 저장된 데이터에 대해 한 클록 펄스 동안 수행되는 기본 연산이다. <mark>**RTL(Register Transfer Language)**</mark>은 이를 간결한 기호로 적는다.
 
 </div>
 

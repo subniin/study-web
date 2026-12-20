@@ -20,7 +20,7 @@ sources:
 
 <div class="callout callout--def" data-label="정의">
 
-<mark>****명제(proposition)****</mark>는 참($T$) 또는 거짓($F$)을 명확히 판별할 수 있는 문장이다. 변수를 포함해 값에 따라 진릿값이 달라지는 식 $P(x)$는 **명제함수(술어, predicate)**다.
+<mark>**명제(proposition)**</mark>는 참($T$) 또는 거짓($F$)을 명확히 판별할 수 있는 문장이다. 변수를 포함해 값에 따라 진릿값이 달라지는 식 $P(x)$는 **명제함수(술어, predicate)**다.
 
 </div>
 

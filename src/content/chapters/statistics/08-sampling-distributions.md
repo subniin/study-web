@@ -74,7 +74,7 @@ $n$이 변할 때 $\bar{X}$의 표준오차는 $\sigma$, $\sigma/2$, $\sigma/4$,
 <details>
 <summary>그래프 값을 표로 보기</summary>
 <div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>값</th><th>-1</th><th>-0.5</th><th>0</th><th>0.5</th><th>1</th></tr></thead><tbody>
-<tr><th>개별 값 (σ = 1)</th><td>0.2</td><td>0.4</td><td>0.399</td><td>0.4</td><td>0.2</td></tr>
+<tr><th>개별 값 (σ = 1)</th><td>0.242</td><td>0.352</td><td>0.399</td><td>0.352</td><td>0.242</td></tr>
 <tr><th>표본평균, n = 25 (σ/√n = 0.2)</th><td>0</td><td>0.088</td><td>1.995</td><td>0.088</td><td>0</td></tr>
 </tbody></table></div>
 </details>

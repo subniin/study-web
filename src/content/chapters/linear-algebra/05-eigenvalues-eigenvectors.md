@@ -75,6 +75,8 @@ $A^k\mathbf{x}_0$에서 $0.4^k$ 성분은 빠르게 사라지고 $1^k$ 성분만
 | $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ | $\lambda = 2$가 $2$ | $1$ ($A - 2I$의 계수 $1$) | 불가능 |
 | 실대칭행렬 | 항상 같음 | 항상 같음 | 항상 가능(직교) |
 
+예를 들어 $A = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$이면 $v = (1, -1)$에 대해 $Av = (2, -2) = 2v$이므로 $v$는 고윳값 $2$의 고유벡터다. 다른 고윳값은 $3$이고 고유벡터는 $(1, 0)$이다.
+
 <figure class="viz" data-viz="graph">
 <p class="viz-title">그림. A = [[3, 1], [0, 2]]에서 고유벡터는 방향이 그대로</p>
 <div class="viz-stage viz-plot">

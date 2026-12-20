@@ -88,7 +88,7 @@ $n = 1{,}000$일 때 $\log_2 n \approx 10$, $n = 10^3$, $n \log_2 n \approx 10^4
 <div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>입력 크기 n</th><th>1</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead><tbody>
 <tr><th>n log n</th><td>0</td><td>2</td><td>8</td><td>15.51</td><td>24</td><td>33.22</td></tr>
 <tr><th>n²</th><td>1</td><td>4</td><td>16</td><td>36</td><td>64</td><td>100</td></tr>
-<tr><th>2ⁿ (100 넘으면 잘림)</th><td>2</td><td>4</td><td>16</td><td>64</td><td>-</td><td>-</td></tr>
+<tr><th>2ⁿ (100 넘으면 잘림)</th><td>2</td><td>4</td><td>16</td><td>64</td><td>256</td><td>1024</td></tr>
 </tbody></table></div>
 </details>
 <figcaption>n이 커질수록 2ⁿ은 순식간에 벗어나고, n²은 n log n을 앞지른다. 알고리즘을 고를 때 상수보다 증가율이 먼저다.</figcaption>

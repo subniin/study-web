@@ -34,11 +34,11 @@ sources:
 <line class="g-edge" x1="200" y1="24" x2="290" y2="88"/>
 <line class="g-edge" x1="290" y1="88" x2="230" y2="152"/>
 <line class="g-edge" x1="290" y1="88" x2="350" y2="152"/>
-<rect class="g-node" x="166" y="8" width="68" height="32" rx="4"/>
+<rect class="g-node" x="156" y="8" width="88" height="32" rx="4"/>
 <text class="g-nt" x="200" y="24">Binary +</text>
 <rect class="g-node" x="76" y="72" width="68" height="32" rx="4"/>
 <text class="g-nt" x="110" y="88">Int 3</text>
-<rect class="g-node" x="256" y="72" width="68" height="32" rx="4"/>
+<rect class="g-node" x="246" y="72" width="88" height="32" rx="4"/>
 <text class="g-nt" x="290" y="88">Binary *</text>
 <rect class="g-node" x="196" y="136" width="68" height="32" rx="4"/>
 <text class="g-nt" x="230" y="152">Int 4</text>

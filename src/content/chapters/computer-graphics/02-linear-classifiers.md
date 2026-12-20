@@ -22,7 +22,7 @@ sources:
 
 <div class="callout callout--def" data-label="정의">
 
-kNN과 달리 <mark>****선형 분류기(linear classifier)****</mark>는 훈련 데이터의 정보를 가중치 행렬 $\mathbf{W}$와 편향 벡터 $\mathbf{b}$에 압축하는 **모수(parametric) 모델**이다.
+kNN과 달리 <mark>**선형 분류기(linear classifier)**</mark>는 훈련 데이터의 정보를 가중치 행렬 $\mathbf{W}$와 편향 벡터 $\mathbf{b}$에 압축하는 **모수(parametric) 모델**이다.
 
 </div>
 

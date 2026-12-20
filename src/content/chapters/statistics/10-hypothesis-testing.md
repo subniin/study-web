@@ -72,9 +72,8 @@ sources:
 <details>
 <summary>그래프 값을 표로 보기</summary>
 <div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>z</th><th>-4</th><th>-1.96</th><th>0</th><th>1.96</th><th>4</th></tr></thead><tbody>
-<tr><th>H0 아래의 분포</th><td>0</td><td>0.1</td><td>0.399</td><td>0.1</td><td>0</td></tr>
-<tr><th>기각역 (|z| &gt; 1.96)</th><td>0</td><td>0.058</td><td>-</td><td>-</td><td>-</td></tr>
-<tr><th></th><td>-</td><td>-</td><td>-</td><td>0.058</td><td>0</td></tr>
+<tr><th>H0 아래의 분포</th><td>0</td><td>0.058</td><td>0.399</td><td>0.058</td><td>0</td></tr>
+<tr><th>판정</th><td>기각</td><td>경계</td><td>채택</td><td>경계</td><td>기각</td></tr>
 </tbody></table></div>
 </details>
 <figcaption>p-값 ≤ α이면 H0를 기각한다. 1종 오류(α)는 참인 H0를 기각하는 것, 2종 오류(β)는 거짓인 H0를 채택하는 것이다. 검정력은 1 − β다.</figcaption>

@@ -42,7 +42,7 @@ sources:
 여사건은 "적어도 하나" 문제에서 특히 강력하다. 생일 문제로 보자. 사람 $5$명의 생일이 모두 다를 확률은 $\dfrac{365 \cdot 364 \cdot 363 \cdot 362 \cdot 361}{365^5} \approx 0.973$이므로 적어도 두 명의 생일이 같을 확률은 $1 - 0.973 \approx 0.027$이다. 사람이 $23$명이면 이 확률이 $50\%$를 넘는다.
 
 <figure class="viz" data-viz="net">
-<p class="viz-title">그림. 확률 나무 (유병률 1%, 검사 민감도 90%, 위양성 10%)</p>
+<p class="viz-title">그림. 확률 나무 (유병률 1%, 검사 민감도 95%, 위양성 5%)</p>
 <div class="viz-stage viz-net">
 <svg viewBox="0 0 400 200" role="img" aria-label="병이 있는지와 검사 결과로 나뉘는 네 가지 경우의 확률" focusable="false">
 <line class="g-edge" x1="40" y1="100" x2="170" y2="50"/>
@@ -53,21 +53,21 @@ sources:
 <line class="g-edge" x1="170" y1="150" x2="340" y2="175"/>
 <rect class="g-node" x="6" y="84" width="68" height="32" rx="4"/>
 <text class="g-nt" x="40" y="100">시작</text>
-<rect class="g-node" x="136" y="34" width="68" height="32" rx="4"/>
+<rect class="g-node" x="135" y="34" width="70" height="32" rx="4"/>
 <text class="g-nt" x="170" y="50">병 0.01</text>
-<rect class="g-node" x="136" y="134" width="68" height="32" rx="4"/>
+<rect class="g-node" x="130.5" y="134" width="79" height="32" rx="4"/>
 <text class="g-nt" x="170" y="150">정상 0.99</text>
-<rect class="g-node" x="306" y="9" width="68" height="32" rx="4"/>
-<text class="g-nt" x="340" y="25">병, 양성 0.009</text>
-<rect class="g-node" x="306" y="59" width="68" height="32" rx="4"/>
-<text class="g-nt" x="340" y="75">병, 음성 0.001</text>
-<rect class="g-node" x="306" y="109" width="68" height="32" rx="4"/>
-<text class="g-nt" x="340" y="125">정상, 양성 0.099</text>
-<rect class="g-node" x="306" y="159" width="68" height="32" rx="4"/>
-<text class="g-nt" x="340" y="175">정상, 음성 0.891</text>
+<rect class="g-node" x="278" y="9" width="124" height="32" rx="4"/>
+<text class="g-nt" x="340" y="25">병, 양성 0.0095</text>
+<rect class="g-node" x="278" y="59" width="124" height="32" rx="4"/>
+<text class="g-nt" x="340" y="75">병, 음성 0.0005</text>
+<rect class="g-node" x="273.5" y="109" width="133" height="32" rx="4"/>
+<text class="g-nt" x="340" y="125">정상, 양성 0.0495</text>
+<rect class="g-node" x="273.5" y="159" width="133" height="32" rx="4"/>
+<text class="g-nt" x="340" y="175">정상, 음성 0.9405</text>
 </svg>
 </div>
-<figcaption>가지를 따라 곱한다. 양성 중 병인 비율(베이즈)은 P(병 | 양성) = 0.009 / (0.009 + 0.099) ≈ 0.083이다. 양성이어도 병일 확률은 8%대로 낮다. 기댓값은 E(X) = Σ x·P(x), 분산은 E(X²) − E(X)²다.</figcaption>
+<figcaption>가지를 따라 곱한다. 양성 중 병인 비율(베이즈)은 P(병 | 양성) = 0.0095 / (0.0095 + 0.0495) ≈ 0.161이다. 양성이어도 병일 확률은 16% 안팎으로 낮다. 기댓값은 E(X) = Σ x·P(x), 분산은 E(X²) − E(X)²다.</figcaption>
 </figure>
 
 - **조건부 확률**: $P(B) > 0$일 때 $B$가 일어난 조건 하에서 $A$가 일어날 확률은

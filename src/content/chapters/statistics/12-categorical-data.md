@@ -92,8 +92,8 @@ $$
 <details>
 <summary>그래프 값을 표로 보기</summary>
 <div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>χ²</th><th>0</th><th>2</th><th>4</th><th>8</th><th>9.49</th><th>12</th><th>16</th></tr></thead><tbody>
-<tr><th>χ² (df = 4)</th><td>0</td><td>0.184</td><td>0.135</td><td>0.037</td><td>0</td><td>0.007</td><td>0.001</td></tr>
-<tr><th>기각역 (x &gt; 9.49)</th><td>-</td><td>-</td><td>-</td><td>-</td><td>0.021</td><td>0</td><td>0.001</td></tr>
+<tr><th>χ² (df = 4)</th><td>0</td><td>0.184</td><td>0.135</td><td>0.037</td><td>0.021</td><td>0.007</td><td>0.001</td></tr>
+<tr><th>기각역 (x &gt; 9.49)</th><td>-</td><td>-</td><td>-</td><td>-</td><td>0.021</td><td>0.007</td><td>0.001</td></tr>
 </tbody></table></div>
 </details>
 <figcaption>χ² = Σ (관측 − 기대)² / 기대. 적합도, 독립성, 동질성 세 가지 검정이 같은 통계량을 쓴다.</figcaption>

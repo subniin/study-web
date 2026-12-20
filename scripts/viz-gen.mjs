@@ -72,9 +72,9 @@ export function graph({title, alt, desc, xl, yl, xr, yr, xt, yt, series, marks=[
   // data table
   const xs = tableX || series[0].pts.map(p=>p[0]);
   const val = (se, x) => { const p = se.pts.find(q=>q[0]===x); if (p) return p[1]; // linear interp
-    const a = se.pts; for (let i=0;i<a.length-1;i++) if (x>=a[i][0]&&x<=a[i+1][0]) return n1(a[i][1]+(a[i+1][1]-a[i][1])*(x-a[i][0])/(a[i+1][0]-a[i][0])); return '-'; };
+    const a = se.pts; for (let i=0;i<a.length-1;i++) if (x>=a[i][0]&&x<=a[i+1][0]) return Math.round((a[i][1]+(a[i+1][1]-a[i][1])*(x-a[i][0])/(a[i+1][0]-a[i][0]))*1000)/1000; return '-'; };
   const tblh = tbl ? `<details>\n<summary>그래프 값을 표로 보기</summary>\n${tbl}\n</details>\n` : `<details>\n<summary>그래프 값을 표로 보기</summary>\n<table><thead><tr><th>${esc(xl)}</th>${xs.map(x=>`<th>${esc(f(x,xfmt))}</th>`).join('')}</tr></thead><tbody>\n` +
-    series.map(se=>`<tr><th>${esc(se.name)}</th>${xs.map(x=>`<td>${val(se,x)}</td>`).join('')}</tr>`).join('\n') + `\n</tbody></table>\n</details>\n`;
+    series.filter(se=>!se.noTable).map(se=>`<tr><th>${esc(se.name)}</th>${xs.map(x=>`<td>${val(se,x)}</td>`).join('')}</tr>`).join('\n') + `\n</tbody></table>\n</details>\n`;
   return fig('graph', title, `<div class="viz-stage viz-plot">\n${s}${leg}${nt}</div>\n${tblh}`.replace(/\n<\/div>\n<details>/,'\n</div>\n<details>'), cap);
 }
 // rings: cross-section. items outer->inner [name, sub]
@@ -166,7 +166,7 @@ export function netSvg({alt, nodes, edges, h=200, w=400}) {
     s += `<line class="g-edge${k==='hi'?' g-edge-hi':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>\n`;
     if (k==='>'||k==='hi>') { const dx=x2-x1, dy=y2-y1, L=Math.hypot(dx,dy), ux=dx/L, uy=dy/L, ex=x2-ux*22, ey=y2-uy*22; s += `<polygon class="g-arrow" points="${n1(ex)},${n1(ey)} ${n1(ex-ux*9-uy*5)},${n1(ey-uy*9+ux*5)} ${n1(ex-ux*9+uy*5)},${n1(ey-uy*9-ux*5)}"/>\n`; } });
   nodes.forEach(([t,x,y,k='']) => {
-    const sh = k==='e' ? `<rect class="g-node" x="${x-34}" y="${y-16}" width="68" height="32" rx="4"/>`
+    const sh = k==='e' ? (() => { const w = Math.max(68, [...String(t)].length * 9 + 16); return `<rect class="g-node" x="${x-w/2}" y="${y-16}" width="${w}" height="32" rx="4"/>`; })()
       : k==='a' ? `<ellipse class="g-node" cx="${x}" cy="${y}" rx="30" ry="15"/>`
       : k==='d' ? `<polygon class="g-node" points="${x},${y-20} ${x+36},${y} ${x},${y+20} ${x-36},${y}"/>`
       : k==='sq' ? `<rect class="g-node" x="${x-16}" y="${y-16}" width="32" height="32" rx="4"/>`

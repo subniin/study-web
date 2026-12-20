@@ -20,7 +20,7 @@ sources:
 
 <div class="callout callout--def" data-label="정의">
 
-<mark>****집합(set)****</mark>은 명확한 기준을 만족하는 서로 다른 대상들의 모임이며, 원소의 순서와 중복은 무시한다. 유한집합 $A$의 원소 개수를 **기수(cardinality)**라 하며 $|A|$로 쓴다.
+<mark>**집합(set)**</mark>은 명확한 기준을 만족하는 서로 다른 대상들의 모임이며, 원소의 순서와 중복은 무시한다. 유한집합 $A$의 원소 개수를 **기수(cardinality)**라 하며 $|A|$로 쓴다.
 
 </div>
 
