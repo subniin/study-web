@@ -20,7 +20,9 @@ sources:
 
 ### <mark>경사</mark> 하강의 <mark>어려움</mark>
 
-안개 낀 계곡을 걸어 내려가는 사람을 생각해 보자. 발밑 경사만 보고 내려가는데, 계곡이 좁고 긴 협곡 모양이라면 가파른 양쪽 벽에서 튕겨 다니며(지그재그) 협곡을 따라가는 진짜 방향으로는 느리게 간다. 평평한 고원에서는 경사가 거의 없어 걸음이 멈추고, 말안장 모양 지점에서는 어느 방향은 오르막이고 다른 방향은 내리막이라 헷갈린다. 이 세 상황(지그재그, 평탄 구간, 안장점)이 최적화기를 개선하려는 동기다.
+안개 낀 계곡을 걸어 내려가는 사람을 생각해 보자. 발밑 경사만 보고 내려가는데, 계곡이 좁고 긴 협곡 모양이라면 가파른 양쪽 벽에서 튕겨 다니며(지그재그) 협곡을 따라가는 진짜 방향으로는 느리게 간다. 평평한 고원에서는 경사가 거의 없어 걸음이 멈추고, 말안장 모양 지점에서는 어느 방향은 오르막이고 다른 방향은 내리막이라 헷갈린다.
+
+이 세 상황(지그재그, 평탄 구간, 안장점)이 최적화기를 개선하려는 동기다.
 
 $\boldsymbol{\theta}\leftarrow\boldsymbol{\theta}-\eta\nabla L(\boldsymbol{\theta})$에서 학습률 $\eta$가 너무 작으면 수렴이 느리고 너무 크면 발산하거나 진동한다. 학습 초반에는 크게, 뒤로 갈수록 작게 줄이는 학습률 감쇠가 흔한 절충이다. 깊은 망의 손실은 국소 최소, 안장점, 평평한 구간, 방향마다 곡률이 다른 골짜기가 뒤섞인 비볼록 지형이다. 모든 파라미터에 같은 $\eta$를 쓰면 어떤 방향은 부드럽게 수렴하고 다른 방향은 진동하거나 발산한다.
 
@@ -30,7 +32,13 @@ $\boldsymbol{\theta}\leftarrow\boldsymbol{\theta}-\eta\nabla L(\boldsymbol{\thet
 
 ### 모멘텀과 NAG
 
-<mark>모멘텀</mark>은 눈덩이를 굴리는 것과 비슷하다. 눈덩이가 내리막에서 구르면 속도가 쌓이고, 작은 요철은 관성으로 넘어간다. $\gamma = 0.9$는 직전 속도의 90%를 유지한다는 뜻이다. 일정한 기울기 $g$가 계속되면 속도가 $\eta g(1 + \gamma + \gamma^2 + \cdots) = \eta g/(1-\gamma)$로 수렴해 일반 SGD의 $10$배 걸음이 된다. 반대로 기울기 부호가 번갈아 바뀌는 협곡의 좁은 방향에서는 서로 상쇄되어 진동이 줄어든다.
+<div class="callout callout--def" data-label="정의">
+
+<mark>**모멘텀**</mark>은 눈덩이를 굴리는 것과 비슷하다. 눈덩이가 내리막에서 구르면 속도가 쌓이고, 작은 요철은 관성으로 넘어간다. $\gamma = 0.9$는 직전 속도의 90%를 유지한다는 뜻이다.
+
+</div>
+
+일정한 기울기 $g$가 계속되면 속도가 $\eta g(1 + \gamma + \gamma^2 + \cdots) = \eta g/(1-\gamma)$로 수렴해 일반 SGD의 $10$배 걸음이 된다. 반대로 기울기 부호가 번갈아 바뀌는 협곡의 좁은 방향에서는 서로 상쇄되어 진동이 줄어든다.
 
 모멘텀은 과거 걸음의 이동 평균을 유지해 관성을 준다.
 
@@ -44,7 +52,39 @@ $$
 
 파라미터마다 필요한 걸음이 다르므로 기울기 크기에 반비례하게 학습률을 조절한다. RMSProp은 기울기 제곱의 이동 평균 $\mathbf{s}_t = \beta\mathbf{s}_{t-1} + (1-\beta)\mathbf{g}_t^2$을 쓰고 갱신은
 
-![최적화 알고리즘 계보(SGD -> Momentum/NAG, AdaGrad -> RMSProp -> Adam) 비교](../../../assets/chapters/deep-learning/09-optimizer.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. 좁은 골짜기에서 SGD와 Momentum의 경로 (모식도)</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">SGD는 위아래로 진동하며 가고 Momentum은 부드럽게 최솟값으로 간다</title>
+<desc id="v1-d">손실이 w2 방향으로 훨씬 가파른 골짜기에서 SGD는 w2 부호를 바꾸며 크게 진동하고 w1 방향으로 천천히 간다. Momentum은 진동 폭이 작고 w1 방향으로 더 멀리 나아간다.</desc>
+<line class="g-grid" x1="40" y1="199.3" x2="388" y2="199.3"/>
+<line class="g-grid" x1="40" y1="116" x2="388" y2="116"/>
+<line class="g-grid" x1="40" y1="32.7" x2="388" y2="32.7"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<polyline class="g-s2" points="74.8,32.7 92.9,188.5 110.3,51.8 125.6,171.8 140.2,66.8 153.4,158.5 166,78.5 177.1,148.5 187.6,87.7 197.3,141 206.3,94.3 215.4,135.2 223,99.3 230,131 236.3,103.5"/>
+<polyline class="g-s1" points="74.8,32.7 82.5,95.2 92.9,141.8 104.7,146 117.3,125.2 129.8,108.5 141.6,105.2 152.8,111.8 163.2,118.5 172.9,119.3 182.7,117.7 191,115.2 199.4,114.3 207,115.2 214,116"/>
+<text class="g-tick" x="34" y="203.3" text-anchor="end">-1</text>
+<text class="g-tick" x="34" y="120" text-anchor="end">0</text>
+<text class="g-tick" x="34" y="36.7" text-anchor="end">1</text>
+<text class="g-tick" x="40" y="236" text-anchor="middle">-4</text>
+<text class="g-tick" x="179.2" y="236" text-anchor="middle">-2</text>
+<text class="g-tick" x="318.4" y="236" text-anchor="middle">0</text>
+<text class="g-label" x="46" y="10">w2</text>
+<text class="g-label" x="388" y="254" text-anchor="end">w1</text>
+</svg>
+<ul class="viz-legend">
+<li><i class="s2"></i>SGD</li>
+<li><i class=""></i>Momentum</li>
+</ul>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>스텝</th><th>SGD (w1, w2)</th><th>Momentum (w1, w2)</th></tr></thead><tbody><tr><th>0</th><td>-3.5, 1</td><td>-3.5, 1</td></tr><tr><th>1</th><td>-3.24, -0.87</td><td>-3.39, 0.25</td></tr><tr><th>2</th><td>-2.99, 0.77</td><td>-3.24, -0.31</td></tr><tr><th>3</th><td>-2.77, -0.67</td><td>-3.07, -0.36</td></tr><tr><th>4</th><td>-2.56, 0.59</td><td>-2.89, -0.11</td></tr><tr><th>5</th><td>-2.37, -0.51</td><td>-2.71, 0.09</td></tr><tr><th>6</th><td>-2.19, 0.45</td><td>-2.54, 0.13</td></tr></tbody></table>
+</details>
+
+<figcaption>손실 f = ½(w1² + 25·w2²)에서 같은 출발점(−3.5, 1)에서 14스텝 돌린 결과다(SGD 학습률 0.075, Momentum 학습률 0.03, β 0.5). Momentum은 이전 방향을 누적해 진동을 줄인다. RMSProp과 Adam은 파라미터마다 학습률을 조절한다.</figcaption>
+</figure>
 
 $$
 \boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \frac{\eta}{\sqrt{\mathbf{s}_t} + \varepsilon}\,\mathbf{g}_t
@@ -151,6 +191,8 @@ $f(w_1, w_2) = w_1^2 + 10 w_2^2$를 시작점 $(4, 1)$, $\eta = 0.1$로 SGD 최�
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>Adam 편향 보정 누락</mark>**: 초기 단계에서 $\mathbf{m}, \mathbf{v}$는 0쪽으로 치우쳐 있다. 보정 없이는 첫 걸음이 지나치게 작다.
 - **<mark>모멘텀의 부호</mark>**: 관성은 이전 걸음 방향을 유지하는 항이다. 기울기와 반대 방향을 더하는 것이 아니다.
 - **<mark>적응형이면 항상 더 좋다는 오해</mark>**: 문제에 따라 모멘텀 SGD가 더 잘 일반화하기도 한다.
@@ -158,6 +200,8 @@ $f(w_1, w_2) = w_1^2 + 10 w_2^2$를 시작점 $(4, 1)$, $\eta = 0.1$로 SGD 최�
 - **학습률 감쇠와 적응형의 중복 오해**: 적응형 최적화기에도 학습률 스케줄은 여전히 쓴다.
 - **모멘텀 $\gamma$의 의미**: $\gamma$가 클수록 과거를 더 오래 기억한다. 1에 가까우면 거의 멈추지 않고 진동한다.
 - **Adam의 첫 걸음**: 보정 때문에 기울기 크기와 상관없이 약 $\eta$ 크기다. 기울기가 크다고 첫 걸음이 크지 않다.
+
+</div>
 
 <aside class="supplement">
 

@@ -22,7 +22,9 @@ sources:
 
 ### 텐서와 <mark>연산</mark>
 
-스칼라, 벡터, 행렬, 텐서를 쓰는 실제 이유는 "배치 계산"이다. 이미지 한 장은 높이, 너비, 채널의 3차원 텐서이고, 미니배치 32장을 묶으면 4차원 텐서 $(32, C, H, W)$가 된다. 이렇게 묶으면 한 번의 행렬 곱으로 32개 표본을 동시에 처리해 GPU가 효율적으로 일한다. 그래서 모양(shape)을 항상 적어 두고 연산마다 모양이 맞는지 확인하는 것이 딥러닝 디버깅의 기본이다.
+스칼라, 벡터, 행렬, 텐서를 쓰는 실제 이유는 "배치 계산"이다. 이미지 한 장은 높이, 너비, 채널의 3차원 텐서이고, 미니배치 32장을 묶으면 4차원 텐서 $(32, C, H, W)$가 된다. 이렇게 묶으면 한 번의 행렬 곱으로 32개 표본을 동시에 처리해 GPU가 효율적으로 일한다.
+
+그래서 모양(shape)을 항상 적어 두고 연산마다 모양이 맞는지 확인하는 것이 딥러닝 디버깅의 기본이다.
 
 - 스칼라는 0차원 수 $x \in \mathbb{R}$, 벡터는 1차원 배열 $\mathbf{x} \in \mathbb{R}^n$, 행렬은 2차원 배열 $\mathbf{A} \in \mathbb{R}^{m \times n}$이다. 차원이 더 높은 배열은 모두 텐서라 부르고, PyTorch의 `torch.tensor`가 이 모두를 한 자료형으로 다룬다.
 - 노름은 벡터의 크기를 재는 도구다. $\ell_1$은 절댓값의 합, $\ell_2$는 제곱합의 제곱근, $\ell_\infty$는 가장 큰 성분의 절댓값이다.
@@ -35,7 +37,46 @@ sources:
 | 3차원 텐서 | 3 | | 이미지 한 장(채널, 높이, 너비) |
 | 4차원 텐서 | 4 | | 이미지 미니배치 |
 
-![딥러닝 수학 기초: 텐서 차원(스칼라~4D), 내적/코사인 유사도, 기울기(Gradient)와 교차 엔트로피](../../../assets/chapters/deep-learning/02-math.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. f(x) = x²와 x=2에서의 기울기</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">x 제곱 곡선과 x가 2인 점의 접선</title>
+<desc id="v1-d">f(x)=x² 곡선 위의 x=2, f=4인 점에서 접선의 기울기는 4다. 기울기가 양수이면 x를 줄이는 쪽(왼쪽)으로 가야 값이 작아진다.</desc>
+<line class="g-grid" x1="40" y1="216" x2="388" y2="216"/>
+<line class="g-grid" x1="40" y1="104.9" x2="388" y2="104.9"/>
+<line class="g-grid" x1="40" y1="16" x2="388" y2="16"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<polyline class="g-s1" points="40,16 45.8,29.1 51.6,41.8 57.4,54 63.2,65.8 69,77.1 74.8,88 80.6,98.4 86.4,108.4 92.2,118 98,127.1 103.8,135.8 109.6,144 115.4,151.8 121.2,159.1 127,166 132.8,172.4 138.6,178.4 144.4,184 150.2,189.1 156,193.8 161.8,198 167.6,201.8 173.4,205.1 179.2,208 185,210.4 190.8,212.4 196.6,214 202.4,215.1 208.2,215.8 214,216 219.8,215.8 225.6,215.1 231.4,214 237.2,212.4 243,210.4 248.8,208 254.6,205.1 260.4,201.8 266.2,198 272,193.8 277.8,189.1 283.6,184 289.4,178.4 295.2,172.4 301,166 306.8,159.1 312.6,151.8 318.4,144 324.2,135.8 330,127.1 335.8,118 341.6,108.4 347.4,98.4 353.2,88 359,77.1 364.8,65.8 370.6,54 376.4,41.8 382.2,29.1 388,16"/>
+<polyline class="g-s2" points="272,216 388,38.2"/>
+<g class="g-mark"><circle cx="330" cy="127.1" r="9"/><text x="330" y="127.1">1</text></g>
+<text class="g-tick" x="34" y="220" text-anchor="end">0</text>
+<text class="g-tick" x="34" y="108.9" text-anchor="end">5</text>
+<text class="g-tick" x="34" y="20" text-anchor="end">9</text>
+<text class="g-tick" x="40" y="236" text-anchor="middle">-3</text>
+<text class="g-tick" x="214" y="236" text-anchor="middle">0</text>
+<text class="g-tick" x="388" y="236" text-anchor="middle">3</text>
+<text class="g-label" x="46" y="10">f(x)</text>
+<text class="g-label" x="388" y="254" text-anchor="end">x</text>
+</svg>
+<ul class="viz-legend">
+<li><i class=""></i>f(x) = x²</li>
+<li><i class="s2"></i>x=2의 접선 (기울기 4)</li>
+</ul>
+<ol class="viz-notes">
+<li><b>1</b><span>기울기 f′(2) = 4. 기울기의 반대 방향으로 가면 값이 줄어든다.</span></li>
+</ol>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>x</th><th>-3</th><th>-2</th><th>0</th><th>2</th><th>3</th></tr></thead><tbody>
+<tr><th>f(x) = x²</th><td>9</td><td>4</td><td>0</td><td>4</td><td>9</td></tr>
+<tr><th>x=2의 접선 (기울기 4)</th><td>-</td><td>-</td><td>-</td><td>4</td><td>8</td></tr>
+</tbody></table>
+</details>
+
+<figcaption>다변수 함수에서는 기울기가 벡터(∇f)이고, 등고선에 수직이며 가장 가파르게 오르는 방향을 가리킨다.</figcaption>
+</figure>
 
 $$
 \|\mathbf{x}\|_1 = \sum_i |x_i|, \qquad \|\mathbf{x}\|_2 = \sqrt{\sum_i x_i^2}, \qquad \|\mathbf{x}\|_\infty = \max_i |x_i|
@@ -138,12 +179,16 @@ $f(x) = x^2 - 4x$에서 $x = 3$일 때 기울기를 구하고 한 걸음 이동�
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>기울기 방향</mark>**: 기울기는 함수가 증가하는 방향이다. 손실을 줄이려면 $-\nabla f$로 움직인다. 부호를 빼먹는 실수가 가장 흔하다.
 - **<mark>행렬 곱의 차원</mark>**: $\mathbf{A}\mathbf{B}$가 정의되는 조건은 $\mathbf{A}$의 열 수와 $\mathbf{B}$의 행 수가 같은 것이다. 순서를 바꾸면 결과도, 정의 여부도 달라진다.
 - **<mark>주변 확률과 조건부 확률 혼동</mark>**: $P(A,B)/P(B)$는 주변 확률이 아니라 $P(A \mid B)$이다.
 - **<mark>기울기 정의역</mark>**: $f:\mathbb{R}^M \to \mathbb{R}$의 기울기는 $\mathbb{R}^M \to \mathbb{R}^M$ 함수다. 스칼라가 아니다.
 - **엔트로피의 로그 밑**: 밑이 2이면 비트, 자연로그이면 냇(nat)이다. 문제에서 지정한 밑을 쓴다.
 - **베이즈 규칙의 분모**: $P(B)$를 따로 주지 않으면 주변화로 직접 구해야 한다. 분자만 보고 확률이라 단정하지 않는다.
+
+</div>
 
 <aside class="supplement">
 

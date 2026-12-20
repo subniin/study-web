@@ -20,9 +20,15 @@ sources:
 
 ### 퍼셉트론
 
-가중치 벡터 $\boldsymbol{\omega}$의 기하학적 의미를 알면 학습 규칙이 자연스럽다. <mark>결정 경계</mark>는 $\boldsymbol{\omega}^\top\mathbf{x} = 0$을 만족하는 점들의 집합(2차원이면 직선)이고, $\boldsymbol{\omega}$는 이 경계에 수직이며 "+1 쪽"을 가리킨다. $y = +1$인 점이 오분류되어 경계 반대편에 있으면 $\boldsymbol{\omega}$에 $\mathbf{x}$를 더해 $\boldsymbol{\omega}$가 그 점 쪽으로 돌아가고, 다음번에는 점수가 커진다. $y = -1$인 점이면 $\mathbf{x}$를 빼서 그 점에서 멀어지게 한다. 맞게 분류된 점은 건드리지 않아 이미 맞힌 것을 망가뜨리지 않는다.
+가중치 벡터 $\boldsymbol{\omega}$의 기하학적 의미를 알면 학습 규칙이 자연스럽다. <mark>결정 경계</mark>는 $\boldsymbol{\omega}^\top\mathbf{x} = 0$을 만족하는 점들의 집합(2차원이면 직선)이고, $\boldsymbol{\omega}$는 이 경계에 수직이며 "+1 쪽"을 가리킨다.
 
-<mark>퍼셉트론</mark>은 입력의 가중합이 임계값 이상이면 $+1$, 아니면 $-1$을 내는 인공 뉴런이다. 편향을 $x_0 = 1$, $\omega_0 = -\delta$로 흡수하면 다음과 같다.
+$y = +1$인 점이 오분류되어 경계 반대편에 있으면 $\boldsymbol{\omega}$에 $\mathbf{x}$를 더해 $\boldsymbol{\omega}$가 그 점 쪽으로 돌아가고, 다음번에는 점수가 커진다. $y = -1$인 점이면 $\mathbf{x}$를 빼서 그 점에서 멀어지게 한다. 맞게 분류된 점은 건드리지 않아 이미 맞힌 것을 망가뜨리지 않는다.
+
+<div class="callout callout--def" data-label="정의">
+
+<mark>**퍼셉트론**</mark>은 입력의 가중합이 임계값 이상이면 $+1$, 아니면 $-1$을 내는 인공 뉴런이다. 편향을 $x_0 = 1$, $\omega_0 = -\delta$로 흡수하면 다음과 같다.
+
+</div>
 
 $$
 \hat{y} = \operatorname{sign}(\boldsymbol{\omega}^\top \mathbf{x})
@@ -54,11 +60,43 @@ AND, OR, NAND는 모두 직선 하나로 가를 수 있다. XOR는 NAND, OR, AND
 
 직선 하나로 나눌 수 있는 문제만 풀 수 있다는 것이 한계다. XOR는 $(0,1), (1,0)$이 한 쪽, $(0,0), (1,1)$이 다른 쪽이라 직선 하나로 나눌 수 없다. 직선이 두 개 필요하므로 퍼셉트론을 층으로 쌓은 다층 퍼셉트론(MLP)이 필요하다.
 
-![단층 퍼셉트론의 XOR 선형 분리 한계와 은닉층을 추가한 얕은 신경망(Shallow NN) 구조](../../../assets/chapters/deep-learning/04-perceptron-shallow-nn.svg)
+<figure class="viz" data-viz="net">
+<p class="viz-title">그림. 얕은 신경망의 층 구조</p>
+<div class="viz-stage">
+<div class="viz-net"><svg viewBox="0 0 400 190" role="img" aria-label="입력 2개, 은닉 3개, 출력 1개로 이어진 얕은 신경망" focusable="false">
+<line class="g-edge" x1="40" y1="67" x2="200" y2="50"/>
+<line class="g-edge" x1="40" y1="67" x2="200" y2="84"/>
+<line class="g-edge" x1="40" y1="67" x2="200" y2="118"/>
+<line class="g-edge" x1="40" y1="101" x2="200" y2="50"/>
+<line class="g-edge" x1="40" y1="101" x2="200" y2="84"/>
+<line class="g-edge" x1="40" y1="101" x2="200" y2="118"/>
+<line class="g-edge" x1="200" y1="50" x2="360" y2="84"/>
+<line class="g-edge" x1="200" y1="84" x2="360" y2="84"/>
+<line class="g-edge" x1="200" y1="118" x2="360" y2="84"/>
+<circle class="g-node g-node-hi" cx="40" cy="67" r="17"/>
+<circle class="g-node g-node-hi" cx="40" cy="101" r="17"/>
+<circle class="g-node" cx="200" cy="50" r="17"/>
+<circle class="g-node" cx="200" cy="84" r="17"/>
+<circle class="g-node" cx="200" cy="118" r="17"/>
+<circle class="g-node" cx="360" cy="84" r="17"/>
+<text class="g-tick" x="40" y="176" text-anchor="middle">입력</text><text class="g-tick" x="200" y="176" text-anchor="middle">은닉</text><text class="g-tick" x="360" y="176" text-anchor="middle">출력</text></svg></div>
+</div>
+<figcaption>은닉층이 입력을 비선형으로 바꿔 주면 직선 하나로 못 가르던 문제도 나눌 수 있다.</figcaption>
+</figure>
+
+<figure class="viz" data-viz="table">
+<p class="viz-title">그림. XOR 진리표</p>
+<div class="viz-stage">
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>x1</th><th>x2</th><th>y</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+</div>
+<figcaption>(0,1), (1,0)을 1로, (0,0), (1,1)을 0으로 가르려면 직선 하나로는 안 된다. 단층 퍼셉트론은 선형 결정 경계 하나만 표현하므로 XOR를 풀지 못한다.</figcaption>
+</figure>
 
 ### 얕은 신경망
 
-얕은 신경망을 "접힌 직선"으로 이해하자. ReLU 유닛 하나 $\max(0, \theta_{d0} + \theta_{d1}x)$는 한쪽은 평평하고 다른 쪽은 직선인 꺾인 함수다. $\phi_d$를 곱하면 꺾인 선의 기울기와 방향이 바뀐다. 이런 꺾인 선 $D$개를 더하면 꺾이는 점이 $D$개인 구간별 직선이 된다. 유닛 수가 늘수록 더 잘게 꺾여 곡선에 가까운 모양을 흉내 낼 수 있다. 이것이 보편 근사 정리의 직관이다.
+얕은 신경망을 "접힌 직선"으로 이해하자. ReLU 유닛 하나 $\max(0, \theta_{d0} + \theta_{d1}x)$는 한쪽은 평평하고 다른 쪽은 직선인 꺾인 함수다. $\phi_d$를 곱하면 꺾인 선의 기울기와 방향이 바뀐다. 이런 꺾인 선 $D$개를 더하면 꺾이는 점이 $D$개인 구간별 직선이 된다.
+
+유닛 수가 늘수록 더 잘게 꺾여 곡선에 가까운 모양을 흉내 낼 수 있다. 이것이 보편 근사 정리의 직관이다.
 
 은닉층 하나, 활성화 함수 $a(\cdot)$(예: ReLU $=\max(0,z)$)를 쓰는 네트워크는 네 단계로 계산한다.
 
@@ -141,12 +179,16 @@ ReLU를 쓰면 출력은 꺾이는 점(joint)이 최대 $D$개인 구간별 선�
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>정답 표본에서도 갱신</mark>**: 퍼셉트론은 오분류일 때만 갱신한다. 맞은 표본에서는 가중치가 변하지 않는다.
 - **<mark>초기 점수 0 처리</mark>**: $\ge 0 \to +1$ 규칙이면 $y=-1$인 표본이 첫 점수에서 오분류된다. 규칙을 먼저 확인한다.
 - **<mark>XOR 가능 여부</mark>**: 단일 퍼셉트론은 XOR를 표현하지 못하지만 은닉층 하나면 가능하다.
 - **<mark>구간 수 착각</mark>**: joint가 3개이면 선형 구간은 4개다. ReLU를 Leaky ReLU로 바꿔도 joint 위치와 구간 수는 같고, 평평하던 구간이 작은 기울기를 갖게 될 뿐이다.
 - **퍼셉트론 수렴 보장의 조건**: 데이터가 선형 분리 가능할 때만 유한 번 안에 수렴한다. XOR처럼 분리 불가능한 데이터에서는 갱신이 영원히 계속된다.
 - **은닉층이 있으면 무조건 비선형**: 활성화 함수가 선형이면 은닉층이 있어도 하나의 선형 함수가 된다.
+
+</div>
 
 <aside class="supplement">
 

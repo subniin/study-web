@@ -20,11 +20,21 @@ sources:
 
 ### 왜 역전파인가
 
-역전파가 없다면 기울기를 어떻게 구했을까? 가장 단순한 방법은 수치 미분이다. 파라미터 하나를 아주 조금($\epsilon$) 바꿔 손실이 얼마나 변하는지 재는 것이다. 파라미터가 $P$개이면 순전파를 $P$번 더 해야 한다. 파라미터가 100만 개이면 한 번의 갱신을 위해 순전파를 100만 번 하는 셈이라 불가능하다. <mark>역전파</mark>는 순전파 한 번과 역전파 한 번, 즉 순전파의 두세 배 비용으로 모든 파라미터의 기울기를 한꺼번에 구한다. 이 효율 덕분에 수십억 파라미터 모델의 학습이 가능해졌다.
+역전파가 없다면 기울기를 어떻게 구했을까? 가장 단순한 방법은 수치 미분이다. 파라미터 하나를 아주 조금($\epsilon$) 바꿔 손실이 얼마나 변하는지 재는 것이다. 파라미터가 $P$개이면 순전파를 $P$번 더 해야 한다. 파라미터가 100만 개이면 한 번의 갱신을 위해 순전파를 100만 번 하는 셈이라 불가능하다.
 
-학습은 순전파로 손실을 계산하고, 역전파로 기울기를 구한 뒤, 파라미터를 갱신하는 순환이다. 파라미터 수가 수백만이면 파라미터마다 손실 전체를 따로 미분할 수 없다. 역전파는 큰 함수를 한꺼번에 미분하는 대신 각 노드의 지역 기울기를 구하고, 연쇄 법칙으로 출력에서 입력 쪽으로 곱해 나간다. 순전파에서 저장해 둔 중간값을 재사용하므로 같은 계산을 반복하지 않는다. 이 알고리즘은 1986년 럼멜하트, 힌턴, 윌리엄스가 정리해 널리 알려졌다.
+<div class="callout callout--def" data-label="정의">
 
-계산 그래프로 예를 들면 $f(x,y,z) = (x+y)z$는 $q = x+y$, $f = qz$로 나뉜다. 순전파에서 $q$를 저장하고, 역전파에서 $\partial f/\partial q = z$, $\partial f/\partial z = q$, $\partial f/\partial x = \partial f/\partial q \cdot \partial q/\partial x = z$를 곱한다.
+<mark>**역전파**</mark>는 순전파 한 번과 역전파 한 번, 즉 순전파의 두세 배 비용으로 모든 파라미터의 기울기를 한꺼번에 구한다. 이 효율 덕분에 수십억 파라미터 모델의 학습이 가능해졌다.
+
+</div>
+
+학습은 순전파로 손실을 계산하고, 역전파로 기울기를 구한 뒤, 파라미터를 갱신하는 순환이다. 파라미터 수가 수백만이면 파라미터마다 손실 전체를 따로 미분할 수 없다. 역전파는 큰 함수를 한꺼번에 미분하는 대신 각 노드의 지역 기울기를 구하고, 연쇄 법칙으로 출력에서 입력 쪽으로 곱해 나간다.
+
+순전파에서 저장해 둔 중간값을 재사용하므로 같은 계산을 반복하지 않는다. 이 알고리즘은 1986년 럼멜하트, 힌턴, 윌리엄스가 정리해 널리 알려졌다.
+
+계산 그래프로 예를 들면 $f(x,y,z) = (x+y)z$는 $q = x+y$, $f = qz$로 나뉜다.
+
+순전파에서 $q$를 저장하고, 역전파에서 $\partial f/\partial q = z$, $\partial f/\partial z = q$, $\partial f/\partial x = \partial f/\partial q \cdot \partial q/\partial x = z$를 곱한다.
 
 기본 연산 노드(게이트)가 기울기를 어떻게 흘려보내는지 알아 두면 복잡한 그래프도 읽을 수 있다.
 
@@ -47,9 +57,33 @@ sources:
 2. 이전 층으로 보내는 기울기: $\boldsymbol{\Omega}_k^\top\,\partial\ell/\partial\mathbf{f}_k$는 $(D_k\times D_{k+1})(D_{k+1}) = D_k$다. 순전파에서 $\boldsymbol{\Omega}_k$로 보낸 신호를 같은 가중치로 거꾸로 모으는 것이다.
 3. 그다음 $a'$를 원소별로 곱해 활성화 함수의 접힘을 반영한다.
 
-층별 선형 결합을 $\mathbf{f}_k = \boldsymbol{\beta}_k + \boldsymbol{\Omega}_k\mathbf{h}_k$, 활성화 $\mathbf{h}_{k+1} = a[\mathbf{f}_k]$라 하고 손실을 $\ell$이라 하자. 마지막 층에서 시작해 $\partial \ell/\partial \mathbf{f}_K$를 구한 다음 $k = K, K-1, \dots, 0$ 순으로 다음 세 식을 쓴다.
+층별 선형 결합을 $\mathbf{f}_k = \boldsymbol{\beta}_k + \boldsymbol{\Omega}_k\mathbf{h}_k$, 활성화 $\mathbf{h}_{k+1} = a[\mathbf{f}_k]$라 하고 손실을 $\ell$이라 하자.
 
-![역전파(Backpropagation) 순전파 캐시 저장과 연쇄 법칙 기반 역방향 기울기 전파 흐름](../../../assets/chapters/deep-learning/07-backprop.svg)
+마지막 층에서 시작해 $\partial \ell/\partial \mathbf{f}_K$를 구한 다음 $k = K, K-1, \dots, 0$ 순으로 다음 세 식을 쓴다.
+
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. 역전파: 저장하고 거슬러 올라간다</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>순전파와 캐시</h4>
+<ol class="viz-flow"><li><b>z = Wx + b</b></li><li><b>h = a(z)</b><span>z, h 저장</span></li><li><b>ŷ</b></li></ol>
+<p>층마다 계산하면서 중간값 z와 h를 저장해 둔다.</p>
+</li>
+<li>
+<h4>손실</h4>
+<ol class="viz-flow"><li><b>L(y, ŷ)</b><span>스칼라</span></li><li><b>∂L/∂ŷ</b><span>역전파의 시작</span></li></ol>
+<p>출력과 정답으로 손실 L을 구하고, ŷ에 대한 미분에서 출발한다.</p>
+</li>
+<li>
+<h4>연쇄 법칙으로 거슬러</h4>
+<ol class="viz-flow"><li><b>∂L/∂z</b></li><li><b>∂L/∂W, ∂L/∂b</b></li><li><b>∂L/∂h (이전 층)</b></li></ol>
+<p>뒤층에서 앞층으로, 층마다 저장한 값으로 기울기를 구한다.</p>
+</li>
+</ol>
+</div>
+<figcaption>순전파 값을 저장하는 만큼 메모리를 쓰고, 그 대가로 모든 파라미터의 기울기를 한 번의 역방향 계산으로 얻는다.</figcaption>
+</figure>
 
 $$
 \frac{\partial \ell}{\partial \boldsymbol{\beta}_k} = \frac{\partial \ell}{\partial \mathbf{f}_k}, \qquad
@@ -164,12 +198,16 @@ $f = w\cdot x + w\cdot y$에서 $w = 3$, $x = 2$, $y = 5$이다. 순전파에서
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>순서</mark>**: 역전파는 출력층에서 입력층 쪽으로 진행한다. 순서를 거꾸로 하면 이미 계산한 값을 재사용할 수 없다.
 - **<mark>활성화 도함수 누락</mark>**: $\boldsymbol{\Omega}_k^\top \partial\ell/\partial\mathbf{f}_k$만 쓰고 $a'$를 곱하지 않는 실수가 많다.
 - **<mark>저장값 없이 계산</mark>**: $\partial\ell/\partial\boldsymbol{\Omega}_k$에는 순전파 활성값이 필요하다. 어떤 값을 저장해야 하는지 말할 수 있어야 한다.
 - **<mark>ReLU 경계</mark>**: $z=0$에서는 미분이 정의되지 않으므로 구현은 0 또는 1 중 하나로 약속한다.
 - **분기 지점의 기울기**: 한 값이 여러 곳에서 쓰이면 기울기를 평균이 아니라 합한다.
 - **역전파를 "오차를 거꾸로 흘려보내는 것"으로만 이해**: 정확히는 손실의 각 값에 대한 민감도(편미분)를 연쇄 법칙으로 곱해 전파하는 것이다. 값이 아니라 기울기가 흐른다.
+
+</div>
 
 <aside class="supplement">
 

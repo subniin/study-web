@@ -19,7 +19,9 @@ sources:
 
 ### 얕은 망에서 깊은 망으로
 
-종이접기가 좋은 비유다. 종이를 한 번 접으면 겹이 2장, 두 번 접으면 4장, 열 번 접으면 1,024장이다. 접는 횟수는 선형으로 늘었는데 겹의 수는 지수로 늘었다. 이 종이를 펴서 한 번 칼로 자르면 접은 횟수에 따라 지수적으로 많은 자국이 생긴다. 깊은 ReLU 망의 층 하나는 이 "접기"에 해당한다. 앞 층이 만든 접힘 위에 다음 층이 또 접으므로, 층을 더하는 대가는 더하기인데 효과는 곱하기로 나타난다. 같은 수의 접힘 장치(유닛)를 한 층에 늘어놓으면 접힘은 한 번에 그친다.
+종이접기가 좋은 비유다. 종이를 한 번 접으면 겹이 2장, 두 번 접으면 4장, 열 번 접으면 1,024장이다. 접는 횟수는 선형으로 늘었는데 겹의 수는 지수로 늘었다. 이 종이를 펴서 한 번 칼로 자르면 접은 횟수에 따라 지수적으로 많은 자국이 생긴다. 깊은 ReLU 망의 층 하나는 이 "접기"에 해당한다.
+
+앞 층이 만든 접힘 위에 다음 층이 또 접으므로, 층을 더하는 대가는 더하기인데 효과는 곱하기로 나타난다. 같은 수의 접힘 장치(유닛)를 한 층에 늘어놓으면 접힘은 한 번에 그친다.
 
 첫 번째 망의 출력을 두 번째 망의 입력으로 넣으면 망 두 개가 합성된다. 첫 망이 입력 공간을 접거나 늘려 놓으면 둘째 망은 그 변형된 공간 위에서 다시 접는다. ReLU를 접힘 장치로 보면 층을 거칠 때마다 이미 만들어진 선형 구간이 다시 쪼개지고 겹쳐지므로, 같은 유닛 수에서 구간 수가 곱셈적으로 늘어난다.
 
@@ -31,7 +33,11 @@ $$
 \mathbf{h}_1 = a[\boldsymbol{\beta}_0 + \boldsymbol{\Omega}_0 \mathbf{x}], \quad \mathbf{h}_{k+1} = a[\boldsymbol{\beta}_k + \boldsymbol{\Omega}_k \mathbf{h}_k], \quad \mathbf{y} = \boldsymbol{\beta}_K + \boldsymbol{\Omega}_K \mathbf{h}_K
 $$
 
-<mark>깊이</mark>는 은닉층 수 $K$, 너비는 층마다의 은닉 유닛 수 $D_k$이며, 둘 다 학습 전에 정하는 하이퍼파라미터다. 학습되는 값은 모든 $\boldsymbol{\beta}_k, \boldsymbol{\Omega}_k$이다. 층 $k$의 파라미터 수는 $D_{k+1}(D_k + 1)$이므로 전체는 이를 모두 더한 값이다.
+<div class="callout callout--def" data-label="정의">
+
+<mark>**깊이**</mark>는 은닉층 수 $K$, 너비는 층마다의 은닉 유닛 수 $D_k$이며, 둘 다 학습 전에 정하는 하이퍼파라미터다. 학습되는 값은 모든 $\boldsymbol{\beta}_k, \boldsymbol{\Omega}_k$이다. 층 $k$의 파라미터 수는 $D_{k+1}(D_k + 1)$이므로 전체는 이를 모두 더한 값이다.
+
+</div>
 
 활성화 함수 없이 선형 층만 쌓으면 $\boldsymbol{\Omega}_1(\boldsymbol{\Omega}_0\mathbf{x})$는 하나의 행렬 $(\boldsymbol{\Omega}_1\boldsymbol{\Omega}_0)\mathbf{x}$와 같아져 깊이가 의미를 잃는다.
 
@@ -61,9 +67,80 @@ $K$개의 은닉층에서 일어나는 계산을 순서대로 적으면 다음�
 | 학습 | 상대적으로 단순 | 기울기 소실, 초기화에 민감(후속 단원) |
 | 이미지 같은 큰 입력 | 파라미터 폭증 | 구조적 층(합성곱)과 결합 |
 
-두 구조 모두 보편 근사 정리를 만족하므로 이론상 표현할 수 있는 함수의 범위는 같다. <mark>차이</mark>는 효율이다. 어떤 함수는 깊은 망이 훨씬 적은 유닛으로 표현한다. ReLU 얕은 망(너비 $D$)의 선형 구간 수는 $O(D)$로 선형 증가하지만, 깊은 망은 층별로 접히며 지수적으로 늘 수 있다. 또한 이미지처럼 입력이 큰 경우에는 완전 연결 층만으로는 감당이 안 되어 구조를 가진 합성곱 망이 필요하다.
+두 구조 모두 보편 근사 정리를 만족하므로 이론상 표현할 수 있는 함수의 범위는 같다. <mark>차이</mark>는 효율이다. 어떤 함수는 깊은 망이 훨씬 적은 유닛으로 표현한다. ReLU 얕은 망(너비 $D$)의 선형 구간 수는 $O(D)$로 선형 증가하지만, 깊은 망은 층별로 접히며 지수적으로 늘 수 있다.
 
-![깊은 신경망(Deep NN) 다층 합성 구조와 같은 파라미터 수에서 얕은 망 대비 지수적 표현력 비교](../../../assets/chapters/deep-learning/05-deep-nn.svg)
+또한 이미지처럼 입력이 큰 경우에는 완전 연결 층만으로는 감당이 안 되어 구조를 가진 합성곱 망이 필요하다.
+
+<figure class="viz" data-viz="net">
+<p class="viz-title">그림. 깊은 신경망</p>
+<div class="viz-stage">
+<div class="viz-net"><svg viewBox="0 0 400 190" role="img" aria-label="입력 3, 은닉 4, 은닉 4, 은닉 3, 출력 2 노드의 깊은 신경망" focusable="false">
+<line class="g-edge" x1="40" y1="50" x2="120" y2="33"/>
+<line class="g-edge" x1="40" y1="50" x2="120" y2="67"/>
+<line class="g-edge" x1="40" y1="50" x2="120" y2="101"/>
+<line class="g-edge" x1="40" y1="50" x2="120" y2="135"/>
+<line class="g-edge" x1="40" y1="84" x2="120" y2="33"/>
+<line class="g-edge" x1="40" y1="84" x2="120" y2="67"/>
+<line class="g-edge" x1="40" y1="84" x2="120" y2="101"/>
+<line class="g-edge" x1="40" y1="84" x2="120" y2="135"/>
+<line class="g-edge" x1="40" y1="118" x2="120" y2="33"/>
+<line class="g-edge" x1="40" y1="118" x2="120" y2="67"/>
+<line class="g-edge" x1="40" y1="118" x2="120" y2="101"/>
+<line class="g-edge" x1="40" y1="118" x2="120" y2="135"/>
+<line class="g-edge" x1="120" y1="33" x2="200" y2="33"/>
+<line class="g-edge" x1="120" y1="33" x2="200" y2="67"/>
+<line class="g-edge" x1="120" y1="33" x2="200" y2="101"/>
+<line class="g-edge" x1="120" y1="33" x2="200" y2="135"/>
+<line class="g-edge" x1="120" y1="67" x2="200" y2="33"/>
+<line class="g-edge" x1="120" y1="67" x2="200" y2="67"/>
+<line class="g-edge" x1="120" y1="67" x2="200" y2="101"/>
+<line class="g-edge" x1="120" y1="67" x2="200" y2="135"/>
+<line class="g-edge" x1="120" y1="101" x2="200" y2="33"/>
+<line class="g-edge" x1="120" y1="101" x2="200" y2="67"/>
+<line class="g-edge" x1="120" y1="101" x2="200" y2="101"/>
+<line class="g-edge" x1="120" y1="101" x2="200" y2="135"/>
+<line class="g-edge" x1="120" y1="135" x2="200" y2="33"/>
+<line class="g-edge" x1="120" y1="135" x2="200" y2="67"/>
+<line class="g-edge" x1="120" y1="135" x2="200" y2="101"/>
+<line class="g-edge" x1="120" y1="135" x2="200" y2="135"/>
+<line class="g-edge" x1="200" y1="33" x2="280" y2="50"/>
+<line class="g-edge" x1="200" y1="33" x2="280" y2="84"/>
+<line class="g-edge" x1="200" y1="33" x2="280" y2="118"/>
+<line class="g-edge" x1="200" y1="67" x2="280" y2="50"/>
+<line class="g-edge" x1="200" y1="67" x2="280" y2="84"/>
+<line class="g-edge" x1="200" y1="67" x2="280" y2="118"/>
+<line class="g-edge" x1="200" y1="101" x2="280" y2="50"/>
+<line class="g-edge" x1="200" y1="101" x2="280" y2="84"/>
+<line class="g-edge" x1="200" y1="101" x2="280" y2="118"/>
+<line class="g-edge" x1="200" y1="135" x2="280" y2="50"/>
+<line class="g-edge" x1="200" y1="135" x2="280" y2="84"/>
+<line class="g-edge" x1="200" y1="135" x2="280" y2="118"/>
+<line class="g-edge" x1="280" y1="50" x2="360" y2="67"/>
+<line class="g-edge" x1="280" y1="50" x2="360" y2="101"/>
+<line class="g-edge" x1="280" y1="84" x2="360" y2="67"/>
+<line class="g-edge" x1="280" y1="84" x2="360" y2="101"/>
+<line class="g-edge" x1="280" y1="118" x2="360" y2="67"/>
+<line class="g-edge" x1="280" y1="118" x2="360" y2="101"/>
+<circle class="g-node g-node-hi" cx="40" cy="50" r="17"/>
+<circle class="g-node g-node-hi" cx="40" cy="84" r="17"/>
+<circle class="g-node g-node-hi" cx="40" cy="118" r="17"/>
+<circle class="g-node" cx="120" cy="33" r="17"/>
+<circle class="g-node" cx="120" cy="67" r="17"/>
+<circle class="g-node" cx="120" cy="101" r="17"/>
+<circle class="g-node" cx="120" cy="135" r="17"/>
+<circle class="g-node" cx="200" cy="33" r="17"/>
+<circle class="g-node" cx="200" cy="67" r="17"/>
+<circle class="g-node" cx="200" cy="101" r="17"/>
+<circle class="g-node" cx="200" cy="135" r="17"/>
+<circle class="g-node" cx="280" cy="50" r="17"/>
+<circle class="g-node" cx="280" cy="84" r="17"/>
+<circle class="g-node" cx="280" cy="118" r="17"/>
+<circle class="g-node" cx="360" cy="67" r="17"/>
+<circle class="g-node" cx="360" cy="101" r="17"/>
+<text class="g-tick" x="40" y="176" text-anchor="middle">입력</text><text class="g-tick" x="120" y="176" text-anchor="middle">은닉1</text><text class="g-tick" x="200" y="176" text-anchor="middle">은닉2</text><text class="g-tick" x="280" y="176" text-anchor="middle">은닉3</text><text class="g-tick" x="360" y="176" text-anchor="middle">출력</text></svg></div>
+</div>
+<figcaption>층마다 h⁽ˡ⁾ = a(W⁽ˡ⁾h⁽ˡ⁻¹⁾ + b⁽ˡ⁾)를 되풀이한다. 같은 노드 수라도 층을 깊게 쌓으면 표현할 수 있는 함수의 복잡도가 지수적으로 늘어난다.</figcaption>
+</figure>
 
 과매개변수화된 깊은 망은 오히려 최적화하기 쉬운 경우가 많고, 현대의 좋은 결과는 대부분 깊은 망에서 나온다.
 
@@ -86,7 +163,9 @@ $K$개의 은닉층에서 일어나는 계산을 순서대로 적으면 다음�
 3. 층 3: $(8+1)\cdot 3 = 27$.
 4. 합계는 $40 + 72 + 27 = 139$개다.
 
-이제 구조가 입력 2, 은닉 2, 출력 1인 작은 망으로 순전파를 따라간다. $\mathbf{x} = (1, 2)^\top$, $\boldsymbol{\Omega}_0 = \begin{pmatrix} 1 & -1 \\ 0.5 & 1 \end{pmatrix}$, $\boldsymbol{\beta}_0 = (0, -1)^\top$, $\boldsymbol{\Omega}_1 = (2,\ 1)$, $\beta_1 = 0.5$, 활성화는 ReLU이다.
+이제 구조가 입력 2, 은닉 2, 출력 1인 작은 망으로 순전파를 따라간다.
+
+$\mathbf{x} = (1, 2)^\top$, $\boldsymbol{\Omega}_0 = \begin{pmatrix} 1 & -1 \\ 0.5 & 1 \end{pmatrix}$, $\boldsymbol{\beta}_0 = (0, -1)^\top$, $\boldsymbol{\Omega}_1 = (2,\ 1)$, $\beta_1 = 0.5$, 활성화는 ReLU이다.
 
 1. 선형 결합: $\boldsymbol{\Omega}_0\mathbf{x} + \boldsymbol{\beta}_0 = (1-2,\ 0.5+2) + (0,-1) = (-1,\ 1.5)$.
 2. ReLU: $\mathbf{h}_1 = (0,\ 1.5)$.
@@ -137,12 +216,16 @@ $[0,1]$ 위의 입력 $x$를 받아 텐트 함수 $T(x) = 2x$ ($x \le 0.5$), $2 
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>편향 누락</mark>**: 층마다 출력 유닛 수만큼의 편향이 더해진다. 가중치만 세면 항상 틀린다.
 - **<mark>행렬 방향</mark>**: $\boldsymbol{\Omega}_k$의 크기는 $D_{k+1}\times D_k$이다. 입력 차원이 열이다.
 - **<mark>마지막 층의 활성화</mark>**: 회귀 출력층에는 보통 활성화를 두지 않는다. 분류에서는 손실 단원에서 다루는 시그모이드나 소프트맥스가 마지막에 온다.
 - **<mark>깊이가 항상 좋다는 오해</mark>**: 데이터가 작거나 학습이 불안정하면 깊을수록 나빠질 수 있다. 이후 단원의 정규화와 잔차 연결이 이 문제를 다룬다.
 - **너비와 깊이의 혼동**: 너비는 한 층의 유닛 수, 깊이는 은닉층의 개수다. 문제에서 "층"이 입력과 출력을 포함하는지 확인한다.
 - **유닛 수와 파라미터 수의 혼동**: 같은 유닛 수라도 층 구조에 따라 파라미터 수가 다르다. 층 사이 연결(행렬) 크기가 파라미터를 결정한다.
+
+</div>
 
 <aside class="supplement">
 
