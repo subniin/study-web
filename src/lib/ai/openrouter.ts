@@ -21,11 +21,8 @@ export interface Fail {
   message: string;
 }
 
-/** Hides anything shaped like an OpenRouter key before text reaches the screen. */
-export const maskKeys = (s: string) => s.replace(/sk-or-[\w-]*/gi, '[키]');
-
 /** Maps an HTTP failure to what the visitor should do next. */
-export function classifyHttp(status: number, retryAfter: string | null = null): Fail {
+export function classifyHttp(status: number, bodyMessage = '', retryAfter: string | null = null): Fail {
   const sec = Number(retryAfter);
   switch (status) {
     case 401:
@@ -37,8 +34,7 @@ export function classifyHttp(status: number, retryAfter: string | null = null): 
     case 429:
       return { kind: 'rate', message: `요청이 너무 많다. ${sec > 0 ? `${Math.ceil(sec)}초 뒤에` : '잠시 뒤에'} 다시 시도한다.` };
     default:
-      // Fixed text: API error bodies are not shown, so they cannot echo secrets.
-      return { kind: 'other', message: `OpenRouter 오류(${status}). 잠시 뒤 다시 시도한다.` };
+      return { kind: 'other', message: `OpenRouter 오류(${status})${bodyMessage ? `: ${bodyMessage}` : ''}` };
   }
 }
 
@@ -47,7 +43,15 @@ export const networkFail = (): Fail => ({
   message: '네트워크 오류. 연결을 확인한 뒤 다시 시도한다.',
 });
 
-const failFrom = (res: Response): Fail => classifyHttp(res.status, res.headers.get('Retry-After'));
+async function failFrom(res: Response): Promise<Fail> {
+  let msg = '';
+  try {
+    msg = String((await res.json())?.error?.message ?? '').slice(0, 200);
+  } catch {
+    // not JSON
+  }
+  return classifyHttp(res.status, msg, res.headers.get('Retry-After'));
+}
 
 const headers = (key: string) => ({
   Authorization: `Bearer ${key}`,
@@ -79,8 +83,8 @@ export function defaultModel(models: Model[], saved: string | null): string {
 }
 
 export async function fetchModels(key: string, signal?: AbortSignal): Promise<Model[]> {
-  const res = await fetch(`${API}/models`, { headers: headers(key), signal, referrerPolicy: 'no-referrer' });
-  if (!res.ok) throw failFrom(res);
+  const res = await fetch(`${API}/models`, { headers: headers(key), signal });
+  if (!res.ok) throw await failFrom(res);
   return pickModels((await res.json()).data ?? []);
 }
 
@@ -91,8 +95,8 @@ export interface KeyInfo {
 }
 
 export async function fetchKeyInfo(key: string, signal?: AbortSignal): Promise<KeyInfo> {
-  const res = await fetch(`${API}/key`, { headers: headers(key), signal, referrerPolicy: 'no-referrer' });
-  if (!res.ok) throw failFrom(res);
+  const res = await fetch(`${API}/key`, { headers: headers(key), signal });
+  if (!res.ok) throw await failFrom(res);
   const d = (await res.json()).data ?? {};
   return { remaining: typeof d.limit_remaining === 'number' ? d.limit_remaining : null, usage: Number(d.usage) || 0 };
 }
@@ -105,13 +109,12 @@ export async function openChat(key: string, model: string, messages: ChatMessage
       method: 'POST',
       headers: headers(key),
       body: JSON.stringify({ model, messages, stream: true, max_tokens: 4000 }),
-      referrerPolicy: 'no-referrer',
       signal,
     });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
     throw networkFail();
   }
-  if (!res.ok || !res.body) throw failFrom(res);
+  if (!res.ok || !res.body) throw await failFrom(res);
   return res.body;
 }

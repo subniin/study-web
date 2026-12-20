@@ -1,8 +1,8 @@
+import '../../styles/ai-panel.css';
 import { withBase } from '../url.ts';
-import { buildAuthUrl, exchangeCode, parseCallback, randomToken, safeReturn } from './pkce.ts';
+import { buildAuthUrl, exchangeCode, parseCallback, randomToken } from './pkce.ts';
 import { clearKey, getKey, getModel, keySettingsUrl, savePending, setKey, setModel, takePending } from './key-store.ts';
 import { chatEvents } from './sse.ts';
-import { maskKeys } from './openrouter.ts';
 import {
   defaultModel, DEFAULT_MODELS, fetchKeyInfo, fetchModels, openChat, networkFail,
   type ChatMessage, type Fail, type Model,
@@ -13,14 +13,6 @@ import {
 import { renderMarkdown } from './markdown.ts';
 
 const OPEN = 'study_web_ai_open';
-// Plain stylesheet from /public, linked on first use so closed pages carry no panel CSS.
-const cssReady = new Promise<void>((done) => {
-  const l = document.createElement('link');
-  l.rel = 'stylesheet';
-  l.href = withBase('ai-panel.css');
-  l.onload = l.onerror = () => done();
-  document.head.append(l);
-});
 const CHAT = 'study_web_ai_chat';
 const MAX_TURNS = 10;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -55,9 +47,7 @@ const isOpen = () => panel.open;
 const setBackgroundInert = (on: boolean) =>
   document.querySelectorAll('.skip-link, .site-header, .site-shell, .site-footer').forEach((n) => ((n as HTMLElement).inert = on));
 
-export async function open() {
-  if (isOpen()) return;
-  await cssReady;
+export function open() {
   if (isOpen()) return;
   panel.classList.toggle('ai-docked', wide.matches);
   panel.style.setProperty('--dialog-from', wide.matches || innerWidth >= 640 ? 'translateX(24px)' : 'translateY(24px)');
@@ -65,7 +55,6 @@ export async function open() {
   else panel.showModal();
   // Set in both branches: a resize across 1025px closes and reopens, and the queued close event is skipped.
   setBackgroundInert(!wide.matches);
-  document.documentElement.toggleAttribute('data-ai-docked', wide.matches);
   opener.setAttribute('aria-expanded', 'true');
   session()?.setItem(OPEN, '1');
   render();
@@ -76,12 +65,11 @@ export function close() {
   if (panel.open) panel.close();
 }
 
-export const toggle = () => (isOpen() ? close() : void open());
+export const toggle = () => (isOpen() ? close() : open());
 
 panel.addEventListener('close', () => {
   if (panel.open) return; // closed and reopened in the other mode within the same task
   setBackgroundInert(false);
-  document.documentElement.removeAttribute('data-ai-docked');
   opener.setAttribute('aria-expanded', 'false');
   session()?.setItem(OPEN, '0');
   if (panel.contains(document.activeElement) || document.activeElement === document.body) opener.focus({ preventScroll: true });
@@ -95,7 +83,7 @@ $('ai-close').addEventListener('click', close);
 wide.addEventListener('change', () => {
   if (!isOpen()) return;
   panel.close();
-  void open();
+  open();
 });
 
 // ---- login --------------------------------------------------------------------------------
@@ -106,10 +94,8 @@ $('ai-login-btn').addEventListener('click', async () => {
   const verifier = randomToken();
   const state = randomToken();
   savePending(s, { verifier, state, returnTo: location.pathname + location.search });
-  // An anchor with rel=noreferrer keeps this page's address out of the Referer header.
-  const go = document.createElement('a');
-  go.rel = 'noreferrer';
-  go.href = await buildAuthUrl({
+  location.assign(
+    await buildAuthUrl({
       callbackUrl: location.origin + withBase(''),
       verifier,
       state,
@@ -117,8 +103,8 @@ $('ai-login-btn').addEventListener('click', async () => {
       limitUsd: 5,
       expiration: '30-days',
       keyLabel: '학습 노트',
-    });
-  go.click();
+    }),
+  );
 });
 
 const showLoginError = (msg: string) => {
@@ -126,23 +112,22 @@ const showLoginError = (msg: string) => {
   el.loginErr.hidden = false;
 };
 
-/** Runs on the page OpenRouter sends the visitor back to: `?code=&state=`, or `?error=` after a denial. */
+/** Runs on the page OpenRouter redirects back to (`?code=…&state=…`). */
 export async function handleCallback() {
   const s = session();
-  const pending = s ? takePending(s) : null; // always consumed: a verifier is used once
+  const pending = s ? takePending(s) : null;
   const cb = parseCallback(location.search, pending?.state ?? null);
-  // The code is single-use and sensitive: drop code, state and error from the address bar first.
+  // The code is single-use and sensitive: drop it from the address bar before anything else.
   window.history.replaceState(null, '', location.pathname + location.hash);
-  if (!pending) return; // stray parameters: cleaned, nothing exchanged, panel stays closed
-  await open();
-  if (cb.kind === 'ok') {
+  open();
+  if (cb.kind === 'ok' && pending) {
     try {
       const key = await exchangeCode(cb.code, pending.verifier);
       const l = local();
       if (!l || !setKey(l, key)) throw new Error('storage');
       // Back to the page the visitor was on, with the panel open.
-      const back = safeReturn(pending.returnTo, location.origin, withBase(''));
-      if (back && back !== location.pathname + location.search) {
+      const back = pending.returnTo;
+      if (back.startsWith(withBase('')) && !back.startsWith('//') && back !== location.pathname + location.search) {
         s?.setItem(OPEN, 'once');
         return location.replace(back);
       }
@@ -150,10 +135,8 @@ export async function handleCallback() {
     } catch {
       showLoginError('로그인을 마치지 못했다. 다시 시도한다.');
     }
-  } else if (cb.kind === 'bad-state') {
-    showLoginError('로그인 요청을 확인하지 못했다(state 불일치). 다시 시도한다.');
-  } else {
-    showLoginError('로그인이 취소되었거나 끝나지 않았다. 필요하면 다시 로그인한다.');
+  } else if (cb.kind === 'bad-state' || !pending) {
+    showLoginError('로그인 요청을 확인하지 못했다(state 불일치 또는 만료). 다시 시도한다.');
   }
   render();
 }
@@ -203,7 +186,7 @@ async function loadModels(key: string) {
   try {
     models = await fetchModels(key);
   } catch (e) {
-    fail((e as Fail).kind ? (e as Fail) : networkFail());
+    if ((e as Fail).kind) fail(e as Fail);
     models = [];
   }
   modelId = defaultModel(models, l ? getModel(l) : null);
@@ -369,7 +352,7 @@ $('ai-form').addEventListener('submit', async (e) => {
       ctl.signal,
     );
     for await (const ev of chatEvents(stream)) {
-      if (ev.type === 'error') throw { kind: 'other', message: `모델 제공사 오류: ${maskKeys(ev.message).slice(0, 200)}` } satisfies Fail;
+      if (ev.type === 'error') throw { kind: 'other', message: `모델 제공사 오류: ${ev.message}` } satisfies Fail;
       if (ev.type === 'delta') {
         answer += ev.text;
         frame ||= requestAnimationFrame(paint);
@@ -393,8 +376,7 @@ $('ai-form').addEventListener('submit', async (e) => {
     el.send.hidden = false;
     el.stop.hidden = true;
     el.log.removeAttribute('aria-busy');
-    // The log is not a live region (it would re-read the growing answer); announce once, here.
-    el.status.textContent = answer ? `답변이 끝났다. ${(body.textContent ?? '').slice(0, 200)}` : '답변이 끝났다.';
+    el.status.textContent = '답변이 끝났다.';
     void refreshCredit();
     if (isOpen()) el.input.focus({ preventScroll: true });
   }

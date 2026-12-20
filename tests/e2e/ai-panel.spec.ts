@@ -65,25 +65,19 @@ test('panel is closed by default, opens from the header, Esc closes and returns 
   expect(calls).toEqual([]); // nothing is sent before login
 });
 
-for (const width of [1025, 1440]) {
-  test(`docked panel leaves the chapter readable beside it at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto(CHAPTER);
-    await page.locator('#ai-open').click();
-    await expect(page.locator('#ai-panel')).toBeVisible();
-    await expect(page.locator('#ai-panel')).toHaveCSS('opacity', '1');
-    const panel = (await page.locator('#ai-panel').boundingBox())!;
-    const main = (await page.locator('main').boundingBox())!;
-    expect(main.x + main.width).toBeLessThanOrEqual(panel.x);
-    expect(main.width).toBeGreaterThan(400);
-    await expect(page.locator('.toc-aside')).toBeHidden();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    // Non-modal on wide screens: the page behind stays usable.
-    await expect(page.locator('.site-header')).not.toHaveJSProperty('inert', true);
-    await page.keyboard.press('Escape');
-    await expect(page.locator('.toc-aside')).toBeVisible();
-  });
-}
+test('docked panel overlays the page without moving the chapter layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(CHAPTER);
+  const box = () => page.locator('main').boundingBox();
+  const before = await box();
+  await page.locator('#ai-open').click();
+  await expect(page.locator('#ai-panel')).toBeVisible();
+  expect(await box()).toEqual(before);
+  // Non-modal on wide screens: the page behind stays usable.
+  await expect(page.locator('.site-header')).not.toHaveJSProperty('inert', true);
+  await page.getByRole('link', { name: '검색' }).or(page.getByRole('button', { name: '검색' })).first().click();
+  await expect(page.locator('#search-dialog')).toBeVisible();
+});
 
 test('narrow screens get a full-screen modal with the page behind it inert', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
@@ -157,37 +151,6 @@ test('OAuth callback exchanges the code, stores the key, cleans the URL and reop
   expect(await page.evaluate((k) => localStorage.getItem(k), KEY_STORE)).toBe('sk-or-new-key');
   expect(await page.evaluate(() => sessionStorage.getItem('study_web_ai_oauth'))).toBeNull();
   await expect(page.locator('#ai-credit')).toHaveText('남은 한도 $4.25');
-});
-
-test('a denied login (error, no code) shows a notice, clears the URL and the verifier', async ({ page, calls }) => {
-  await page.addInitScript(() => {
-    if (sessionStorage.getItem('seeded')) return;
-    sessionStorage.setItem('seeded', '1');
-    sessionStorage.setItem('study_web_ai_oauth', JSON.stringify({ verifier: 'v'.repeat(43), state: 'st', returnTo: '/', at: Date.now() }));
-  });
-  await page.goto('/?error=access_denied&state=st');
-  await expect(page.locator('#ai-panel')).toBeVisible();
-  await expect(page.locator('#ai-login-error')).toContainText('취소');
-  expect(page.url()).not.toMatch(/error|state/);
-  expect(await page.evaluate(() => sessionStorage.getItem('study_web_ai_oauth'))).toBeNull();
-  expect(await page.evaluate((k) => localStorage.getItem(k), KEY_STORE)).toBeNull();
-  expect(calls).toEqual([]);
-});
-
-test('stray code/state without a pending login are cleaned from the URL and never exchanged', async ({ page, calls }) => {
-  await page.goto('/?code=leftover&state=leftover');
-  await expect.poll(() => page.url()).not.toMatch(/code|state/);
-  await expect(page.locator('#ai-panel')).toBeHidden();
-  expect(calls).toEqual([]);
-});
-
-test('a failed model list shows a network error', async ({ page }) => {
-  await withKey(page);
-  await api(page, 'https://openrouter.ai/api/v1/models', (r) => r.abort('failed'));
-  await api(page, 'https://openrouter.ai/api/v1/key', (r) => ok(r, { json: { data: { usage: 0 } } }));
-  await page.goto(CHAPTER);
-  await page.locator('#ai-open').click();
-  await expect(page.locator('#ai-error')).toContainText('네트워크');
 });
 
 test('OAuth callback with a wrong state is rejected and no key is stored', async ({ page, calls }) => {

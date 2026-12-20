@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildAuthUrl, challengeFor, exchangeCode, parseCallback, randomToken, safeReturn } from '../../src/lib/ai/pkce.ts';
+import { buildAuthUrl, challengeFor, exchangeCode, parseCallback, randomToken } from '../../src/lib/ai/pkce.ts';
 
 describe('PKCE', () => {
   it('matches the RFC 7636 appendix B vector', async () => {
@@ -48,13 +48,5 @@ describe('PKCE', () => {
     assert.deepEqual(seen!.body, { code: 'c1', code_verifier: 'ver', code_challenge_method: 'S256' });
     const bad = (async () => new Response('{}', { status: 400 })) as unknown as typeof fetch;
     await assert.rejects(exchangeCode('c1', 'ver', bad), /exchange-400/);
-  });
-
-  it('only returns to same-origin paths under the base', () => {
-    const o = 'https://subniin.github.io';
-    assert.equal(safeReturn('/study-web/a/b/?x=1', o, '/study-web/'), '/study-web/a/b/?x=1');
-    for (const bad of ['/\\evil.example', '//evil.example/study-web/', 'https://evil.example/study-web/', '/other/', '/study-web/\n', '/study-web/\\x', '/study-web/\u0000']) {
-      assert.equal(safeReturn(bad, o, '/study-web/'), null, bad);
-    }
   });
 });

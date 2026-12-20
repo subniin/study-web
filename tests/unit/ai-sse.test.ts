@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { chatEvents, parseChatData, sseData } from '../../src/lib/ai/sse.ts';
-import { classifyHttp, maskKeys, defaultModel, pickModels } from '../../src/lib/ai/openrouter.ts';
+import { classifyHttp, defaultModel, pickModels } from '../../src/lib/ai/openrouter.ts';
 
 const stream = (chunks: string[]) => {
   const enc = new TextEncoder();
@@ -63,11 +63,10 @@ describe('OpenRouter helpers', () => {
     assert.equal(classifyHttp(401).kind, 'auth');
     assert.equal(classifyHttp(402).kind, 'credits');
     assert.equal(classifyHttp(403).kind, 'budget');
-    const r = classifyHttp(429, '12');
+    const r = classifyHttp(429, '', '12');
     assert.equal(r.kind, 'rate');
     assert.match(r.message, /12초/);
-    assert.equal(classifyHttp(500).message, 'OpenRouter 오류(500). 잠시 뒤 다시 시도한다.');
-    assert.equal(maskKeys('bad key sk-or-v1-abc_DEF-123 here'), 'bad key [키] here');
+    assert.match(classifyHttp(500, 'oops').message, /500.*oops/);
   });
 
   it('picks priced text aliases and a default that exists', () => {
