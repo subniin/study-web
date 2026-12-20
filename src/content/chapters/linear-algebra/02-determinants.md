@@ -24,9 +24,13 @@ sources:
 
 ### 행렬식의 기본 성질과 행연산
 
-정사각행렬 $A \in \mathbb{R}^{n \times n}$의 **<mark>행렬식</mark> $\det(A)$**(또는 $|A|$)는 선형변환이 부피(넓이)를 몇 배로 키우거나 줄이고, 방향을 뒤집는지를 나타내는 스칼라다.
+정사각행렬 $A \in \mathbb{R}^{n \times n}$의 <dfn>행렬식 $\det(A)$</dfn>(또는 $|A|$)는 선형변환이 부피(넓이)를 몇 배로 키우거나 줄이고, 방향을 뒤집는지를 나타내는 스칼라다.
 
-**왜 행렬식인가.** 행렬식은 "이 선형변환이 공간을 찌그러뜨려 납작하게 만드는가"를 한 숫자로 알려 준다. $2 \times 2$에서 열벡터 $(3, 1)^T$와 $(1, 2)^T$가 만드는 평행사변형의 넓이는 $\left\lvert \det \begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix} \right\rvert = \lvert 6 - 1 \rvert = 5$이고, $3 \times 3$에서는 세 열벡터가 만드는 평행육면체의 부피이다. 부호는 방향(오른손 좌표계가 뒤집혔는지)을 나타낸다. 열벡터들이 한 평면 안에 있어 납작해지면 부피가 $0$이고, 이때 변환은 정보를 잃으므로 되돌릴 수 없다. 이것이 $\det A = 0 \iff A$가 가역이 아니다라는 가역성 판정의 기하학적 의미이다.
+**왜 행렬식인가.** 행렬식은 "이 선형변환이 공간을 찌그러뜨려 납작하게 만드는가"를 한 숫자로 알려 준다.
+
+$2 \times 2$에서 열벡터 $(3, 1)^T$와 $(1, 2)^T$가 만드는 평행사변형의 넓이는 $\left\lvert \det \begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix} \right\rvert = \lvert 6 - 1 \rvert = 5$이고, $3 \times 3$에서는 세 열벡터가 만드는 평행육면체의 부피이다.
+
+부호는 방향(오른손 좌표계가 뒤집혔는지)을 나타낸다. 열벡터들이 한 평면 안에 있어 납작해지면 부피가 $0$이고, 이때 변환은 정보를 잃으므로 되돌릴 수 없다. 이것이 $\det A = 0 \iff A$가 가역이 아니다라는 가역성 판정의 기하학적 의미이다.
 
 <figure class="viz" data-viz="graph">
 <p class="viz-title">그림. A = [[2, 1], [0, 2]]가 단위 정사각형을 늘리는 모습</p>
@@ -62,9 +66,11 @@ sources:
 <figcaption>|det A| = 2·2 − 1·0 = 4는 넓이가 변하는 배율이다. det = 0이면 평행사변형이 선으로 찌그러져 역행렬이 없다. 행 교환은 부호를 바꾼다.</figcaption>
 </figure>
 
-- **삼각행렬의 행렬식**: 상삼각, 하삼각, 대각행렬의 행렬식은 **주대각성분의 곱**이다.
+- <dfn>삼각행렬의 행렬식</dfn>: 상삼각, 하삼각, 대각행렬의 행렬식은 <dfn>주대각성분의 곱</dfn>이다.
 
 행렬식의 모든 성질은 세 가지 규칙에서 나온다. (1) $\det I = 1$. (2) 한 행에 대해 선형이다(한 행을 $k$배 하면 $k$배, 한 행이 두 벡터의 합이면 각각의 행렬식의 합). (3) 두 행을 교환하면 부호가 바뀐다. 두 행이 같으면 교환해도 행렬이 같으므로 $\det = -\det$, 곧 $\det = 0$이다.
+
+<div class="callout callout--key" data-label="공식">
 
 한 행에 다른 행의 배수를 더해도 변하지 않는 것은 선형성과 "같은 두 행이면 $0$"의 결합이다. 곱셈 정리 $\det(AB) = \det A \det B$에서 $\det(A^{-1}) = 1/\det A$가 따른다. 예를 들어 $4 \times 4$ 행렬 $A$의 $\det A = 3$이면 다음과 같다.
 
@@ -75,27 +81,40 @@ $$
 \end{aligned}
 $$
 
+</div>
+
 계산 방법의 효율도 비교하자. 정의대로 여인수 전개를 모두 펼치면 곱셈이 약 $n!$번 필요해 $n = 10$이면 $3{,}628{,}800$번이다. 반면 가우스 소거로 상삼각행렬을 만들어 대각선을 곱하면 $O(n^3)$으로 $n = 10$에서 수백 번이면 된다. 소거 중 행 교환 횟수만 세어 부호를 보정한다.
-- **기본행연산의 효과**:
-  1. 두 행을 교환하면 행렬식의 **부호가 바뀐다**($\times (-1)$).
-  2. 한 행에 상수 $k$를 곱하면 행렬식도 **$k$배** 된다. 따라서 행렬 전체에 $k$를 곱하면 $\det(kA) = k^n \det(A)$다.
-  3. 한 행의 상수배를 다른 행에 더해도 행렬식은 **변하지 않는다**.
-- **곱셈과 전치**: $\det(AB) = \det(A)\det(B)$, $\det(A^T) = \det(A)$, $\det(A^{-1}) = 1/\det(A)$.
-- **가역성 판별**: $A$가 가역일 필요충분조건은 $\det(A) \neq 0$이다.
+
+- <dfn>기본행연산의 효과</dfn>:
+  1. 두 행을 교환하면 행렬식의 <dfn>부호가 바뀐다</dfn>($\times (-1)$).
+  2. 한 행에 상수 $k$를 곱하면 행렬식도 <dfn>$k$배</dfn> 된다. 따라서 행렬 전체에 $k$를 곱하면 $\det(kA) = k^n \det(A)$다.
+  3. 한 행의 상수배를 다른 행에 더해도 행렬식은 <dfn>변하지 않는다</dfn>.
+- <dfn>곱셈과 전치</dfn>: $\det(AB) = \det(A)\det(B)$, $\det(A^T) = \det(A)$, $\det(A^{-1}) = 1/\det(A)$.
+- <dfn>가역성 판별</dfn>: $A$가 가역일 필요충분조건은 $\det(A) \neq 0$이다.
 
 ### 여인수 전개와 수반행렬
 
-행렬 $A$에서 $i$행과 $j$열을 제거한 $(n-1) \times (n-1)$ 부분행렬의 행렬식을 **<mark>소행렬식</mark>($M_{ij}$)**이라 하고, 부호를 붙인 $C_{ij} = (-1)^{i+j} M_{ij}$를 **<mark>여인수</mark>(cofactor)**라 한다. 임의의 $i$행 또는 $j$열을 따라 전개해도 항상 같은 행렬식을 얻는다.
+<div class="callout callout--key" data-label="공식">
+
+행렬 $A$에서 $i$행과 $j$열을 제거한 $(n-1) \times (n-1)$ 부분행렬의 행렬식을 <dfn>소행렬식($M_{ij}$)</dfn>이라 하고, 부호를 붙인 $C_{ij} = (-1)^{i+j} M_{ij}$를 <dfn>여인수(cofactor)</dfn>라 한다. 임의의 $i$행 또는 $j$열을 따라 전개해도 항상 같은 행렬식을 얻는다.
 
 $$
 \det(A) = \sum_{j=1}^{n} a_{ij} C_{ij} = \sum_{i=1}^{n} a_{ij} C_{ij}
 $$
 
-여인수 행렬 $[C_{ij}]$의 **전치행렬**을 **<mark>수반행렬</mark>(adjugate)** $\operatorname{adj}(A) = [C_{ij}]^T$이라 하며, $A \cdot \operatorname{adj}(A) = (\det A) I_n$이 성립한다. 따라서 $\det(A) \neq 0$일 때:
+</div>
 
-$A\operatorname{adj}(A) = (\det A)I$가 성립하는 이유를 보자. $A\operatorname{adj}(A)$의 $(i,j)$ 성분은 $A$의 $i$행과 $C_{j1}, C_{j2}, \dots$를 곱해 더한 값이다. $i = j$이면 $i$행에 대한 여인수 전개이므로 $\det A$이다. $i \ne j$이면 $A$의 $j$행을 $i$행으로 바꾼 행렬(두 행이 같은 행렬)의 $j$행 전개이므로 $0$이다. 그래서 대각선은 $\det A$, 나머지는 $0$이다.
+여인수 행렬 $[C_{ij}]$의 <dfn>전치행렬</dfn>을 <dfn>수반행렬(adjugate)</dfn> $\operatorname{adj}(A) = [C_{ij}]^T$이라 하며, $A \cdot \operatorname{adj}(A) = (\det A) I_n$이 성립한다. 따라서 $\det(A) \neq 0$일 때:
 
-$2 \times 2$에서 $\operatorname{adj}\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$이고 이것이 익숙한 역행렬 공식의 정체이다. $3 \times 3$ 예로 $A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 2 & 0 & 1 \end{pmatrix}$를 보자. 첫 행으로 전개하면 $\det A = 1(1 - 0) - 2(0 - 6) + 0 = 1 + 12 = 13$이다. 여인수는 $C_{11} = 1$, $C_{12} = 6$, $C_{13} = -2$, $C_{21} = -2$, $C_{22} = 1$, $C_{23} = 4$, $C_{31} = 6$, $C_{32} = -3$, $C_{33} = 1$이므로 다음과 같다.
+$A\operatorname{adj}(A) = (\det A)I$가 성립하는 이유를 보자. $A\operatorname{adj}(A)$의 $(i,j)$ 성분은 $A$의 $i$행과 $C_{j1}, C_{j2}, \dots$를 곱해 더한 값이다. $i = j$이면 $i$행에 대한 여인수 전개이므로 $\det A$이다.
+
+$i \ne j$이면 $A$의 $j$행을 $i$행으로 바꾼 행렬(두 행이 같은 행렬)의 $j$행 전개이므로 $0$이다. 그래서 대각선은 $\det A$, 나머지는 $0$이다.
+
+$2 \times 2$에서 $\operatorname{adj}\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$이고 이것이 익숙한 역행렬 공식의 정체이다.
+
+$3 \times 3$ 예로 $A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 2 & 0 & 1 \end{pmatrix}$를 보자. 첫 행으로 전개하면 $\det A = 1(1 - 0) - 2(0 - 6) + 0 = 1 + 12 = 13$이다.
+
+여인수는 $C_{11} = 1$, $C_{12} = 6$, $C_{13} = -2$, $C_{21} = -2$, $C_{22} = 1$, $C_{23} = 4$, $C_{31} = 6$, $C_{32} = -3$, $C_{33} = 1$이므로 다음과 같다.
 
 $$
 \begin{aligned}
@@ -104,11 +123,15 @@ A^{-1} = \frac{1}{13}\operatorname{adj}(A)
 \end{aligned}
 $$
 
+<div class="callout callout--key" data-label="공식">
+
 $A \cdot \operatorname{adj}(A)$의 첫 행은 $(1 + 12 + 0,\ -2 + 2 + 0,\ 6 - 6 + 0) = (13, 0, 0)$으로 검산된다.
 
 $$
 A^{-1} = \frac{1}{\det(A)} \operatorname{adj}(A)
 $$
+
+</div>
 
 ### <mark>크래머</mark>(Cramer) 공식
 
@@ -138,6 +161,8 @@ $x_j$를 구할 때 $j$번째 열 자리에 $\mathbf{b}$를 넣은 평행육면�
 
 ### 예제 1: 행연산과 여인수 전개 결합으로 $4 \times 4$ 행렬식 계산
 
+<div class="callout callout--ex" data-label="풀이">
+
 $$
 A = \begin{pmatrix}
 2 & 0 & 1 & 3 \\
@@ -158,13 +183,18 @@ $$
 $$
 
 1행과 2행을 교환(부호 $-$)한 뒤 소거:
+
 1. 행 교환 후: $-4 \det\begin{pmatrix} 1 & 2 & 1 \\ 2 & 1 & 3 \\ 0 & 3 & 5 \end{pmatrix}$
 2. $R_2 \leftarrow R_2 - 2R_1$: $-4 \det\begin{pmatrix} 1 & 2 & 1 \\ 0 & -3 & 1 \\ 0 & 3 & 5 \end{pmatrix}$
 3. $R_3 \leftarrow R_3 + R_2$: $-4 \det\begin{pmatrix} 1 & 2 & 1 \\ 0 & -3 & 1 \\ 0 & 0 & 6 \end{pmatrix} = -4 \cdot (1)(-3)(6) = +72$.
 
 검산(1열 전개): $4 \cdot [2(10-3) - 1(5-9)] = 4 \cdot (14 + 4) = 72$로 일치한다.
 
+</div>
+
 ### 예제 2: 크래머 공식으로 $x_2$만 구하기
+
+<div class="callout callout--ex" data-label="풀이">
 
 $$
 \begin{aligned}
@@ -188,7 +218,11 @@ $$
    - $\det(A_3) = 2(12+12) - 1(4-36) + 1(-1-9) = 70 \Rightarrow x_3 = 70/25 = 14/5 = 2.8$.
    - 원래 식 대입 검산: $2(1) + 1.8 - 2.8 = 1$, $1 + 3(1.8) + 2(2.8) = 12$, $3(1) - 1.8 + 2.8 = 4$로 모두 정확하다.
 
+</div>
+
 ### 예제 3: 행렬식의 성질로 계산하기
+
+<div class="callout callout--ex" data-label="풀이">
 
 $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 5 & 7 \\ 1 & 1 & 2 \end{pmatrix}$의 행렬식을 행연산으로 구하자.
 
@@ -196,13 +230,19 @@ $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 5 & 7 \\ 1 & 1 & 2 \end{pmatrix}$의 행�
 2. $R_3 \leftarrow R_3 + R_2$: $\begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix}$. 영행이 생겼으므로 $\det A = 0$이다.
 3. 세 행이 <mark>일차종속</mark>이라는 뜻이다. 실제로 $R_3 = 3R_1 - R_2$이고 $3(1,2,3) - (2,5,7) = (1,1,2)$이다. 따라서 $A$는 가역이 아니고 $A\mathbf{x} = \mathbf{b}$는 해가 없거나 무수히 많다.
 
+</div>
+
 ### 예제 4: 매개변수가 있는 행렬의 가역 조건
+
+<div class="callout callout--ex" data-label="풀이">
 
 $B = \begin{pmatrix} 1 & a & 0 \\ 0 & 1 & a \\ a & 0 & 1 \end{pmatrix}$이 가역이 아니게 하는 $a$를 구하자.
 
 1. 첫 열로 전개한다. $\det B = 1 \cdot \det\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix} + a \cdot \det\begin{pmatrix} a & 0 \\ 1 & a \end{pmatrix}$. 부호는 $(1,1)$이 $+$, $(3,1)$이 $+$이다.
 2. 첫 항은 $1 \cdot (1 - 0) = 1$, 둘째 항은 $a \cdot (a^2 - 0) = a^3$. 따라서 $\det B = 1 + a^3$.
 3. $1 + a^3 = 0$이면 $a = -1$(실수)이다. 이때만 $B$가 가역이 아니다. 검산: $a = -1$이면 세 행의 합이 $(1 - 1 + 0,\ 0 + 1 - 1,\ -1 + 0 + 1) = (0, 0, 0)$이어서 일차종속이다.
+
+</div>
 
 <aside class="supplement">
 
@@ -234,4 +274,3 @@ $B = \begin{pmatrix} 1 & a & 0 \\ 0 & 1 & a \\ a & 0 & 1 \end{pmatrix}$이 가�
 - 기본행연산 중 행 교환은 부호 반전, 한 행의 $k$배는 $\times k$, 행 배수 더하기는 불변이며 $\det(kA) = k^n \det(A)$다.
 - 아무 행이나 열을 따라 <mark>여인수 전개</mark>하면 행렬식이 나오고, $\det(A) \neq 0$일 때 $A^{-1} = \frac{1}{\det A}\operatorname{adj}(A)$다.
 - <mark>크래머 공식</mark> $x_j = \det(A_j)/\det(A)$는 가역인 계수행렬에서 원하는 미지수 하나만 바로 구하게 해 준다.
-

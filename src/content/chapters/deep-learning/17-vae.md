@@ -56,11 +56,17 @@ VAE는 인코더가 점이 아니라 분포 $q_\phi(z\mid x) = \mathcal{N}(\mu_\
 
 이는 $p_\theta(x) = \int p_\theta(x\mid z)p(z)\,dz$의 적분이라 직접 구할 수 없다. 사후 분포 $p_\theta(z\mid x) = p_\theta(x\mid z)p(z)/p_\theta(x)$도 분모 때문에 구할 수 없다(intractable).
 
+<div class="callout callout--key" data-label="공식">
+
 그래서 인코더 $q_\phi(z\mid x)$로 사후 분포를 근사한다. $\log p_\theta(x)$는 $z$에 의존하지 않으므로 $q_\phi$ 아래의 기댓값으로 감싸도 같다.
 
 $$
 \log p_\theta(x) = \mathbb{E}_{q_\phi(z|x)}\left[\log \frac{p_\theta(x, z)}{p_\theta(z\mid x)}\right]
 $$
+
+</div>
+
+<div class="callout callout--key" data-label="공식">
 
 분모에 $q_\phi$를 넣고 빼서 둘로 나눈다.
 
@@ -68,17 +74,23 @@ $$
 \log p_\theta(x) = \mathbb{E}_{q_\phi}\left[\log\frac{p_\theta(x,z)}{q_\phi(z\mid x)}\right] + \mathbb{E}_{q_\phi}\left[\log\frac{q_\phi(z\mid x)}{p_\theta(z\mid x)}\right]
 $$
 
+</div>
+
 둘째 항은 KL 발산 $D_{\mathrm{KL}}\left(q_\phi(z\mid x)\,\|\,p_\theta(z\mid x)\right)\ge 0$이다. 첫째 항이 ELBO(증거 하한)다.
 
 $$
 \log p_\theta(x) = \underbrace{\mathbb{E}_{q_\phi}\left[\log\frac{p_\theta(x,z)}{q_\phi(z\mid x)}\right]}_{\text{ELBO}} + D_{\mathrm{KL}}\left(q_\phi(z\mid x)\,\|\,p_\theta(z\mid x)\right) \ \ge\ \text{ELBO}
 $$
 
+<div class="callout callout--key" data-label="공식">
+
 ELBO를 키우면 두 가지 일이 동시에 일어난다. 인코더 $\phi$ 쪽에서는 KL 간격이 줄어 $q_\phi$가 진짜 사후 분포에 가까워지고, 디코더 $\theta$ 쪽에서는 하한이 올라가며 우도가 커진다. 결합 확률 $p_\theta(x,z) = p_\theta(x\mid z)p(z)$를 대입하면 실제로 계산하는 형태가 나온다.
 
 $$
 \text{ELBO} = \underbrace{\mathbb{E}_{q_\phi(z|x)}\left[\log p_\theta(x\mid z)\right]}_{\text{재구성 항}} - \underbrace{D_{\mathrm{KL}}\left(q_\phi(z\mid x)\,\|\,p(z)\right)}_{\text{사전 분포 정합 항}}
 $$
+
+</div>
 
 재구성 항은 복원된 $\hat{x}$가 원본과 비슷하도록, KL 항은 인코더 분포가 사전 분포 $p(z)=\mathcal{N}(0, I)$에 가까워 잠재 공간이 연속적이고 구멍이 없게 한다. <mark>손실</mark>은 ELBO의 음수다. 생성할 때는 $z\sim\mathcal{N}(0,I)$를 뽑아 디코더에 통과시킨다.
 
@@ -141,6 +153,8 @@ def kl_standard_normal(mu, logvar):
 
 ### 예제 1: <mark>가우시안</mark> KL과 <mark>재매개변수화</mark>
 
+<div class="callout callout--ex" data-label="풀이">
+
 인코더 출력이 $\mu = (0.5, -1)$, 분산 $\sigma^2 = (0.25, 2)$인 2차원 잠재 변수이다.
 
 1. 첫째 차원: $\frac12(0.25 + 0.25 - \ln0.25 - 1) = \frac12(0.5 + 1.386 - 1) \approx 0.443$.
@@ -148,19 +162,31 @@ def kl_standard_normal(mu, logvar):
 3. 합: $D_{\mathrm{KL}} \approx 1.097$. 인코더가 사전 분포에서 벗어난 정도를 뜻한다.
 4. 재매개변수화: $\sigma = (0.5, 1.414)$, $\epsilon = (0.4, -0.5)$이면 $z = (0.5 + 0.5\cdot0.4,\ -1 + 1.414\cdot(-0.5)) = (0.7,\ -1.707)$.
 
+</div>
+
 ### 예제 2: <mark>손실 합산</mark>과 ELBO <mark>부등식</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. 디코더가 분산 $0.5$인 가우시안이고 원본이 $x = (1, 0)$, 복원이 $\hat{x} = (0.8, 0.3)$이면 음의 재구성 항은 $\frac{\|x - \hat{x}\|^2}{2\cdot0.5} = 0.04 + 0.09 = 0.13$이다(상수항 제외).
 2. 예제 1의 KL을 더하면 한 표본의 손실은 $0.13 + 1.097 = 1.227$이다. 같은 $\hat{x}$에서 KL이 $0.2$로 줄면 $0.33$으로 작아지지만 사전 분포에 지나치게 붙으면 재구성이 나빠지는 트레이드오프가 있다.
 3. 어떤 $x$에서 $\log p_\theta(x) = -2.0$이고 $D_{\mathrm{KL}}(q\,\|\,p_\theta(z\mid x)) = 0.3$이면 ELBO는 $-2.0 - 0.3 = -2.3$이다. ELBO는 항상 로그 우도 이하이고, 인코더가 사후 분포를 정확히 맞출 때만 같아진다.
 
+</div>
+
 ### 예제 3: AE와 VAE의 생성 비교
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. 잠재 차원이 2인 AE의 학습 이미지 코드가 두 군집으로 모여 있으면 두 군집 사이 $z$에서 디코더의 출력은 학습 때 본 적 없는 흐릿하거나 이상한 이미지가 되기 쉽다.
 2. VAE는 KL 항이 모든 인코더 분포를 $\mathcal{N}(0,I)$ 근처로 끌고, 분포이므로 코드가 퍼져 군집이 겹친다. $z\sim\mathcal{N}(0,I)$에서 뽑은 점이 학습된 영역에 있을 가능성이 높다.
 3. 인코더의 마지막 층 출력 차원은 잠재 차원 $d$에 대해 $\mu$와 $\ln\sigma^2$ 둘이므로 $2d$이다.
 
+</div>
+
 ### 예제 4: 재구성 항이 BCE인 경우
+
+<div class="callout callout--ex" data-label="풀이">
 
 픽셀 값이 $0$ 또는 $1$인 이진 이미지에서 디코더가 픽셀마다 베르누이 확률을 낸다. 원본 $x = (1, 0)$, 디코더 출력 $\hat{p} = (0.8, 0.3)$이다.
 
@@ -170,7 +196,11 @@ def kl_standard_normal(mu, logvar):
 4. 예제 1의 KL $1.097$을 더하면 한 표본의 손실은 $1.677$이다.
 5. $\beta$-VAE에서 $\beta = 4$로 KL을 4배 가중하면 $0.580 + 4\cdot1.097 = 4.968$이다. KL 비중이 커지므로 인코더 분포가 사전 분포 쪽으로 강하게 당겨진다.
 
+</div>
+
 ### 예제 5: 잠재 공간 보간
+
+<div class="callout callout--ex" data-label="풀이">
 
 학습된 VAE에서 두 이미지의 잠재 평균이 $\mu_A = (1, 2)$, $\mu_B = (-1, 0)$이다. 그 사이의 점을 디코딩해 이미지가 부드럽게 변하는지 본다.
 
@@ -179,11 +209,13 @@ def kl_standard_normal(mu, logvar):
 3. VAE의 잠재 공간은 KL 항 때문에 연속적이므로 이 중간 점들도 의미 있는 이미지(두 이미지의 혼합처럼 보임)로 디코딩된다.
 4. 일반 AE에서는 군집 사이가 비어 있으면 중간 점이 의미 없는 이미지가 되기도 한다. 이것이 VAE를 생성에 쓰는 근거를 직접 볼 수 있는 실험이다.
 
+</div>
+
 <p class="source">근거: dl-17, ELBO 유도와 KL 항과 재구성 항 구간. 값은 모두 새로 구성</p>
 
 <aside class="supplement">
 
-**보충 설명.** 예제의 분산 $0.5$와 값들은 계산 연습을 위한 가정이다. 연습 포인트: ELBO가 로그 우도의 하한인 이유와 두 항의 역할을 말로 쓰고, 유도 순서(기댓값으로 감싸기, 분모에 $q$ 넣고 빼기, KL 분리)를 백지에 재현해 본다.
+보충 설명. 예제의 분산 $0.5$와 값들은 계산 연습을 위한 가정이다. 연습 포인트: ELBO가 로그 우도의 하한인 이유와 두 항의 역할을 말로 쓰고, 유도 순서(기댓값으로 감싸기, 분모에 $q$ 넣고 빼기, KL 분리)를 백지에 재현해 본다.
 
 </aside>
 
@@ -212,4 +244,3 @@ def kl_standard_normal(mu, logvar):
 - <mark>생성</mark> 모델은 $p(x)$를 배우고, 일반 AE는 잠재 공간에 구멍이 있어 생성에 부적합하다.
 - ELBO $= \mathbb{E}_{q}[\log p_\theta(x\mid z)] - D_{\mathrm{KL}}(q_\phi(z\mid x)\,\|\,p(z))$이며 $\log p_\theta(x)$의 하한이고 간격은 <mark>근사 사후</mark> 분포와의 KL이다.
 - <mark>재매개변수화</mark> $z = \mu + \sigma\odot\epsilon$로 역전파하고, 생성은 $z\sim\mathcal{N}(0,I)$를 디코더에 넣는다.
-

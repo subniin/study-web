@@ -41,12 +41,16 @@ TCP의 순서 번호는 세그먼트 번호가 아니라 세그먼트 데이터 
 
 DevRTT = (1 - β)·DevRTT + β·|SampleRTT - EstimatedRTT|, β는 0.25다. TimeoutInterval = EstimatedRTT + 4·DevRTT이다. 재전송된 세그먼트는 샘플로 쓰지 않는다.
 
+<div class="callout callout--key" data-label="핵심">
+
 | 변수 | 의미 | 갱신 | 쓰임 |
 |---|---|---|---|
 | SampleRTT | 최근 세그먼트 하나의 측정 RTT | 매번 측정(재전송 제외) | 추정의 입력 |
 | EstimatedRTT | RTT의 지수 가중 평균 | α = 0.125 | 타임아웃의 기준 |
 | DevRTT | 샘플과 평균의 평균 편차 | β = 0.25 | 변동폭 여유 |
 | TimeoutInterval | 재전송 대기 시간 | EstimatedRTT + 4·DevRTT | 재전송 타이머 |
+
+</div>
 
 재전송된 세그먼트를 샘플에서 빼는 이유는 ACK가 첫 전송에 대한 것인지 재전송에 대한 것인지 구별할 수 없기 때문이다.
 
@@ -119,13 +123,19 @@ rwnd가 0이면 송신자는 1바이트짜리 세그먼트를 보내 재개 시�
 
 ### 예제 1: 순서 <mark>번호</mark> 계산
 
+<div class="callout callout--ex" data-label="풀이">
+
 호스트 B가 바이트 119까지 받았다. 호스트 A가 데이터 30바이트와 50바이트 세그먼트를 연달아 보낸다. 첫 세그먼트의 순서 번호는 120이다.
 
 1. 첫 세그먼트: 120부터 149. 둘째 세그먼트의 순서 번호는 150.
 2. 둘째가 먼저 도착하면 ACK 번호는 120(여전히 120을 기다린다).
 3. 두 세그먼트가 순서대로 도착하면 ACK는 첫 번째에 150, 둘째에 200이다.
 
+</div>
+
 ### 예제 2: <mark>타임아웃</mark> 계산
+
+<div class="callout callout--ex" data-label="풀이">
 
 EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 
@@ -133,7 +143,11 @@ EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 2. DevRTT = 0.75×10 + 0.25×|112 - 84| = 7.5 + 7 = 14.5 ms. 이 풀이는 갱신된 EstimatedRTT를 쓴다. 문제가 순서를 지정하면 그것을 따른다.
 3. TimeoutInterval = 84 + 4×14.5 = 142 ms.
 
+</div>
+
 ### 예제 3: <mark>흐름 제어</mark> 계산
+
+<div class="callout callout--ex" data-label="풀이">
 
 수신 버퍼 RcvBuffer = 5,000바이트이고 LastByteRcvd = 3,200, LastByteRead = 1,200이다. 송신자의 미확인 바이트는 2,000이다.
 
@@ -141,7 +155,11 @@ EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 2. 송신자는 미확인 바이트를 3,000 이하로 유지해야 하므로 3,000 - 2,000 = 1,000바이트를 더 보낼 수 있다.
 3. 응용 프로그램이 1,000바이트를 더 읽어 LastByteRead = 2,200이 되면 rwnd = 5,000 - (3,200 - 2,200) = 4,000바이트로 늘어난다.
 
+</div>
+
 ### 예제 4: <mark>연결부터</mark> 종료까지 순서 번호 추적
+
+<div class="callout callout--ex" data-label="풀이">
 
 클라이언트 C의 초기 순서 번호는 100, 서버 S는 500이다. C가 200바이트를 보내고 S가 100바이트로 답한 뒤 C가 먼저 연결을 닫는다.
 
@@ -164,7 +182,11 @@ EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 3. 6번에서 S가 501부터 100바이트를 보냈으므로 7번의 ack는 501 + 100 = 601이다.
 4. FIN도 1 소비하므로 9번과 11번의 ack는 각각 301 + 1 = 302, 601 + 1 = 602다. 11번 뒤 C는 TIME_WAIT에 들어간다.
 
+</div>
+
 ### 예제 5: 빠른 재전송
+
+<div class="callout callout--ex" data-label="풀이">
 
 바이트 1000부터 100바이트씩 세그먼트 6개(seq 1000, 1100, 1200, 1300, 1400, 1500)를 보내는데 seq 1100이 손실된다.
 
@@ -173,7 +195,11 @@ EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 3. 송신자는 세 번째 중복 ACK에서 타임아웃 전에 seq 1100을 다시 보낸다.
 4. 1100이 도착하면 수신자가 1200부터 1400까지 버퍼에 두는 구현이므로 ACK 1500을 보낸다. 버퍼링하지 않고 버리는 구현이면 ACK 1200이다.
 
+</div>
+
 ### 예제 6: 연속 샘플로 타임아웃 갱신
+
+<div class="callout callout--ex" data-label="풀이">
 
 예제 2의 결과(EstimatedRTT = 84 ms, DevRTT = 14.5 ms)에서 다음 SampleRTT가 76 ms로 들어온다.
 
@@ -181,6 +207,8 @@ EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 2. DevRTT = 0.75 × 14.5 + 0.25 × |76 - 83| = 10.875 + 1.75 = 12.625 ms.
 3. TimeoutInterval = 83 + 4 × 12.625 = 83 + 50.5 = 133.5 ms.
 4. 샘플이 평균 아래로 내려오자 EstimatedRTT가 조금 줄고, DevRTT도 줄어 타임아웃이 142 ms에서 133.5 ms로 낮아졌다. 안정적인 샘플이 이어지면 타임아웃은 EstimatedRTT에 가까워진다.
+
+</div>
 
 <p class="source">근거: cn-08, 순서 번호와 timeout 계산 구간. cn-20, HW2 순서 번호 유형을 새 숫자로 변형</p>
 
@@ -207,4 +235,3 @@ EstimatedRTT = 80 ms, DevRTT = 10 ms. 새 SampleRTT = 112 ms.
 - 순서 번호는 <mark>바이트</mark>, ACK는 다음에 기대하는 바이트다.
 - TimeoutInterval = EstimatedRTT + 4·DevRTT.
 - 연결은 SYN, SYN+ACK, ACK 세 번으로 맺고 rwnd로 <mark>흐름</mark>을 제어한다.
-

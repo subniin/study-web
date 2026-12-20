@@ -28,8 +28,8 @@ sources:
       +----------+-------------------------+
 ```
 
-- **상위 4비트 (`opcode`)**: 최대 $2^4 = 16$종류(`0x0 ~ 0xF`)의 연산을 표현한다.
-- **하위 12비트 (`operand`)**: 메모리 주소 또는 즉치 상수를 담는다. 주소 폭이 12비트이므로 이 CPU가 직접 지정할 수 있는 메모리 공간은 정확히 $2^{12} = 4096$바이트(`0x000 ~ 0xFFF`)로 결정된다.
+- <dfn>상위 4비트 (`opcode`)</dfn>: 최대 $2^4 = 16$종류(`0x0 ~ 0xF`)의 연산을 표현한다.
+- <dfn>하위 12비트 (`operand`)</dfn>: 메모리 주소 또는 즉치 상수를 담는다. 주소 폭이 12비트이므로 이 CPU가 직접 지정할 수 있는 메모리 공간은 정확히 $2^{12} = 4096$바이트(`0x000 ~ 0xFFF`)로 결정된다.
 
 이 하드웨어를 객체지향(C++) 클래스로 모델링할 때는 각 물리적 장치를 독립된 클래스로 분리해 책임을 명확히 나눈다.
 
@@ -72,11 +72,15 @@ sources:
 <figcaption>가장 높은 자리(MSB)를 낮은 주소에 두면 Big, 가장 낮은 자리를 먼저 두면 Little이다.</figcaption>
 </figure>
 
-1. **Fetch (명령어 인출)**: `PC`가 가리키는 메모리 주소에서 2바이트(16비트)를 읽어 `IR`에 적재하고, 곧바로 <mark>PC를 2 증가</mark>시켜 다음 명령어를 가리키게 한다. (실행 단계에서 분기 명령이 `PC`를 덮어쓸 수도 있으므로 Fetch 직후 미리 올려 두는 것이 표준이다.)
-2. **Decode (명령어 해독)**: 비트 마스크(`&`)와 비트 시프트(`>>`)를 사용해 16비트 `IR`을 4비트 `opcode`와 12비트 `operand`로 쪼갠다.
+<div class="callout callout--key" data-label="절차">
+
+1. <dfn>Fetch (명령어 인출)</dfn>: `PC`가 가리키는 메모리 주소에서 2바이트(16비트)를 읽어 `IR`에 적재하고, 곧바로 <mark>PC를 2 증가</mark>시켜 다음 명령어를 가리키게 한다. (실행 단계에서 분기 명령이 `PC`를 덮어쓸 수도 있으므로 Fetch 직후 미리 올려 두는 것이 표준이다.)
+2. <dfn>Decode (명령어 해독)</dfn>: 비트 마스크(`&`)와 비트 시프트(`>>`)를 사용해 16비트 `IR`을 4비트 `opcode`와 12비트 `operand`로 쪼갠다.
    - `opcode = (IR & 0xF000) >> 12;` (상위 4비트만 남긴 뒤 오른쪽으로 12칸 밀어 `0x0 ~ 0xF` 값으로 정규화)
    - `operand = IR & 0x0FFF;` (상위 4비트를 0으로 지워 하위 12비트만 추출)
-3. **Execute (명령어 실행)**: 해독된 `opcode`에 따라 제어 장치가 메모리 접근이나 ALU 연산을 한다.
+3. <dfn>Execute (명령어 실행)</dfn>: 해독된 `opcode`에 따라 제어 장치가 메모리 접근이나 ALU 연산을 한다.
+
+</div>
 
 ```cpp
 uint16_t ir = mem.readAt(pc);          // 1. Fetch: PC 번지에서 2바이트 읽기
@@ -107,24 +111,30 @@ switch (op) {                          // 3. Execute: opcode별 분기
 | 방식 | 낮은 주소 `data[a]` | 높은 주소 `data[a+1]` | 특징 및 사용처 |
 |---|---|---|---|
 | <mark>빅 엔디안</mark> (Big-Endian) | 상위 바이트 (`0xAB`, MSB) | 하위 바이트 (`0xCD`, LSB) | 사람이 16진수를 읽는 순서와 일치, 네트워크 표준(Network Byte Order), SIC 및 본 시뮬레이터 |
-| **리틀 엔디안 (Little-Endian)** | 하위 바이트 (`0xCD`, LSB) | 상위 바이트 (`0xAB`, MSB) | x86-64, 대부분의 ARM 환경 |
+| <dfn>리틀 엔디안 (Little-Endian)</dfn> | 하위 바이트 (`0xCD`, LSB) | 상위 바이트 (`0xAB`, MSB) | x86-64, 대부분의 ARM 환경 |
 
 빅 엔디안 기준의 16비트 읽기·쓰기 비트 연산은 다음과 같다.
-- **읽기 (`readAt(a)`)**: `(static_cast<uint16_t>(data[a]) << 8) | data[a + 1]`
+
+- <dfn>읽기 (`readAt(a)`)</dfn>: `(static_cast<uint16_t>(data[a]) << 8) | data[a + 1]`
   - 상위 바이트 `0xAB`를 왼쪽으로 8비트 밀어 `0xAB00`으로 만들고, 하위 바이트 `0xCD`와 비트 OR(`|`)해 `0xABCD`를 복원한다.
-- **쓰기 (`writeAt(a, v)`)**:
+- <dfn>쓰기 (`writeAt(a, v)`)</dfn>:
   - `data[a]     = static_cast<uint8_t>((v >> 8) & 0xFF);` (상위 8비트 저장)
   - `data[a + 1] = static_cast<uint8_t>(v & 0xFF);` (하위 8비트 저장)
 
-여기서 **경계 검사**는 `a + 1 < 4096`(즉 `a <= 4094`)이어야 한다. `a == 4095`이면 `data[a + 1]`이 `data[4096]`으로 배열 범위를 1바이트 넘기 때문이다. 프로젝트에서는 특정 주소·현재 위치·시작 위치 읽기/쓰기 외에도 `bitset<16>`을 이용한 2진수/16진수 메모리 덤프와 초기화 기능을 함께 구현했다.
+여기서 <dfn>경계 검사</dfn>는 `a + 1 < 4096`(즉 `a <= 4094`)이어야 한다. `a == 4095`이면 `data[a + 1]`이 `data[4096]`으로 배열 범위를 1바이트 넘기 때문이다. 프로젝트에서는 특정 주소·현재 위치·시작 위치 읽기/쓰기 외에도 `bitset<16>`을 이용한 2진수/16진수 메모리 덤프와 초기화 기능을 함께 구현했다.
 
 ### 간단한 어셈블러 내장
 
+<div class="callout callout--key" data-label="절차">
+
 기계어 `0x0100`, `0x2003`을 사람이 직접 입력하는 대신 `"LDA 100"`, `"ADD 3"` 같은 텍스트 명령을 메모리에 적재하는 소형 어셈블러도 같은 비트 연산의 역과정으로 구현된다.
+
 1. 줄을 토큰화해 니모닉(`"LDA"`)과 피연산자 문자열(`"100"`)로 분리한다.
 2. 니모닉 표(`map<string, uint16_t>`)에서 opcode(`0x0`)를 찾고, 피연산자를 정수로 변환한다(`0x100` 또는 10진수, 규칙에 맞춰 파싱).
-3. **인코딩**: `uint16_t inst = ((opcode & 0xF) << 12) | (operand & 0x0FFF);`
+3. <dfn>인코딩</dfn>: `uint16_t inst = ((opcode & 0xF) << 12) | (operand & 0x0FFF);`
 4. `mem.writeAt(loadAddr, inst); loadAddr += 2;`로 메모리에 순서대로 적재한다.
+
+</div>
 
 <p class="source">근거: ss-02, 빅 엔디안 읽기와 쓰기, 니모닉 변환 후 적재 기능 구간</p>
 
@@ -138,6 +148,8 @@ switch (op) {                          // 3. Execute: opcode별 분기
 
 ### 예제 1: 비트 연산으로 기계어 디코딩 & 인코딩
 
+<div class="callout callout--ex" data-label="풀이">
+
 1. 디코딩:
    - `IR = 0x2007`:
      - `op = (0x2007 & 0xF000) >> 12 = 0x2000 >> 12 = 0x2` (ADD 즉치)
@@ -149,7 +161,11 @@ switch (op) {                          // 3. Execute: opcode별 분기
 2. 인코딩:
    - `STA 0x102` (`op = 0x1`, `x = 0x102`): `(0x1 << 12) | (0x102 & 0x0FFF) = 0x1000 | 0x0102 = 0x1102`.
 
+</div>
+
 ### 예제 2: 4사이클 프로그램 실행 추적
+
+<div class="callout callout--ex" data-label="풀이">
 
 메모리 주소 `0x100..0x101`에 16비트 정수 `5`(`0x00`, `0x05`)가 저장되어 있고, 주소 `0x000`부터 아래 4개 명령어가 적재되어 있다(`0:LDA`, `1:STA`, `2:ADD #`, `3:MUL #`).
 
@@ -162,12 +178,19 @@ switch (op) {                          // 3. Execute: opcode별 분기
 
 4사이클이 끝난 뒤 `0x102`번지를 빅 엔디안으로 읽으면 `(0x00 << 8) | 0x20 = 0x0020 = 32`가 정확히 복원된다.
 
+</div>
+
 ### 예제 3: 빅 엔디안 vs 리틀 엔디안 메모리 배치 비교
 
+<div class="callout callout--ex" data-label="풀이">
+
 `writeAt(0x10, 0xABCD)` 실행 시 두 바이트 칸의 값은 다음과 같이 갈린다.
+
 - 빅 엔디안: `data[0x10] = 0xAB`, `data[0x11] = 0xCD`.
 - 리틀 엔디안: `data[0x10] = 0xCD`, `data[0x11] = 0xAB`.
 - 읽기 복원 검증(빅 엔디안): `(0xAB << 8) | 0xCD = 0xAB00 | 0x00CD = 0xABCD`.
+
+</div>
 
 <p class="source">근거: ss-02, 프로그램 적재와 실행, 메모리 보기 기능의 동작 흐름</p>
 
@@ -192,5 +215,5 @@ switch (op) {                          // 3. Execute: opcode별 분기
 ## 핵심 요약
 
 - 16비트 단순 CPU는 상위 4비트 `opcode`와 하위 12비트 `operand`(4096바이트 주소 공간)로 명령어를 표현하며, `Register`(`PC`, `IR`, `AC`), `Memory`, `ALU`, `ControlUnit` 클래스로 모듈화해 설계한다.
-- 실행 루프는 **Fetch**(`mem.readAt(pc); pc += 2`) → **Decode**(`(ir & 0xF000) >> 12`, `ir & 0x0FFF`) → **Execute**(`switch` 분기)의 반복이다.
+- 실행 루프는 Fetch(`mem.readAt(pc); pc += 2`) → Decode(`(ir & 0xF000) >> 12`, `ir & 0x0FFF`) → Execute(`switch` 분기)의 반복이다.
 - <mark>빅 엔디안</mark>은 상위 바이트를 낮은 주소에 배치하며, 읽기·쓰기 시 부호 없는 정수(`uint8_t`/`uint16_t`)와 `a + 1 < 4096` 경계 검사가 필수다.

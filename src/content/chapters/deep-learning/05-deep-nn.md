@@ -27,11 +27,15 @@ sources:
 
 ### 일반 식
 
+<div class="callout callout--key" data-label="공식">
+
 층 $k$의 편향 벡터 $\boldsymbol{\beta}_k \in \mathbb{R}^{D_{k+1}}$, 가중치 행렬 $\boldsymbol{\Omega}_k \in \mathbb{R}^{D_{k+1} \times D_k}$이면 $K$개 은닉층 망은 다음과 같다.
 
 $$
 \mathbf{h}_1 = a[\boldsymbol{\beta}_0 + \boldsymbol{\Omega}_0 \mathbf{x}], \quad \mathbf{h}_{k+1} = a[\boldsymbol{\beta}_k + \boldsymbol{\Omega}_k \mathbf{h}_k], \quad \mathbf{y} = \boldsymbol{\beta}_K + \boldsymbol{\Omega}_K \mathbf{h}_K
 $$
+
+</div>
 
 <div class="callout callout--def" data-label="정의">
 
@@ -156,6 +160,8 @@ $K$개의 은닉층에서 일어나는 계산을 순서대로 적으면 다음�
 
 ### 예제 1: <mark>파라미터</mark> 수와 <mark>순전파</mark>
 
+<div class="callout callout--ex" data-label="풀이">
+
 구조가 입력 4, 은닉 8, 은닉 8, 출력 3인 완전 연결 망이다.
 
 1. 층 1: $(4+1)\cdot 8 = 40$.
@@ -171,7 +177,11 @@ $\mathbf{x} = (1, 2)^\top$, $\boldsymbol{\Omega}_0 = \begin{pmatrix} 1 & -1 \\ 0
 2. ReLU: $\mathbf{h}_1 = (0,\ 1.5)$.
 3. 출력: $y = 2\cdot 0 + 1\cdot 1.5 + 0.5 = 2.0$.
 
+</div>
+
 ### 예제 2: 같은 예산의 <mark>깊이</mark>와 <mark>너비</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 입력 1개, 출력 1개인 문제에서 파라미터 수를 맞춰 비교한다.
 
@@ -179,7 +189,11 @@ $\mathbf{x} = (1, 2)^\top$, $\boldsymbol{\Omega}_0 = \begin{pmatrix} 1 & -1 \\ 0
 2. 은닉 1층, 너비 $D$: $(1+1)D + (D+1)\cdot 1 = 3D + 1$. $3D + 1 = 901$이면 $D = 300$.
 3. 같은 약 900개 파라미터라도 얕은 망은 선형 구간이 최대 301개, 깊은 망은 구간 수 상한이 그보다 훨씬 클 수 있다. 깊이는 같은 비용으로 더 복잡한 모양을 만들 여지를 준다.
 
+</div>
+
 ### 예제 3: 접기로 구간 수 늘리기
+
+<div class="callout callout--ex" data-label="풀이">
 
 $[0,1]$ 위의 입력 $x$를 받아 텐트 함수 $T(x) = 2x$ ($x \le 0.5$), $2 - 2x$ ($x > 0.5$)를 만드는 은닉 유닛 두 개짜리 층을 쓴다. ReLU로 쓰면 $T(x) = 2\,\mathrm{ReLU}(x) - 4\,\mathrm{ReLU}(x - 0.5)$이다.
 
@@ -197,7 +211,11 @@ $[0,1]$ 위의 입력 $x$를 받아 텐트 함수 $T(x) = 2x$ ($x \le 0.5$), $2 
 | 5 | 10 | 32 | 11 |
 | 10 | 20 | 1024 | 21 |
 
+</div>
+
 ### 예제 4: 구조별 파라미터 수 비교
+
+<div class="callout callout--ex" data-label="풀이">
 
 입력 1개, 출력 1개인 회귀 문제에서 세 구조를 비교한다.
 
@@ -206,11 +224,13 @@ $[0,1]$ 위의 입력 $x$를 받아 텐트 함수 $T(x) = 2x$ ($x \le 0.5$), $2 
 3. 구조 C(은닉 3층, 너비 6): $(1+1)\cdot6 + (6+1)\cdot6 + (6+1)\cdot6 + (6+1)\cdot1 = 12 + 42 + 42 + 7 = 103$.
 4. A보다 C가 파라미터가 약간 많지만 유닛 수는 같다(30개 vs 18개). 같은 유닛 수에서 파라미터는 깊이가 늘수록 층 사이 연결 때문에 증가한다. 비교는 "유닛 수"가 아니라 "파라미터 수"를 기준으로 맞춰야 공정하다.
 
+</div>
+
 <p class="source">근거: dl-05, 파라미터 수 세기 예제 구간. dl-19, 2025-2학기 중간고사 구조 파라미터 계산 유형을 새 구조와 새 숫자로 변형</p>
 
 <aside class="supplement">
 
-**보충 설명.** 2025-2학기 중간고사에는 층 구조가 주어진 파라미터 수 계산 문항이 있었다(dl-21 분석). 연습 포인트: $(\text{입력} + 1) \times \text{출력}$을 층마다 적고 더하는 틀을 습관으로 만든다.
+보충 설명. 2025-2학기 중간고사에는 층 구조가 주어진 파라미터 수 계산 문항이 있었다(dl-21 분석). 연습 포인트: $(\text{입력} + 1) \times \text{출력}$을 층마다 적고 더하는 틀을 습관으로 만든다.
 
 </aside>
 
@@ -238,4 +258,3 @@ $[0,1]$ 위의 입력 $x$를 받아 텐트 함수 $T(x) = 2x$ ($x \le 0.5$), $2 
 - 깊은 망은 <mark>선형</mark> 변환과 활성화를 층마다 반복한 합성이며 $\boldsymbol{\Omega}_k \in \mathbb{R}^{D_{k+1}\times D_k}$이다.
 - 층 $k$의 <mark>파라미터</mark> 수는 $D_{k+1}(D_k + 1)$이고 전체는 층별 합이다.
 - 얕은 망과 깊은 망은 근사 능력의 범위는 같지만, 깊은 망은 같은 비용에서 <mark>선형 구간</mark>을 훨씬 효율적으로 늘린다.
-

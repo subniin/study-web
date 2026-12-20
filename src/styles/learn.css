@@ -885,3 +885,12 @@ h1 .chapter-no {
   vertical-align: top;
   text-align: left;
 }
+
+/* Exam term marker (<dfn>): quieter than bold so a chapter can mark many terms without shouting */
+.prose article dfn {
+  font-style: normal;
+  font-weight: 600;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--text-muted);
+  text-underline-offset: 3px;
+}

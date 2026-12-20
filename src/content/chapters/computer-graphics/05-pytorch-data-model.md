@@ -22,9 +22,15 @@ sources:
 
 PyTorch의 `nn.Conv2d`와 `nn.MaxPool2d`는 `(배치 크기 N, 채널 C, 높이 H, 너비 W)` 형태의 4차원 텐서를 다룬다. 반면 `nn.Linear`(완전 연결 층)는 `(N, 특징 수)` 형태의 2차원 텐서만 받는다.
 
-**왜 이런 구조인가.** 데이터가 수십만 장이면 한꺼번에 메모리에 올릴 수 없고, 한 장씩 학습하면 GPU가 놀아 느리다. 그래서 필요할 때만 한 장을 읽는 `Dataset`(무엇을 어떻게 읽는가)과 그것을 묶어 <mark>미니배치</mark>로 공급하는 `DataLoader`(어떤 순서와 묶음으로)를 분리한다. 한 <mark>에폭</mark>은 전체 데이터를 한 번 훑는 단위이고 반복(iteration)은 배치 하나를 처리하는 단위이다. 데이터가 $50{,}000$장, 배치 크기가 $64$이면 에폭당 반복은 $\lceil 50000/64 \rceil = 782$번이고 마지막 배치는 $50000 - 781 \times 64 = 16$장이다. `drop_last=True`를 주면 부족한 마지막 배치를 버려 $781$번이 된다.
+**왜 이런 구조인가.** 데이터가 수십만 장이면 한꺼번에 메모리에 올릴 수 없고, 한 장씩 학습하면 GPU가 놀아 느리다. 그래서 필요할 때만 한 장을 읽는 `Dataset`(무엇을 어떻게 읽는가)과 그것을 묶어 <mark>미니배치</mark>로 공급하는 `DataLoader`(어떤 순서와 묶음으로)를 분리한다.
+
+한 <mark>에폭</mark>은 전체 데이터를 한 번 훑는 단위이고 반복(iteration)은 배치 하나를 처리하는 단위이다. 데이터가 $50{,}000$장, 배치 크기가 $64$이면 에폭당 반복은 $\lceil 50000/64 \rceil = 782$번이고 마지막 배치는 $50000 - 781 \times 64 = 16$장이다.
+
+`drop_last=True`를 주면 부족한 마지막 배치를 버려 $781$번이 된다.
 
 텐서 형상 규칙을 표로 정리한다.
+
+<div class="callout callout--key" data-label="핵심">
 
 | 단계 | 형상 | 비고 |
 |------|------|------|
@@ -34,11 +40,15 @@ PyTorch의 `nn.Conv2d`와 `nn.MaxPool2d`는 `(배치 크기 N, 채널 C, 높이 
 | 평탄화 후 | `(N, C*H*W)` | `nn.Linear` 입력 |
 | 손실의 입력 | 로짓 `(N, K)`, 라벨 `(N,)` 정수 | 라벨은 원-핫이 아니라 클래스 번호 |
 
+</div>
+
 따라서 합성곱 블록 끝에서 `x = x.view(x.size(0), -1)` 또는 `x = x.view(-1, C * H * W)`를 호출해 각 이미지를 1차원 벡터로 펼쳐야 한다. 여기서 `-1`은 전체 원소 수에 맞춰 배치 차원을 PyTorch가 자동으로 추론하라는 뜻이다.
 
 예를 들어 출력이 `(32, 64, 8, 8)`이면 `x.view(-1, 64 * 8 * 8)`은 `(32, 4096)`이 된다.
 
-`view`는 메모리에 연속으로 놓인 텐서의 모양만 바꾸고 데이터를 복사하지 않는다. 연속이 아닌 텐서(`transpose` 직후 등)에는 `view`가 오류를 내므로 `reshape`나 `.contiguous().view(...)`를 쓴다. `nn.Flatten()`을 층으로 넣어 `Sequential` 안에서 같은 일을 하는 방법도 있다. 평탄화 크기를 직접 계산하지 않고 더미 입력 `torch.zeros(1, 3, 32, 32)`을 특징 추출 부분에 통과시켜 출력 `numel()`을 읽으면 `Linear` 입력 차원 실수를 막는다.
+`view`는 메모리에 연속으로 놓인 텐서의 모양만 바꾸고 데이터를 복사하지 않는다. 연속이 아닌 텐서(`transpose` 직후 등)에는 `view`가 오류를 내므로 `reshape`나 `.contiguous().view(...)`를 쓴다. `nn.Flatten()`을 층으로 넣어 `Sequential` 안에서 같은 일을 하는 방법도 있다.
+
+평탄화 크기를 직접 계산하지 않고 더미 입력 `torch.zeros(1, 3, 32, 32)`을 특징 추출 부분에 통과시켜 출력 `numel()`을 읽으면 `Linear` 입력 차원 실수를 막는다.
 
 <p class="source">근거: cg-04, 10-15쪽(Flatten 및 x.view tensor 동작)</p>
 
@@ -95,7 +105,7 @@ class SmallCNN(nn.Module):
         return self.classifier(x)
 ```
 
-학습 1스텝은 반드시 **기울기 초기화 → 순전파 → 손실 계산 → 역전파 → 가중치 갱신** 순서로 진행한다.
+학습 1스텝은 반드시 <dfn>기울기 초기화 → 순전파 → 손실 계산 → 역전파 → 가중치 갱신</dfn> 순서로 진행한다.
 
 각 줄이 하는 일을 의미로 읽어 두자. `zero_grad`는 이전 배치의 기울기를 지운다. 순전파는 계산 그래프를 만든다. 손실은 정답과의 차이를 숫자 하나로 만든다. `backward`는 그래프를 거슬러 올라가며 모든 파라미터의 $\partial L/\partial w$를 `.grad`에 채운다.
 
@@ -146,6 +156,8 @@ for images, labels in train_loader:
 
 ### 예제 1: 텐서 형상 확인(더미 입력 테스트)
 
+<div class="callout callout--ex" data-label="풀이">
+
 입력 이미지 크기가 $32 \times 32 \times 3$이고 배치 크기가 $16$일 때, 위 `SmallCNN`을 통과하는 텐서 형상을 단계별로 추적해 보자.
 
 1. 입력: `(16, 3, 32, 32)`
@@ -158,7 +170,11 @@ for images, labels in train_loader:
 
 이처럼 `torch.randn(16, 3, 32, 32)` 같은 더미 텐서를 모델에 넣어 출력 형상을 먼저 <mark>검증</mark>하면 `Linear` 입력 차원 불일치 오류를 즉시 잡을 수 있다.
 
+</div>
+
 ### 예제 2: 커스텀 Dataset과 학습 곡선 진단
+
+<div class="callout callout--ex" data-label="풀이">
 
 이미지 경로 리스트 `paths`와 정수 라벨 리스트 `labels`가 있을 때 커스텀 `Dataset`의 뼈대와 학습 곡선 해석을 정리하자.
 
@@ -183,7 +199,11 @@ class ImageListDataset(Dataset):
 
 학습 20에폭 후 훈련 정확도가 98%에 도달했는데 검증 정확도가 82%에서 정체되었다면 <mark>**과적합(overfitting)**</mark> 신호다. 이때는 데이터 증강(좌우 반전, 랜덤 크롭), 드롭아웃(Dropout), 가중치 감쇠(weight decay), <mark>학습률</mark> 스케줄러(LR scheduler)를 조합해 일반화 격차를 줄인다.
 
+</div>
+
 ### 예제 3: `SmallCNN`의 파라미터 수
+
+<div class="callout callout--ex" data-label="풀이">
 
 `SmallCNN`의 학습 파라미터를 층별로 세어 보자.
 
@@ -193,7 +213,11 @@ class ImageListDataset(Dataset):
 4. 총합 $896 + 18{,}496 + 40{,}970 = 60{,}362$개. ReLU와 풀링은 파라미터가 없다.
 5. PyTorch에서는 `sum(p.numel() for p in model.parameters())`로 같은 값을 확인할 수 있다.
 
+</div>
+
 ### 예제 4: `zero_grad`를 빼먹었을 때의 수치 추적
+
+<div class="callout callout--ex" data-label="풀이">
 
 단일 파라미터 $w = 1.0$, 손실 $L = 2w$($\partial L / \partial w = 2$), 학습률 $0.1$로 두 번 갱신한다.
 
@@ -201,13 +225,19 @@ class ImageListDataset(Dataset):
 2. `zero_grad`를 빼면: 첫 스텝의 `.grad = 2`로 $w = 0.8$. 둘째 `backward`는 기울기를 덮어쓰지 않고 더하므로 `.grad = 2 + 2 = 4`이고 $w = 0.8 - 0.1 \cdot 4 = 0.4$.
 3. 같은 두 스텝인데 $0.6$과 $0.4$로 달라졌다. 스텝이 늘어날수록 누적된 기울기가 점점 커져 학습이 불안정해진다.
 
+</div>
+
 ### 예제 5: 반복 횟수와 학습 곡선 해석
+
+<div class="callout callout--ex" data-label="풀이">
 
 훈련 데이터 $50{,}000$장, 배치 $128$, $20$에폭을 학습한다.
 
 1. 에폭당 반복 수는 $\lceil 50000/128 \rceil = 391$번이다($390 \times 128 = 49{,}920$, 마지막 배치 $80$장).
 2. 전체 반복은 $391 \times 20 = 7{,}820$번의 `step`이다.
 3. 에폭마다 검증 정확도를 기록해 훈련 정확도가 계속 오르는데 검증 정확도가 내려가기 시작하는 에폭이 과적합의 시작이다. 그 직전 가중치를 저장하는 조기 종료(early stopping)를 쓸 수 있다.
+
+</div>
 
 <p class="source">근거: cg-04, 11쪽(테스트 블록), 28-38쪽(Custom Dataset). cg-11, 2-3쪽(과적합 분석 및 개선 방안)</p>
 
@@ -235,4 +265,3 @@ class ImageListDataset(Dataset):
 - 합성곱 층 출력 `(N, C, H, W)`는 완전 연결 층에 넣기 전 `view(x.size(0), -1)`로 `(N, C*H*W)`로 평탄화해야 한다.
 - 커스텀 `Dataset`은 `__init__`, `__len__`, `__getitem__`을 구현하고, `DataLoader`가 배치 구성과 셔플을 담당한다.
 - 학습 루프는 `zero_grad -> forward -> loss -> backward -> step` 순서를 지키며, 평가 시 `model.eval()`과 `torch.no_grad()`를 함께 사용한다.
-

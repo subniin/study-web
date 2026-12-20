@@ -49,6 +49,8 @@ SDN 컨트롤러는 아래로는 장비와 통신하는 계층, 가운데는 망
 <figcaption>제어 평면을 컨트롤러로 모으고 스위치는 표대로 전달만 한다. ICMP는 IP 위에서 오류를 알리고 ping(Echo Type 8과 0)으로 도달성을 본다. 제어 응용에는 로드밸런서도 있고, Southbound API는 OpenFlow로 플로 테이블을 배포한다.</figcaption>
 </figure>
 
+<div class="callout callout--key" data-label="핵심">
+
 | 항목 | 라우터별 제어 평면 | SDN |
 |---|---|---|
 | 경로 계산 위치 | 각 라우터 | 원격 컨트롤러 |
@@ -56,6 +58,8 @@ SDN 컨트롤러는 아래로는 장비와 통신하는 계층, 가운데는 망
 | 정책 변경 | 장비마다 설정 | 컨트롤러 소프트웨어 수정 |
 | 시야 | 이웃 정보 중심 | 망 전체 상태 |
 | 단일 장애점 | 없음 | 컨트롤러(복제로 대응) |
+
+</div>
 
 <p class="source">근거: cn-17, SDN 개요와 controller 구조 구간</p>
 
@@ -116,13 +120,19 @@ traceroute는 TTL을 1부터 올려 가며 보내고, TTL이 0이 된 라우터�
 
 ### 예제 1: traceroute <mark>해석</mark>
 
+<div class="callout callout--ex" data-label="풀이">
+
 호스트가 목적지 D로 traceroute를 실행한다. TTL 1 패킷은 첫 라우터 R1에서, TTL 2는 R2에서, TTL 3은 R3에서 소멸해 각각 ICMP 유형 11이 돌아오고, TTL 4 패킷은 목적지에 도달했다.
 
 1. 경로는 호스트, R1, R2, R3, D 순서다. 홉 수는 4다.
 2. TTL 4 패킷에 대한 응답이 포트 도달 불가(유형 3)이면 목적지에 도착했다는 뜻이므로 탐색이 끝난다.
 3. 홉별 RTT가 R2에서 크게 늘어나면 R1-R2 구간의 링크가 느리거나 큐잉이 길다고 추정한다.
 
+</div>
+
 ### 예제 2: OpenFlow packet-in <mark>흐름</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 스위치 S가 처음 보는 흐름의 패킷을 받았다.
 
@@ -130,7 +140,11 @@ traceroute는 TTL을 1부터 올려 가며 보내고, TTL이 0이 된 라우터�
 2. 컨트롤러가 경로를 계산해 S에 modify-state 메시지로 항목(패턴, 포트 2로 전달)을 설치한다.
 3. 컨트롤러는 첫 패킷에는 packet-out을 보내 포트 2로 내보낸다. 이후 같은 흐름은 S가 직접 처리한다.
 
+</div>
+
 ### 예제 3: ping 결과에서 RTT 읽기
+
+<div class="callout callout--ex" data-label="풀이">
 
 ping을 5번 보내 RTT가 22, 20, 24, 21, 98 ms, 손실은 없었다고 하자.
 
@@ -138,7 +152,11 @@ ping을 5번 보내 RTT가 22, 20, 24, 21, 98 ms, 손실은 없었다고 하자.
 2. 대부분 20 ms 안팎인데 한 번만 98 ms다. 평균이 올라간 것은 일시적인 큐잉이나 경로 변화가 원인일 수 있다. 중앙값(22 ms)이 대표성이 더 높다.
 3. 손실 0이므로 손실률은 0%다. 5개 보내 4개 받았다면 손실률 20%다.
 
+</div>
+
 ### 예제 4: TTL별 <mark>소멸 위치</mark> 표
+
+<div class="callout callout--ex" data-label="풀이">
 
 경로가 호스트 H, 라우터 R1, R2, R3, 서버 S일 때 TTL에 따른 결과는 다음과 같다.
 
@@ -152,6 +170,8 @@ ping을 5번 보내 RTT가 22, 20, 24, 21, 98 ms, 손실은 없었다고 하자.
 1. 각 라우터는 TTL을 1 줄이고 0이 되면 폐기하며 유형 11을 돌려보낸다. R1이 TTL 1을 받으면 0이 되므로 곧바로 소멸한다.
 2. TTL 4는 R1~R3를 지나며 1이 되어 S에 도착한다. 일부러 열려 있지 않은 포트로 보내면 S가 포트 도달 불가를 알려 탐색이 끝난다.
 3. 한 홉이 응답하지 않으면 별표(`*`)로 표시되는데, 이는 방화벽이 ICMP를 막았을 가능성이 있다.
+
+</div>
 
 <p class="source">근거: cn-17, OpenFlow 메시지와 ICMP traceroute 구간. 경로와 구간은 새로 설정</p>
 
@@ -178,4 +198,3 @@ ping을 5번 보내 RTT가 22, 20, 24, 21, 98 ms, 손실은 없었다고 하자.
 - SDN은 <mark>제어 평면</mark>을 컨트롤러로 분리하고 OpenFlow로 장비에 플로 항목을 설치한다.
 - ICMP는 오류와 상태를 알리고 traceroute는 TTL <mark>소멸</mark> 메시지로 경로를 알아낸다.
 - <mark>네트워크</mark> 관리는 SNMP, NETCONF, YANG이 맡는다.
-

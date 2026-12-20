@@ -25,12 +25,16 @@ sources:
 
 수억 개의 목적지를 하나의 알고리즘으로 다루기 어렵고 관리 주체마다 정책이 달라 인터넷을 자율 시스템(AS) 단위로 나눈다. AS는 한 조직이 관리하는 라우터의 집합이다. AS 안의 경로는 intra-AS(IGP) 프로토콜이 정하고, AS 사이는 inter-AS 프로토콜인 BGP가 정한다. 게이트웨이 라우터가 AS 경계에서 두 역할을 맡는다. 내부에서는 성능이, AS 간에는 정책이 중심이다.
 
+<div class="callout callout--key" data-label="핵심">
+
 | 항목 | AS 내부(intra-AS) | AS 간(inter-AS) |
 |---|---|---|
 | 프로토콜 | OSPF, IS-IS, RIP | BGP |
 | 우선하는 목표 | 성능(최소 비용) | 정책(누구의 트래픽을 어디로) |
 | 관리 주체 | 하나의 조직 | 서로 다른 조직 |
 | 규모 대응 | 영역으로 계층화 | 접두어 집약, 정책 필터링 |
+
+</div>
 
 <p class="source">근거: cn-16, autonomous system과 intra, inter-AS routing 구간</p>
 
@@ -86,6 +90,8 @@ BGP 세션은 TCP 위에서 이루어진다. 인접 AS의 게이트웨이끼리 
 
 ### 예제 1: BGP 경로 <mark>선택</mark>
 
+<div class="callout callout--ex" data-label="풀이">
+
 라우터가 접두어 P로 다음 세 경로를 받았다. local preference는 모두 같다.
 
 | 경로 | AS-PATH | NEXT-HOP까지 내부 비용 |
@@ -99,7 +105,11 @@ BGP 세션은 TCP 위에서 이루어진다. 인접 AS의 게이트웨이끼리 
 3. 남은 후보에서 NEXT-HOP까지 내부 비용이 작은 R3(8)이 선택된다(hot potato).
 4. R2의 비용이 3으로 가장 작아도 AS-PATH 규칙이 먼저라 선택되지 않는다.
 
+</div>
+
 ### 예제 2: OSPF <mark>영역</mark> 구조의 이득
+
+<div class="callout callout--ex" data-label="풀이">
 
 AS에 라우터 60개를 하나의 영역으로 두면 각 라우터가 링크 상태 전체를 저장한다. 영역 3개(각 20개)로 나누면 각 라우터는 자기 영역의 링크 상태와 요약 정보만 저장한다.
 
@@ -107,7 +117,11 @@ AS에 라우터 60개를 하나의 영역으로 두면 각 라우터가 링크 �
 2. 영역 안 링크 변화가 다른 영역에 방송되지 않는다.
 3. 대신 영역 경계 라우터가 요약을 맡는 복잡성이 생긴다.
 
+</div>
+
 ### 예제 3: 정책이 AS-PATH보다 먼저인 경우
+
+<div class="callout callout--ex" data-label="풀이">
 
 접두어 P에 대한 두 경로가 있다.
 
@@ -120,13 +134,19 @@ AS에 라우터 60개를 하나의 영역으로 두면 각 라우터가 링크 �
 2. AS-PATH는 R1이 2, R2가 4로 R1이 짧지만 비교 순서가 뒤라 쓰이지 않는다.
 3. 선택은 R2다. 고객을 거치는 경로가 수익이 되므로 AS-PATH가 길어도 우선한다.
 
+</div>
+
 ### 예제 4: hot potato와 <mark>내부 비용</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 게이트웨이 G1, G2가 같은 외부 AS에 닿아 있고 두 경로의 local preference와 AS-PATH 길이가 같다. 내부 라우터 A에서 G1까지 비용 5, G2까지 비용 15다.
 
 1. 앞 두 규칙에서 동률이므로 NEXT-HOP까지의 내부 비용을 비교한다. A는 G1(5)을 고른다.
 2. 이 선택은 A의 AS 안에서 트래픽이 지나는 거리를 줄인다(자기 비용 절약).
 3. G2가 외부 AS의 목적지에 훨씬 가깝다면 종단 간 총 비용은 G2 쪽이 작을 수도 있지만 hot potato는 이를 고려하지 않는다. 이 한계가 hot potato의 약점이다.
+
+</div>
 
 <p class="source">근거: cn-16, BGP route selection과 OSPF areas 구간. cn-21, HW4 BGP 경로 선택 유형을 새 값으로 변형</p>
 
@@ -153,4 +173,3 @@ AS에 라우터 60개를 하나의 영역으로 두면 각 라우터가 링크 �
 - AS 내부는 <mark>성능</mark> 중심의 IGP(OSPF), AS 간은 정책 중심의 BGP다.
 - OSPF는 <mark>링크 상태</mark>, 영역 계층화, 다중 동일 비용 경로를 지원한다.
 - BGP <mark>선택</mark> 순서: local preference, AS-PATH 길이, 내부 비용(hot potato).
-

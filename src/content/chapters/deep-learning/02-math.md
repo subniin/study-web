@@ -77,9 +77,13 @@ sources:
 <figcaption>다변수 함수에서는 기울기가 벡터(∇f)이고, 등고선에 수직이며 가장 가파르게 오르는 방향을 가리킨다.</figcaption>
 </figure>
 
+<div class="callout callout--key" data-label="공식">
+
 $$
 \|\mathbf{x}\|_1 = \sum_i |x_i|, \qquad \|\mathbf{x}\|_2 = \sqrt{\sum_i x_i^2}, \qquad \|\mathbf{x}\|_\infty = \max_i |x_i|
 $$
+
+</div>
 
 - 내적 $\mathbf{x}^\top \mathbf{y} = \sum_i x_i y_i = \|\mathbf{x}\|\|\mathbf{y}\|\cos\theta$는 두 벡터가 얼마나 같은 방향인지 나타낸다. 내적이 0이면 직교한다.
 - 행렬 곱 $(\mathbf{A}\mathbf{B})_{ij} = \sum_k a_{ik} b_{kj}$는 안쪽 차원이 같아야 한다. $\mathbf{A} \in \mathbb{R}^{m \times k}$, $\mathbf{B} \in \mathbb{R}^{k \times n}$이면 결과는 $\mathbb{R}^{m \times n}$이다. 뉴런 $m$개짜리 층이 입력 $\mathbf{x} \in \mathbb{R}^k$를 처리하는 계산이 바로 $\mathbf{y} = \mathbf{W}\mathbf{x}$이며, $\mathbf{W} \in \mathbb{R}^{m \times k}$이다.
@@ -88,7 +92,11 @@ $$
 
 ### 기울기와 <mark>최적화</mark>
 
-등산에 빗대면 이해가 쉽다. 안개 속 산에서 가장 낮은 계곡을 찾는다고 하자. 지도는 없지만 발밑의 경사는 느낄 수 있다. 그러면 지금 위치에서 가장 가파르게 내려가는 방향으로 한 걸음 가는 것을 반복하면 계곡에 닿을 수 있다. 기울기가 "오르막이 가장 가파른 방향"을 알려 주므로 그 반대로 가면 내리막이다. 학습률 $\eta$는 한 걸음의 크기다. 너무 작으면 오래 걸리고 너무 크면 계곡을 건너뛴다.
+등산에 빗대면 이해가 쉽다. 안개 속 산에서 가장 낮은 계곡을 찾는다고 하자. 지도는 없지만 발밑의 경사는 느낄 수 있다. 그러면 지금 위치에서 가장 가파르게 내려가는 방향으로 한 걸음 가는 것을 반복하면 계곡에 닿을 수 있다. 기울기가 "오르막이 가장 가파른 방향"을 알려 주므로 그 반대로 가면 내리막이다. 학습률 $\eta$는 한 걸음의 크기다.
+
+너무 작으면 오래 걸리고 너무 크면 계곡을 건너뛴다.
+
+<div class="callout callout--key" data-label="공식">
 
 스칼라 함수 $f:\mathbb{R}^n \to \mathbb{R}$의 기울기(gradient)는 각 변수에 대한 편미분을 모은 벡터다.
 
@@ -96,13 +104,23 @@ $$
 \nabla f(\mathbf{x}) = \left(\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}\right)^\top
 $$
 
+</div>
+
+<div class="callout callout--key" data-label="공식">
+
 기울기는 함수가 가장 가파르게 증가하는 방향을 가리키므로, 값을 줄이려면 반대로 움직인다. 이것이 경사 하강이다.
 
 $$
 \mathbf{x} \leftarrow \mathbf{x} - \eta \nabla f(\mathbf{x})
 $$
 
-$f:\mathbb{R}^n \to \mathbb{R}$이면 $\nabla f$는 $\mathbb{R}^n \to \mathbb{R}^n$으로 가는 함수라는 점에 주의한다. 자주 쓰는 공식은 $\nabla_{\mathbf{x}}(\mathbf{b}^\top \mathbf{x}) = \mathbf{b}$, $\nabla_{\mathbf{x}}(\mathbf{x}^\top \mathbf{A}\mathbf{x}) = (\mathbf{A}+\mathbf{A}^\top)\mathbf{x}$이다. 합성 함수는 연쇄 법칙 $\frac{dz}{dx} = \frac{dz}{dy}\frac{dy}{dx}$로 미분하며, 이 규칙이 7장 역전파의 뼈대다.
+</div>
+
+$f:\mathbb{R}^n \to \mathbb{R}$이면 $\nabla f$는 $\mathbb{R}^n \to \mathbb{R}^n$으로 가는 함수라는 점에 주의한다.
+
+자주 쓰는 공식은 $\nabla_{\mathbf{x}}(\mathbf{b}^\top \mathbf{x}) = \mathbf{b}$, $\nabla_{\mathbf{x}}(\mathbf{x}^\top \mathbf{A}\mathbf{x}) = (\mathbf{A}+\mathbf{A}^\top)\mathbf{x}$이다.
+
+합성 함수는 연쇄 법칙 $\frac{dz}{dx} = \frac{dz}{dy}\frac{dy}{dx}$로 미분하며, 이 규칙이 7장 역전파의 뼈대다.
 
 <p class="source">근거: dl-02, 행렬 미분과 기울기 구간. dl-22, 과제 1 이차 함수 최적화 유형</p>
 
@@ -127,13 +145,19 @@ $f:\mathbb{R}^n \to \mathbb{R}$이면 $\nabla f$는 $\mathbb{R}^n \to \mathbb{R}
 
 ### 예제 1: <mark>내적</mark>, <mark>노름</mark>, 각도
 
+<div class="callout callout--ex" data-label="풀이">
+
 $\mathbf{u} = (1, -2, 4)^\top$, $\mathbf{v} = (3, 0, -1)^\top$이다.
 
 1. 내적: $1\cdot 3 + (-2)\cdot 0 + 4\cdot(-1) = -1$.
 2. 노름: $\|\mathbf{u}\|_2 = \sqrt{1+4+16} = \sqrt{21}$, $\|\mathbf{v}\|_2 = \sqrt{9+0+1} = \sqrt{10}$.
 3. 코사인: $\cos\theta = \dfrac{-1}{\sqrt{21}\sqrt{10}} = \dfrac{-1}{\sqrt{210}} \approx -0.069$. 내적이 음수이므로 두 벡터 사이 각은 $90^\circ$보다 조금 크다.
 
+</div>
+
 ### 예제 2: 이차 함수의 <mark>경사 하강</mark> 한 <mark>걸음</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 $f(x_1, x_2) = x_1^2 + x_1 x_2 + 2x_2^2 - 3x_1$이고 시작점은 $(2, 1)$, 학습률 $\eta = 0.1$이다.
 
@@ -142,7 +166,11 @@ $f(x_1, x_2) = x_1^2 + x_1 x_2 + 2x_2^2 - 3x_1$이고 시작점은 $(2, 1)$, 학
 3. 갱신: $(2 - 0.1\cdot 2,\ 1 - 0.1\cdot 6) = (1.8, 0.4)$.
 4. 확인: $f(2,1) = 4+2+2-6 = 2$이고 $f(1.8, 0.4) = 3.24 + 0.72 + 0.32 - 5.4 = -1.12$이므로 값이 줄었다.
 
+</div>
+
 ### 예제 3: 베이즈 규칙과 엔트로피
+
+<div class="callout callout--ex" data-label="풀이">
 
 어떤 질환의 유병률이 2%이고, 검사는 환자를 90% 확률로 양성으로, 정상인을 5% 확률로 양성으로 판정한다.
 
@@ -150,7 +178,11 @@ $f(x_1, x_2) = x_1^2 + x_1 x_2 + 2x_2^2 - 3x_1$이고 시작점은 $(2, 1)$, 학
 2. 양성일 때 환자일 확률: $P(\text{환자}\mid +) = 0.018/0.067 \approx 0.269$. 검사가 정확해 보여도 유병률이 낮으면 양성의 약 73%는 정상인이다.
 3. 분포 $p = (0.5, 0.25, 0.25)$의 엔트로피(밑 2): $-(0.5\log_2 0.5 + 2\cdot 0.25\log_2 0.25) = 0.5 + 1.0 = 1.5$비트.
 
+</div>
+
 ### 예제 4: 행렬 곱의 모양 검산
+
+<div class="callout callout--ex" data-label="풀이">
 
 한 층이 입력 3차원, 출력 2차원이고 미니배치가 4개인 경우다.
 
@@ -159,7 +191,11 @@ $f(x_1, x_2) = x_1^2 + x_1 x_2 + 2x_2^2 - 3x_1$이고 시작점은 $(2, 1)$, 학
 3. 편향은 브로드캐스트로 각 행에 더해져 최종 출력은 $4\times2$다. 표본 4개 각각에 출력 2개가 있다.
 4. 파라미터 수는 $3\times2 + 2 = 8$개다. 배치 크기 4는 파라미터 수와 무관하다.
 
+</div>
+
 ### 예제 5: 기울기를 수치로 확인하기
+
+<div class="callout callout--ex" data-label="풀이">
 
 $f(x) = x^2 - 4x$에서 $x = 3$일 때 기울기를 구하고 한 걸음 이동한다.
 
@@ -168,11 +204,13 @@ $f(x) = x^2 - 4x$에서 $x = 3$일 때 기울기를 구하고 한 걸음 이동�
 3. $x \leftarrow 2.5 - 0.25\cdot1 = 2.25$. 매 걸음 기울기가 줄어 최소점 $x = 2$에 다가간다.
 4. $\eta = 1$로 하면 $3 \to 1 \to 3 \to 1$을 반복하며 최소점을 넘나든다. 진동이 일어나는 예다.
 
+</div>
+
 <p class="source">근거: dl-02, 연습 문제 유형. dl-24, 과제 1 풀이의 계산 절차</p>
 
 <aside class="supplement">
 
-**보충 설명.** 위 수치는 모두 새로 만든 값이다. 예제 3은 교안의 주변화 규칙과 베이즈 규칙을 한 문제로 합친 보충 문제다.
+보충 설명. 위 수치는 모두 새로 만든 값이다. 예제 3은 교안의 주변화 규칙과 베이즈 규칙을 한 문제로 합친 보충 문제다.
 
 </aside>
 
@@ -200,4 +238,3 @@ $f(x) = x^2 - 4x$에서 $x = 3$일 때 기울기를 구하고 한 걸음 이동�
 - 층 하나의 계산은 $\mathbf{y} = \mathbf{W}\mathbf{x}$ 꼴의 <mark>행렬</mark> 곱이며, 차원 맞추기가 첫 번째 검산이다.
 - 기울기는 가장 <mark>가파른 증가</mark> 방향이므로 학습은 $\mathbf{x} \leftarrow \mathbf{x} - \eta\nabla f$로 진행한다.
 - 주변화와 <mark>베이즈</mark> 규칙으로 확률을 계산하고, 엔트로피로 분포의 불확실성을 잰다.
-

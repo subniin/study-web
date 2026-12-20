@@ -50,8 +50,8 @@ double area(double r) { return 3.14159 * r * r; }        // 원
 | 매개변수 개수 다름 | 가능 | `f(int)` vs `f(int, int)` | 호출 인자 개수로 유일하게 구분 |
 | 매개변수 자료형 다름 | 가능 | `f(int)` vs `f(double)` | 인자 타입으로 구분 |
 | 매개변수 순서 다름 | 가능 | `f(int, double)` vs `f(double, int)` | 위치별 타입 시그니처가 다름 |
-| 반환형만 다름 | **불가능 (오류)** | `int f(int)` vs `double f(int)` | `f(5);`처럼 반환값을 무시하고 호출할 때 선택 불가 |
-| 최상위 `const`만 다름 | **불가능 (오류)** | `f(int x)` vs `f(const int x)` | 값 전달은 복사본이므로 호출자 입장에서 동일 |
+| 반환형만 다름 | <dfn>불가능 (오류)</dfn> | `int f(int)` vs `double f(int)` | `f(5);`처럼 반환값을 무시하고 호출할 때 선택 불가 |
+| 최상위 `const`만 다름 | <dfn>불가능 (오류)</dfn> | `f(int x)` vs `f(const int x)` | 값 전달은 복사본이므로 호출자 입장에서 동일 |
 | 포인터/참조 대상의 `const` 다름 | 가능 | `f(int&)` vs `f(const int&)` | 상수 객체·리터럴과 비상수 객체 구분 가능 |
 
 설계 원칙상 이름이 같으면 기능적 의미도 같아야 한다. 예를 들어 `print(int)`와 `print(string)`처럼 대상 자료형만 다르고 목적은 같을 때 오버로딩이 빛난다. 전혀 무관한 기능(예: 넓이 계산과 파일 삭제)을 같은 이름으로 묶으면 코드를 읽는 사람이 혼란스러워진다.
@@ -60,12 +60,16 @@ double area(double r) { return 3.14159 * r * r; }        // 원
 
 ### 호출 선택 순서 (오버로드 해소, Overload Resolution)
 
-함수를 호출하면 컴파일러는 같은 이름의 후보 함수(candidate functions)를 모두 모은 뒤, 인자 개수와 타입 변환이 가능한 실행 가능 함수(viable functions)를 추려내고, 그중 **가장 변환 비용이 적은 최선 함수**를 고른다. 우선순위는 다음 4단계다.
+<div class="callout callout--key" data-label="절차">
 
-1. **정확히 일치 (Exact Match)**: 타입이 완전히 같거나, 배열이 포인터로 바뀌는 정도의 사소한 조정(`int[] -> int*`), 값에 `const`를 붙이는 변환.
-2. **승격 (Promotion)**: 값 손실 없이 더 넓은 기본형으로 자동 확장되는 변환. 대표적으로 `bool`, `char`, `short` → `int`, 그리고 `float` → `double`이 여기 속한다.
-3. **표준 변환 (Standard Conversion)**: 승격 외의 기본형 간 변환. 예: `int` <-> `double`, `long` → `int`, `double` → `float`, 포인터 → `void*`. 표준 변환끼리는 서로 **우선순위가 같다**는 점이 핵심이다.
-4. **사용자 정의 변환 (User-defined Conversion)**: 변환 생성자나 타입 변환 연산자를 통한 클래스 변환.
+함수를 호출하면 컴파일러는 같은 이름의 후보 함수(candidate functions)를 모두 모은 뒤, 인자 개수와 타입 변환이 가능한 실행 가능 함수(viable functions)를 추려내고, 그중 <dfn>가장 변환 비용이 적은 최선 함수</dfn>를 고른다. 우선순위는 다음 4단계다.
+
+1. <dfn>정확히 일치 (Exact Match)</dfn>: 타입이 완전히 같거나, 배열이 포인터로 바뀌는 정도의 사소한 조정(`int[] -> int*`), 값에 `const`를 붙이는 변환.
+2. <dfn>승격 (Promotion)</dfn>: 값 손실 없이 더 넓은 기본형으로 자동 확장되는 변환. 대표적으로 `bool`, `char`, `short` → `int`, 그리고 `float` → `double`이 여기 속한다.
+3. <dfn>표준 변환 (Standard Conversion)</dfn>: 승격 외의 기본형 간 변환. 예: `int` <-> `double`, `long` → `int`, `double` → `float`, 포인터 → `void*`. 표준 변환끼리는 서로 <dfn>우선순위가 같다</dfn>는 점이 핵심이다.
+4. <dfn>사용자 정의 변환 (User-defined Conversion)</dfn>: 변환 생성자나 타입 변환 연산자를 통한 클래스 변환.
+
+</div>
 
 컴파일러는 1단계부터 차례로 내려가며 일치하는 후보를 찾는다. 같은 단계에 후보가 둘 이상이면 어느 쪽이 나은지 정할 수 없어 <mark>모호한 호출(ambiguous call)</mark> 컴파일 오류가 난다.
 
@@ -80,7 +84,9 @@ show(3.0f);  // 3.0f(float)는 double로 승격(2단계), int는 표준 변환(3
 // show(3L); // long -> int도 3단계(표준 변환), long -> double도 3단계(표준 변환) -> 모호한 호출 오류!
 ```
 
-`show('A')`와 `show(3L)`의 차이를 잘 보자. `char -> int`는 2단계(승격)이고 `char -> double`은 3단계(표준 변환)이므로 2단계인 `show(int)`가 명확히 승리한다. 반면 `long -> int`와 `long -> double`은 둘 다 3단계(표준 변환)여서 동점이 되고, 컴파일러는 추측하지 않고 오류를 낸다. 이런 경우 호출자가 `show(static_cast<int>(3L))`처럼 의도를 직접 명시해야 한다.
+`show('A')`와 `show(3L)`의 차이를 잘 보자. `char -> int`는 2단계(승격)이고 `char -> double`은 3단계(표준 변환)이므로 2단계인 `show(int)`가 명확히 승리한다.
+
+반면 `long -> int`와 `long -> double`은 둘 다 3단계(표준 변환)여서 동점이 되고, 컴파일러는 추측하지 않고 오류를 낸다. 이런 경우 호출자가 `show(static_cast<int>(3L))`처럼 의도를 직접 명시해야 한다.
 
 매개변수가 여러 개일 때는 **모든 인자에서 다른 후보보다 나쁘지 않으면서, 적어도 하나의 인자에서 확실히 더 나은 후보**가 유일하게 존재해야 선택된다.
 
@@ -90,7 +96,7 @@ show(3.0f);  // 3.0f(float)는 double로 승격(2단계), int는 표준 변환(3
 
 <div class="callout callout--def" data-label="정의">
 
-<mark>**기본 매개변수(default argument)**</mark>는 호출자가 인자를 빼면 컴파일러가 대신 넣는 값이다. 호출 시 인자는 왼쪽부터 순서대로 대응되므로, 기본값은 반드시 **오른쪽 끝 매개변수부터 빈틈없이** 지정해야 한다.
+<mark>**기본 매개변수(default argument)**</mark>는 호출자가 인자를 빼면 컴파일러가 대신 넣는 값이다. 호출 시 인자는 왼쪽부터 순서대로 대응되므로, 기본값은 반드시 <dfn>오른쪽 끝 매개변수부터 빈틈없이</dfn> 지정해야 한다.
 
 </div>
 
@@ -101,7 +107,7 @@ void logMsg(string msg, int level = 1, bool newline = true); // 가능
 
 주의할 점은 **기본 매개변수를 가진 함수 1개가 사실상 여러 개의 오버로딩 함수처럼 행동한다**는 것이다. 예를 들어 `void f(int a, int b = 5)`는 `f(int)`와 `f(int, int)` 호출을 모두 받을 수 있다.
 
-따라서 여기에 `void f(int a)`를 추가로 오버로딩하면, 두 정의 자체는 컴파일되더라도 `f(10)`을 호출하는 순간 두 후보가 모두 1단계 정확 일치가 되어 **모호성 오류**가 발생한다.
+따라서 여기에 `void f(int a)`를 추가로 오버로딩하면, 두 정의 자체는 컴파일되더라도 `f(10)`을 호출하는 순간 두 후보가 모두 1단계 정확 일치가 되어 <dfn>모호성 오류</dfn>가 발생한다.
 
 <mark>참조 매개변수</mark>(`T&`)는 인자를 복사하지 않고 원본 변수의 별명(alias)을 넘겨, 함수 안에서 원본을 직접 고칠 수 있게 한다.
 
@@ -111,6 +117,7 @@ void printVal(int x) { cout << x; }
 ```
 
 오버로딩 관점에서 `void g(int x)`와 `void g(int &x)`를 함께 정의하는 것도 매우 위험하다.
+
 - `g(3)`처럼 리터럴(우측값, rvalue)을 넘기면 비상수 참조 `int&`에 묶일 수 없으므로 `g(int)`가 선택된다.
 - 하지만 `int a = 3; g(a);`처럼 변수(좌측값, lvalue)를 넘기면 `g(int)`와 `g(int&)` 둘 다 정확 일치 후보가 되어 모호한 호출 오류가 난다.
 - 반면 `void h(int &x)`와 `void h(const int &x)`의 조합은 가능하다. 일반 변수는 `int&`로, 상수 변수나 리터럴(`3`)은 `const int&`로 명확히 갈린다.
@@ -126,6 +133,8 @@ void printVal(int x) { cout << x; }
 ## 풀이 예제
 
 ### 예제 1: 부피 함수 오버로딩
+
+<div class="callout callout--ex" data-label="풀이">
 
 정육면체, 직육면체, 구의 부피를 모두 `getVolume`이라는 하나의 이름으로 구현하고 호출 매칭을 추적해 보자.
 
@@ -150,7 +159,11 @@ int main() {
 - `getVolume(1.0)`: 인자 1개, `1.0`은 C++에서 기본 `double` 리터럴 → (3)과 정확 일치 → `4.0 / 3.0 * 3.14159 * 1 = 4.18879`.
 - `getVolume(2.0f)`: 인자 `float`는 (3)으로 2단계 승격, (1)으로는 3단계 표준 변환이므로 (3)이 선택된다. 참고로 식에서 `4 / 3` 대신 `4.0 / 3.0`을 써야 정수 나눗셈(`1`)으로 잘리는 실수를 막을 수 있다.
 
+</div>
+
 ### 예제 2: 다중 매개변수 호출 결정과 모호성 판정
+
+<div class="callout callout--ex" data-label="풀이">
 
 ```cpp
 void pr(int a, double b) { cout << "A\n"; }  // 후보 A
@@ -174,7 +187,11 @@ void pr(double a, int b) { cout << "B\n"; }  // 후보 B
    - 후보 B: 1번 인자 `char -> double` 표준 변환(3단계), 2번 인자 `float -> int` 표준 변환(3단계).
    - 두 인자 모두 A가 2단계로 3단계보다 우세하므로 A 선택.
 
+</div>
+
 ### 예제 3: 기본 매개변수 충돌 해결
+
+<div class="callout callout--ex" data-label="풀이">
 
 ```cpp
 void f(int a)           { cout << "one: " << a << '\n'; }
@@ -183,8 +200,11 @@ void f(int a, int b=5)  { cout << "two: " << a << ", " << b << '\n'; }
 ```
 
 이 문제를 해결하는 방법은 두 가지다.
+
 - 방법 1 (통합): 기본 매개변수를 가진 `void f(int a, int b = 5)` 하나만 남긴다. `f(2)`는 `f(2, 5)`로, `f(2, 9)`는 그대로 실행된다.
 - 방법 2 (순수 오버로딩): 기본값을 제거해 `void f(int a)`와 `void f(int a, int b)`로 분리한다. 인자 1개일 때 완전히 다른 로직이 필요할 때 유리하다.
+
+</div>
 
 <p class="source">근거: ap-06, 매개변수 개수와 자료형에 따른 호출 연습 유형</p>
 

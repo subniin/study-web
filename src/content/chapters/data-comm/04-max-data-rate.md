@@ -35,15 +35,19 @@ sources:
 
 완벽한 매체는 없어서 도착한 신호는 보낸 신호와 다르다. 원인은 세 가지다.
 
-- **<mark>감쇠</mark>**: 저항 때문에 신호 에너지가 줄어드는 것. 증폭기로 보상한다.
-- **<mark>왜곡</mark>**: 서로 다른 푸리에 성분이 다른 속도로 달려 파형이 변하는 것.
-- **<mark>잡음</mark>**: 송신기 이외의 열잡음, 유도 잡음, 누화(crosstalk) 같은 원치 않는 에너지.
+- <mark>감쇠</mark>: 저항 때문에 신호 에너지가 줄어드는 것. 증폭기로 보상한다.
+- <mark>왜곡</mark>: 서로 다른 푸리에 성분이 다른 속도로 달려 파형이 변하는 것.
+- <mark>잡음</mark>: 송신기 이외의 열잡음, 유도 잡음, 누화(crosstalk) 같은 원치 않는 에너지.
+
+<div class="callout callout--key" data-label="공식">
 
 에너지의 손실과 이득은 데시벨로 측정한다. 입력 전력 $P_1$, 출력 전력 $P_2$일 때
 
 $$
 \mathrm{dB} = 10\log_{10}\frac{P_2}{P_1}
 $$
+
+</div>
 
 이다. 손실이면 음수가 된다. 신호 대 잡음비(SNR)는 신호 전력 $S$와 잡음 전력 $N$의 비 $S/N$이고, 데시벨로는 $\mathrm{SNR_{dB}} = 10\log_{10}(S/N)$이다. SNR이 높으면 수신기가 0과 1을 쉽게 구별하고, 낮으면 비트 판정 오류가 늘어난다.
 
@@ -119,17 +123,25 @@ Shannon은 이 균형이 어디서 끊기는지 SNR로 알려 주는 상한이�
 <figcaption>C = Blog2(1+SNR). 대역폭은 용량에 비례하고, SNR은 로그로만 영향을 준다. SNR이 10dB 늘어도 용량은 같은 비율로 늘지 않는다.</figcaption>
 </figure>
 
-**<mark>Nyquist (잡음 없는 채널)</mark>**: 대역폭 $B$ Hz, 신호 레벨 $V$이면 최대 비트율은
+<div class="callout callout--key" data-label="공식">
+
+<mark>Nyquist (잡음 없는 채널)</mark>: 대역폭 $B$ Hz, 신호 레벨 $V$이면 최대 비트율은
 
 $$
 C = 2B\log_2 V\ \text{bps}
 $$
 
-**Shannon (잡음 있는 채널)**: 레벨을 아무리 늘려도 잡음이 한계를 만든다.
+</div>
+
+<div class="callout callout--key" data-label="공식">
+
+<dfn>Shannon (잡음 있는 채널)</dfn>: 레벨을 아무리 늘려도 잡음이 한계를 만든다.
 
 $$
 C = B\log_2(1 + \mathrm{SNR})\ \text{bps}
 $$
+
+</div>
 
 여기서 SNR은 dB가 아닌 선형 비율이다. SNR이 0에 가까우면 $\log_2(1) = 0$이므로 용량이 0이다. 더 빠르게 보내려면 대역폭을 늘리거나 SNR을 개선해야 한다.
 
@@ -161,17 +173,27 @@ $$
 
 ### 예제 1: Nyquist
 
+<div class="callout callout--ex" data-label="풀이">
+
 1. 대역폭 4000 Hz, 레벨 8인 잡음 없는 채널: $C = 2 \times 4000 \times \log_2 8 = 8000 \times 3 = 24000$ bps.
 2. 대역폭 15 kHz에서 90 kbps를 내려면: $90000 = 2 \times 15000 \times \log_2 V$, $\log_2 V = 3$, $V = 8$ 레벨.
 3. 같은 대역폭에서 레벨을 8에서 16으로 늘리면 비트 수가 3에서 4로 늘어 $120$ kbps가 되지만 레벨 간격은 좁아진다.
 
+</div>
+
 ### 예제 2: Shannon과 dB
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. 대역폭 2 MHz, SNR 30 dB: $S/N = 10^{30/10} = 1000$. $C = 2\times10^6 \times \log_2(1001)$.
 2. $\log_2 1001 \approx 9.967$이므로 $C \approx 19.93$ Mbps.
 3. 전력이 10 mW에서 0.5 mW로 줄었다면 $10\log_{10}(0.5/10) = 10\log_{10}0.05 \approx -13.01$ dB 손실이다.
 
+</div>
+
 ### 예제 3: 두 <mark>공식 결합</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 대역폭 500 kHz, SNR 15 dB 채널에서 현실적인 전송 속도와 레벨 수를 정하라.
 
@@ -180,13 +202,21 @@ $$
 3. 상한보다 낮은 2 Mbps를 목표로 한다.
 4. Nyquist: $2\times10^6 = 2 \times 5\times10^5 \times \log_2 V$, $\log_2 V = 2$, $V = 4$레벨.
 
+</div>
+
 ### 예제 4: <mark>지연</mark>과 BDP
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. 거리 3000 km, 전파 속도 $2\times10^8$ m/s: 전파 지연 $= 3\times10^6 / 2\times10^8 = 15$ ms.
 2. 프레임 12,000비트, 링크 10 Mbps: 전송 지연 $= 12000 / 10^7 = 1.2$ ms.
 3. 100 Mbps 링크에서 BDP $= 10^8 \times 0.015 = 1.5\times10^6$비트(약 187.5 KB).
 
+</div>
+
 ### 예제 5: <mark>케이블</mark> 구간의 dB <mark>합산</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 신호 전력 2 mW를 150 km 케이블로 보낸다. 케이블 손실은 $0.2$ dB/km이고 50 km마다 이득 +10 dB의 증폭기를 둔다.
 
@@ -195,7 +225,11 @@ $$
 3. 증폭기를 2개 쓰고 마지막 50 km에서는 증폭하지 않는다면 총 이득은 $-10 + 10 - 10 + 10 - 10 = -10$ dB다.
 4. 선형 값: $10^{-10/10} = 0.1$이므로 수신 전력은 $2 \times 0.1 = 0.2$ mW다. dB를 더한 뒤 마지막에 한 번만 선형으로 변환하면 계산이 쉽다.
 
+</div>
+
 ### 예제 6: 전화선의 Shannon 한계
+
+<div class="callout callout--ex" data-label="풀이">
 
 대역폭 3 kHz, SNR 35 dB인 전화선의 이론적 최대 속도를 구한다.
 
@@ -204,9 +238,13 @@ $$
 3. $C \approx 3000 \times 11.63 \approx 34.9$ kbps.
 4. 전화선 모뎀이 약 33.6~35 kbps 근처에서 한계를 보인 이유가 이 계산과 맞는다. 이보다 빠르게 하려면 대역폭을 넓히거나 SNR을 높여야 한다.
 
+</div>
+
 <p class="source">근거: dc-04, Nyquist, Shannon, Performance Measurements 구간. 예제의 숫자는 새로 만든 값이다</p>
 
 ### 예제 7: 두 부대역을 함께 쓰는 설계 (과제 유형)
+
+<div class="callout callout--ex" data-label="풀이">
 
 부대역 A는 $B_1 = 150$ kHz, SNR 30 dB이고 부대역 B는 $B_2 = 250$ kHz, SNR 20 dB이다. 두 부대역은 같은 신호 레벨 수 $L$을 쓰며 수신기는 $L \in \{2, 4, 8, 16\}$을 지원한다.
 
@@ -215,6 +253,8 @@ $$
 3. $L = 8$일 때 Nyquist (총 대역폭 400 kHz): $R_N = 2\times400000\times\log_2 8 = 2.4$ Mbps.
 4. 달성 가능한 최대 속도는 둘 중 작은 값이므로 2.4 Mbps이고 Nyquist가 병목이다.
 5. 목표 2.0 Mbps에 필요한 최소 레벨 수: $\log_2 L \ge 2.0\times10^6 / (2\times400000) = 2.5$, $L \ge 2^{2.5} \approx 5.66$. 지원 값 중 $L = 8$. $L=4$는 1.6 Mbps로 모자란다. Shannon 상한 3.16 Mbps보다 작으므로 허용된다.
+
+</div>
 
 <p class="source">근거: dc-21, HW1 해설의 부대역과 Nyquist, Shannon 결합 풀이의 절차. 수치는 새로 정했고, 해설의 원래 값(3.6543 Mbps, 2.4 Mbps, L=16)도 직접 재계산해 맞음을 확인했다</p>
 
@@ -240,4 +280,3 @@ $$
 - Nyquist는 $C = 2B\log_2 V$(<mark>잡음 없음</mark>), Shannon은 $C = B\log_2(1+\mathrm{SNR})$(잡음 있음)이다.
 - <mark>설계</mark>는 Shannon으로 상한을 구하고 낮은 목표를 잡은 뒤 Nyquist로 레벨 수를 역산한다.
 - 지연은 전파, 전송, 큐잉, 처리의 합이고 BDP는 <mark>링크</mark>를 채우는 비트 수다.
-

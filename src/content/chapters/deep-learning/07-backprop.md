@@ -85,14 +85,22 @@ sources:
 <figcaption>순전파 값을 저장하는 만큼 메모리를 쓰고, 그 대가로 모든 파라미터의 기울기를 한 번의 역방향 계산으로 얻는다.</figcaption>
 </figure>
 
+<div class="callout callout--key" data-label="공식">
+
 $$
 \frac{\partial \ell}{\partial \boldsymbol{\beta}_k} = \frac{\partial \ell}{\partial \mathbf{f}_k}, \qquad
 \frac{\partial \ell}{\partial \boldsymbol{\Omega}_k} = \frac{\partial \ell}{\partial \mathbf{f}_k}\,\mathbf{h}_k^\top
 $$
 
+</div>
+
+<div class="callout callout--key" data-label="공식">
+
 $$
 \frac{\partial \ell}{\partial \mathbf{f}_{k-1}} = a'[\mathbf{f}_{k-1}] \odot \left( \boldsymbol{\Omega}_k^\top \frac{\partial \ell}{\partial \mathbf{f}_k} \right)
 $$
+
+</div>
 
 ReLU에서는 $a'[f] = \mathbb{1}[f > 0]$이므로 기울기가 켜진 유닛으로만 흐른다. 가중치 기울기가 이전 층 활성값 $\mathbf{h}_k$를 필요로 하기 때문에 순전파 값을 메모리에 저장해야 한다. 이 구조에서 활성화 함수를 다른 함수로 바꾸면 $a'$ 항만 바뀌고 나머지 식은 그대로다.
 
@@ -127,6 +135,8 @@ print(w1.grad.item(), w2.grad.item())  # -6.3 -1.05
 
 ### 예제 1: <mark>스칼라</mark> 망의 모든 기울기
 
+<div class="callout callout--ex" data-label="풀이">
+
 망 $z = w_1 x + b_1$, $h = \operatorname{ReLU}(z)$, $\hat{y} = w_2 h + b_2$, 손실 $\ell = (\hat{y} - y)^2$이다. $x = 2$, $y = 2$, $w_1 = 0.5$, $b_1 = -0.5$, $w_2 = 1.5$, $b_2 = 0.2$이다.
 
 순전파:
@@ -144,7 +154,11 @@ print(w1.grad.item(), w2.grad.item())  # -6.3 -1.05
 
 갱신($\eta = 0.02$): $w_1 = 0.626$, $b_1 = -0.437$, $w_2 = 1.521$, $b_2 = 0.242$. 새 순전파는 $z = 0.815$, $\hat{y} = 1.4816$, $\ell \approx 0.2687$로 처음의 $1.1025$보다 줄었다.
 
+</div>
+
 ### 예제 2: <mark>활성화</mark> 함수를 Leaky ReLU로 바꾸기
+
+<div class="callout callout--ex" data-label="풀이">
 
 같은 구조에서 $b_1 = -1.5$, $y = 1$로 바꾸고 활성화를 Leaky ReLU($z>0$이면 $z$, 아니면 $0.1z$)로 한다.
 
@@ -156,11 +170,19 @@ print(w1.grad.item(), w2.grad.item())  # -6.3 -1.05
 
 같은 상황에서 ReLU였다면 $z<0$이라 $\partial\ell/\partial z = 0$이 되어 $w_1$, $b_1$이 갱신되지 않는다. Leaky ReLU와 ELU는 음수 영역에도 작은 기울기를 흘려 죽은 뉴런 문제를 줄인다. ELU의 도함수는 $z<0$에서 $\alpha e^{z}$이다.
 
+</div>
+
 ### 예제 3: 시그모이드의 기울기 <mark>소실</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 시그모이드의 도함수는 $\sigma(1-\sigma) \le 0.25$이다. 층 10개를 지나며 활성화 도함수만 곱해도 $0.25^{10} \approx 9.5\times 10^{-7}$ 이하로 줄어, 입력에 가까운 층은 거의 갱신되지 않는다.
 
+</div>
+
 ### 예제 4: 계산 그래프에서 <mark>게이트별 역전파</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 $f(x,y,z) = (x+y)z$에서 $x = -2$, $y = 5$, $z = -4$일 때 모든 기울기를 구한다.
 
@@ -170,7 +192,11 @@ $f(x,y,z) = (x+y)z$에서 $x = -2$, $y = 5$, $z = -4$일 때 모든 기울기를
 4. 덧셈 게이트: 들어온 $-4$를 그대로 복사해 $\partial f/\partial x = -4$, $\partial f/\partial y = -4$.
 5. 해석: $z$가 음수이므로 $x$나 $y$를 키우면 $f$는 줄어든다. 각 기울기의 부호가 직관과 맞는다.
 
+</div>
+
 ### 예제 5: 수치 미분으로 기울기 검증하기
+
+<div class="callout callout--ex" data-label="풀이">
 
 예제 1의 $\partial\ell/\partial w_2 = -1.05$를 중심 차분이 아닌 단순 차분으로 확인한다.
 
@@ -179,7 +205,11 @@ $f(x,y,z) = (x+y)z$에서 $x = -2$, $y = 5$, $z = -4$일 때 모든 기울기를
 3. 차이: $(1.101450 - 1.1025)/0.001 = -1.05$.
 4. 해석적 기울기 $-1.05$와 일치한다. 이런 "기울기 검사"는 역전파를 직접 구현할 때 오류를 찾는 표준 방법이다. 허용 오차는 상대 오차 $10^{-5}$ 안팎을 쓴다.
 
+</div>
+
 ### 예제 6: 한 값이 두 곳에서 쓰일 때
+
+<div class="callout callout--ex" data-label="풀이">
 
 $f = w\cdot x + w\cdot y$에서 $w = 3$, $x = 2$, $y = 5$이다. 순전파에서 $w$가 두 곱셈에 모두 쓰인다.
 
@@ -188,11 +218,13 @@ $f = w\cdot x + w\cdot y$에서 $w = 3$, $x = 2$, $y = 5$이다. 순전파에서
 3. 합산: 총 $\partial f/\partial w = 2 + 5 = 7$. 식 $f = w(x+y)$를 정리해 미분해도 $x + y = 7$로 같다.
 4. 같은 파라미터를 여러 위치에서 쓰는 합성곱과 순환 신경망의 기울기가 모든 위치의 합이 되는 이유다.
 
+</div>
+
 <p class="source">근거: dl-07, 작은 예제로 보는 역전파 구간. dl-19, 2025-2학기 중간고사의 활성화 함수를 바꾸는 역전파 유도 유형을 새 값으로 재구성</p>
 
 <aside class="supplement">
 
-**보충 설명.** 손계산 검산법: 계산한 기울기 방향으로 아주 작은 $\eta$만큼 움직였을 때 손실이 줄어드는지 확인한다. 예제 1의 갱신이 그 검산이다.
+보충 설명. 손계산 검산법: 계산한 기울기 방향으로 아주 작은 $\eta$만큼 움직였을 때 손실이 줄어드는지 확인한다. 예제 1의 갱신이 그 검산이다.
 
 </aside>
 
@@ -220,4 +252,3 @@ $f = w\cdot x + w\cdot y$에서 $w = 3$, $x = 2$, $y = 5$이다. 순전파에서
 - 역전파는 출력에서 입력으로 <mark>연쇄 법칙</mark>을 적용해 모든 기울기를 한 번의 역방향 계산으로 구한다.
 - $\partial\ell/\partial\mathbf{f}_{k-1} = a'[\mathbf{f}_{k-1}]\odot(\boldsymbol{\Omega}_k^\top\partial\ell/\partial\mathbf{f}_k)$, $\partial\ell/\partial\boldsymbol{\Omega}_k = (\partial\ell/\partial\mathbf{f}_k)\mathbf{h}_k^\top$이다.
 - <mark>활성화</mark> 함수를 바꾸면 달라지는 것은 도함수 항 $a'$뿐이다.
-

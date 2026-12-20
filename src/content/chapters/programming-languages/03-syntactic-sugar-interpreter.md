@@ -51,11 +51,15 @@ sources:
 <figcaption>설탕 구문은 핵심 언어를 늘리지 않고 문법만 편하게 한다.</figcaption>
 </figure>
 
+<div class="callout callout--key" data-label="핵심">
+
 | 설탕 구문 (사용자 표기) | 탈설탕화 결과 (기본 AST 조합) | 핵심 주의점 |
 |---|---|---|
 | `do S while (C);` | `S; while (C) S` | 본문 `S`를 조건 검사 전에 먼저 1회 실행; 두 자리에서 같은 AST 서브트리 `S` 참조 |
 | `for (init; C; step) S` | `init; while (C) { S; step; }` | `step`은 본문 `S` **뒤**에 위치; `init`에 변수 선언이 있으면 `let init in while (C) { S; step; } end`로 스코프 격리 |
 | `x += e;` | `x = x + e;` | 단, `x`가 부수효과가 있는 배열 인덱스(`a[f()] += 1`)면 단순 복제 주의 |
+
+</div>
 
 `do-while`을 파서에서 탈설탕화하는 실제 Java 코드는 다음과 같다.
 
@@ -89,13 +93,14 @@ Language S의 인터프리터는 중첩 블록(`let ... in ... end`)의 지역 �
 | `State` 연산 | 동작 | 호출 시점 |
 |---|---|---|
 | `push(id, val)` | 스택 꼭대기(top)에 새 `<id, val>` 쌍 추가 | `let` 블록 진입 시 변수 선언 처리 |
-| `lookup(id)` | 스택 **꼭대기에서 바닥 방향**으로 탐색해 처음 만나는 `id`의 값 반환 | 식에서 변수 읽기(안쪽 지역 변수가 바깥 변수를 자동으로 가림) |
+| `lookup(id)` | 스택 <dfn>꼭대기에서 바닥 방향</dfn>으로 탐색해 처음 만나는 `id`의 값 반환 | 식에서 변수 읽기(안쪽 지역 변수가 바깥 변수를 자동으로 가림) |
 | `set(id, val)` | 스택 꼭대기에서부터 가장 가까운 `id`를 찾아 그 값을 `val`로 갱신 | 대입문 `x = e;` 실행 |
 | `pop()` | 스택 꼭대기에서 선언된 개수만큼 쌍 제거 | `let ... end` 블록 종료 시 지역 변수 회수 |
 
 인터프리터의 실행 함수는 크게 두 갈래로 역할이 나뉜다.
-1. **식의 평가 `Value V(Expr e, State s)`**: 식을 계산해 **값(`Value`: 정수, 불리언, 문자열 등)**을 돌려준다(부수효과가 없으므로 상태 `s`를 바꾸지 않음).
-2. **문장의 실행 `State Eval(Stmt st, State s)`**: 문장을 실행해 **갱신된 새 상태(`State`)**를 돌려준다.
+
+1. <dfn>식의 평가 `Value V(Expr e, State s)`</dfn>: 식을 계산해 <dfn>값(`Value`: 정수, 불리언, 문자열 등)</dfn>을 돌려준다(부수효과가 없으므로 상태 `s`를 바꾸지 않음).
+2. <dfn>문장의 실행 `State Eval(Stmt st, State s)`</dfn>: 문장을 실행해 <dfn>갱신된 새 상태(`State`)</dfn>를 돌려준다.
 
 ```java
 // 대입문: 우변 식 e를 현재 상태 s에서 평가한 뒤 id 값을 갱신한 상태 반환
@@ -133,7 +138,7 @@ State Eval(Let l, State s) {
 
 ### 의미의 정의와의 연결
 
-위 `Eval` 함수의 시그니처 `(Stmt, State) -> State`는 단순한 구현 요령이 아니라, 프로그래밍 언어 이론에서 프로그램의 의미를 수학적으로 정의하는 **작동 의미론(Operational Semantics)**의 상태 전이 규칙 $\langle s, \sigma \rangle \Downarrow \sigma'$를 Java 코드로 1:1 옮긴 것이다.
+위 `Eval` 함수의 시그니처 `(Stmt, State) -> State`는 단순한 구현 요령이 아니라, 프로그래밍 언어 이론에서 프로그램의 의미를 수학적으로 정의하는 <dfn>작동 의미론(Operational Semantics)</dfn>의 상태 전이 규칙 $\langle s, \sigma \rangle \Downarrow \sigma'$를 Java 코드로 1:1 옮긴 것이다.
 
 이 형식 표기법은 마지막 단원(Scope와 의미론)에서 본격적으로 정리한다.
 
@@ -146,6 +151,8 @@ State Eval(Let l, State s) {
 ## 풀이 예제
 
 ### 예제 1: `for` 루프 탈설탕화와 실행 추적
+
+<div class="callout callout--ex" data-label="풀이">
 
 소스 코드 `for (int i = 0; i < 3; i = i + 1) print i;`가 파서에서 탈설탕화되면 다음 AST 구조와 동치가 된다.
 
@@ -160,6 +167,7 @@ end
 ```
 
 실행 추적:
+
 1. `let` 진입: 상태 스택에 `<i, 0>` push → 상태 `[<i, 0>]`.
 2. `while` 1회차: `V(i < 3) = true` → `print 0` → `i = 1` → 상태 `[<i, 1>]`.
 3. `while` 2회차: `V(i < 3) = true` → `print 1` → `i = 2` → 상태 `[<i, 2>]`.
@@ -167,13 +175,22 @@ end
 5. `while` 4회차: `V(i < 3) = false` → 루프 종료.
 6. `end` 도달: `<i, 3>` pop → 상태 `[]`. 출력은 `0 1 2`이고 루프 밖에서는 `i`에 접근할 수 없다.
 
+</div>
+
 ### 예제 2: `do-while`과 `while`의 조건 거짓 시 동작 차이
 
+<div class="callout callout--ex" data-label="풀이">
+
 초기 상태 `[<x, 5>]`에서 두 문장을 비교해 보자.
-- **`while (x < 3) { print x; x = x + 1; }`**: 처음부터 `5 < 3`이 `false`이므로 본문이 0회 실행되고 아무것도 출력하지 않는다. 최종 `x = 5`.
-- **`do { print x; x = x + 1; } while (x < 3);`**: 탈설탕화된 `S; while (x < 3) S`에 따라 먼저 앞의 `S`가 무조건 1회 실행되어 `5`를 출력하고 `x`가 `6`이 된다. 이어서 `while (6 < 3)`이 `false`로 종료된다. 최종 출력 `5`, 최종 `x = 6`.
+
+- `while (x < 3) { print x; x = x + 1; }`: 처음부터 `5 < 3`이 `false`이므로 본문이 0회 실행되고 아무것도 출력하지 않는다. 최종 `x = 5`.
+- `do { print x; x = x + 1; } while (x < 3);`: 탈설탕화된 `S; while (x < 3) S`에 따라 먼저 앞의 `S`가 무조건 1회 실행되어 `5`를 출력하고 `x`가 `6`이 된다. 이어서 `while (6 < 3)`이 `false`로 종료된다. 최종 출력 `5`, 최종 `x = 6`.
+
+</div>
 
 ### 예제 3: `let` 블록 중첩과 상태 스택 변화 추적
+
+<div class="callout callout--ex" data-label="풀이">
 
 초기 상태 `[]`에서 다음 프로그램을 단계별로 추적한다.
 
@@ -194,10 +211,12 @@ end
 | 1 | 바깥 `let int a = 4` | `[<a, 4>]` | 바깥 `a` push |
 | 2 | `a = a + 1` | `[<a, 5>]` | 꼭대기의 `a`를 5로 `set` |
 | 3 | 안쪽 `let int a = 10` | `[<a, 5>, <a, 10>]` | 안쪽 `a` push (바깥 `a`를 가림) |
-| 4 | 안쪽 `print a` | `[<a, 5>, <a, 10>]` | 꼭대기부터 검색 → **`10`** 출력 |
+| 4 | 안쪽 `print a` | `[<a, 5>, <a, 10>]` | 꼭대기부터 검색 → `10` 출력 |
 | 5 | 안쪽 `end` | `[<a, 5>]` | 안쪽 `<a, 10>` pop |
-| 6 | 바깥 `print a` | `[<a, 5>]` | 살아남은 바깥 `a` 검색 → **`5`** 출력 |
+| 6 | 바깥 `print a` | `[<a, 5>]` | 살아남은 바깥 `a` 검색 → `5` 출력 |
 | 7 | 바깥 `end` | `[]` | 바깥 `<a, 5>` pop (이후 `a` 참조 시 오류) |
+
+</div>
 
 <p class="source">근거: pl-06, 실행 결과 확인 구간. pl-14, State 스택 push와 pop 동작</p>
 
@@ -222,5 +241,5 @@ end
 ## 핵심 요약
 
 - <mark>설탕 구문</mark>(Syntactic Sugar)은 파서 단계에서 기존 기본 AST 노드로 변환(탈설탕화)하여 인터프리터 수정 없이 편의 문법을 제공한다(`do-while -> S; while(C) S`, `for -> init; while(C){ S; step; }`).
-- 인터프리터는 식의 값을 구하는 **`V(Expr, State) -> Value`**와 문장을 실행해 상태를 갱신하는 **`Eval(Stmt, State) -> State`**의 상호 재귀로 동작한다.
+- 인터프리터는 식의 값을 구하는 `V(Expr, State) -> Value`와 문장을 실행해 상태를 갱신하는 `Eval(Stmt, State) -> State`의 상호 재귀로 동작한다.
 - <mark>상태</mark>(`State`)는 `<변수, 값>` 쌍의 스택이며, 블록 진입 시 `push`, 조회·대입 시 꼭대기부터 탐색(`lookup`/`set`), 종료 시 `pop`으로 지역 변수의 수명과 이름 가림을 구현한다.

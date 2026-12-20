@@ -19,9 +19,15 @@ sources:
 
 ### 함수의 정의와 단사/전사/전단사
 
-집합 $X$(정의역)에서 $Y$(공역)로의 관계 $f$가 **모든 $x \in X$에 대해 유일한 $y \in Y$를 대응**시키면 $f: X \to Y$를 <mark>**함수(function)**</mark>라 한다. 실제로 함숫값으로 나오는 원소들의 모임 $\text{Range}(f) = \{f(x) \mid x \in X\} \subseteq Y$가 **치역(range)**이다.
+집합 $X$(정의역)에서 $Y$(공역)로의 관계 $f$가 <dfn>모든 $x \in X$에 대해 유일한 $y \in Y$를 대응</dfn>시키면 $f: X \to Y$를 <mark>**함수(function)**</mark>라 한다.
 
-**왜 함수인가.** 프로그램의 함수, 수학의 $y = f(x)$, 데이터베이스의 키-값 조회는 모두 "입력 하나에 출력이 정확히 하나"라는 약속에 기대고 있다. 함수는 관계 중에서 이 약속을 지키는 특별한 경우다. 약속에는 두 부분이 있다. 첫째, 정의역의 모든 원소가 출력을 가져야 한다(빠짐 없음). 둘째, 한 원소의 출력이 둘 이상이면 안 된다(유일). 관계 $R = \{(1,a), (1,b), (2,a)\}$는 $1$이 두 값에 대응하므로 함수가 아니고, $\{(1,a)\}$를 $X = \{1, 2\}$에서 보면 $2$에 대응이 없어 함수가 아니다. 함수의 개수도 셀 수 있다. $\lvert X \rvert = m$, $\lvert Y \rvert = n$이면 각 입력에 $n$가지 출력 선택이 독립이므로 함수는 총 $n^m$개이다.
+실제로 함숫값으로 나오는 원소들의 모임 $\text{Range}(f) = \{f(x) \mid x \in X\} \subseteq Y$가 <dfn>치역(range)</dfn>이다.
+
+**왜 함수인가.** 프로그램의 함수, 수학의 $y = f(x)$, 데이터베이스의 키-값 조회는 모두 "입력 하나에 출력이 정확히 하나"라는 약속에 기대고 있다. 함수는 관계 중에서 이 약속을 지키는 특별한 경우다. 약속에는 두 부분이 있다. 첫째, 정의역의 모든 원소가 출력을 가져야 한다(빠짐 없음).
+
+둘째, 한 원소의 출력이 둘 이상이면 안 된다(유일). 관계 $R = \{(1,a), (1,b), (2,a)\}$는 $1$이 두 값에 대응하므로 함수가 아니고, $\{(1,a)\}$를 $X = \{1, 2\}$에서 보면 $2$에 대응이 없어 함수가 아니다. 함수의 개수도 셀 수 있다.
+
+$\lvert X \rvert = m$, $\lvert Y \rvert = n$이면 각 입력에 $n$가지 출력 선택이 독립이므로 함수는 총 $n^m$개이다.
 
 <figure class="viz" data-viz="steps">
 <p class="viz-title">그림. 함수의 화살표 그림</p>
@@ -114,9 +120,11 @@ sources:
   \forall y \in Y,\ \exists x \in X \text{ such that } f(x) = y
   $$
   유한집합에서 전사함수가 존재하려면 $|X| \ge |Y|$여야 한다.
-- <mark>**전단사함수 (Bijective, One-to-One Correspondence)**</mark>: 단사이면서 동시에 전사인 함수다. 유한집합에서는 $|X| = |Y|$일 때만 존재하며, **역함수 $f^{-1}: Y \to X$가 존재할 필요충분조건**이다.
+- <mark>**전단사함수 (Bijective, One-to-One Correspondence)**</mark>: 단사이면서 동시에 전사인 함수다. 유한집합에서는 $|X| = |Y|$일 때만 존재하며, <dfn>역함수 $f^{-1}: Y \to X$가 존재할 필요충분조건</dfn>이다.
 
 세 성질의 의미를 "화살표 그림"으로 요약하면 판별이 쉬워진다. 단사는 공역의 한 점에 화살이 두 개 이상 들어오지 않는 것, 전사는 공역의 모든 점에 화살이 적어도 하나 들어오는 것, 전단사는 모든 점에 화살이 정확히 하나 들어오는 것이다.
+
+<div class="callout callout--key" data-label="핵심">
 
 | 성질 | 증명 방법 | 반증 방법 | 유한집합 조건 |
 |------|-----------|-----------|----------------|
@@ -124,13 +132,17 @@ sources:
 | 전사 | 임의의 $y$에 대해 $f(x) = y$를 푼 $x$를 제시 | $f(x) = y$가 해를 갖지 않는 $y$ 하나 | $\lvert X \rvert \ge \lvert Y \rvert$ |
 | 전단사 | 단사와 전사를 모두 증명 | 둘 중 하나를 반증 | $\lvert X \rvert = \lvert Y \rvert$ |
 
-$\lvert X \rvert = 3$, $\lvert Y \rvert = 4$인 함수 $64$개 중 단사는 첫 입력에 $4$, 둘째에 $3$, 셋째에 $2$가지 선택이 가능해 $4 \cdot 3 \cdot 2 = 24$개이고, 전사는 $\lvert X \rvert < \lvert Y \rvert$이므로 $0$개이다. 반대로 $\lvert X \rvert = 4$, $\lvert Y \rvert = 3$이면 단사는 $0$개이고 전사의 개수는 포함-배제 원리로 $3^4 - 3 \cdot 2^4 + 3 \cdot 1^4 = 81 - 48 + 3 = 36$개이다. 크기가 같은 $n$개 집합 사이의 전단사는 $n!$개이다.
+</div>
+
+$\lvert X \rvert = 3$, $\lvert Y \rvert = 4$인 함수 $64$개 중 단사는 첫 입력에 $4$, 둘째에 $3$, 셋째에 $2$가지 선택이 가능해 $4 \cdot 3 \cdot 2 = 24$개이고, 전사는 $\lvert X \rvert < \lvert Y \rvert$이므로 $0$개이다.
+
+반대로 $\lvert X \rvert = 4$, $\lvert Y \rvert = 3$이면 단사는 $0$개이고 전사의 개수는 포함-배제 원리로 $3^4 - 3 \cdot 2^4 + 3 \cdot 1^4 = 81 - 48 + 3 = 36$개이다. 크기가 같은 $n$개 집합 사이의 전단사는 $n!$개이다.
 
 <p class="source">근거: dm-07, 7.1 함수의 개념, 7.2 단사/전사/전단사 함수 구간. dm-13, 1-2쪽(함수 판별 예제)</p>
 
 ### 합성함수와 역함수
 
-$f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \circ f)(x) = g(f(x))$로 정의한다.
+$f: X \to Y$와 $g: Y \to Z$의 <dfn>합성함수</dfn> $g \circ f: X \to Z$는 $(g \circ f)(x) = g(f(x))$로 정의한다.
 
 - $f$와 $g$가 모두 단사이면 $g \circ f$도 단사다.
 - $f$와 $g$가 모두 전사이면 $g \circ f$도 전사다.
@@ -148,10 +160,10 @@ $f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \ci
 
 ### 특수 함수: 특성함수, 바닥함수, 천장함수
 
-- **상수함수**: 모든 입력이 같은 값 $c$로 대응되는 함수.
+- <dfn>상수함수</dfn>: 모든 입력이 같은 값 $c$로 대응되는 함수.
 - <mark>**특성함수(Characteristic Function) $\chi_A: U \to \{0, 1\}$**</mark>: 전체집합 $U$의 부분집합 $A$에 대해 $x \in A$이면 $1$, $x \notin A$이면 $0$을 반환한다. $\chi_{A \cap B}(x) = \chi_A(x)\chi_B(x)$, $\chi_{A \cup B}(x) = \chi_A(x) + \chi_B(x) - \chi_A(x)\chi_B(x)$가 성립한다.
-- **바닥함수(Floor) $\lfloor x \rfloor$**: $x$보다 크지 않은 가장 큰 정수($\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$).
-- **천장함수(Ceiling) $\lceil x \rceil$**: $x$보다 작지 않은 가장 작은 정수($\lceil x \rceil - 1 < x \le \lceil x \rceil$).
+- <dfn>바닥함수(Floor) $\lfloor x \rfloor$</dfn>: $x$보다 크지 않은 가장 큰 정수($\lfloor x \rfloor \le x < \lfloor x \rfloor + 1$).
+- <dfn>천장함수(Ceiling) $\lceil x \rceil$</dfn>: $x$보다 작지 않은 가장 작은 정수($\lceil x \rceil - 1 < x \le \lceil x \rceil$).
 
 바닥과 천장의 기본 관계와 쓸모 있는 항등식은 다음과 같다.
 
@@ -181,6 +193,8 @@ $f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \ci
 
 ### 예제 1: 정의역과 공역에 따른 단사/전사 판별
 
+<div class="callout callout--ex" data-label="풀이">
+
 함수 $f(x) = 2x + 1$을 두 가지 정의역/공역 설정에서 판별하자.
 
 1. $f: \mathbb{R} \to \mathbb{R}$:
@@ -192,7 +206,11 @@ $f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \ci
    - 전사: 공역의 짝수 $y = 4 \in \mathbb{Z}$에 대해 $2x + 1 = 4$를 만족하는 정수 $x$가 없다(거짓).
    - 결론: 단사이지만 전사가 아니므로 전단사도 아니고 역함수도 존재하지 않는다.
 
+</div>
+
 ### 예제 2: 합성함수와 바닥/천장함수 계산
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. $f(x) = 3x - 2$, $g(x) = x^2 + 1$일 때:
    - $(g \circ f)(2) = g(f(2)) = g(4) = 4^2 + 1 = 17$.
@@ -203,7 +221,11 @@ $f: X \to Y$와 $g: Y \to Z$의 **합성함수** $g \circ f: X \to Z$는 $(g \ci
    - $\lfloor -3.7 \rfloor = -4$, $\lceil -3.7 \rceil = -3$
    - $\lfloor -3.7 + \lceil 2.1 \rceil \rfloor = \lfloor -3.7 + 3 \rfloor = \lfloor -0.7 \rfloor = -1$.
 
+</div>
+
 ### 예제 3: 단사와 전사를 증명으로 판별
+
+<div class="callout callout--ex" data-label="풀이">
 
 $f: \mathbb{Z} \to \mathbb{Z}$, $f(x) = x + 3$과 $g: \mathbb{Z} \to \mathbb{Z}$, $g(x) = x^2$을 판별하자.
 
@@ -212,7 +234,11 @@ $f: \mathbb{Z} \to \mathbb{Z}$, $f(x) = x + 3$과 $g: \mathbb{Z} \to \mathbb{Z}$
 3. $g$ 단사 반증: $g(2) = g(-2) = 4$이지만 $2 \ne -2$이므로 단사가 아니다.
 4. $g$ 전사 반증: $g(x) = 2$를 만족하는 정수 $x$가 없으므로 전사가 아니다. 치역은 완전제곱수 집합 $\{0, 1, 4, 9, \dots\}$이다.
 
+</div>
+
 ### 예제 4: 특성함수로 집합 연산 검증
+
+<div class="callout callout--ex" data-label="풀이">
 
 $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3\}$, $B = \{2, 3, 4\}$에서 $x = 2$, $x = 4$, $x = 5$의 값을 확인한다.
 
@@ -221,11 +247,17 @@ $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3\}$, $B = \{2, 3, 4\}$에서 $x = 2$, 
 3. $x = 5$: 둘 다 $0$이므로 세 값이 모두 $0$.
 4. 원소 개수는 $\lvert A \cup B \rvert = \sum_x \chi_{A \cup B}(x)$로 계산된다. $x = 1, 2, 3, 4$에서 $1$이므로 $4$이다. 이는 $\lvert A \rvert + \lvert B \rvert - \lvert A \cap B \rvert = 3 + 3 - 2 = 4$와 일치한다.
 
+</div>
+
 ### 예제 5: 올림 나눗셈과 비둘기집
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. 학생 $47$명을 한 조에 $10$명씩 나누면 필요한 조의 수는 $\lceil 47/10 \rceil = 5$이다. 정수 연산으로는 $\lfloor (47 + 9)/10 \rfloor = 5$로 같다.
 2. 학생 $47$명이 $5$개 조에 나뉘면 어느 조에는 적어도 $\lceil 47/5 \rceil = 10$명이 있다.
 3. 음수가 포함되면 부호에 주의한다. $\lceil -47/10 \rceil = \lceil -4.7 \rceil = -4$이고 $-\lfloor 47/10 \rfloor = -4$로 같다. 반면 $\lfloor -47/10 \rfloor = -5$이다.
+
+</div>
 
 <p class="source">근거: dm-07, 7.2~7.4 및 dm-13의 함수 판별/합성 절차를 바탕으로 새 식과 수치로 구성</p>
 
@@ -254,4 +286,3 @@ $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3\}$, $B = \{2, 3, 4\}$에서 $x = 2$, 
 - 함수는 단사($f(x_1)=f(x_2) \Rightarrow x_1=x_2$), 전사(치역=공역), 전단사(단사+전사)로 나뉘며, 전단사일 때만 역함수가 존재한다.
 - 합성함수 $(g \circ f)(x) = g(f(x))$는 결합법칙은 성립하지만 교환법칙은 성립하지 않으며, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$이다.
 - 바닥함수 $\lfloor x \rfloor$는 수직선 왼쪽 정수, 천장함수 $\lceil x \rceil$는 오른쪽 정수로, 음수에서는 절댓값 기준과 방향이 반대가 됨에 주의한다.
-

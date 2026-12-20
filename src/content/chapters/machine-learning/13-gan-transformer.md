@@ -23,22 +23,22 @@ sources:
 
 이제 시야를 넓혀 레이블 없이 데이터의 본질적 압축 표현을 배우거나, 아예 데이터 분포 $P(\mathbf{x})$ 자체를 학습해 **새로운 이미지와 문장을 창작하는 생성 모델(Generative Model)**의 핵심 구조들을 살펴본다.
 
-1. **<mark>AutoEncoder (오토인코더)</mark>**:
-   - 정답 레이블 없이 **자기 자신의 입력 $\mathbf{x}$를 타깃으로 삼아 복원**하는 비지도 신경망이다.
-   - **<mark>인코더(Encoder)</mark>**가 고차원 입력 $\mathbf{x}$를 좁은 병목인 저차원 **잠재 벡터(Latent Vector) $\mathbf{z}$**로 압축하고, **<mark>디코더(Decoder)</mark>**가 $\mathbf{z}$로부터 원본에 가까운 $\hat{\mathbf{x}} \approx \mathbf{x}$를 복원하며 복원 오차 $\|\mathbf{x} - \hat{\mathbf{x}}\|^2$를 최소화한다.
-   - 병목 $\mathbf{z}$의 차원이 입력보다 훨씬 작기 때문에 단순 항등 복사를 할 수 없고, 데이터의 핵심 구조만 압축해 담아내는 **<mark>비선형 차원 축소(비선형 PCA의 일반화)</mark>**와 노이즈 제거(Denoising)에 강력하다.
+1. <mark>AutoEncoder (오토인코더)</mark>:
+   - 정답 레이블 없이 <dfn>자기 자신의 입력 $\mathbf{x}$를 타깃으로 삼아 복원</dfn>하는 비지도 신경망이다.
+   - <mark>인코더(Encoder)</mark>가 고차원 입력 $\mathbf{x}$를 좁은 병목인 저차원 <dfn>잠재 벡터(Latent Vector) $\mathbf{z}$</dfn>로 압축하고, <mark>디코더(Decoder)</mark>가 $\mathbf{z}$로부터 원본에 가까운 $\hat{\mathbf{x}} \approx \mathbf{x}$를 복원하며 복원 오차 $\|\mathbf{x} - \hat{\mathbf{x}}\|^2$를 최소화한다.
+   - 병목 $\mathbf{z}$의 차원이 입력보다 훨씬 작기 때문에 단순 항등 복사를 할 수 없고, 데이터의 핵심 구조만 압축해 담아내는 <mark>비선형 차원 축소(비선형 PCA의 일반화)</mark>와 노이즈 제거(Denoising)에 강력하다.
 2. **t-SNE (t-Distributed Stochastic Neighbor Embedding)**:
    - 오토인코더나 신경망이 뽑아낸 128차원 잠재 벡터를 사람이 눈으로 확인하려면 2차원 평면에 그려야 한다.
-   - 6장의 PCA는 선형 직교 투영만 가능해 비선형으로 꼬인 군집을 겹쳐 버리는 경우가 많다. **t-SNE**는 고차원 공간에서 이웃할 확률 분포(가우시안)와 2차원 지도에서 이웃할 확률 분포(꼬리가 두꺼운 스튜던트 t-분포) 사이의 **KL 발산을 최소화**해, **고차원에서 가깝던 점들이 2차원에서도 뭉쳐 보이도록** 군집 구조를 선명하게 시각화한다. (단, 새 테스트 점에 바로 곱할 투영 행렬 $\mathbf{W}$를 남기지 않는 **시각화 전용 비모수 기법**이다.)
+   - 6장의 PCA는 선형 직교 투영만 가능해 비선형으로 꼬인 군집을 겹쳐 버리는 경우가 많다. <dfn>t-SNE</dfn>는 고차원 공간에서 이웃할 확률 분포(가우시안)와 2차원 지도에서 이웃할 확률 분포(꼬리가 두꺼운 스튜던트 t-분포) 사이의 <dfn>KL 발산을 최소화</dfn>해, <dfn>고차원에서 가깝던 점들이 2차원에서도 뭉쳐 보이도록</dfn> 군집 구조를 선명하게 시각화한다. (단, 새 테스트 점에 바로 곱할 투영 행렬 $\mathbf{W}$를 남기지 않는 <dfn>시각화 전용 비모수 기법</dfn>이다.)
 
 <p class="source">근거: ml-13, 2-9쪽</p>
 
 ### GAN (Generative Adversarial Network): 위조범과 감별사의 적대적 게임
 
-어떻게 신경망이 세상에 존재하지 않는 사실적인 사람 얼굴이나 풍경 사진을 그려 낼 수 있을까? 이안 굿펠로우가 제안한 **GAN**은 직접 복잡한 확률 밀도 $P(\mathbf{x})$의 수식을 적는 대신, **두 신경망을 서로 경쟁(적대적 학습)시키는 게임 이론 발상**으로 이 문제를 풀었다.
+어떻게 신경망이 세상에 존재하지 않는 사실적인 사람 얼굴이나 풍경 사진을 그려 낼 수 있을까? 이안 굿펠로우가 제안한 <dfn>GAN</dfn>은 직접 복잡한 확률 밀도 $P(\mathbf{x})$의 수식을 적는 대신, <dfn>두 신경망을 서로 경쟁(적대적 학습)시키는 게임 이론 발상</dfn>으로 이 문제를 풀었다.
 
-- **생성자(Generator, $G$, 위조지폐범 역할)**: 단순한 무작위 잡음 벡터 $\mathbf{z} \sim p_{\mathbf{z}}$를 받아 진짜 데이터처럼 보이는 가짜 샘플 $G(\mathbf{z})$를 생성한다. 목표는 판별자 $D$를 감쪽같이 속여 $D(G(\mathbf{z})) \to 1$로 만드는 것이다.
-- **판별자(Discriminator, $D$, 경찰 감별사 역할)**: 입력 샘플이 실제 데이터셋에서 온 진짜 $\mathbf{x}$이면 `1`, 생성자가 만든 가짜 $G(\mathbf{z})$이면 `0`을 출력하는 이진 분류기다.
+- <dfn>생성자(Generator, $G$, 위조지폐범 역할)</dfn>: 단순한 무작위 잡음 벡터 $\mathbf{z} \sim p_{\mathbf{z}}$를 받아 진짜 데이터처럼 보이는 가짜 샘플 $G(\mathbf{z})$를 생성한다. 목표는 판별자 $D$를 감쪽같이 속여 $D(G(\mathbf{z})) \to 1$로 만드는 것이다.
+- <dfn>판별자(Discriminator, $D$, 경찰 감별사 역할)</dfn>: 입력 샘플이 실제 데이터셋에서 온 진짜 $\mathbf{x}$이면 `1`, 생성자가 만든 가짜 $G(\mathbf{z})$이면 `0`을 출력하는 이진 분류기다.
 
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 세 가지 현대 모델</p>
@@ -48,7 +48,9 @@ sources:
 <figcaption>t-SNE는 고차원 데이터를 2차원으로 펼쳐 시각화한다.</figcaption>
 </figure>
 
-두 신경망은 하나의 가치 함수 $V(D, G)$를 두고 정반대 방향으로 싸우는 **최소최대(Minimax) 게임**을 벌인다.
+<div class="callout callout--key" data-label="공식">
+
+두 신경망은 하나의 가치 함수 $V(D, G)$를 두고 정반대 방향으로 싸우는 <dfn>최소최대(Minimax) 게임</dfn>을 벌인다.
 
 $$
 \begin{aligned}
@@ -57,49 +59,57 @@ $$
 \end{aligned}
 $$
 
-- **$D$의 목표 ($\max_D V$)**: 진짜에는 $D(\mathbf{x}) \to 1$ ($\log 1 = 0$), 가짜에는 $D(G(\mathbf{z})) \to 0$ ($\log(1-0) = 0$)으로 $V$를 최댓값 `0`에 가깝게 키운다.
-- **$G$의 목표 ($\min_G V$)**: 첫 항은 $G$와 무관하므로 둘째 항에서 $D(G(\mathbf{z})) \to 1$이 되도록 만들어 $\log(1 - D(G(\mathbf{z}))) \to -\infty$로 $V$를 최대한 낮춘다.
-- **교대 학습과 내쉬 평형**: $G$를 고정하고 $D$를 갱신 $\to$ $D$를 고정하고 $G$를 갱신하는 과정을 반복하면, 이상적 평형점에서 생성 분포가 실제 분포와 완벽히 일치($p_g = p_{\text{data}}$)하고 판별자는 동전 던지기처럼 구별하지 못해 **$D(\mathbf{x}) = D(G(\mathbf{z})) = 0.5$**에 도달한다.
+</div>
+
+- <dfn>$D$의 목표 ($\max_D V$)</dfn>: 진짜에는 $D(\mathbf{x}) \to 1$ ($\log 1 = 0$), 가짜에는 $D(G(\mathbf{z})) \to 0$ ($\log(1-0) = 0$)으로 $V$를 최댓값 `0`에 가깝게 키운다.
+- <dfn>$G$의 목표 ($\min_G V$)</dfn>: 첫 항은 $G$와 무관하므로 둘째 항에서 $D(G(\mathbf{z})) \to 1$이 되도록 만들어 $\log(1 - D(G(\mathbf{z}))) \to -\infty$로 $V$를 최대한 낮춘다.
+- <dfn>교대 학습과 내쉬 평형</dfn>: $G$를 고정하고 $D$를 갱신 $\to$ $D$를 고정하고 $G$를 갱신하는 과정을 반복하면, 이상적 평형점에서 생성 분포가 실제 분포와 완벽히 일치($p_g = p_{\text{data}}$)하고 판별자는 동전 던지기처럼 구별하지 못해 <dfn>$D(\mathbf{x}) = D(G(\mathbf{z})) = 0.5$</dfn>에 도달한다.
 
 <p class="source">근거: ml-13, 10-18쪽. ml-38, 14주차 실습</p>
 
 ### Seq2Seq의 병목에서 Attention, Transformer, 그리고 GPT까지
 
-12장의 RNN/LSTM이 현대 거대 언어 모델(LLM)의 **Transformer**로 대체된 역사적 인과관계를 3단계로 이해하면 전체 아키텍처가 한 번에 꿰인다.
+12장의 RNN/LSTM이 현대 거대 언어 모델(LLM)의 <dfn>Transformer</dfn>로 대체된 역사적 인과관계를 3단계로 이해하면 전체 아키텍처가 한 번에 꿰인다.
 
-1. **RNN 기반 Seq2Seq의 두 가지 병목**:
-   - 기계 번역처럼 가변 길이 문장을 받아 가변 길이 문장을 내는 **Seq2Seq**는 인코더 RNN이 입력 문장을 끝까지 읽은 뒤 **단 하나의 고정 길이 마지막 은닉 벡터**에 문장 전체 의미를 압축해 디코더에 넘긴다. 문장이 50단어, 100단어로 길어지면 앞부분 정보가 짓눌려 소실되는 **정보 병목(Information Bottleneck)**이 심각하다.
-   - 또한 RNN은 $t-1$ 시점이 끝나야 $t$ 시점을 계산하는 순차 의존 때문에 GPU에서 문장 전체를 **병렬 학습할 수 없다**.
-2. **Attention(어텐션)의 등장**:
+1. <dfn>RNN 기반 Seq2Seq의 두 가지 병목</dfn>:
+   - 기계 번역처럼 가변 길이 문장을 받아 가변 길이 문장을 내는 <dfn>Seq2Seq</dfn>는 인코더 RNN이 입력 문장을 끝까지 읽은 뒤 <dfn>단 하나의 고정 길이 마지막 은닉 벡터</dfn>에 문장 전체 의미를 압축해 디코더에 넘긴다. 문장이 50단어, 100단어로 길어지면 앞부분 정보가 짓눌려 소실되는 <dfn>정보 병목(Information Bottleneck)</dfn>이 심각하다.
+   - 또한 RNN은 $t-1$ 시점이 끝나야 $t$ 시점을 계산하는 순차 의존 때문에 GPU에서 문장 전체를 <dfn>병렬 학습할 수 없다</dfn>.
+2. <dfn>Attention(어텐션)의 등장</dfn>:
    - 디코더가 번역 단어를 하나 생성할 때마다 고정 벡터 하나만 보지 않고, **인코더의 모든 시점 은닉 상태 $\mathbf{h}_1, \dots, \mathbf{h}_T$를 직접 들여다보며 현재 번역에 가장 관련 높은 단어들에 높은 소프트맥스 가중치를 주어 가중합(문맥 벡터)**을 만든다. 이로써 정보 병목이 해소되었다.
 3. **Transformer ("Attention Is All You Need")**:
-   - 아예 **RNN 순환 구조를 통째로 버리고**, 문장 안의 모든 토큰이 서로를 직접 참조하는 **Self-Attention**과 **Multi-Head Attention**만으로 인코더와 디코더 블록을 쌓았다.
+   - 아예 <dfn>RNN 순환 구조를 통째로 버리고</dfn>, 문장 안의 모든 토큰이 서로를 직접 참조하는 <dfn>Self-Attention</dfn>과 <dfn>Multi-Head Attention</dfn>만으로 인코더와 디코더 블록을 쌓았다.
    $$
    \operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\right)\mathbf{V}
    $$
-   - **Query($\mathbf{Q}$), Key($\mathbf{K}$), Value($\mathbf{V}$)**: 각 토큰이 "내가 찾고 싶은 정보(Q)"를 다른 모든 토큰의 "색인 표지(K)"와 내적해 유사도를 구하고, $d_k$가 클 때 내적 값이 커져 소프트맥스가 포화되는 것을 막기 위해 **$\sqrt{d_k}$로 나눈(Scaling)** 뒤, 확률 가중치로 "실제 정보(V)"를 가중합한다.
-   - **병렬 학습 + 직접 장거리 연결**: 모든 토큰 쌍이 거리 `1`로 직접 연결되어 기울기 소실이 사라지고, 문장 전체가 거대한 행렬 곱 한 번으로 GPU에서 병렬 처리된다.
-   - **Multi-Head Attention**: 어텐션을 여러 개의 헤드로 나누어 병렬 실행함으로써, 한 헤드는 주어-동사 호응을, 다른 헤드는 대명사 지시 관계를 동시에 포착한다.
-   - **위치 인코딩(Positional Encoding)**: 순환이 없어 토큰 순서를 구별하지 못하므로, 각 토큰의 위치 정보를 사인/코사인 함수나 학습 벡터로 임베딩에 더해 준다.
+   - **Query($\mathbf{Q}$), Key($\mathbf{K}$), Value($\mathbf{V}$)**: 각 토큰이 "내가 찾고 싶은 정보(Q)"를 다른 모든 토큰의 "색인 표지(K)"와 내적해 유사도를 구하고, $d_k$가 클 때 내적 값이 커져 소프트맥스가 포화되는 것을 막기 위해 <dfn>$\sqrt{d_k}$로 나눈(Scaling)</dfn> 뒤, 확률 가중치로 "실제 정보(V)"를 가중합한다.
+   - <dfn>병렬 학습 + 직접 장거리 연결</dfn>: 모든 토큰 쌍이 거리 `1`로 직접 연결되어 기울기 소실이 사라지고, 문장 전체가 거대한 행렬 곱 한 번으로 GPU에서 병렬 처리된다.
+   - <dfn>Multi-Head Attention</dfn>: 어텐션을 여러 개의 헤드로 나누어 병렬 실행함으로써, 한 헤드는 주어-동사 호응을, 다른 헤드는 대명사 지시 관계를 동시에 포착한다.
+   - <dfn>위치 인코딩(Positional Encoding)</dfn>: 순환이 없어 토큰 순서를 구별하지 못하므로, 각 토큰의 위치 정보를 사인/코사인 함수나 학습 벡터로 임베딩에 더해 준다.
 
 | 모델 계열 | Transformer 사용 블록 | 어텐션 방향 | 사전 학습 방식 및 대표 용도 |
 |---|---|---|---|
-| **BERT** | 인코더 전용 | 양방향 (문장 앞뒤 모두 참조) | 빈칸 맞추기(MLM) $\to$ 문장 분류·질의응답 등 이해 과제 |
-| **GPT** | **디코더 전용** | **단방향 (인과 마스크: 미래 토큰 차단)** | **비지도 다음 토큰 예측(자기회귀 사전 학습)** $\to$ 문장 생성, 미세 조정, 프롬프트 기반 범용 LLM |
+| <dfn>BERT</dfn> | 인코더 전용 | 양방향 (문장 앞뒤 모두 참조) | 빈칸 맞추기(MLM) $\to$ 문장 분류·질의응답 등 이해 과제 |
+| <dfn>GPT</dfn> | <dfn>디코더 전용</dfn> | <dfn>단방향 (인과 마스크: 미래 토큰 차단)</dfn> | <dfn>비지도 다음 토큰 예측(자기회귀 사전 학습)</dfn> $\to$ 문장 생성, 미세 조정, 프롬프트 기반 범용 LLM |
 
-**GPT의 자기회귀(Autoregressive) 생성**: 추론 시 프롬프트 토큰들을 넣어 다음 토큰 확률 분포를 얻은 뒤 1개를 뽑고, 그 뽑힌 토큰을 다시 입력 맨 뒤에 붙여 다음 토큰을 예측하는 과정을 종료 토큰이 나올 때까지 반복한다. 이때 로짓을 **온도(Temperature) $T$**로 나누어(`softmax(z / T)`) 생성의 보수성($T < 1$)과 창의성/다양성($T > 1$)을 조절한다.
+<dfn>GPT의 자기회귀(Autoregressive) 생성</dfn>: 추론 시 프롬프트 토큰들을 넣어 다음 토큰 확률 분포를 얻은 뒤 1개를 뽑고, 그 뽑힌 토큰을 다시 입력 맨 뒤에 붙여 다음 토큰을 예측하는 과정을 종료 토큰이 나올 때까지 반복한다.
+
+이때 로짓을 <dfn>온도(Temperature) $T$</dfn>로 나누어(`softmax(z / T)`) 생성의 보수성($T < 1$)과 창의성/다양성($T > 1$)을 조절한다.
 
 <p class="source">근거: ml-13, 19-44쪽</p>
 
 <aside class="supplement">
 
-**보충 설명 (딥러닝입문 연계).** 이 단원의 Seq2Seq, 스케일 내적 어텐션 손계산, 인과 마스크, BERT vs GPT 비교, GAN과 Diffusion의 상세 수식은 `딥러닝입문` 탭에서 더욱 심도 있게 다룬다. 심화 내용은 [딥러닝입문 15장 Seq2Seq](../../deep-learning/15-seq2seq/), [딥러닝입문 16장 Transformer](../../deep-learning/16-transformer/), [딥러닝입문 18장 GAN과 Diffusion](../../deep-learning/18-gan-diffusion/)을 참고할 수 있다.
+**보충 설명 (딥러닝입문 연계).** 이 단원의 Seq2Seq, 스케일 내적 어텐션 손계산, 인과 마스크, BERT vs GPT 비교, GAN과 Diffusion의 상세 수식은 `딥러닝입문` 탭에서 더욱 심도 있게 다룬다.
+
+심화 내용은 [딥러닝입문 15장 Seq2Seq](../../deep-learning/15-seq2seq/), [딥러닝입문 16장 Transformer](../../deep-learning/16-transformer/), [딥러닝입문 18장 GAN과 Diffusion](../../deep-learning/18-gan-diffusion/)을 참고할 수 있다.
 
 </aside>
 
 ## 풀이 예제
 
 ### 예제 1: GAN 목적 함수 $V(D, G)$ 수치 변화로 Minimax 구조 확인
+
+<div class="callout callout--ex" data-label="풀이">
 
 실제 이미지에 대한 판별자 출력이 $D(\mathbf{x}) = 0.8$이고, 초기 생성자의 가짜 이미지에 대한 출력이 $D(G(\mathbf{z})) = 0.2$다. ($\ln 0.8 \approx -0.223$, $\ln 0.1 \approx -2.303$, $\ln 0.5 \approx -0.693$)
 
@@ -112,10 +122,16 @@ $$
 3. 이론적 내쉬 평형점 ($D(\mathbf{x}) = D(G(\mathbf{z})) = 0.5$):
    $$V^* = \ln(0.5) + \ln(0.5) = -\ln 4 \approx \mathbf{-1.386}$$
 
+</div>
+
 ### 예제 2: 2토큰 Scaled Dot-Product Self-Attention과 온도 $T$ 샘플링
 
+<div class="callout callout--ex" data-label="풀이">
+
 <mark>1) Self-Attention 손계산</mark>: $d_k = 4$ ($\sqrt{d_k} = 2$),
+
 $$\mathbf{Q} = \mathbf{K} = \begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \end{pmatrix}, \qquad \mathbf{V} = \begin{pmatrix} 1 & 3 \\ 5 & 1 \end{pmatrix}$$
+
 - <mark>스케일된 유사도 점수 행렬</mark>: $\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{4}} = \frac{1}{2}\begin{pmatrix} 4 & 0 \\ 0 & 4 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$.
 - 행별 소프트맥스 어텐션 가중치 ($e^2 \approx 7.389$, $e^0 = 1$, 합 $8.389$):
   - 토큰 1 가중치: $(7.389/8.389,\ 1/8.389) \approx (0.881,\ 0.119)$.
@@ -125,9 +141,12 @@ $$\mathbf{Q} = \mathbf{K} = \begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \end{
   - 토큰 2: $0.119(1, 3) + 0.881(5, 1) \approx \mathbf{(4.524,\ 1.238)}$.
 
 2) 온도(Temperature) $T$에 따른 GPT 다음 토큰 확률 분포 변화 (원시 로짓 $\mathbf{z} = (2, 1)$):
+
 - $T = 1.0$ (기본): $\operatorname{softmax}(2, 1) \approx \mathbf{(0.731,\ 0.269)}$.
 - $T = 0.5$ (낮은 온도): $\operatorname{softmax}(4, 2) \approx \mathbf{(0.881,\ 0.119)}$ $\to$ 1등 토큰 확률이 쏠려 보수적·결정적 출력.
 - $T = 2.0$ (높은 온도): $\operatorname{softmax}(1, 0.5) \approx \mathbf{(0.622,\ 0.378)}$ $\to$ 분포가 평평해져 다양하고 창의적인(때로는 불안정한) 토큰 선택.
+
+</div>
 
 <p class="source">근거: ml-13, 12쪽, 30-31쪽, 43-44쪽. 모든 수치 예제는 기말 연습용으로 새로 구성</p>
 

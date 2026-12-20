@@ -27,6 +27,10 @@ export function measure(md, svg) {
     h3: (body.match(/^### /gm) ?? []).length,
     paraMax: Math.max(0, ...paras),
     paraOver300: paras.filter((n) => n > 300).length,
+    paraOver220: paras.filter((n) => n > 220).length,
+    keyBoxes: (body.match(/callout--key/g) ?? []).length,
+    exBoxes: (body.match(/callout--ex/g) ?? []).length,
+    textChars: textOf(body.replace(/<svg[\s\S]*?<\/svg>/g, '')).length,
     bold: (body.match(/\*\*[^*\n]+\*\*/g) ?? []).length,
     marks: (body.match(/<mark>/g) ?? []).length,
     bullets: bullets.length,
@@ -58,7 +62,7 @@ for (const s of subjects) {
 }
 if (asJson) console.log(JSON.stringify(out, null, 1));
 else {
-  const keys = ['chars', 'paraMax', 'paraOver300', 'bold', 'marks', 'bullets', 'nested', 'bang', 'arrows', 'svgTexts', 'svgChars'];
+  const keys = ['chars', 'textChars', 'paraMax', 'paraOver220', 'paraOver300', 'keyBoxes', 'exBoxes', 'bold', 'marks', 'bullets', 'nested', 'bang', 'arrows', 'svgTexts', 'svgChars'];
   console.log(['subject', 'n', ...keys].join('\t'));
   for (const o of out) console.log([o.subject, o.n, ...keys.map((k) => avg(o.rows, k))].join('\t'));
   const all = out.flatMap((o) => o.rows);

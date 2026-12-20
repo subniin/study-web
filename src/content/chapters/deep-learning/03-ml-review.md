@@ -89,9 +89,13 @@ sources:
 <figcaption>훈련 오차만 보고 모델을 고르면 과적합을 못 본다. 그래서 검증 데이터를 따로 둔다.</figcaption>
 </figure>
 
+<div class="callout callout--key" data-label="공식">
+
 $$
 \frac{\partial L}{\partial \theta_0} = \frac{2}{N}\sum_i (\hat{y}_i - y_i), \qquad \frac{\partial L}{\partial \theta_1} = \frac{2}{N}\sum_i (\hat{y}_i - y_i)\,x_i
 $$
+
+</div>
 
 이다. 닫힌 해가 있지만 특징 차원이 매우 크면 계산이 비싸므로 경사 하강을 쓴다.
 
@@ -123,15 +127,23 @@ $\sigma(-z) = 1 - \sigma(z)$이므로 양수 쪽만 알면 음수 쪽도 구할 
 
 </div>
 
+<div class="callout callout--key" data-label="공식">
+
 $$
 \ell = -\left[ y\log\sigma(z) + (1-y)\log(1-\sigma(z)) \right], \qquad z = \theta^\top\mathbf{x}
 $$
+
+</div>
+
+<div class="callout callout--key" data-label="공식">
 
 연쇄 법칙을 쓰면 $\sigma'(z) = \sigma(z)(1-\sigma(z))$ 덕분에 항이 깔끔하게 정리된다.
 
 $$
 \frac{\partial \ell}{\partial \hat{y}}\cdot\frac{\partial \hat{y}}{\partial z}\cdot\frac{\partial z}{\partial \theta} = \frac{\hat{y}-y}{\hat{y}(1-\hat{y})}\cdot \hat{y}(1-\hat{y})\cdot \mathbf{x} = (\hat{y}-y)\,\mathbf{x}
 $$
+
+</div>
 
 자신 있게 틀린 예측일수록 손실이 크다. 예컨대 $y=1$인데 $\hat{y} = 0.1$이면 $-\ln 0.1 \approx 2.30$, $\hat{y}=0.9$이면 약 $0.105$이다.
 
@@ -169,13 +181,17 @@ for _ in range(1):
 
 <aside class="supplement">
 
-**보충 설명.** 잡음이 섞인 SGD 기울기는 평균적으로는 내리막을 향하므로 얕은 국소 최소를 벗어나는 데 도움이 될 수 있다. 다만 항상 그렇다는 보장은 없다. 위 코드의 `opt.zero_grad()`를 빼면 기울기가 반복마다 누적된다는 점도 기억해 둔다. 경사 하강과 로지스틱 회귀의 기초 전개는 [머신러닝 3장 경사하강](../../machine-learning/03-gradient-descent/)과 [4장 로지스틱 회귀](../../machine-learning/04-logistic-regression/)에서도 이어서 복습할 수 있다.
+**보충 설명.** 잡음이 섞인 SGD 기울기는 평균적으로는 내리막을 향하므로 얕은 국소 최소를 벗어나는 데 도움이 될 수 있다. 다만 항상 그렇다는 보장은 없다. 위 코드의 `opt.zero_grad()`를 빼면 기울기가 반복마다 누적된다는 점도 기억해 둔다.
+
+경사 하강과 로지스틱 회귀의 기초 전개는 [머신러닝 3장 경사하강](../../machine-learning/03-gradient-descent/)과 [4장 로지스틱 회귀](../../machine-learning/04-logistic-regression/)에서도 이어서 복습할 수 있다.
 
 </aside>
 
 ## 풀이 예제
 
 ### 예제 1: <mark>로지스틱 회귀</mark> 한 <mark>걸음</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 모델 $P(y=1\mid x) = \sigma(\theta_0 + \theta_1 x)$, 초기값 $\theta = (0.2, 0.5)$, 데이터 $(x_1, y_1) = (-1, 0)$, $(x_2, y_2) = (2, 1)$, 학습률 $\eta = 1$이다.
 
@@ -186,7 +202,11 @@ for _ in range(1):
 5. 갱신: $\theta_0 = 0.2 - 0.0970 = 0.1030$, $\theta_1 = 0.5 + 0.4443 = 0.9443$.
 6. 손실 확인: 갱신 전 BCE $\approx 0.4088$, 갱신 후 $\approx 0.2432$로 줄었다.
 
+</div>
+
 ### 예제 2: <mark>선형 회귀</mark> 한 걸음과 <mark>미니배치 횟수</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 데이터 $(1,1), (2,3), (4,4)$, 모델 $\hat{y} = \theta_0 + \theta_1 x$, 초기값 $\theta = (0, 1)$, $\eta = 0.1$, 손실은 $L = \frac{1}{3}\sum(\hat{y}-y)^2$이다.
 
@@ -196,7 +216,11 @@ for _ in range(1):
 4. 손실: 갱신 전 $L = \frac{1}{3}(0+1+0) \approx 0.3333$, 갱신 후 $L \approx 0.2815$로 줄었다.
 5. 표본이 2000개이고 미니배치가 50개이면 한 에폭에 $2000/50 = 40$번 갱신한다. 배치 GD는 1번, SGD는 2000번이다.
 
+</div>
+
 ### 예제 3: BCE 값 비교
+
+<div class="callout callout--ex" data-label="풀이">
 
 정답이 $y = 1$일 때 예측 확률에 따른 손실을 계산한다.
 
@@ -210,7 +234,11 @@ for _ in range(1):
 1. 정답이 $y = 0$이면 $-\ln(1-\hat{y})$이므로 위 표에서 $\hat{y}$ 대신 $1-\hat{y}$을 넣는다.
 2. 확률이 0에 가까운 값을 정답 클래스에 줄수록 손실이 무한대로 가므로, 구현에서는 $\log(0)$을 피하려고 작은 수를 더하거나 로짓에서 직접 계산(`BCEWithLogitsLoss`)한다.
 
+</div>
+
 ### 예제 4: 닫힌 해와 경사 하강 비교
+
+<div class="callout callout--ex" data-label="풀이">
 
 예제 2의 데이터 $(1,1), (2,3), (4,4)$에 대한 최소제곱 해를 구해 한 걸음 갱신 결과와 비교한다.
 
@@ -221,11 +249,13 @@ for _ in range(1):
 5. 손실: 예측 $(1.429, 2.357, 4.214)$, 오차 $(0.429, -0.643, 0.214)$, $L = (0.184 + 0.413 + 0.046)/3 \approx 0.214$.
 6. 경사 하강 한 걸음 뒤 손실 0.2815는 최솟값 0.214에 가까워졌지만 아직 도달하지 못한 상태다. 반복하면 이 값으로 수렴한다.
 
+</div>
+
 <p class="source">근거: dl-03, 경사 하강 변형과 예제 구간. dl-23, dl-24, 과제 1의 선형 모델 갱신 계산 유형</p>
 
 <aside class="supplement">
 
-**보충 설명.** 두 예제의 숫자는 이 사이트용으로 새로 만들었다. 손계산에서는 시그모이드 값을 힌트로 주는 경우가 많으므로 $\sigma(0)=0.5$, $\sigma(1)\approx 0.73$ 같은 값을 외워 두면 편하다.
+보충 설명. 두 예제의 숫자는 이 사이트용으로 새로 만들었다. 손계산에서는 시그모이드 값을 힌트로 주는 경우가 많으므로 $\sigma(0)=0.5$, $\sigma(1)\approx 0.73$ 같은 값을 외워 두면 편하다.
 
 </aside>
 
@@ -253,4 +283,3 @@ for _ in range(1):
 - 학습 문제는 데이터, 모델, <mark>손실</mark>, 최적화기로 분해되며 평가는 보지 않은 데이터에서 한다.
 - <mark>로지스틱</mark> 회귀의 표본별 기울기는 $(\hat{y}-y)\mathbf{x}$이고, 선형 회귀의 MSE 기울기는 $\frac{2}{N}\sum(\hat{y}-y)\mathbf{x}$이다.
 - <mark>배치</mark>, SGD, 미니배치는 기울기를 계산하는 데이터 양만 다르다.
-

@@ -24,7 +24,9 @@ sources:
 
 이 세 상황(지그재그, 평탄 구간, 안장점)이 최적화기를 개선하려는 동기다.
 
-$\boldsymbol{\theta}\leftarrow\boldsymbol{\theta}-\eta\nabla L(\boldsymbol{\theta})$에서 학습률 $\eta$가 너무 작으면 수렴이 느리고 너무 크면 발산하거나 진동한다. 학습 초반에는 크게, 뒤로 갈수록 작게 줄이는 학습률 감쇠가 흔한 절충이다. 깊은 망의 손실은 국소 최소, 안장점, 평평한 구간, 방향마다 곡률이 다른 골짜기가 뒤섞인 비볼록 지형이다. 모든 파라미터에 같은 $\eta$를 쓰면 어떤 방향은 부드럽게 수렴하고 다른 방향은 진동하거나 발산한다.
+$\boldsymbol{\theta}\leftarrow\boldsymbol{\theta}-\eta\nabla L(\boldsymbol{\theta})$에서 학습률 $\eta$가 너무 작으면 수렴이 느리고 너무 크면 발산하거나 진동한다. 학습 초반에는 크게, 뒤로 갈수록 작게 줄이는 학습률 감쇠가 흔한 절충이다.
+
+깊은 망의 손실은 국소 최소, 안장점, 평평한 구간, 방향마다 곡률이 다른 골짜기가 뒤섞인 비볼록 지형이다. 모든 파라미터에 같은 $\eta$를 쓰면 어떤 방향은 부드럽게 수렴하고 다른 방향은 진동하거나 발산한다.
 
 한 번의 갱신에 쓰는 데이터 양은 배치 GD(안정적이지만 느림), SGD(빠르지만 잡음), 미니배치(절충)로 나뉜다는 점은 3장과 같다.
 
@@ -40,11 +42,15 @@ $\boldsymbol{\theta}\leftarrow\boldsymbol{\theta}-\eta\nabla L(\boldsymbol{\thet
 
 일정한 기울기 $g$가 계속되면 속도가 $\eta g(1 + \gamma + \gamma^2 + \cdots) = \eta g/(1-\gamma)$로 수렴해 일반 SGD의 $10$배 걸음이 된다. 반대로 기울기 부호가 번갈아 바뀌는 협곡의 좁은 방향에서는 서로 상쇄되어 진동이 줄어든다.
 
+<div class="callout callout--key" data-label="공식">
+
 모멘텀은 과거 걸음의 이동 평균을 유지해 관성을 준다.
 
 $$
 \mathbf{v}_t = \gamma\,\mathbf{v}_{t-1} + \eta\,\nabla L(\boldsymbol{\theta}_t), \qquad \boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \mathbf{v}_t
 $$
+
+</div>
 
 보통 $\gamma\approx 0.9$이다. 부호가 번갈아 바뀌는 방향의 걸음은 서로 상쇄되어 지그재그가 줄고, 같은 방향으로 계속 가는 성분은 쌓여 빨라진다. 대신 관성 때문에 최저점을 지나칠 수 있다. NAG는 먼저 관성만큼 앞으로 간 지점 $\boldsymbol{\theta}_t - \gamma\mathbf{v}_{t-1}$에서 기울기를 계산해 방향을 미리 보정한다.
 
@@ -85,15 +91,23 @@ $$
 <figcaption>손실 f = ½(w1² + 25·w2²)에서 같은 출발점(−3.5, 1)에서 14스텝 돌린 결과다(SGD 학습률 0.075, Momentum 학습률 0.03, β 0.5). Momentum은 이전 방향을 누적해 진동을 줄인다. RMSProp과 Adam은 파라미터마다 학습률을 조절한다.</figcaption>
 </figure>
 
+<div class="callout callout--key" data-label="공식">
+
 $$
 \boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \frac{\eta}{\sqrt{\mathbf{s}_t} + \varepsilon}\,\mathbf{g}_t
 $$
+
+</div>
+
+<div class="callout callout--key" data-label="공식">
 
 이다. 기울기가 계속 큰 방향은 걸음이 줄고 작은 방향은 늘어난다. Adam은 방향(1차 모멘트)과 크기(2차 모멘트)를 모두 쓴다.
 
 $$
 \mathbf{m}_t = \beta_1\mathbf{m}_{t-1} + (1-\beta_1)\mathbf{g}_t, \quad \mathbf{v}_t = \beta_2\mathbf{v}_{t-1} + (1-\beta_2)\mathbf{g}_t^2
 $$
+
+</div>
 
 $$
 \hat{\mathbf{m}}_t = \frac{\mathbf{m}_t}{1-\beta_1^t}, \quad \hat{\mathbf{v}}_t = \frac{\mathbf{v}_t}{1-\beta_2^t}, \quad \boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \eta\,\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t}+\varepsilon}
@@ -135,7 +149,9 @@ for step in range(100):
 
 <aside class="supplement">
 
-**보충 설명.** 이 단원의 교안은 18쪽으로 얇아 기말 범위 연습용 문제를 보충했다. 2025-2학기 중간고사에는 궤적 그림을 보고 최적화기를 맞히고 이유를 쓰는 문항이 있었다(dl-21 분석). 연습 포인트: SGD는 지그재그로 느리고, 모멘텀은 관성으로 진동을 줄이며 빨라지지만 목표를 지나칠 수 있고, Adam은 방향별 걸음 크기를 조절해 곧게 수렴한다는 세 문장으로 정리해 둔다. 어떤 최적화기도 전역 최소를 보장하지 않는다.
+**보충 설명.** 이 단원의 교안은 18쪽으로 얇아 기말 범위 연습용 문제를 보충했다. 2025-2학기 중간고사에는 궤적 그림을 보고 최적화기를 맞히고 이유를 쓰는 문항이 있었다(dl-21 분석).
+
+연습 포인트: SGD는 지그재그로 느리고, 모멘텀은 관성으로 진동을 줄이며 빨라지지만 목표를 지나칠 수 있고, Adam은 방향별 걸음 크기를 조절해 곧게 수렴한다는 세 문장으로 정리해 둔다. 어떤 최적화기도 전역 최소를 보장하지 않는다.
 
 </aside>
 
@@ -145,22 +161,36 @@ for step in range(100):
 
 ### 예제 1: SGD와 <mark>모멘텀</mark>
 
+<div class="callout callout--ex" data-label="풀이">
+
 1. SGD: $w_1 = 4 - 0.1\cdot 8 = 3.2$, $w_2 = 3.2 - 0.1\cdot 6.4 = 2.56$, $w_3 = 2.048$. 매번 $0.8$배가 된다.
 2. 모멘텀($\gamma = 0.9$): $v_1 = 0.1\cdot 8 = 0.8$, $w_1 = 3.2$. $g_2 = 6.4$, $v_2 = 0.9\cdot 0.8 + 0.64 = 1.36$, $w_2 = 1.84$. $g_3 = 3.68$, $v_3 = 0.9\cdot 1.36 + 0.368 = 1.592$, $w_3 = 0.248$.
 3. 같은 세 걸음에서 모멘텀이 훨씬 빠르게 0에 접근했다. 다음 걸음에서는 관성 때문에 0을 지나쳐 음수로 갈 수 있다.
 
+</div>
+
 ### 예제 2: RMSProp과 Adam의 초기 <mark>걸음</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. RMSProp($\beta = 0.9$, $\varepsilon \approx 0$): $g_1 = 8$, $s_1 = 0.1\cdot 64 = 6.4$, $w_1 = 4 - 0.1\cdot 8/\sqrt{6.4} \approx 3.684$. $g_2 \approx 7.368$, $s_2 = 0.9\cdot 6.4 + 0.1\cdot 54.29 \approx 11.19$, $w_2 \approx 3.464$.
 2. Adam($\beta_1 = 0.9$, $\beta_2 = 0.999$): $t=1$에서 $m_1 = 0.8$, $v_1 = 0.064$. 보정하면 $\hat{m}_1 = 8$, $\hat{v}_1 = 64$이므로 걸음은 $0.1\cdot 8/\sqrt{64} = 0.1$이다. 즉 첫 걸음은 기울기 크기와 무관하게 약 $\eta$이다. $w_1 = 3.9$.
 3. $t=2$: $g_2 = 7.8$, $m_2 = 0.72 + 0.78 = 1.5$, $v_2 \approx 0.1248$, $\hat{m}_2 \approx 7.895$, $\hat{v}_2 \approx 62.42$이므로 걸음 $\approx 0.1\cdot 7.895/7.901 \approx 0.0999$, $w_2 \approx 3.800$.
 
+</div>
+
 ### 예제 3: 학습률의 효과와 <mark>서술형</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. $f(w) = w^2$에서 갱신은 $w \leftarrow (1 - 2\eta)w$이다. $\eta = 0.5$이면 한 번에 0이 되고, $\eta = 1$이면 부호만 바뀌며 진동하고, $\eta = 1.1$이면 $|1 - 2.2| = 1.2 > 1$이라 발산한다.
 2. 진술 판단: "Adam은 전역 최소에 수렴함을 보장한다"(거짓), "SGD는 항상 전체 배치 GD보다 빨리 수렴한다"(거짓), "RMSProp은 파라미터별로 학습률을 조절한다"(참). 단정적인 표현(항상, 보장)은 거짓일 가능성이 높다.
 
+</div>
+
 ### 예제 4: <mark>협곡</mark> 함수에서의 지그재그
+
+<div class="callout callout--ex" data-label="풀이">
 
 $f(w_1, w_2) = w_1^2 + 10 w_2^2$를 시작점 $(4, 1)$, $\eta = 0.1$로 SGD 최적화한다. 기울기는 $(2w_1, 20w_2)$이다.
 
@@ -170,7 +200,11 @@ $f(w_1, w_2) = w_1^2 + 10 w_2^2$를 시작점 $(4, 1)$, $\eta = 0.1$로 SGD 최�
 4. 학습률을 $0.05$로 줄이면 $w_2$의 배율이 $1 - 20\cdot0.05 = 0$이라 한 번에 0이 되지만 $w_1$의 배율은 $0.9$라 더 느려진다. 한 학습률로는 두 방향을 동시에 만족시키기 어렵다.
 5. Adam은 첫 걸음에 각 방향을 약 $\eta$ 크기로 움직여 $(3.9, 0.9)$로 가고, 방향별 크기가 정규화되어 이 문제에 더 알맞다.
 
+</div>
+
 ### 예제 5: 학습률 스케줄
+
+<div class="callout callout--ex" data-label="풀이">
 
 최대 학습률 $\eta_{\max} = 0.1$, 총 $T = 100$ 스텝의 코사인 감쇠 $\eta_t = 0.5\,\eta_{\max}\left(1 + \cos\dfrac{\pi t}{T}\right)$를 쓴다.
 
@@ -180,11 +214,13 @@ $f(w_1, w_2) = w_1^2 + 10 w_2^2$를 시작점 $(4, 1)$, $\eta = 0.1$로 SGD 최�
 4. $t = 100$: $\cos\pi = -1$이므로 $\eta = 0$.
 5. 처음 몇 백 스텝은 학습률을 0에서 선형으로 올리는 워밍업을 앞에 붙이기도 한다. Adam의 2차 모멘트 추정이 처음에는 불안정하기 때문이다.
 
+</div>
+
 <p class="source">근거: dl-09, 모멘텀과 Adam 갱신식 구간. dl-19, 2025-2학기 중간고사의 최적화기 궤적과 진술 판별 유형을 새 함수와 새 수치로 재구성</p>
 
 <aside class="supplement">
 
-**보충 설명.** 위 수치는 모두 새로 구성했고 보정 항과 $\varepsilon$ 효과는 무시할 수 있는 크기다. 모멘텀 구현은 문헌에 따라 $\mathbf{v}$에 $\eta$를 곱하는 위치가 다르므로 문제에 주어진 식을 따른다.
+보충 설명. 위 수치는 모두 새로 구성했고 보정 항과 $\varepsilon$ 효과는 무시할 수 있는 크기다. 모멘텀 구현은 문헌에 따라 $\mathbf{v}$에 $\eta$를 곱하는 위치가 다르므로 문제에 주어진 식을 따른다.
 
 </aside>
 
@@ -213,4 +249,3 @@ $f(w_1, w_2) = w_1^2 + 10 w_2^2$를 시작점 $(4, 1)$, $\eta = 0.1$로 SGD 최�
 - 모멘텀은 이동 평균으로 진동을 줄이고 가속하며, RMSProp은 기울기 제곱의 이동 평균으로 <mark>파라미터별 걸음</mark>을 조절한다.
 - Adam은 둘을 합치고 편향 보정을 하며 첫 걸음은 대략 $\eta$ 크기이다. AdamW는 <mark>가중치 감쇠</mark>를 분리한다.
 - 어떤 최적화기도 <mark>전역 최소</mark>를 보장하지 않고, 학습률은 여전히 가장 민감한 하이퍼파라미터다.
-

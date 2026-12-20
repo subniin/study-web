@@ -44,8 +44,9 @@ Box<string> b("hi");    // 클래스 템플릿은 자료형을 명시 (C++17부�
 ```
 
 템플릿이 도는 원리는 <mark>컴파일 시점 인스턴스화(instantiation)</mark>다. 템플릿 자체는 실행 코드가 아니라 "코드를 찍어 내는 설계도"다. 소스 코드에서 `maxOf(3, 7)`을 만나면 컴파일러가 그때 비로소 `int maxOf(int, int)` 함수를 실제 기계어로 찍어 낸다. 이 원리 때문에 다음 두 가지 규칙이 자연스럽게 따라온다.
-1. **타입 추론 충돌**: `maxOf(3, 2.5)`는 첫 인자에서 `T = int`, 둘째 인자에서 `T = double`로 추론되어 모순이 생긴다. 템플릿은 일반 함수와 달리 암시적 형 변환을 먼저 시도하지 않으므로, `maxOf<double>(3, 2.5)`처럼 타입을 명시하거나 템플릿 매개변수를 둘(`template <typename T, typename U>`)로 분리해야 한다.
-2. **헤더 정의 원칙**: 컴파일러가 호출 지점에서 구체 코드를 생성하려면 템플릿의 선언뿐 아니라 **전체 본문(정의)**까지 볼 수 있어야 한다. 따라서 일반 함수와 달리 템플릿 구현은 `.cpp`로 분리하지 않고 헤더 파일(`.h`/`.hpp`) 안에 함께 둔다.
+
+1. <dfn>타입 추론 충돌</dfn>: `maxOf(3, 2.5)`는 첫 인자에서 `T = int`, 둘째 인자에서 `T = double`로 추론되어 모순이 생긴다. 템플릿은 일반 함수와 달리 암시적 형 변환을 먼저 시도하지 않으므로, `maxOf<double>(3, 2.5)`처럼 타입을 명시하거나 템플릿 매개변수를 둘(`template <typename T, typename U>`)로 분리해야 한다.
+2. <dfn>헤더 정의 원칙</dfn>: 컴파일러가 호출 지점에서 구체 코드를 생성하려면 템플릿의 선언뿐 아니라 <dfn>전체 본문(정의)</dfn>까지 볼 수 있어야 한다. 따라서 일반 함수와 달리 템플릿 구현은 `.cpp`로 분리하지 않고 헤더 파일(`.h`/`.hpp`) 안에 함께 둔다.
 
 <aside class="supplement">
 
@@ -77,6 +78,8 @@ Box<string> b("hi");    // 클래스 템플릿은 자료형을 명시 (C++17부�
 
 실전에서 가장 자주 쓰는 컨테이너의 내부 구조와 시간 복잡도를 비교하면 다음과 같다.
 
+<div class="callout callout--key" data-label="핵심">
+
 | 컨테이너 | 내부 자료구조 | 정렬 여부 / 중복 | 탐색 | 삽입 / 삭제 | 주 용도 |
 |---|---|---|---|---|---|
 | `vector<T>` | 연속 동적 배열 | 삽입 순 / 중복 허용 | 임의 접근 $O(1)$, 선형 탐색 $O(n)$ | 끝 분할상환 $O(1)$, 중간 $O(n)$ | 기본 배열 대체(90% 상황) |
@@ -84,6 +87,8 @@ Box<string> b("hi");    // 클래스 템플릿은 자료형을 명시 (C++17부�
 | `set<T>` | 레드-블랙 트리 | 오름차순 / 중복 불가 | $O(\log n)$ | $O(\log n)$ | 중복 제거, 정렬 집합 유지 |
 | `unordered_map<K, V>` | 해시 테이블 | 순서 없음 / 키 중복 불가 | 평균 $O(1)$, 최악 $O(n)$ | 평균 $O(1)$ | 정렬 불필요한 고속 조회 |
 | `pair<A, B>` | 두 값 묶음 구조체 | 사전순 비교 지원 | `first`, `second` $O(1)$ | 해당 없음 | 좌표, `(이름, 점수)` 쌍 표현 |
+
+</div>
 
 ```cpp
 vector<int> v = {5, 2, 9};
@@ -100,8 +105,8 @@ for (const auto &kv : score) {           // kv는 pair<const string, int>
 }
 ```
 
-- **`vector`의 재할당 원리**: `vector`는 원소를 연속 메모리에 저장한다. `size() == capacity()`인 상태에서 `push_back`이 호출되면 현재 용량의 약 1.5~2배 크기 메모리를 힙에 새로 잡고 기존 원소를 모두 옮긴 뒤 옛 메모리를 해제한다. 덕분에 가끔 $O(n)$ 복사가 일어나더라도 전체 평균(분할상환) 끝 삽입 비용은 $O(1)$이다. 미리 개수를 안다면 `v.reserve(n)`으로 재할당을 원천 방지할 수 있다.
-- **`map::operator[]` 주의**: `if (score["lee"] == 0)`처럼 조회 목적으로 `[]`를 쓰면 `"lee"`가 없을 때 `{"lee", 0}` 엔트리를 **맵에 새로 삽입**해 버린다. 단순 존재 확인은 `score.find("lee") != score.end()` 또는 `score.count("lee")`를 써야 한다.
+- <dfn>`vector`의 재할당 원리</dfn>: `vector`는 원소를 연속 메모리에 저장한다. `size() == capacity()`인 상태에서 `push_back`이 호출되면 현재 용량의 약 1.5~2배 크기 메모리를 힙에 새로 잡고 기존 원소를 모두 옮긴 뒤 옛 메모리를 해제한다. 덕분에 가끔 $O(n)$ 복사가 일어나더라도 전체 평균(분할상환) 끝 삽입 비용은 $O(1)$이다. 미리 개수를 안다면 `v.reserve(n)`으로 재할당을 원천 방지할 수 있다.
+- <dfn>`map::operator[]` 주의</dfn>: `if (score["lee"] == 0)`처럼 조회 목적으로 `[]`를 쓰면 `"lee"`가 없을 때 `{"lee", 0}` 엔트리를 <dfn>맵에 새로 삽입</dfn>해 버린다. 단순 존재 확인은 `score.find("lee") != score.end()` 또는 `score.count("lee")`를 써야 한다.
 
 <aside class="supplement">
 
@@ -111,7 +116,11 @@ for (const auto &kv : score) {           // kv는 pair<const string, int>
 
 ### 반복자와 알고리즘
 
-**반복자(iterator)**는 컨테이너 내부의 원소를 가리키고 이동하는 포인터의 일반화다. STL 알고리즘은 모두 <mark>반열린 구간 [first, last)</mark>를 받는다. 즉 `begin()`은 첫 번째 원소를 가리키고, `end()`는 마지막 원소가 아니라 <mark>past-the-end</mark>, 곧 마지막 바로 다음의 빈 자리를 가리킨다. 반열린 구간을 쓰면 빈 컨테이너가 `begin() == end()`로 깔끔하게 표현되고, 구간 길이가 `end() - begin()`으로 딱 떨어지며, 탐색 실패 시 반환할 표준 신호(`end()`)가 자동으로 확보된다.
+<dfn>반복자(iterator)</dfn>는 컨테이너 내부의 원소를 가리키고 이동하는 포인터의 일반화다. STL 알고리즘은 모두 <mark>반열린 구간 [first, last)</mark>를 받는다.
+
+즉 `begin()`은 첫 번째 원소를 가리키고, `end()`는 마지막 원소가 아니라 <mark>past-the-end</mark>, 곧 마지막 바로 다음의 빈 자리를 가리킨다.
+
+반열린 구간을 쓰면 빈 컨테이너가 `begin() == end()`로 깔끔하게 표현되고, 구간 길이가 `end() - begin()`으로 딱 떨어지며, 탐색 실패 시 반환할 표준 신호(`end()`)가 자동으로 확보된다.
 
 ```cpp
 #include <algorithm>
@@ -129,9 +138,9 @@ if (it != v.end()) cout << (it - v.begin()) << '\n';          // 인덱스 1 출
 int c = count_if(v.begin(), v.end(), [](int x) { return x > 3; }); // 9, 5 -> 2
 ```
 
-- **람다 표현식(`[캡처](매개변수) { 본문 }`)**: 정렬 기준이나 필터 조건처럼 한 번만 쓰고 버릴 작은 함수를 제자리에서 정의하는 익명 함수다. `[&]`는 바깥 변수를 참조로, `[=]`는 값으로 캡처한다.
-- **반복자 범주와 알고리즘 제약**: `vector`와 `deque`는 `it + 5`처럼 임의 점프가 가능한 **임의 접근 반복자**를 제공하므로 `std::sort`($O(n \log n)$)를 쓸 수 있다. 반면 연결 리스트인 `std::list`는 앞뒤로 한 칸씩만 가는 양방향 반복자뿐이므로 `std::sort`에 넘기면 컴파일 오류가 나며 전용 멤버 함수 `lst.sort()`를 써야 한다.
-- **이진 탐색 계열**: 정렬된 구간에서는 `binary_search(first, last, val)`로 있는지 확인한다. `lower_bound`는 <mark>val 이상인 첫 위치</mark>를, `upper_bound`는 val보다 큰 첫 위치를 $O(\log n)$에 찾는다. 정렬된 배열에서 값 `x`의 개수는 `upper_bound(...) - lower_bound(...)`로 구한다.
+- <dfn>람다 표현식(`[캡처](매개변수) { 본문 }`)</dfn>: 정렬 기준이나 필터 조건처럼 한 번만 쓰고 버릴 작은 함수를 제자리에서 정의하는 익명 함수다. `[&]`는 바깥 변수를 참조로, `[=]`는 값으로 캡처한다.
+- <dfn>반복자 범주와 알고리즘 제약</dfn>: `vector`와 `deque`는 `it + 5`처럼 임의 점프가 가능한 <dfn>임의 접근 반복자</dfn>를 제공하므로 `std::sort`($O(n \log n)$)를 쓸 수 있다. 반면 연결 리스트인 `std::list`는 앞뒤로 한 칸씩만 가는 양방향 반복자뿐이므로 `std::sort`에 넘기면 컴파일 오류가 나며 전용 멤버 함수 `lst.sort()`를 써야 한다.
+- <dfn>이진 탐색 계열</dfn>: 정렬된 구간에서는 `binary_search(first, last, val)`로 있는지 확인한다. `lower_bound`는 <mark>val 이상인 첫 위치</mark>를, `upper_bound`는 val보다 큰 첫 위치를 $O(\log n)$에 찾는다. 정렬된 배열에서 값 `x`의 개수는 `upper_bound(...) - lower_bound(...)`로 구한다.
 
 <aside class="supplement">
 
@@ -142,6 +151,8 @@ int c = count_if(v.begin(), v.end(), [](int x) { return x > 3; }); // 9, 5 -> 2
 ## 풀이 예제
 
 ### 예제 1: `map`을 이용한 단어 빈도 계산과 최빈값 찾기
+
+<div class="callout callout--ex" data-label="풀이">
 
 ```cpp
 vector<string> words = {"apple", "banana", "apple", "cherry", "apple", "banana"};
@@ -164,7 +175,11 @@ cout << "최빈 단어: " << bestWord << " (" << bestCnt << "회)\n";
 2. 순회가 끝나면 `map`은 키를 사전순으로 유지하므로 `apple: 3`, `banana: 2`, `cherry: 1` 순으로 저장된다.
 3. 최빈 단어는 `apple (3회)`이다. 만약 동점일 때 사전순으로 앞선 단어를 고르고 싶다면 `map`이 이미 오름차순이므로 `cnt > bestCnt`(엄격 부등호)만 써도 자동으로 해결된다.
 
+</div>
+
 ### 예제 2: 다중 기준 사용자 정의 정렬 (`pair` + 람다)
+
+<div class="callout callout--ex" data-label="풀이">
 
 `pair<string, int>` 목록 `(이름, 점수)`를 점수 내림차순, 점수가 같으면 이름 오름차순으로 정렬해 보자.
 
@@ -181,7 +196,11 @@ sort(p.begin(), p.end(), [](const auto &a, const auto &b) {
 - `lee(70)`과 `park(70)`은 점수가 같으므로 `a.first < b.first`를 비교해 `"lee" < "park"`가 참이 되어 `lee`가 `park`보다 앞에 온다.
 - 최종 순서: `("kim", 90)`, `("lee", 70)`, `("park", 70)`.
 
+</div>
+
 ### 예제 3: 함수 템플릿의 타입 추론과 명시적 지정
+
+<div class="callout callout--ex" data-label="풀이">
 
 ```cpp
 template <typename T>
@@ -192,6 +211,8 @@ T add(T a, T b) { return a + b; }
 - `add(1.5, 2.0)`: 두 인자가 모두 `double` → `T = double` 추론 → 반환 `3.5`.
 - `add(1, 2.0)`: 첫 인자 `int`, 둘째 인자 `double`로 `T` 추론 충돌 → 컴파일 오류.
 - `add<double>(1, 2.0)`: `T`를 `double`로 명시하면 추론 단계를 건너뛰고 첫 인자 `1`이 `1.0`으로 표준 변환되어 `3.0`을 반환한다.
+
+</div>
 
 <aside class="supplement">
 

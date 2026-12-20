@@ -24,10 +24,11 @@ sources:
 ### 왜 분류 문제에 선형 회귀를 그대로 쓰면 안 되는가: 시그모이드와 결정 경계
 
 이메일이 스팸($y=1$)인지 정상($y=0$)인지 판별하는 이진 분류 문제에 3장의 선형 회귀 $\hat{y} = \mathbf{w}^\top \mathbf{x} + b$를 그대로 적용하면 두 가지 큰 문제가 생긴다.
-1. **<mark>확률 해석 불가</mark>**: 직선의 출력은 $(-\infty, +\infty)$ 범위로 뻗어 나가 `1.8`이나 `-0.4`처럼 확률이 될 수 없는 값이 나온다.
-2. **<mark>이상치에 의한 경계 붕괴</mark>**: 명백히 스팸인 극단적 이상치 샘플 하나가 오른쪽 멀리 놓이면, 직선이 그 점의 제곱오차를 줄이려고 전체 기울기를 눕혀 버려 멀쩡한 결정 경계가 엉망으로 밀려난다.
 
-**로지스틱 회귀(Logistic Regression)**는 선형 점수(로짓, Logit) $z = \mathbf{w}^\top \mathbf{x} + b$를 부드러운 S자 곡선인 **<mark>시그모이드(Sigmoid) 함수</mark>**에 통과시켜 출력을 정확히 $(0, 1)$ 구간, 즉 **클래스 $1$일 확률 $\hat{y} = P(y=1 \mid \mathbf{x})$**로 압축한다.
+1. <mark>확률 해석 불가</mark>: 직선의 출력은 $(-\infty, +\infty)$ 범위로 뻗어 나가 `1.8`이나 `-0.4`처럼 확률이 될 수 없는 값이 나온다.
+2. <mark>이상치에 의한 경계 붕괴</mark>: 명백히 스팸인 극단적 이상치 샘플 하나가 오른쪽 멀리 놓이면, 직선이 그 점의 제곱오차를 줄이려고 전체 기울기를 눕혀 버려 멀쩡한 결정 경계가 엉망으로 밀려난다.
+
+<dfn>로지스틱 회귀(Logistic Regression)</dfn>는 선형 점수(로짓, Logit) $z = \mathbf{w}^\top \mathbf{x} + b$를 부드러운 S자 곡선인 <mark>시그모이드(Sigmoid) 함수</mark>에 통과시켜 출력을 정확히 $(0, 1)$ 구간, 즉 **클래스 $1$일 확률 $\hat{y} = P(y=1 \mid \mathbf{x})$**로 압축한다.
 
 <figure class="viz" data-viz="graph">
 <p class="viz-title">그림. 시그모이드 σ(z) = 1 / (1 + e^(−z))</p>
@@ -69,30 +70,38 @@ sources:
 <figcaption>선형 점수 z를 확률로 바꾼다. 손실은 이진 교차 엔트로피(BCE)이고, log(p/(1−p))는 로짓이다.</figcaption>
 </figure>
 
+<div class="callout callout--key" data-label="공식">
+
 $$
 \hat{y} = \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad
 \sigma'(z) = \sigma(z)\bigl(1 - \sigma(z)\bigr)
 $$
 
+</div>
+
 시그모이드가 사랑받는 4가지 수학적 성질은 다음과 같다.
-- **<mark>치역</mark>**: 모든 실수 $z \in (-\infty, \infty)$에 대해 $\sigma(z) \in (0, 1)$이며 단조 증가한다.
-- **중심과 대칭성**: $z = 0$일 때 $\sigma(0) = 0.5$이며, 점대칭 **$\sigma(-z) = 1 - \sigma(z)$**가 성립한다.
-- **도함수의 간결함**: $\sigma'(z) = \sigma(z)(1 - \sigma(z))$로 자기 자신의 값만으로 미분이 끝나며, $z = 0$에서 최댓값 $0.5 \times 0.5 = \mathbf{0.25}$를 갖고 $\lvert z \rvert \to \infty$일수록 $0$으로 평평해진다(포화 구간).
-- **선형 결정 경계**: 기본 임계값 `0.5`를 기준으로 $\hat{y} \ge 0.5 \iff \sigma(z) \ge 0.5 \iff \mathbf{w}^\top \mathbf{x} + b \ge 0$이면 클래스 `1`, 미만이면 클래스 `0`으로 판정한다. 따라서 로지스틱 회귀는 비선형 시그모이드를 거치더라도 **결정 경계 자체는 여전히 선형 초평면 $\mathbf{w}^\top \mathbf{x} + b = 0$**이다.
+
+- <mark>치역</mark>: 모든 실수 $z \in (-\infty, \infty)$에 대해 $\sigma(z) \in (0, 1)$이며 단조 증가한다.
+- <dfn>중심과 대칭성</dfn>: $z = 0$일 때 $\sigma(0) = 0.5$이며, 점대칭 <dfn>$\sigma(-z) = 1 - \sigma(z)$</dfn>가 성립한다.
+- <dfn>도함수의 간결함</dfn>: $\sigma'(z) = \sigma(z)(1 - \sigma(z))$로 자기 자신의 값만으로 미분이 끝나며, $z = 0$에서 최댓값 $0.5 \times 0.5 = \mathbf{0.25}$를 갖고 $\lvert z \rvert \to \infty$일수록 $0$으로 평평해진다(포화 구간).
+- <dfn>선형 결정 경계</dfn>: 기본 임계값 `0.5`를 기준으로 $\hat{y} \ge 0.5 \iff \sigma(z) \ge 0.5 \iff \mathbf{w}^\top \mathbf{x} + b \ge 0$이면 클래스 `1`, 미만이면 클래스 `0`으로 판정한다. 따라서 로지스틱 회귀는 비선형 시그모이드를 거치더라도 **결정 경계 자체는 여전히 선형 초평면 $\mathbf{w}^\top \mathbf{x} + b = 0$**이다.
 
 <p class="source">근거: ml-04, 2-10쪽. ml-39(OCR 추출), 시그모이드 함수 성질 기출 범위</p>
 
 ### 왜 MSE 대신 이진 교차 엔트로피(BCE)를 쓰는가: 최대우도추정과 볼록성
 
 로지스틱 회귀에 선형 회귀처럼 MSE $\frac{1}{2M}\sum(\sigma(z^{(i)}) - y^{(i)})^2$를 쓰면 두 가지 치명적 문제가 발생한다.
-1. **비볼록(Non-Convex) 곡면**: 시그모이드가 제곱 안에 들어가면서 비용 함수가 울퉁불퉁해져 경사하강법이 전역 최솟값이 아닌 지역 최솟값에 갇힌다.
-2. **오분류 시 기울기 소실**: 정답이 $y = 1$인데 모델이 완전히 틀리게 $z = -10$ ($\hat{y} \approx 0.000045$)으로 확신하고 있다고 하자. 크게 반성하고 빠르게 수정해야 하는데, MSE의 기울기에는 $\sigma'(z) = \hat{y}(1-\hat{y}) \approx 0.000045$가 곱해져 **완전히 틀렸을수록 오히려 학습이 멈춰 버리는** 모순이 생긴다.
+
+1. <dfn>비볼록(Non-Convex) 곡면</dfn>: 시그모이드가 제곱 안에 들어가면서 비용 함수가 울퉁불퉁해져 경사하강법이 전역 최솟값이 아닌 지역 최솟값에 갇힌다.
+2. <dfn>오분류 시 기울기 소실</dfn>: 정답이 $y = 1$인데 모델이 완전히 틀리게 $z = -10$ ($\hat{y} \approx 0.000045$)으로 확신하고 있다고 하자. 크게 반성하고 빠르게 수정해야 하는데, MSE의 기울기에는 $\sigma'(z) = \hat{y}(1-\hat{y}) \approx 0.000045$가 곱해져 <dfn>완전히 틀렸을수록 오히려 학습이 멈춰 버리는</dfn> 모순이 생긴다.
 
 이를 완벽히 해결하는 원리가 통계학의 **최대우도추정(MLE, Maximum Likelihood Estimation)**이다.
 
-각 샘플이 베르누이 분포 $P(y \mid \mathbf{x}) = \hat{y}^y (1 - \hat{y})^{1-y}$를 따른다고 볼 때, 전체 $M$개 샘플의 결합 우도 $\prod_{i=1}^M (\hat{y}^{(i)})^{y^{(i)}} (1-\hat{y}^{(i)})^{1-y^{(i)}}$를 최대화하는 것은 곱셈을 덧셈으로 바꾼 **음의 평균 로그 우도(Negative Log-Likelihood)**를 최소화하는 것과 정확히 동치다.
+각 샘플이 베르누이 분포 $P(y \mid \mathbf{x}) = \hat{y}^y (1 - \hat{y})^{1-y}$를 따른다고 볼 때, 전체 $M$개 샘플의 결합 우도 $\prod_{i=1}^M (\hat{y}^{(i)})^{y^{(i)}} (1-\hat{y}^{(i)})^{1-y^{(i)}}$를 최대화하는 것은 곱셈을 덧셈으로 바꾼 <dfn>음의 평균 로그 우도(Negative Log-Likelihood)</dfn>를 최소화하는 것과 정확히 동치다.
 
-이것이 바로 **이진 교차 엔트로피(Binary Cross Entropy, BCE)**다.
+<div class="callout callout--key" data-label="공식">
+
+이것이 바로 <dfn>이진 교차 엔트로피(Binary Cross Entropy, BCE)</dfn>다.
 
 $$
 \begin{aligned}
@@ -101,18 +110,25 @@ J(\mathbf{w}, b) = -\frac{1}{M} \sum_{i=1}^{M} \Bigl[& y^{(i)} \ln \hat{y}^{(i)}
 \end{aligned}
 $$
 
-BCE의 직관은 명쾌하다:
-- 정답이 $y = 1$일 때: 손실은 $-\ln \hat{y}$. 모델이 $\hat{y} \to 1$로 맞히면 손실 $0$, 반대로 $\hat{y} \to 0$으로 완전히 틀리면 손실이 **$+\infty$로 폭증**해 강력한 벌점을 준다.
-- 정답이 $y = 0$일 때: 손실은 $-\ln(1 - \hat{y})$. 모델이 $\hat{y} \to 0$으로 맞히면 손실 $0$, $\hat{y} \to 1$로 틀리면 손실이 **$+\infty$로 폭증**한다.
+</div>
 
-BCE는 $(\mathbf{w}, b)$의 **볼록(Convex) 함수**다. 연쇄 법칙으로 미분하면 시그모이드 도함수 $\hat{y}(1-\hat{y})$가 로그 미분의 분모와 약분되어, 기울기 소실 없이 선형 회귀와 같은 꼴의 기울기가 나온다.
+BCE의 직관은 명쾌하다:
+
+- 정답이 $y = 1$일 때: 손실은 $-\ln \hat{y}$. 모델이 $\hat{y} \to 1$로 맞히면 손실 $0$, 반대로 $\hat{y} \to 0$으로 완전히 틀리면 손실이 <dfn>$+\infty$로 폭증</dfn>해 강력한 벌점을 준다.
+- 정답이 $y = 0$일 때: 손실은 $-\ln(1 - \hat{y})$. 모델이 $\hat{y} \to 0$으로 맞히면 손실 $0$, $\hat{y} \to 1$로 틀리면 손실이 <dfn>$+\infty$로 폭증</dfn>한다.
+
+<div class="callout callout--key" data-label="공식">
+
+BCE는 $(\mathbf{w}, b)$의 <dfn>볼록(Convex) 함수</dfn>다. 연쇄 법칙으로 미분하면 시그모이드 도함수 $\hat{y}(1-\hat{y})$가 로그 미분의 분모와 약분되어, 기울기 소실 없이 선형 회귀와 같은 꼴의 기울기가 나온다.
 
 $$
 \frac{\partial J}{\partial \mathbf{w}} = \frac{1}{M} \mathbf{X}^\top (\hat{\mathbf{y}} - \mathbf{y}), \qquad
 \frac{\partial J}{\partial b} = \frac{1}{M} \sum_{i=1}^{M} (\hat{y}^{(i)} - y^{(i)})
 $$
 
-단, 선형 회귀와 식 모양은 같지만 여기서 $\hat{\mathbf{y}}$는 $\mathbf{X}\mathbf{w}+b$가 아니라 **$\sigma(\mathbf{X}\mathbf{w}+b)$**임을 잊지 말아야 한다.
+</div>
+
+단, 선형 회귀와 식 모양은 같지만 여기서 $\hat{\mathbf{y}}$는 $\mathbf{X}\mathbf{w}+b$가 아니라 <dfn>$\sigma(\mathbf{X}\mathbf{w}+b)$</dfn>임을 잊지 말아야 한다.
 
 구현할 때는 $\hat{y}$가 정확히 `0`이나 `1`이 되어 $\ln(0) = -\infty$ 오류가 나지 않도록 `np.clip(y_hat, 1e-15, 1 - 1e-15)`나 log-sum-exp 안정화를 적용한다.
 
@@ -124,29 +140,34 @@ $$
 
 | 방식 | 구조 | 확률 합이 1인가 | 손실 함수 |
 |---|---|---|---|
-| **OvR (One-vs-Rest)** | 각 클래스 $k$마다 "클래스 $k$ vs 나머지 전부" 이진 로지스틱 분류기 $K$개를 독립 학습 | 각 분류기가 독립이라 합이 1이 아님 (가장 큰 점수 선택) | $K$개의 개별 BCE |
-| **다항 로지스틱 회귀 (Softmax Regression)** | 클래스별 로짓 $z_k = \mathbf{w}_k^\top \mathbf{x} + b_k$에 **소프트맥스** 적용 | **항상 $\sum_{k=1}^K \hat{y}_k = 1$인 정식 확률 분포** | **범주형 교차 엔트로피** $L = -\sum_{k=1}^K y_k \ln \hat{y}_k$ |
+| <dfn>OvR (One-vs-Rest)</dfn> | 각 클래스 $k$마다 "클래스 $k$ vs 나머지 전부" 이진 로지스틱 분류기 $K$개를 독립 학습 | 각 분류기가 독립이라 합이 1이 아님 (가장 큰 점수 선택) | $K$개의 개별 BCE |
+| <dfn>다항 로지스틱 회귀 (Softmax Regression)</dfn> | 클래스별 로짓 $z_k = \mathbf{w}_k^\top \mathbf{x} + b_k$에 <dfn>소프트맥스</dfn> 적용 | **항상 $\sum_{k=1}^K \hat{y}_k = 1$인 정식 확률 분포** | <dfn>범주형 교차 엔트로피</dfn> $L = -\sum_{k=1}^K y_k \ln \hat{y}_k$ |
 
 $$
 P(y = k \mid \mathbf{x}) = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}}
 $$
 
 **Scikit-learn `LogisticRegression(C=...)`의 정규화 계수 `C`**
-선형 분리 가능한 데이터에 정규화 없이 로지스틱 회귀를 학습하면, 경계를 더 확실히 나누려고 가중치 $\|\mathbf{w}\| \to \infty$로 끝없이 커지며 과적합된다. 그래서 Scikit-learn의 `LogisticRegression`은 기본적으로 L2 정규화가 켜져 있다. 이때 매개변수 **`C`는 정규화 강도 $\lambda$의 역수($C = 1 / \lambda$)**다.
-- **`C`가 작을수록** ($\lambda$ 큼, 예: `C=0.01`): **강한 정규화** $\to$ 가중치 축소, 결정 경계 단순화(과소적합 방향).
-- **`C`가 클수록** ($\lambda$ 작음, 예: `C=100`): **약한 정규화** $\to$ 훈련 데이터에 밀착(과적합 방향).
+선형 분리 가능한 데이터에 정규화 없이 로지스틱 회귀를 학습하면, 경계를 더 확실히 나누려고 가중치 $\|\mathbf{w}\| \to \infty$로 끝없이 커지며 과적합된다.
+
+그래서 Scikit-learn의 `LogisticRegression`은 기본적으로 L2 정규화가 켜져 있다. 이때 매개변수 **`C`는 정규화 강도 $\lambda$의 역수($C = 1 / \lambda$)**다.
+
+- <dfn>`C`가 작을수록</dfn> ($\lambda$ 큼, 예: `C=0.01`): <dfn>강한 정규화</dfn> $\to$ 가중치 축소, 결정 경계 단순화(과소적합 방향).
+- <dfn>`C`가 클수록</dfn> ($\lambda$ 작음, 예: `C=100`): <dfn>약한 정규화</dfn> $\to$ 훈련 데이터에 밀착(과적합 방향).
 
 <p class="source">근거: ml-04, 29-39쪽</p>
 
 <aside class="supplement">
 
-**보충 설명.** 시그모이드 함수에서 로그 오즈(log-odds, 로짓)를 계산하면 $\ln\frac{p}{1-p} = z = \mathbf{w}^\top \mathbf{x} + b$가 된다. 즉 로지스틱 회귀는 클래스 1의 확률 자체가 아니라 **로그 오즈를 입력 특성의 선형 함수로 모델링**하는 방법이다.
+**보충 설명.** 시그모이드 함수에서 로그 오즈(log-odds, 로짓)를 계산하면 $\ln\frac{p}{1-p} = z = \mathbf{w}^\top \mathbf{x} + b$가 된다. 즉 로지스틱 회귀는 클래스 1의 확률 자체가 아니라 <dfn>로그 오즈를 입력 특성의 선형 함수로 모델링</dfn>하는 방법이다.
 
 </aside>
 
 ## 풀이 예제
 
 ### 예제 1: 시그모이드 성질과 로지스틱 회귀 1스텝 손계산
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. <mark>시그모이드 대칭·도함수 응용</mark>: 어떤 $z$에서 $\sigma(z) = k$라고 할 때:
    - $\sigma(-z) = 1 - k$. (예: $\sigma(z) = 0.8$이면 $\sigma(-z) = 0.2$.)
@@ -164,7 +185,11 @@ $$
      - $b \leftarrow 0 - 0.2(-0.5) = \mathbf{0.1}$
    - 개선 확인: 새 로짓 $z_{\text{new}} = 0.2(2) + (-0.1)(-1) + 0.1 = 0.6 \implies \hat{y}_{\text{new}} = \sigma(0.6) \approx 0.646$, 새 손실 $-\ln(0.646) \approx 0.437$로 초기 `0.693`에서 뚜렷하게 감소했다.
 
+</div>
+
 ### 예제 2: 3클래스 소프트맥스 확률, 손실, 기울기 손계산
+
+<div class="callout callout--ex" data-label="풀이">
 
 3클래스 로짓 $\mathbf{z} = (2, 1, 0)$, 정답 클래스 0(원-핫 $\mathbf{y} = (1, 0, 0)$). ($e^2 \approx 7.389$, $e^1 \approx 2.718$, $e^0 = 1.000$)
 
@@ -177,6 +202,8 @@ $$
 4. 로짓 기울기 $\frac{\partial L}{\partial \mathbf{z}} = \hat{\mathbf{y}} - \mathbf{y}$:
    - $(0.665 - 1,\ 0.245 - 0,\ 0.090 - 0) = (-0.335,\ +0.245,\ +0.090)$.
    - 직관 확인: 정답 클래스 0의 로짓은 음의 기울기이므로 갱신 시 커지고, 오답 클래스 1, 2의 로짓은 양의 기울기이므로 갱신 시 작아지며, 기울기 세 성분의 합은 항상 `0`이다.
+
+</div>
 
 <p class="source">근거: ml-04, 14-18쪽 및 31-32쪽. ml-39(OCR 추출), 21년도 중간고사 시그모이드 문항 유형 참고해 새 수치로 구성</p>
 
@@ -205,7 +232,7 @@ $$
 
 ## 핵심 요약
 
-- 로지스틱 회귀는 선형 점수(로그 오즈) $z = \mathbf{w}^\top \mathbf{x} + b$에 시그모이드 $\sigma(z) = 1/(1+e^{-z})$를 적용해 확률을 추정하는 **선형 분류기**이며, $\sigma(-z) = 1-\sigma(z)$, $\sigma'(z) = \sigma(z)(1-\sigma(z))$ <mark>성질</mark>을 가진다.
+- 로지스틱 회귀는 선형 점수(로그 오즈) $z = \mathbf{w}^\top \mathbf{x} + b$에 시그모이드 $\sigma(z) = 1/(1+e^{-z})$를 적용해 확률을 추정하는 선형 분류기이며, $\sigma(-z) = 1-\sigma(z)$, $\sigma'(z) = \sigma(z)(1-\sigma(z))$ <mark>성질</mark>을 가진다.
 - MSE는 비볼록하고 <mark>오분류</mark> 시 기울기가 소실되므로, 최대우도추정에서 유도된 볼록 비용 함수 BCE를 쓰며 기울기는 $\frac{1}{M}\mathbf{X}^\top(\hat{\mathbf{y}}-\mathbf{y})$로 깔끔히 정리된다.
 - <mark>다중</mark> 분류는 OvR 또는 소프트맥스 + 범주형 교차 엔트로피로 확장하며, 로짓 기울기는 $\hat{\mathbf{y}} - \mathbf{y}$다.
 - Scikit-learn `LogisticRegression`의 `C`는 <mark>정규화</mark> 강도 $\lambda$의 역수($1/\lambda$)이므로 `C`가 작을수록 정규화가 강하다.

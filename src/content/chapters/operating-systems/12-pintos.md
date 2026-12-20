@@ -23,13 +23,14 @@ sources:
 
 지금까지 배운 스레드, 문맥 교환, 인터럽트, 스케줄링, 락, 세마포어를 개념으로만 읽으면 "커널이 알아서 해 준다"는 추상적 감각에 머물기 쉽다.
 
-**PintOS**는 스탠퍼드 대학에서 개발한 교육용 OS 커널로, 수만 줄 수준의 읽기 쉬운 C 코드로 이루어져 있어 학생이 실제 커널의 스레드 스케줄러와 타이머, 동기화 코드를 직접 뜯어고치고 QEMU/Bochs 에뮬레이터 위에서 부팅해 검증할 수 있다.
+<dfn>PintOS</dfn>는 스탠퍼드 대학에서 개발한 교육용 OS 커널로, 수만 줄 수준의 읽기 쉬운 C 코드로 이루어져 있어 학생이 실제 커널의 스레드 스케줄러와 타이머, 동기화 코드를 직접 뜯어고치고 QEMU/Bochs 에뮬레이터 위에서 부팅해 검증할 수 있다.
 
 핵심 디렉터리 구조와 역할은 다음과 같다.
-- **`threads/`**: 커널 스레드 생성·스케줄링(`thread.c`, `thread.h`), 세마포어·락·조건 변수(`synch.c`, `synch.h`), 인터럽트 진입·제어(`interrupt.c`), 이중 연결 리스트(`lib/kernel/list.c`).
-- **`devices/`**: 하드웨어 타이머(`timer.c`), 콘솔, 키보드, 디스크 드라이버.
-- **`userprog/`, `vm/`, `filesys/`**: 사용자 프로그램 로더·시스템 콜, 가상 메모리, 파일 시스템 모듈.
-- **`tests/threads/`**: `alarm-single`, `alarm-multiple`, `alarm-zero`, `alarm-negative` 등 자동 채점 테스트 스위트.
+
+- <dfn>`threads/`</dfn>: 커널 스레드 생성·스케줄링(`thread.c`, `thread.h`), 세마포어·락·조건 변수(`synch.c`, `synch.h`), 인터럽트 진입·제어(`interrupt.c`), 이중 연결 리스트(`lib/kernel/list.c`).
+- <dfn>`devices/`</dfn>: 하드웨어 타이머(`timer.c`), 콘솔, 키보드, 디스크 드라이버.
+- <dfn>`userprog/`, `vm/`, `filesys/`</dfn>: 사용자 프로그램 로더·시스템 콜, 가상 메모리, 파일 시스템 모듈.
+- <dfn>`tests/threads/`</dfn>: `alarm-single`, `alarm-multiple`, `alarm-zero`, `alarm-negative` 등 자동 채점 테스트 스위트.
 
 실습 개발 루프는 매우 간결하다: `src/threads/`에서 C 코드를 수정 $\to$ `make`로 `build/kernel.bin` 빌드 $\to$ `build/` 안에서 `pintos -- -q run alarm-single`로 특정 테스트 하나만 빠르게 검증 $\to$ 최종적으로 `make check`로 전체 테스트 통과 여부를 확인한다.
 
@@ -37,30 +38,35 @@ sources:
 
 ### `struct thread` 4KB 페이지 <mark>배치</mark>와 스레드 생성·블록 메커니즘
 
-PintOS에서 모든 커널 스레드는 **정확히 4KB(1페이지, `PGSIZE`) 크기의 정렬된 단일 페이지**로 관리된다. 이 한 페이지 안에 TCB와 커널 스택이 마주 보고 공존한다.
+PintOS에서 모든 커널 스레드는 <dfn>정확히 4KB(1페이지, `PGSIZE`) 크기의 정렬된 단일 페이지</dfn>로 관리된다. 이 한 페이지 안에 TCB와 커널 스택이 마주 보고 공존한다.
 
 | 주소 영역 (4KB 페이지 내부) | 배치 요소 | 핵심 특징 및 주의점 |
 |---|---|---|
-| **맨 아래 (낮은 주소, `0x...000`)** | `struct thread` (TCB) | `tid`, `enum thread_status`, `priority`, `struct list_elem elem`, 그리고 맨 끝 경계의 **`magic` 카나리 값(`0xcd6abf4b`)** |
-| **맨 위 (높은 주소, `0x...FFF`)** | **커널 스택 (Kernel Stack)** | 위에서 아래(낮은 주소 방향)로 자람. `thread_current()`는 현재 `RSP`의 하위 12비트를 0으로 마스킹해 즉시 자기 `struct thread` 주소를 $O(1)$에 찾아냄. |
+| <dfn>맨 아래 (낮은 주소, `0x...000`)</dfn> | `struct thread` (TCB) | `tid`, `enum thread_status`, `priority`, `struct list_elem elem`, 그리고 맨 끝 경계의 <dfn>`magic` 카나리 값(`0xcd6abf4b`)</dfn> |
+| <dfn>맨 위 (높은 주소, `0x...FFF`)</dfn> | <dfn>커널 스택 (Kernel Stack)</dfn> | 위에서 아래(낮은 주소 방향)로 자람. `thread_current()`는 현재 `RSP`의 하위 12비트를 0으로 마스킹해 즉시 자기 `struct thread` 주소를 $O(1)$에 찾아냄. |
 
-이 절묘한 배치 덕분에 `thread_current()`가 매우 빠르지만, 반대로 치명적 제약이 생긴다. 커널 함수 안에 `char buf[4096];` 같은 큰 지역 변수를 선언하면 커널 스택이 아래로 넘쳐 바닥의 `struct thread`와 `magic` 값을 덮어쓰며 즉시 `ASSERT(is_thread(t))` **커널 패닉**이 발생한다.
+이 절묘한 배치 덕분에 `thread_current()`가 매우 빠르지만, 반대로 치명적 제약이 생긴다. 커널 함수 안에 `char buf[4096];` 같은 큰 지역 변수를 선언하면 커널 스택이 아래로 넘쳐 바닥의 `struct thread`와 `magic` 값을 덮어쓰며 즉시 `ASSERT(is_thread(t))` <dfn>커널 패닉</dfn>이 발생한다.
 
-**`thread_create()`의 4단계 흐름**:
+<div class="callout callout--key" data-label="절차">
+
+<dfn>`thread_create()`의 4단계 흐름</dfn>:
+
 1. `palloc_get_page(PAL_ZERO)`로 4KB 페이지 할당.
 2. `init_thread()`로 바닥의 `struct thread` 필드(`tid`, `status = THREAD_BLOCKED`, `priority`, `magic`) 초기화.
 3. 커널 스택 상단에 초기 실행 함수(`kernel_thread`)와 문맥 교환(`switch_threads`)용 초기 스택 프레임 구성.
 4. `thread_unblock()`을 호출해 상태를 `THREAD_READY`로 바꾸고 `ready_list`에 삽입.
 
+</div>
+
 PintOS의 스레드 상태는 **`THREAD_RUNNING`, `THREAD_READY`, `THREAD_BLOCKED`, `THREAD_DYING`** 4가지다.
 
-`thread_block()`은 현재 스레드의 상태를 `THREAD_BLOCKED`로 바꾸고 `schedule()`을 호출하는데, 함수 첫머리에 **`ASSERT(!intr_context())`**(인터럽트 핸들러 안에서 호출 금지)와 **`ASSERT(intr_get_level() == INTR_OFF)`**(반드시 인터럽트가 꺼진 상태에서 호출) 검사가 들어 있다.
+`thread_block()`은 현재 스레드의 상태를 `THREAD_BLOCKED`로 바꾸고 `schedule()`을 호출하는데, 함수 첫머리에 <dfn>`ASSERT(!intr_context())`</dfn>(인터럽트 핸들러 안에서 호출 금지)와 <dfn>`ASSERT(intr_get_level() == INTR_OFF)`</dfn>(반드시 인터럽트가 꺼진 상태에서 호출) 검사가 들어 있다.
 
 <p class="source">근거: os-11, 14-17쪽 및 35-36쪽</p>
 
 ### Project 1 핵심: Alarm Clock (Busy Waiting 제거와 Sleep Queue 설계)
 
-초기 PintOS의 `devices/timer.c`에 구현된 `timer_sleep(int64_t ticks)`는 전형적인 **Busy Waiting**이다.
+초기 PintOS의 `devices/timer.c`에 구현된 `timer_sleep(int64_t ticks)`는 전형적인 <dfn>Busy Waiting</dfn>이다.
 
 <figure class="viz" data-viz="layers">
 <p class="viz-title">그림. Pintos 스레드 페이지 (4KB, 높은 주소 → 낮은 주소)</p>
@@ -94,29 +100,38 @@ void timer_sleep(int64_t ticks) {
 
 이 코드는 100틱 동안 잠자야 할 스레드가 `THREAD_BLOCKED`로 잠들지 않고 `ready_list`에 계속 남아, 매번 CPU를 받았다가 시간만 확인하고 `thread_yield()`로 반납하는 무의미한 문맥 교환을 수백 번 반복한다.
 
-이를 **Sleep Queue 기반 Blocking 방식**으로 개선하는 설계는 세 모듈의 협력으로 완성된다.
+이를 <dfn>Sleep Queue 기반 Blocking 방식</dfn>으로 개선하는 설계는 세 모듈의 협력으로 완성된다.
 
 | 단계 | 수정 위치 | 구체적 구현 설계 |
 |---|---|---|
-| **1. 상태 확장** | `threads/thread.h` | `struct thread`에 깨어날 절대 시각을 기록할 `int64_t wakeup_tick;` 필드 추가. 전역 리스트 `static struct list sleep_list;` 선언 및 `thread_init()`에서 초기화 |
-| **2. 재우기** | `devices/timer.c` $\to$ `thread_sleep(int64_t wakeup)` | `timer_sleep(ticks)`에서 **`ticks <= 0`이면 즉시 반환**(`alarm-zero`, `alarm-negative` 통과!). 그 외에는 `wakeup = start + ticks` 계산 후 **`old_level = intr_disable()`**로 인터럽트를 끄고, 현재 스레드가 `idle_thread`가 아니면 `cur->wakeup_tick = wakeup` 기록 $\to$ `sleep_list`에 `wakeup_tick` 오름차순으로 `list_insert_ordered()` 삽입 $\to$ `thread_block()` 호출. 깨어나 복귀하면 `intr_set_level(old_level)`로 인터럽트 복원 |
-| **3. 깨우기** | `devices/timer.c` (`timer_interrupt`) $\to$ `thread_awake(ticks)` | 매 하드웨어 타이머 틱마다 실행되는 `timer_interrupt()`가 `ticks++` 후 `thread_awake(ticks)` 호출. `sleep_list` 맨 앞부터 보며 **`wakeup_tick <= ticks`인 모든 스레드**를 `list_remove()`로 빼내고 `thread_unblock()`으로 `ready_list`에 이동. 정렬되어 있으므로 `wakeup_tick > ticks`인 첫 스레드를 만나면 즉시 루프 종료. |
+| <dfn>1. 상태 확장</dfn> | `threads/thread.h` | `struct thread`에 깨어날 절대 시각을 기록할 `int64_t wakeup_tick;` 필드 추가. 전역 리스트 `static struct list sleep_list;` 선언 및 `thread_init()`에서 초기화 |
+| <dfn>2. 재우기</dfn> | `devices/timer.c` $\to$ `thread_sleep(int64_t wakeup)` | `timer_sleep(ticks)`에서 <dfn>`ticks <= 0`이면 즉시 반환</dfn>(`alarm-zero`, `alarm-negative` 통과!). 그 외에는 `wakeup = start + ticks` 계산 후 <dfn>`old_level = intr_disable()`</dfn>로 인터럽트를 끄고, 현재 스레드가 `idle_thread`가 아니면 `cur->wakeup_tick = wakeup` 기록 $\to$ `sleep_list`에 `wakeup_tick` 오름차순으로 `list_insert_ordered()` 삽입 $\to$ `thread_block()` 호출. 깨어나 복귀하면 `intr_set_level(old_level)`로 인터럽트 복원 |
+| <dfn>3. 깨우기</dfn> | `devices/timer.c` (`timer_interrupt`) $\to$ `thread_awake(ticks)` | 매 하드웨어 타이머 틱마다 실행되는 `timer_interrupt()`가 `ticks++` 후 `thread_awake(ticks)` 호출. `sleep_list` 맨 앞부터 보며 <dfn>`wakeup_tick <= ticks`인 모든 스레드</dfn>를 `list_remove()`로 빼내고 `thread_unblock()`으로 `ready_list`에 이동. 정렬되어 있으므로 `wakeup_tick > ticks`인 첫 스레드를 만나면 즉시 루프 종료. |
 
 **왜 `sleep_list`를 락이 아니라 `intr_disable()`로 보호해야 할까?**
-`sleep_list`는 일반 스레드 문맥(`timer_sleep`)과 **하드웨어 인터럽트 문맥(`timer_interrupt`)**이 동시에 접근하는 공유 리스트다. 만약 `lock_acquire()`로 보호하려 하면, 일반 스레드가 락을 쥔 순간에 타이머 인터럽트가 터졌을 때 `timer_interrupt()`가 락을 기다리며 `thread_block()`을 시도하게 된다. 그러나 인터럽트 핸들러는 독립 스레드가 아니므로 절대 블록할 수 없고(커널 패닉 + 영구 데드락!), 따라서 단일 코어 PintOS에서는 인터럽트 핸들러와 공유하는 자료구조를 반드시 **`intr_disable()`**로 보호해야 한다.
+`sleep_list`는 일반 스레드 문맥(`timer_sleep`)과 <dfn>하드웨어 인터럽트 문맥(`timer_interrupt`)</dfn>이 동시에 접근하는 공유 리스트다.
 
-**PintOS 동기화 실습 (`synch.c`) 핵심 포인트**
+만약 `lock_acquire()`로 보호하려 하면, 일반 스레드가 락을 쥔 순간에 타이머 인터럽트가 터졌을 때 `timer_interrupt()`가 락을 기다리며 `thread_block()`을 시도하게 된다.
+
+그러나 인터럽트 핸들러는 독립 스레드가 아니므로 절대 블록할 수 없고(커널 패닉 + 영구 데드락!), 따라서 단일 코어 PintOS에서는 인터럽트 핸들러와 공유하는 자료구조를 반드시 <dfn>`intr_disable()`</dfn>로 보호해야 한다.
+
+<div class="callout callout--key" data-label="절차">
+
+<dfn>PintOS 동기화 실습 (`synch.c`) 핵심 포인트</dfn>
 PintOS의 락(`struct lock`)은 내부적으로 초기값 `1`인 세마포어(`struct semaphore`) + 소유자 포인터(`struct thread *holder`)로 구현된다. 실습에서는 `sema_init/down/up`과 `lock_init/acquire/release`를 직접 적용해:
+
 1. 임계구역 한가운데 `thread_yield()`를 강제로 끼워 넣어 공유 카운터가 깨지는 경쟁 조건을 재현하고,
 2. 락으로 공유 카운터의 원자성을 복원하며,
 3. 카운팅 세마포어(초기값 $K$)로 동시 입장 인원(티켓 풀)을 제어하고,
 4. 두 계좌 이체에서 락 획득 순서를 `lo = min(src, dst)`, `hi = max(src, dst)`(Lock Ordering)로 통일해 원형 대기 데드락을 제거하는 패턴을 검증한다.
 
+</div>
+
 <p class="source">근거: os-11, 18-19쪽 및 38-42쪽. os-28, Alarm Clock 설계 범위. os-25, PintOS 동기화 실습 주제</p>
 
 <aside class="supplement">
 
-**보충 설명.** PintOS 소스 트리에는 `filesys/` 디렉터리가 존재하지만, 본 강의의 원본 자료는 스레드, Alarm Clock, 동기화 실습까지를 다루며 **파일 시스템(File System) 이론과 구현은 원본 자료 범위 밖**이다.
+**보충 설명.** PintOS 소스 트리에는 `filesys/` 디렉터리가 존재하지만, 본 강의의 원본 자료는 스레드, Alarm Clock, 동기화 실습까지를 다루며 <dfn>파일 시스템(File System) 이론과 구현은 원본 자료 범위 밖</dfn>이다.
 
 </aside>
 
@@ -124,7 +139,10 @@ PintOS의 락(`struct lock`)은 내부적으로 초기값 `1`인 세마포어(`s
 
 ### 예제 1: `sleep_list` 오름차순 삽입과 `timer_interrupt()` 깨우기 단계별 추적
 
+<div class="callout callout--ex" data-label="풀이">
+
 현재 시각 `timer_ticks() = 100`에서 세 스레드가 차례로 잠든다.
+
 - `T1`: `timer_sleep(25)` $\to$ `wakeup_tick = 125`
 - `T2`: `timer_sleep(10)` $\to$ `wakeup_tick = 110`
 - `T3`: `timer_sleep(10)` $\to$ `wakeup_tick = 110`
@@ -137,7 +155,11 @@ PintOS의 락(`struct lock`)은 내부적으로 초기값 `1`인 세마포어(`s
    - 다음 원소 `T1(125)`: `125 > 110` $\to$ 오름차순 정렬이므로 뒤쪽은 볼 필요 없이 루프 종료. `next_tick_to_awake = 125`로 갱신.
 4. <mark>핵심 주의점</mark>: `T2`와 `T3`처럼 <mark>같은 틱에 깨어날 스레드가 여러 개</mark>일 수 있으므로 `if`로 맨 앞 1개만 깨우면 `T3`가 늦게 깨어나 테스트에 실패한다. 반드시 `while`로 `wakeup_tick <= ticks`인 모든 스레드를 깨워야 한다.
 
+</div>
+
 ### 예제 2: PintOS 동기화 실습에서 세마포어와 락의 역할 분리
+
+<div class="callout callout--ex" data-label="풀이">
 
 동시에 최대 3개의 스레드만 입장할 수 있는 작업 풀(Pool)을 구현하면서, 현재 풀 내부 인원수 `inside`와 역대 최대 동시 입장 수 `max_inside`를 기록하려 한다.
 
@@ -145,9 +167,12 @@ PintOS의 락(`struct lock`)은 내부적으로 초기값 `1`인 세마포어(`s
 - 락 `counter_lock`: 3개 스레드가 동시에 풀 안에서 `inside++`, `if (inside > max_inside) max_inside = inside;`, `inside--`를 실행할 때 공유 통계 변수의 경쟁 조건을 막는 짧은 상호 배제.
 
 왜 둘을 섞으면 안 될까?
+
 - `tickets`만으로 `inside++`를 감싸면 동시에 3개 스레드가 임계구역에 들어가므로 `inside` 값이 경쟁 조건으로 깨진다.
 - 반대로 `counter_lock`으로 작업 구간 전체를 감싸면 한 번에 1개 스레드만 실행되어 "최대 3개 동시 입장" 요구사항이 완전히 깨진다.
 - 따라서 "허용량 제어는 카운팅 세마포어(바깥), 짧은 공유 변수 갱신은 락(안쪽)"으로 역할을 깔끔히 분리해야 한다.
+
+</div>
 
 <p class="source">근거: os-11, 38-41쪽. os-28, Alarm Clock 설계. os-25, 세마포어와 락 역할 분리 실습 주제</p>
 

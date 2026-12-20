@@ -27,8 +27,8 @@ sources:
 
 | 비교 항목 | 정적 타입 검사 (C, Java, Language S) | 동적 타입 검사 (Python, JavaScript) |
 |---|---|---|
-| 검사 시점 | **실행 전** (컴파일 / AST 분석 단계) | **실행 중** (연산이 실제로 수행될 때) |
-| 검사 대상 | 식과 변수의 **타입(자료형)** 만 추상적으로 계산 | 변수에 담긴 실제 **값의 타입 태그** 확인 |
+| 검사 시점 | <dfn>실행 전</dfn> (컴파일 / AST 분석 단계) | <dfn>실행 중</dfn> (연산이 실제로 수행될 때) |
+| 검사 대상 | 식과 변수의 <dfn>타입(자료형)</dfn> 만 추상적으로 계산 | 변수에 담긴 실제 <dfn>값의 타입 태그</dfn> 확인 |
 | 장점 | 실행되지 않는 분기 안의 오류도 사전에 검출, 런타임 빠름 | 코드가 간결하고 빠른 프로토타이핑에 유리 |
 | 한계 | 실행 시 결정되는 값(배열 인덱스 범위, 0 나눗셈)은 검증 불가 | 테스트하지 않은 경로의 타입 버그가 배포 후 터질 수 있음 |
 
@@ -60,25 +60,30 @@ sources:
 
 타입 규칙은 수학적으로 "전제 조건이 참이면 결론 타입이 성립한다"는 추론 규칙 $\Gamma \vdash e : \tau$ ("타입 환경 $\Gamma$ 아래에서 식 $e$의 타입은 $\tau$이다")로 표기한다.
 
-- **상수**: $\Gamma \vdash 3 : \text{int}$, $\Gamma \vdash \text{true} : \text{bool}$.
-- **변수**: $\Gamma(x) = \tau$이면 $\Gamma \vdash x : \tau$ (환경에 $x$가 없으면 **미선언 변수 오류**).
-- **산술 연산**: $\Gamma \vdash e_1 : \text{int}$이고 $\Gamma \vdash e_2 : \text{int}$이면 $\Gamma \vdash e_1 + e_2 : \text{int}$.
-- **비교 연산**: $\Gamma \vdash e_1 : \text{int}$이고 $\Gamma \vdash e_2 : \text{int}$이면 $\Gamma \vdash e_1 < e_2 : \text{bool}$.
-- **논리 연산**: $\Gamma \vdash e_1 : \text{bool}$이고 $\Gamma \vdash e_2 : \text{bool}$이면 $\Gamma \vdash e_1 \land e_2 : \text{bool}$.
-- **대입문**: $\Gamma(x) = \tau$이고 $\Gamma \vdash e : \tau$이면 `x = e;`는 타당(well-typed).
-- **조건/반복문**: $\Gamma \vdash c : \text{bool}$이고 본문 문장이 타당하면 `if (c) s1 else s2`, `while (c) s`가 타당.
+- <dfn>상수</dfn>: $\Gamma \vdash 3 : \text{int}$, $\Gamma \vdash \text{true} : \text{bool}$.
+- <dfn>변수</dfn>: $\Gamma(x) = \tau$이면 $\Gamma \vdash x : \tau$ (환경에 $x$가 없으면 <dfn>미선언 변수 오류</dfn>).
+- <dfn>산술 연산</dfn>: $\Gamma \vdash e_1 : \text{int}$이고 $\Gamma \vdash e_2 : \text{int}$이면 $\Gamma \vdash e_1 + e_2 : \text{int}$.
+- <dfn>비교 연산</dfn>: $\Gamma \vdash e_1 : \text{int}$이고 $\Gamma \vdash e_2 : \text{int}$이면 $\Gamma \vdash e_1 < e_2 : \text{bool}$.
+- <dfn>논리 연산</dfn>: $\Gamma \vdash e_1 : \text{bool}$이고 $\Gamma \vdash e_2 : \text{bool}$이면 $\Gamma \vdash e_1 \land e_2 : \text{bool}$.
+- <dfn>대입문</dfn>: $\Gamma(x) = \tau$이고 $\Gamma \vdash e : \tau$이면 `x = e;`는 타당(well-typed).
+- <dfn>조건/반복문</dfn>: $\Gamma \vdash c : \text{bool}$이고 본문 문장이 타당하면 `if (c) s1 else s2`, `while (c) s`가 타당.
 
 <p class="source">근거: pl-21, TypeChecker의 검사 함수 구조(중복 선언, 초기화 타입 불일치 오류 등)</p>
 
 ### 타입 환경 (`TypeEnv`)과 선언 검사
 
-`TypeEnv` 역시 인터프리터의 `State`와 동일하게 **스택** 구조로 블록 스코프를 관리한다.
+<div class="callout callout--key" data-label="절차">
+
+`TypeEnv` 역시 인터프리터의 `State`와 동일하게 <dfn>스택</dfn> 구조로 블록 스코프를 관리한다.
+
 1. `let` 블록 진입 시: 같은 선언 목록(`Decls`) 안에 중복된 변수 이름이 있는지 먼저 검사(`duplicate(Decls)`)한다.
 2. 각 선언 `Decl d`마다:
-   - 초기식 `d.expr`이 존재하면 `Check(d.expr, te)`를 호출해 그 타입이 선언 타입 `d.type`과 정확히 일치하는지 확인한다. 다르면 **초기화 타입 불일치 오류**를 보고한다.
+   - 초기식 `d.expr`이 존재하면 `Check(d.expr, te)`를 호출해 그 타입이 선언 타입 `d.type`과 정확히 일치하는지 확인한다. 다르면 <dfn>초기화 타입 불일치 오류</dfn>를 보고한다.
    - 통과하면 `te.push(d.id, d.type)`로 타입 환경에 등록한다.
 3. 블록 본문(`stmts`)을 `te` 아래에서 모두 검사한다.
 4. 블록을 빠져나올 때 `te.pop()`으로 지역 변수들의 타입 정보를 모두 제거한다.
+
+</div>
 
 ```java
 Type Check(Decl d, TypeEnv te) {
@@ -92,7 +97,7 @@ Type Check(Decl d, TypeEnv te) {
 }
 ```
 
-한 선언 목록 안의 중복 선언 검사는 이중 루프로 `decls.get(i).id.equals(decls.get(j).id)`를 비교하거나 `HashSet`으로 $O(n)$에 검사한다. 주의할 점은 **같은 블록 안의 중복 선언**은 오류지만, **안쪽 중첩 블록에서 바깥 블록과 같은 이름을 다시 선언하는 것**은 이름 가림(shadowing)으로 허용된다는 것이다.
+한 선언 목록 안의 중복 선언 검사는 이중 루프로 `decls.get(i).id.equals(decls.get(j).id)`를 비교하거나 `HashSet`으로 $O(n)$에 검사한다. 주의할 점은 <dfn>같은 블록 안의 중복 선언</dfn>은 오류지만, <dfn>안쪽 중첩 블록에서 바깥 블록과 같은 이름을 다시 선언하는 것</dfn>은 이름 가림(shadowing)으로 허용된다는 것이다.
 
 <p class="source">근거: pl-21, pl-22, 타입 검사 코드와 TypeEnv 구현 구간</p>
 
@@ -102,10 +107,10 @@ Type Check(Decl d, TypeEnv te) {
 
 | 단계 | 추가할 문법 / 구조 | 핵심 처리 내용 |
 |---|---|---|
-| **1. 파서 (Parser)** | 선언: `<type> ID [ NUMBER ] ;`<br>대입: `ID [ <expr> ] = <expr> ;`<br>읽기(`factor`): `ID [ <expr> ]` | `ID` 뒤에 `[` 토큰이 오면 배열 선언/접근으로 분기하고 `]`를 `match` |
-| **2. AST 노드** | `Decl`에 `arraysize` 필드 추가<br>`Array(Identifier id, Expr index)` 노드 추가 | `Assignment`의 좌변(`target`)이 일반 `Identifier`뿐 아니라 `Array`도 받을 수 있게 확장 |
-| **3. 타입 검사기** | `Array` 접근 규칙:<br>$\Gamma(\text{arr}) = \text{array of }\tau$, $\Gamma \vdash idx : \text{int} \implies \Gamma \vdash \text{arr}[idx] : \tau$ | 인덱스 식이 `int`인지, 대입 우변 타입이 배열 원소 타입 $\tau$와 같은지 정적 검증 |
-| **4. 인터프리터** | 선언 시 `new Value[arraysize]` 배열 객체를 생성해 `State`에 `push` | 대입/읽기 시 인덱스 식을 평가해 `int i = V(idx, s).intValue()`를 구하고 `0 <= i < len` **동적 범위 검사** 후 원소 접근 |
+| <dfn>1. 파서 (Parser)</dfn> | 선언: `<type> ID [ NUMBER ] ;`<br>대입: `ID [ <expr> ] = <expr> ;`<br>읽기(`factor`): `ID [ <expr> ]` | `ID` 뒤에 `[` 토큰이 오면 배열 선언/접근으로 분기하고 `]`를 `match` |
+| <dfn>2. AST 노드</dfn> | `Decl`에 `arraysize` 필드 추가<br>`Array(Identifier id, Expr index)` 노드 추가 | `Assignment`의 좌변(`target`)이 일반 `Identifier`뿐 아니라 `Array`도 받을 수 있게 확장 |
+| <dfn>3. 타입 검사기</dfn> | `Array` 접근 규칙:<br>$\Gamma(\text{arr}) = \text{array of }\tau$, $\Gamma \vdash idx : \text{int} \implies \Gamma \vdash \text{arr}[idx] : \tau$ | 인덱스 식이 `int`인지, 대입 우변 타입이 배열 원소 타입 $\tau$와 같은지 정적 검증 |
+| <dfn>4. 인터프리터</dfn> | 선언 시 `new Value[arraysize]` 배열 객체를 생성해 `State`에 `push` | 대입/읽기 시 인덱스 식을 평가해 `int i = V(idx, s).intValue()`를 구하고 `0 <= i < len` <dfn>동적 범위 검사</dfn> 후 원소 접근 |
 
 왜 배열 인덱스 타입 검사는 <mark>정적(실행 전)</mark>으로 하고, 인덱스 범위 검사(`0 <= i < n`)는 <mark>동적(실행 중)</mark>으로 할까? `v[i + 1]`에서 `i`가 `int`라는 사실은 실행 전 타입 환경만으로 100% 판명할 수 있다.
 
@@ -122,6 +127,8 @@ Type Check(Decl d, TypeEnv te) {
 ## 풀이 예제
 
 ### 예제 1: 정적 타입 검사 전체 추적
+
+<div class="callout callout--ex" data-label="풀이">
 
 다음 Language S 프로그램 조각을 `TypeEnv`가 위에서 아래로 훑으며 검출하는 오류를 추적해 보자.
 
@@ -141,7 +148,11 @@ if (a) { print a; }
 | 4 | `c = 5;` | `{a: int, ...}` | `TypeEnv`에서 `c`를 찾을 수 없음 → 미선언 변수 오류 |
 | 5 | `if (a) { ... }` | `{a: int, ...}` | `if` 조건식은 `bool`이어야 하나 `a`는 `int` → 조건식 타입 오류 |
 
+</div>
+
 ### 예제 2: 배열 선언·대입·읽기 인터프리터 상태 추적
+
+<div class="callout callout--ex" data-label="풀이">
 
 ```
 int v[3];
@@ -157,11 +168,18 @@ v[3] = 1;
 4. `print v[1];`: `6` 출력.
 5. `v[3] = 1;`: 정적 타입 검사에서는 `3`이 `int`이므로 통과하지만, 실행 시 동적 범위 검사 `0 <= 3 < 3`이 거짓이므로 런타임 배열 인덱스 초과 오류(IndexOutOfBounds)가 발생한다.
 
+</div>
+
 ### 예제 3: 정적 오류 vs 동적 오류 구별하기
 
+<div class="callout callout--ex" data-label="풀이">
+
 `int v[3]; int i = 2;`인 상태에서 두 식을 비교해 보자.
+
 - `v[true]`: 인덱스 식 `true`의 타입이 `bool`이므로 정적 타입 검사 단계에서 즉시 거부된다(프로그램이 실행조차 되지 않음).
 - `v[i + 1]`: `i: int`, `1: int`이므로 `i + 1: int`가 되어 정적 타입 검사는 통과한다. 그러나 실행 시점에 `i + 1 = 3`이 되어 동적 범위 검사 단계에서 런타임 오류가 발생한다.
+
+</div>
 
 <p class="source">근거: pl-07, pl-08, 배열 선언과 접근 구현 목표 및 실행 결과 확인 구간</p>
 
@@ -185,6 +203,6 @@ v[3] = 1;
 
 ## 핵심 요약
 
-- **정적 타입 검사기**는 `TypeEnv`($\Gamma$) 위에서 AST의 모든 식과 문장에 타입 규칙($\Gamma \vdash e : \tau$)을 적용해 실행 전 미선언 변수, 중복 선언, 연산·초기화·조건식 타입 불일치를 잡아낸다.
-- **배열**을 언어에 추가하려면 파서(`ID[expr]`), AST(`Array` 노드 및 대입 좌변 확장), 타입 검사기(인덱스 `int` 및 원소 타입 일치), 인터프리터(배열 할당 및 동적 범위 검사)의 4단계를 모두 확장해야 한다.
+- 정적 타입 검사기는 `TypeEnv`($\Gamma$) 위에서 AST의 모든 식과 문장에 타입 규칙($\Gamma \vdash e : \tau$)을 적용해 실행 전 미선언 변수, 중복 선언, 연산·초기화·조건식 타입 불일치를 잡아낸다.
+- 배열을 언어에 추가하려면 파서(`ID[expr]`), AST(`Array` 노드 및 대입 좌변 확장), 타입 검사기(인덱스 `int` 및 원소 타입 일치), 인터프리터(배열 할당 및 동적 범위 검사)의 4단계를 모두 확장해야 한다.
 - 타입 안전성의 관점에서 타입 일치는 <mark>정적 검사</mark>, 배열 인덱스 경계(`0 <= i < n`)는 <mark>동적 검사</mark>로 역할을 나눈다.

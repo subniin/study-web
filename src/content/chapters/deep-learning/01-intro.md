@@ -66,17 +66,25 @@ sources:
 
 </div>
 
+<div class="callout callout--key" data-label="공식">
+
 가장 단순한 선형 예측 모델과 평균제곱오차(MSE) 손실 함수는 다음과 같이 쓴다.
 
 $$
 \hat{y}_i = \mathbf{w}^\top \mathbf{x}_i + b, \qquad \mathcal{L}(\mathbf{w}, b) = \frac{1}{N} \sum_{i=1}^{N} (\hat{y}_i - y_i)^2
 $$
 
+</div>
+
+<div class="callout callout--key" data-label="공식">
+
 깊은 신경망은 선형 변환과 비선형 활성화 함수 $\sigma(\cdot)$를 반복 합성해 복잡한 결정 경계를 표현한다.
 
 $$
 \mathbf{h}^{(l)} = \sigma\left(\mathbf{W}^{(l)} \mathbf{h}^{(l-1)} + \mathbf{b}^{(l)}\right), \quad l = 1, \dots, L
 $$
+
+</div>
 
 표현 학습의 직관은 "문제를 쉽게 만드는 좌표계를 찾는 것"이다. 사진 속 얼굴을 알아보려면 픽셀 값 자체보다 눈, 코, 입의 배치와 같은 중간 개념이 훨씬 유용하다.
 
@@ -103,13 +111,19 @@ $$
 
 ### 예제 1: <mark>선형 예측</mark>과 <mark>평균제곱오차</mark> 계산
 
+<div class="callout callout--ex" data-label="풀이">
+
 가중치 $w = 1.5$, 편향 $b = 0.5$인 단순 모델에 표본 두 개 $(x_1, y_1) = (2, 3)$과 $(x_2, y_2) = (4, 8)$이 주어졌다고 하자.
 
 1. 각 입력의 예측값을 계산한다: $\hat{y}_1 = 1.5 \times 2 + 0.5 = 3.5$, $\hat{y}_2 = 1.5 \times 4 + 0.5 = 6.5$.
 2. 각 표본의 제곱 오차를 구한다: $(3.5 - 3)^2 = 0.25$, $(6.5 - 8)^2 = 2.25$.
 3. 평균을 취하면 $\mathcal{L} = \frac{0.25 + 2.25}{2} = 1.25$이다.
 
+</div>
+
 ### 예제 2: 파이썬으로 <mark>순전파</mark>와 MSE 확인하기
+
+<div class="callout callout--ex" data-label="풀이">
 
 ```python
 def mse_loss(xs: list[float], ys: list[float], w: float, b: float) -> float:
@@ -121,22 +135,30 @@ loss = mse_loss([2.0, 4.0], [3.0, 8.0], w=1.5, b=0.5)
 print(f"MSE = {loss:.2f}")  # MSE = 1.25
 ```
 
+</div>
+
 <p class="source">근거: dl-01, 17-24쪽</p>
 
 <aside class="supplement">
 
-**보충 설명.** 위 예제 수치와 코드는 이 사이트용으로 새로 구성한 예시다. 손실 계산은 이후 단원에서 계속 쓰는 기본 동작이므로 직접 손으로 한 번 따라 해 본다.
+보충 설명. 위 예제 수치와 코드는 이 사이트용으로 새로 구성한 예시다. 손실 계산은 이후 단원에서 계속 쓰는 기본 동작이므로 직접 손으로 한 번 따라 해 본다.
 
 </aside>
 
 ### 예제 3: 문제 <mark>유형</mark> 구분
+
+<div class="callout callout--ex" data-label="풀이">
 
 1. 방 크기와 층수로 집값(원 단위 실수)을 예측한다: 정답이 연속값이므로 지도 학습의 회귀이다.
 2. 사진 속 동물이 고양이인지 개인지 판정한다: 정답이 이산 범주이므로 지도 학습의 분류이다.
 3. 레이블 없는 고객 구매 기록을 비슷한 고객끼리 묶는다: 정답이 없으므로 비지도 학습(군집화)이다.
 4. 게임에서 점수를 최대화하는 조작 규칙을 시행착오로 배운다: 보상을 쓰는 강화 학습이다.
 
+</div>
+
 ### 예제 4: 파라미터를 한 번 고쳐 보기
+
+<div class="callout callout--ex" data-label="풀이">
 
 예제 1의 모델($w = 1.5$, $b = 0.5$)에서 MSE를 줄이는 방향으로 한 걸음 가 보자. 예측 오차는 $e_1 = 0.5$, $e_2 = -1.5$이다.
 
@@ -146,7 +168,11 @@ print(f"MSE = {loss:.2f}")  # MSE = 1.25
 4. 새 손실: $(1.05^2 + 0.45^2)/2 = (1.1025 + 0.2025)/2 = 0.6525$. 1.25에서 줄었다.
 5. 학습률을 $0.1$로 하면 $w = 2.0$, $b = 0.6$이 되어 예측 4.6, 8.6, 손실 $(1.6^2 + 0.6^2)/2 = 1.46$으로 오히려 커진다. 너무 큰 걸음은 최소점을 넘어간다.
 
+</div>
+
 ### 예제 5: 활성화 함수 없이 층을 쌓으면
+
+<div class="callout callout--ex" data-label="풀이">
 
 두 층 $\mathbf{W}^{(1)} = \begin{bmatrix}1 & 2\\0 & 1\end{bmatrix}$, $\mathbf{W}^{(2)} = \begin{bmatrix}2 & 0\\1 & 1\end{bmatrix}$이고 활성화 함수가 없다. 입력 $\mathbf{x} = (1, 3)^\top$이다(편향 생략).
 
@@ -154,6 +180,8 @@ print(f"MSE = {loss:.2f}")  # MSE = 1.25
 2. 둘째 층 출력: $\mathbf{W}^{(2)}(7,3)^\top = (14,\ 7 + 3)^\top = (14, 10)^\top$.
 3. 합친 행렬: $\mathbf{W}^{(2)}\mathbf{W}^{(1)} = \begin{bmatrix}2 & 4\\1 & 3\end{bmatrix}$이고 $\begin{bmatrix}2 & 4\\1 & 3\end{bmatrix}(1,3)^\top = (14, 10)^\top$으로 같다.
 4. 두 층이 한 층으로 줄었으므로 깊이를 늘려도 표현력이 늘지 않는다. 층 사이에 ReLU 같은 비선형 함수를 넣어야 깊이가 의미를 갖는다.
+
+</div>
 
 <p class="source">근거: dl-01, 학습 문제 정의 구간. 사례는 새로 구성</p>
 
@@ -180,4 +208,3 @@ print(f"MSE = {loss:.2f}")  # MSE = 1.25
 - <mark>인공지능</mark> 안에 머신러닝이 있고, 그 안에 표현 학습과 딥러닝이 포함된다.
 - 딥러닝의 핵심은 원본 입력으로부터 계층적 <mark>특징 표현</mark>을 데이터 기반으로 자동 학습하는 것이다.
 - 모델 학습은 예측값과 <mark>정답</mark> 사이의 손실 함수 $\mathcal{L}(\theta)$를 줄이는 파라미터 $\theta$를 찾는 과정으로 정식화된다.
-

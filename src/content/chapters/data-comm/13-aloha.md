@@ -41,11 +41,15 @@ FDMA는 대역을 나눠 사용자당 하나의 주파수 대역을 늘 쓰고, 
 
 다중화(multiplexing)는 한 장치가 모든 입력을 보고 링크를 중앙에서 나누는 물리 계층 기술이고, 다중 접속(multiple access)은 독립된 여러 송신자가 중앙 장치 없이 접근 규칙을 따르는 MAC 기술이다.
 
+<div class="callout callout--key" data-label="공식">
+
 정적 분할이 느린 이유는 지연 식으로 보인다. 채널 용량 $C$, 도착률 $\lambda$, 평균 프레임 길이 $1/\mu$이면 평균 지연은
 
 $$
 T = \frac{1}{\mu C - \lambda}
 $$
+
+</div>
 
 이다. $N$개 부채널로 나누면 각각 용량 $C/N$, 도착률 $\lambda/N$이므로 $T_N = \dfrac{1}{\mu C/N - \lambda/N} = N\,T$이다. 나누면 모두가 $N$배 오래 기다린다. 그래서 동적 할당이 필요하다. 동적 할당의 가정은 독립 트래픽, 단일 방송 채널, 관찰 가능한 충돌, 연속 또는 슬롯 시간, 반송파 감지 유무다.
 
@@ -105,21 +109,29 @@ ALOHA는 지상 무선 방송에서 시작했다. 순수 ALOHA는 보낼 데이�
 <figcaption>부하를 무작정 올리면 충돌이 늘어 처리율이 오히려 떨어진다.</figcaption>
 </figure>
 
+<div class="callout callout--key" data-label="공식">
+
 내 프레임이 시작한 시점의 앞뒤로 프레임 시간만큼, 총 $2T_{fr}$ 동안 다른 국이 보내면 충돌한다. 이 구간이 취약 시간(vulnerable period)이다. 한 프레임 시간 동안 재전송을 포함한 평균 전송 시도 수를 $G$라 하자. 시도가 포아송 분포를 따르면 $2T_{fr}$ 동안 시도가 0번일 확률은 $P_0 = e^{-2G}$이므로 처리량은
 
 $$
 S = G\,e^{-2G}, \qquad S_{max} = \frac{1}{2e} \approx 0.184\ (G = 0.5)
 $$
 
+</div>
+
 이다.
 
 ### Slotted ALOHA
+
+<div class="callout callout--key" data-label="공식">
 
 시간을 슬롯으로 나누고 슬롯 시작에만 보내게 하면(동기 필요) 같은 슬롯의 프레임끼리만 충돌한다. 취약 시간이 $T_{fr}$로 절반이 되고
 
 $$
 S = G\,e^{-G}, \qquad S_{max} = \frac{1}{e} \approx 0.368\ (G = 1)
 $$
+
+</div>
 
 이다. 순수 ALOHA의 두 배다.
 
@@ -137,12 +149,18 @@ $$
 
 ### 예제 1: <mark>정적</mark> 분할의 <mark>지연</mark>
 
+<div class="callout callout--ex" data-label="풀이">
+
 $C = 100$ Mbps, 평균 프레임 10,000비트(그러므로 $\mu C = 10^4$프레임/초), $\lambda = 5000$프레임/초이다.
 
 1. 하나의 채널: $T = 1/(10000 - 5000) = 0.2$ ms.
 2. 10개로 분할: 각 부채널 $\mu C/N = 1000$, $\lambda/N = 500$이므로 $T_{10} = 1/(1000-500) = 2$ ms. 정확히 10배다.
 
+</div>
+
 ### 예제 2: Pure와 Slotted의 <mark>처리량</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 프레임 500비트, 채널 100 kbps이므로 프레임 시간 $T_{fr} = 5$ ms이고 초당 프레임 슬롯은 200개다. 성공 프레임 수는 $S\times200$이다.
 
@@ -154,13 +172,21 @@ $C = 100$ Mbps, 평균 프레임 10,000비트(그러므로 $\mu C = 10^4$프레�
 
 계산 절차는 (1) $G = \text{발생률}\times T_{fr}$, (2) 식에 대입해 $S$, (3) $S\times(1/T_{fr})$로 초당 성공 프레임 수다. 순수 ALOHA에서 $G$가 0.5를 넘어 1이 되면 성공이 오히려 줄어든다는 점도 확인된다.
 
+</div>
+
 ### 예제 3: <mark>충돌 확률</mark>
 
+<div class="callout callout--ex" data-label="풀이">
+
 Pure ALOHA에서 $G = 0.3$이면 성공 확률 $P_0 = e^{-0.6} \approx 0.549$, 충돌 확률은 약 45.1%다. Slotted ALOHA에서는 $P_0 = e^{-0.3} \approx 0.741$이다.
+
+</div>
 
 <p class="source">근거: dc-13, ALOHA 처리량 예제 구간. 프레임과 채널 값은 새로 정한 값이다</p>
 
 ### 예제 4: 시도율에서 성공 프레임 수 구하기 (과제 유형)
+
+<div class="callout callout--ex" data-label="풀이">
 
 채널 600 kbps, 프레임 300비트, 재전송을 포함한 시도율 1,200 프레임/초이다.
 
@@ -170,7 +196,11 @@ Pure ALOHA에서 $G = 0.3$이면 성공 확률 $P_0 = e^{-0.6} \approx 0.549$, �
 4. Slotted ALOHA: $S = 0.6e^{-0.6} \approx 0.6\times0.5488 = 0.3293$. 성공은 약 659 프레임/초.
 5. 같은 시도율에서 Slotted가 약 1.8배 많다.
 
+</div>
+
 ### 예제 5: 같은 처리량을 내는 두 부하
+
+<div class="callout callout--ex" data-label="풀이">
 
 Pure ALOHA에서 $S = 0.1$이 되는 $G$를 찾는다.
 
@@ -179,7 +209,11 @@ Pure ALOHA에서 $S = 0.1$이 되는 $G$를 찾는다.
 3. 큰 쪽: $G = 1.27$이면 $1.27e^{-2.54} = 1.27\times0.0789 = 0.1002$. 시도는 많지만 대부분 충돌한다.
 4. 둘 다 처리량은 같지만 큰 쪽은 지연이 훨씬 길고 안정적이지 않다. 재전송이 새 충돌을 부르는 되먹임이 있기 때문이다.
 
+</div>
+
 ### 예제 6: 슬롯마다 각 국이 확률로 전송
+
+<div class="callout callout--ex" data-label="풀이">
 
 Slotted ALOHA에서 국 $N = 10$개가 각 슬롯마다 독립적으로 확률 $p$로 전송한다.
 
@@ -188,6 +222,8 @@ Slotted ALOHA에서 국 $N = 10$개가 각 슬롯마다 독립적으로 확률 $
 3. $p = 0.2$: $10\times0.2\times0.8^9 = 2\times0.1342 = 0.268$.
 4. $p = 0.05$: $10\times0.05\times0.95^9 = 0.5\times0.6302 = 0.315$.
 5. $p = 1/N = 0.1$일 때 성공 확률이 최대이며 국 수가 커지면 $1/e \approx 0.368$에 접근한다. 이는 $G = Np = 1$일 때 최대라는 앞의 결론과 같다.
+
+</div>
 
 <p class="source">근거: dc-27, HW4의 Pure와 Slotted ALOHA 처리량 문제 유형. 수치는 새로 정해 직접 계산했다</p>
 
@@ -216,4 +252,3 @@ Slotted ALOHA에서 국 $N = 10$개가 각 슬롯마다 독립적으로 확률 $
 - <mark>방송</mark> 링크에는 MAC이 필요하고 정적 할당은 버스트 트래픽에서 지연이 $N$배가 되어 비효율적이다.
 - Pure ALOHA는 <mark>아무</mark> 때나 보내며 취약 시간 $2T_{fr}$, $S = Ge^{-2G}$, 최대 0.184이다.
 - Slotted ALOHA는 <mark>슬롯 시작에만</mark> 보내며 취약 시간 $T_{fr}$, $S = Ge^{-G}$, 최대 0.368이다.
-

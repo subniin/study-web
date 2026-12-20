@@ -56,4 +56,16 @@ describe('extractExam terms', () => {
 `;
     assert.deepEqual(extractExam(body).terms, ['선택 문제(Selection Problem)']);
   });
+
+  it('collects <dfn> terms like bold terms', () => {
+    const body = `## 핵심 개념
+
+<dfn>교착 상태(Deadlock)</dfn>와 **기아**와 <mark>선점</mark>.
+
+## 핵심 요약
+
+- 요약
+`;
+    assert.deepEqual(extractExam(body).terms, ['교착 상태(Deadlock)', '기아', '선점']);
+  });
 });

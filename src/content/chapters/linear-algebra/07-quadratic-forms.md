@@ -24,13 +24,16 @@ sources:
 
 ### 이차형식과 대칭행렬 표현
 
-**<mark>이차형식</mark>(Quadratic Form)**은 모든 항의 차수가 2인 다항식이며, 대칭행렬 $A = [a_{ij}]$ ($A^T = A$)를 사용해 $Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x}$로 유일하게 나타낼 수 있다.
+<dfn>이차형식(Quadratic Form)</dfn>은 모든 항의 차수가 2인 다항식이며, 대칭행렬 $A = [a_{ij}]$ ($A^T = A$)를 사용해 $Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x}$로 유일하게 나타낼 수 있다.
 
-**왜 이차형식인가.** 일차식이 직선, 평면을 만든다면 이차식은 곡면(그릇 모양, 안장 모양)을 만든다. 거리 제곱, 에너지, 분산, 최소제곱 오차는 모두 이차형식이고, 함수의 극값 근처 모양도 헤세 행렬이 정하는 이차형식으로 근사된다. 이차식의 모양(올라가는 그릇인가, 내려가는 산인가, 안장인가)을 판단하는 일이 최적화의 핵심이고, 이는 곧 행렬의 고윳값 부호를 읽는 일이다. 교차항이 있는 이차식은 읽기 어렵지만 좌표축을 돌려 교차항을 없애면 "각 축으로 $\lambda_i y_i^2$"의 합이 되어 모양이 즉시 드러난다.
+**왜 이차형식인가.** 일차식이 직선, 평면을 만든다면 이차식은 곡면(그릇 모양, 안장 모양)을 만든다. 거리 제곱, 에너지, 분산, 최소제곱 오차는 모두 이차형식이고, 함수의 극값 근처 모양도 헤세 행렬이 정하는 이차형식으로 근사된다.
+
+이차식의 모양(올라가는 그릇인가, 내려가는 산인가, 안장인가)을 판단하는 일이 최적화의 핵심이고, 이는 곧 행렬의 고윳값 부호를 읽는 일이다. 교차항이 있는 이차식은 읽기 어렵지만 좌표축을 돌려 교차항을 없애면 "각 축으로 $\lambda_i y_i^2$"의 합이 되어 모양이 즉시 드러난다.
 
 예를 들어 $Q(x, y) = x^2 + 6xy + 2y^2$은 $A = \begin{pmatrix} 1 & 3 \\ 3 & 2 \end{pmatrix}$이고 $Q(1, 1) = 9 > 0$, $Q(1, -1) = 1 - 6 + 2 = -3 < 0$로 부호가 섞이므로 부정부호이다. $\det A = 2 - 9 = -7 < 0$이라는 사실과 일치한다.
+
 - 제곱항 $c_i x_i^2$의 계수 $c_i$는 대각성분 $a_{ii}$에 그대로 적는다.
-- 교차항 $d_{ij} x_i x_j$ ($i \neq j$)의 계수 $d_{ij}$는 **반으로 나누어** $a_{ij} = a_{ji} = d_{ij}/2$로 대칭 배치한다.
+- 교차항 $d_{ij} x_i x_j$ ($i \neq j$)의 계수 $d_{ij}$는 <dfn>반으로 나누어</dfn> $a_{ij} = a_{ji} = d_{ij}/2$로 대칭 배치한다.
 
 $2 \times 2$ 대칭행렬 $\begin{pmatrix} a & b \\ b & c \end{pmatrix}$은 행렬식과 $a$의 부호만으로 분류된다.
 
@@ -41,13 +44,17 @@ $2 \times 2$ 대칭행렬 $\begin{pmatrix} a & b \\ b & c \end{pmatrix}$은 행�
 | $< 0$ | 임의 | 부정부호 | 부호가 반대 |
 | $= 0$ | | 반정부호(퇴화) | 하나가 $0$ |
 
-고윳값과 이차형식의 값은 **<mark>레일리 몫</mark>**으로 이어진다.
+고윳값과 이차형식의 값은 <mark>레일리 몫</mark>으로 이어진다.
 
 단위벡터($\lVert\mathbf{x}\rVert = 1$)에서 $Q(\mathbf{x}) = \mathbf{x}^T A\mathbf{x}$의 최댓값은 가장 큰 고윳값 $\lambda_{\max}$, 최솟값은 가장 작은 고윳값 $\lambda_{\min}$이고 각각 대응하는 고유벡터에서 얻어진다.
 
-예를 들어 $A = \begin{pmatrix} 5 & -2 \\ -2 & 5 \end{pmatrix}$에서 단위벡터 $\tfrac{1}{\sqrt{2}}(1, -1)$을 넣으면 $Q = \tfrac{1}{2}(5 + 4 + 5) = 7$로 $\lambda_{\max}$이고, $(1, 0)$에서는 $Q = 5$로 $3$과 $7$ 사이에 놓인다. 이 성질이 주성분 분석(분산이 최대인 방향 찾기)의 수학적 바탕이다.
+예를 들어 $A = \begin{pmatrix} 5 & -2 \\ -2 & 5 \end{pmatrix}$에서 단위벡터 $\tfrac{1}{\sqrt{2}}(1, -1)$을 넣으면 $Q = \tfrac{1}{2}(5 + 4 + 5) = 7$로 $\lambda_{\max}$이다.
+
+$(1, 0)$에서는 $Q = 5$로 $3$과 $7$ 사이에 놓인다. 이 성질이 주성분 분석(분산이 최대인 방향 찾기)의 수학적 바탕이다.
 
 ### <mark>주축 정리</mark> (Principal Axes Theorem)
+
+<div class="callout callout--key" data-label="공식">
 
 실대칭행렬 $A$는 직교행렬 $Q$로 $Q^T A Q = D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$로 직교대각화할 수 있다. 직교 좌표변환 $\mathbf{x} = Q\mathbf{y}$(기하학적으로는 좌표축 회전/대칭)를 적용하면 교차항이 완전히 사라진다.
 
@@ -57,6 +64,8 @@ Q(\mathbf{x}) &= \mathbf{x}^T A \mathbf{x} = \mathbf{y}^T (Q^T A Q)\mathbf{y} \\
 &= \lambda_1 y_1^2 + \lambda_2 y_2^2 + \dots + \lambda_n y_n^2
 \end{aligned}
 $$
+
+</div>
 
 ### 정부호성 분류와 판별법
 
@@ -103,15 +112,24 @@ $$
 | 음반정부호 (Negative Semidefinite) | $Q(\mathbf{x}) \le 0$ | 모든 $\lambda_i \le 0$ |
 | 부정부호 (Indefinite) | 양수와 음수 둘 다 가능 | 양수 고윳값과 음수 고윳값이 공존 |
 
-**<mark>실베스터 판정법</mark>(Sylvester's Criterion)**: $A$의 왼쪽 위부터 크기 $1\times1, 2\times2, \dots, n\times n$ 부분행렬의 행렬식(선행 주부분행렬식, leading principal minors)을 $\Delta_1, \Delta_2, \dots, \Delta_n$이라 하자.
+<dfn>실베스터 판정법(Sylvester's Criterion)</dfn>: $A$의 왼쪽 위부터 크기 $1\times1, 2\times2, \dots, n\times n$ 부분행렬의 행렬식(선행 주부분행렬식, leading principal minors)을 $\Delta_1, \Delta_2, \dots, \Delta_n$이라 하자.
 
-$2 \times 2$ 예로 판정법을 확인해 보자. $\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$은 $\Delta_1 = 2 > 0$, $\Delta_2 = 6 - 1 = 5 > 0$이므로 양정부호이다. $\begin{pmatrix} -2 & 1 \\ 1 & -3 \end{pmatrix}$은 $\Delta_1 = -2 < 0$, $\Delta_2 = 6 - 1 = 5 > 0$으로 부호가 교대하므로 음정부호이다. 한편 어떤 행렬이든 $A^TA$의 형태이면 $\mathbf{x}^T A^T A\mathbf{x} = \lVert A\mathbf{x} \rVert^2 \ge 0$이므로 항상 양반정부호이고, $A$의 열이 일차독립일 때 양정부호이다. 예를 들어 $A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$이면 $A^TA = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}$이고 $Q(x, y) = 2x^2 + 4xy + 2y^2 = 2(x + y)^2$로 $x + y = 0$인 모든 점에서 $0$이어서 양정부호가 아니라 양반정부호이다. 공분산 행렬과 최소제곱의 $A^TA$가 항상 반정부호인 이유이다.
-- **양정부호 $\iff$ 모든 $\Delta_k > 0$** ($\Delta_1 > 0, \Delta_2 > 0, \dots, \Delta_n > 0$).
-- **음정부호 $\iff$ $(-1)^k \Delta_k > 0$** ($\Delta_1 < 0, \Delta_2 > 0, \Delta_3 < 0, \dots$ 교대 부호).
+$2 \times 2$ 예로 판정법을 확인해 보자. $\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$은 $\Delta_1 = 2 > 0$, $\Delta_2 = 6 - 1 = 5 > 0$이므로 양정부호이다.
+
+$\begin{pmatrix} -2 & 1 \\ 1 & -3 \end{pmatrix}$은 $\Delta_1 = -2 < 0$, $\Delta_2 = 6 - 1 = 5 > 0$으로 부호가 교대하므로 음정부호이다.
+
+한편 어떤 행렬이든 $A^TA$의 형태이면 $\mathbf{x}^T A^T A\mathbf{x} = \lVert A\mathbf{x} \rVert^2 \ge 0$이므로 항상 양반정부호이고, $A$의 열이 일차독립일 때 양정부호이다.
+
+예를 들어 $A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$이면 $A^TA = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}$이고 $Q(x, y) = 2x^2 + 4xy + 2y^2 = 2(x + y)^2$로 $x + y = 0$인 모든 점에서 $0$이어서 양정부호가 아니라 양반정부호이다.
+
+공분산 행렬과 최소제곱의 $A^TA$가 항상 반정부호인 이유이다.
+
+- <dfn>양정부호 $\iff$ 모든 $\Delta_k > 0$</dfn> ($\Delta_1 > 0, \Delta_2 > 0, \dots, \Delta_n > 0$).
+- <dfn>음정부호 $\iff$ $(-1)^k \Delta_k > 0$</dfn> ($\Delta_1 < 0, \Delta_2 > 0, \Delta_3 < 0, \dots$ 교대 부호).
 
 ### 극값과 이차곡선 응용
 
-- **다변수 극값 판정**: 임계점($\nabla f = \mathbf{0}$)에서 <mark>헤세 행렬</mark>(Hessian) $H$가 양정부호이면 **극소**, 음정부호이면 **극대**, 부정부호이면 **안장점(saddle point)**이다.
+- <dfn>다변수 극값 판정</dfn>: 임계점($\nabla f = \mathbf{0}$)에서 <mark>헤세 행렬</mark>(Hessian) $H$가 양정부호이면 <dfn>극소</dfn>, 음정부호이면 <dfn>극대</dfn>, 부정부호이면 <dfn>안장점(saddle point)</dfn>이다.
 
 극값 판정의 근거는 테일러 전개이다.
 
@@ -125,13 +143,16 @@ $2 \times 2$ 예로 판정법을 확인해 보자. $\begin{pmatrix} 2 & 1 \\ 1 &
 | $(-1, 0)$ | $\operatorname{diag}(-6, 2)$ | $-6, 2$ (부호 혼재) | 안장점 | $2$ |
 
 $H$가 반정부호(고윳값 $0$ 포함)이면 이 방법만으로는 판정할 수 없고 고차 항을 봐야 한다.
-- **이차곡선 $a x_1^2 + 2b x_1 x_2 + c x_2^2 = k$ ($k > 0$)**: 주축 정리로 $\lambda_1 y_1^2 + \lambda_2 y_2^2 = k$로 바꿀 때 $\lambda_1, \lambda_2 > 0$이면 **타원**, 부호가 반대($\lambda_1 \lambda_2 < 0$)이면 **쌍곡선**, 하나가 $0$이면 평행 직선 쌍 또는 포물선(일차항 존재 시)이다.
+
+- **이차곡선 $a x_1^2 + 2b x_1 x_2 + c x_2^2 = k$ ($k > 0$)**: 주축 정리로 $\lambda_1 y_1^2 + \lambda_2 y_2^2 = k$로 바꿀 때 $\lambda_1, \lambda_2 > 0$이면 <dfn>타원</dfn>, 부호가 반대($\lambda_1 \lambda_2 < 0$)이면 <dfn>쌍곡선</dfn>, 하나가 $0$이면 평행 직선 쌍 또는 포물선(일차항 존재 시)이다.
 
 <p class="source">근거: la-01, 차례 7.1~7.4절(이차형식 기본개념, 대각화, 부호와 극값, 기하학 응용)</p>
 
 ## 풀이 예제
 
 ### 예제 1: 이차형식의 대각화와 이차곡선 식별
+
+<div class="callout callout--ex" data-label="풀이">
 
 이차곡선 $5x_1^2 - 4x_1 x_2 + 5x_2^2 = 18$의 교차항을 제거하고 도형을 식별하자.
 
@@ -144,7 +165,11 @@ $H$가 반정부호(고윳값 $0$ 포함)이면 이 방법만으로는 판정할
 4. 새 좌표계 방정식: $7y_1^2 + 3y_2^2 = 18 \iff \dfrac{y_1^2}{18/7} + \dfrac{y_2^2}{6} = 1$.
 5. 두 고윳값이 모두 양수이므로 <mark>양정부호</mark>이며, 도형은 $45^\circ$ 회전된 <mark>타원</mark>이다.
 
+</div>
+
 ### 예제 2: 실베스터 판정법으로 $3 \times 3$ 행렬의 정부호성 판별
+
+<div class="callout callout--ex" data-label="풀이">
 
 대칭행렬 $B = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}$의 정부호성을 고윳값 계산 없이 실베스터 판정법으로 판별하자.
 
@@ -154,7 +179,11 @@ $H$가 반정부호(고윳값 $0$ 포함)이면 이 방법만으로는 판정할
 
 모든 선행 주부분행렬식이 양수이므로 $B$는 양정부호(positive definite)다.
 
+</div>
+
 ### 예제 3: 교차항이 있는 이차식의 정부호 판별
+
+<div class="callout callout--ex" data-label="풀이">
 
 $Q(x, y, z) = x^2 + 2y^2 + 3z^2 + 2xy + 2yz$가 양정부호인지 판별하자.
 
@@ -163,7 +192,11 @@ $Q(x, y, z) = x^2 + 2y^2 + 3z^2 + 2xy + 2yz$가 양정부호인지 판별하자.
 3. 세 값이 모두 양수이므로 양정부호이다. $Q(\mathbf{x}) = 0$이면 $\mathbf{x} = \mathbf{0}$뿐이다.
 4. 완전제곱으로 확인하면 $Q = (x + y)^2 + (y + z)^2 + 2z^2$이다. 각 항이 $0$ 이상이고 모두 $0$이려면 $z = 0$, $y = 0$, $x = 0$이므로 맞다.
 
+</div>
+
 ### 예제 4: 이차곡선의 종류와 축의 길이
+
+<div class="callout callout--ex" data-label="풀이">
 
 $x_1^2 + 6x_1 x_2 + 2x_2^2 = 1$의 도형을 식별하자.
 
@@ -171,6 +204,8 @@ $x_1^2 + 6x_1 x_2 + 2x_2^2 = 1$의 도형을 식별하자.
 2. 고윳값의 부호가 반대($\lambda_1\lambda_2 = \det A = -7 < 0$)이므로 쌍곡선이다.
 3. 주축 좌표에서 $4.54y_1^2 - 1.54y_2^2 = 1$이고 꼭짓점은 $y_1$축 위에서 $y_1 = \pm 1/\sqrt{4.54} \approx \pm 0.47$이다.
 4. 만약 우변이 $-1$이었다면 같은 식이 $y_2$축 위에 꼭짓점을 갖는 쌍곡선이 된다. 타원이면 $\lambda_i > 0$일 때 반축의 길이가 $\sqrt{k/\lambda_i}$이므로 고윳값이 클수록 그 방향의 축이 짧다.
+
+</div>
 
 <aside class="supplement">
 
@@ -202,4 +237,3 @@ $x_1^2 + 6x_1 x_2 + 2x_2^2 = 1$의 도형을 식별하자.
 - 모든 이차형식은 교차항 계수를 반으로 나눈 대칭행렬 $A$로 $Q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x}$가 되고, <mark>주축 정리</mark>($\mathbf{x} = Q\mathbf{y}$)로 교차항 없는 $\sum \lambda_i y_i^2$로 대각화된다.
 - <mark>양정부호</mark>는 모든 고윳값 $> 0$ (실베스터: 모든 $\Delta_k > 0$), 음정부호는 모든 고윳값 $< 0$ (실베스터: $(-1)^k \Delta_k > 0$)이다.
 - 정부호성은 다변수 함수의 <mark>헤세 행렬</mark>로 극값을 판정하고, 이차곡선(타원, 쌍곡선)을 분류하는 데 바로 쓰인다.
-

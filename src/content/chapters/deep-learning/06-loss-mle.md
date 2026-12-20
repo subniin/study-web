@@ -28,17 +28,25 @@ sources:
 
 이 관점은 손실 함수를 설계자의 취향이 아니라 데이터가 따르는 분포에 대한 가정에서 도출하게 해 준다. 회귀든 분류든 같은 틀로 설명되고, 새로운 문제(순서형, 개수, 양수 값)에서도 알맞은 분포를 고르면 손실이 저절로 따라온다.
 
+<div class="callout callout--key" data-label="공식">
+
 모델이 입력 $\mathbf{x}$마다 출력 $y$에 대한 분포 $p(y \mid \boldsymbol{\theta})$의 파라미터를 내놓는다고 보자. $\boldsymbol{\theta} = f[\mathbf{x}, \boldsymbol{\phi}]$이다. 학습 데이터가 서로 독립이면 관측 전체의 확률, 즉 우도는 곱이다.
 
 $$
 L(\boldsymbol{\phi}) = \prod_{i=1}^{N} p\left(y_i \mid f[\mathbf{x}_i, \boldsymbol{\phi}]\right)
 $$
 
+</div>
+
+<div class="callout callout--key" data-label="공식">
+
 항 하나하나가 작으므로 곱은 매우 작아지고 계산이 불안정하다. 로그를 취하면 곱이 합이 되고, 로그는 단조 증가라 최대점이 그대로 유지된다. 최적화에서는 최소화가 관례이므로 부호를 바꾼 음의 로그 우도(NLL)를 손실로 쓴다.
 
 $$
 \hat{\boldsymbol{\phi}} = \arg\max_{\boldsymbol{\phi}} \sum_i \log p(y_i \mid \boldsymbol{\theta}_i) = \arg\min_{\boldsymbol{\phi}} \left[ -\sum_i \log p(y_i \mid \boldsymbol{\theta}_i) \right]
 $$
+
+</div>
 
 ### 손실 함수를 만드는 4단계
 
@@ -84,9 +92,9 @@ $$
 
 베르누이도 같은 방식이다. $p(y\mid\lambda) = \lambda^y(1-\lambda)^{1-y}$에서 $y=1$이면 $\lambda$, $y=0$이면 $1-\lambda$다. 로그를 취해 부호를 바꾸면 $-[y\log\lambda + (1-y)\log(1-\lambda)]$로 BCE가 된다.
 
-- **회귀(정규 분포)**: $p(y\mid\mu,\sigma^2) = \mathcal{N}(\mu, \sigma^2)$, 모델은 평균 $\mu = f[\mathbf{x},\boldsymbol{\phi}]$를 예측한다. NLL을 정리하면 $\sum_i (y_i - \mu_i)^2$에 비례하는 항이 남으므로 MSE와 같다.
-- **이진 분류(베르누이)**: 모델 출력에 시그모이드를 적용해 $\lambda = \sigma(z) \in (0,1)$를 얻고 $p(y\mid\lambda) = \lambda^y(1-\lambda)^{1-y}$이다. NLL이 BCE다.
-- **다중 분류(범주형)**: 로짓 $\mathbf{z}\in\mathbb{R}^C$에 소프트맥스를 적용해 $p_c = e^{z_c}/\sum_j e^{z_j}$를 얻고 손실은 $-\log p_{y}$이다.
+- <dfn>회귀(정규 분포)</dfn>: $p(y\mid\mu,\sigma^2) = \mathcal{N}(\mu, \sigma^2)$, 모델은 평균 $\mu = f[\mathbf{x},\boldsymbol{\phi}]$를 예측한다. NLL을 정리하면 $\sum_i (y_i - \mu_i)^2$에 비례하는 항이 남으므로 MSE와 같다.
+- <dfn>이진 분류(베르누이)</dfn>: 모델 출력에 시그모이드를 적용해 $\lambda = \sigma(z) \in (0,1)$를 얻고 $p(y\mid\lambda) = \lambda^y(1-\lambda)^{1-y}$이다. NLL이 BCE다.
+- <dfn>다중 분류(범주형)</dfn>: 로짓 $\mathbf{z}\in\mathbb{R}^C$에 소프트맥스를 적용해 $p_c = e^{z_c}/\sum_j e^{z_j}$를 얻고 손실은 $-\log p_{y}$이다.
 
 소프트맥스 손실의 로짓에 대한 기울기는 $\partial \ell / \partial z_c = p_c - \mathbb{1}[c=y]$로, 예측 확률에서 원-핫 정답을 뺀 값이다. <mark>소프트맥스</mark>는 모든 로짓에 같은 상수를 더해도 결과가 변하지 않고, 로짓의 순서도 바뀌지 않는다.
 
@@ -102,6 +110,8 @@ $$
 
 ### 예제 1: 미분으로 푸는 <mark>최대</mark> 우도 <mark>추정</mark>
 
+<div class="callout callout--ex" data-label="풀이">
+
 주사위 모양의 장치가 결과 a, b, c 중 하나를 낸다. 확률은 $P(a) = q$, $P(b) = q$, $P(c) = 1-2q$이고 $0<q<0.5$이다. 8번 관측해 a가 2번, b가 1번, c가 5번 나왔다.
 
 1. 우도: $L(q) = q^2 \cdot q \cdot (1-2q)^5 = q^3(1-2q)^5$.
@@ -112,7 +122,11 @@ $$
 
 풀이 패턴은 개수 세기, 확률의 곱, 로그, 미분, 미분값을 0으로 놓기, 범위 확인의 순서다.
 
+</div>
+
 ### 예제 2: <mark>소프트맥스 교차</mark> <mark>엔트로피</mark>
+
+<div class="callout callout--ex" data-label="풀이">
 
 로짓 $\mathbf{z} = (2, 1, 0)$, 정답 클래스는 둘째 클래스이다.
 
@@ -122,7 +136,11 @@ $$
 4. 기울기: $\mathbf{p} - \text{onehot} = (0.6652,\ -0.7553,\ 0.0900)$. 합이 0이다.
 5. 정답이 첫째 클래스였다면 손실은 $-\ln 0.6652 \approx 0.408$이고, 로짓을 모두 절반으로 줄여 $(1, 0.5, 0)$이 되면 확률은 $(0.5065, 0.3072, 0.1863)$으로 평평해져 손실이 $0.680$으로 커진다. 순서는 같아 예측 클래스, 즉 정확도는 그대로이다. 편향이 있으면 가중치만 줄일 때 순서가 바뀔 수 있으므로 이 결론은 로짓 전체를 같은 비율로 줄일 때에 한한다.
 
+</div>
+
 ### 예제 3: 동전의 최대 우도
+
+<div class="callout callout--ex" data-label="풀이">
 
 동전을 10번 던져 앞면 7번, 뒷면 3번이 나왔다. 앞면 확률을 $p$라 한다.
 
@@ -132,7 +150,11 @@ $$
 4. 정리: $7(1-p) = 3p \Rightarrow 7 = 10p \Rightarrow p = 0.7$. 관측된 앞면 비율 그대로다.
 5. 이 값에서 우도는 $0.7^7\cdot0.3^3 \approx 0.0824\cdot0.027 = 0.00222$이고, $p = 0.5$이면 $0.5^{10} \approx 0.00098$로 훨씬 작다. 관측을 가장 그럴듯하게 만드는 값이 MLE다.
 
+</div>
+
 ### 예제 4: 이진 분류의 로짓에서 손실과 기울기
+
+<div class="callout callout--ex" data-label="풀이">
 
 로짓 $z = 1.5$, 정답 $y = 1$이다.
 
@@ -141,7 +163,11 @@ $$
 3. 로짓에 대한 기울기: $\hat{y} - y = 0.8176 - 1 = -0.1824$. 음수이므로 $z$를 키우는 방향으로 갱신된다.
 4. 정답이 $y = 0$이었다면 손실은 $-\ln(1-0.8176) = -\ln 0.1824 \approx 1.702$이고 기울기는 $+0.8176$이다. 틀릴수록 기울기가 크다.
 
+</div>
+
 ### 예제 5: 소프트맥스의 수치 안정성
+
+<div class="callout callout--ex" data-label="풀이">
 
 로짓 $\mathbf{z} = (1000, 1001)$에서 $e^{1000}$은 컴퓨터가 표현하지 못하는 큰 수(오버플로)다. 소프트맥스는 모든 로짓에서 같은 상수를 빼도 변하지 않는 성질로 해결한다.
 
@@ -150,11 +176,13 @@ $$
 3. 확률: $\mathbf{p} = (0.2689,\ 0.7311)$.
 4. 원래 로짓의 차이가 1이고 소프트맥스는 차이만 보므로 결과가 같다. 이 때문에 구현에서는 `log_softmax`나 `cross_entropy(logits)`를 쓴다.
 
+</div>
+
 <p class="source">근거: dl-06, 소프트맥스 교차 엔트로피 구간. dl-19, 2025-2학기 중간고사의 최대 우도 풀이 패턴을 새 확률 모델과 새 관측으로 바꾸어 재구성</p>
 
 <aside class="supplement">
 
-**보충 설명.** 예제 1의 값 $3/16$은 직관으로도 확인된다. 관측에서 a와 b는 합쳐 3번 나왔고 두 사건의 확률이 같은 $q$인데 c는 5번이다. 비율 $3:5$를 $2q:(1-2q)$에 대응시키면 $2q = 3/8$, 즉 $q = 3/16$이다.
+보충 설명. 예제 1의 값 $3/16$은 직관으로도 확인된다. 관측에서 a와 b는 합쳐 3번 나왔고 두 사건의 확률이 같은 $q$인데 c는 5번이다. 비율 $3:5$를 $2q:(1-2q)$에 대응시키면 $2q = 3/8$, 즉 $q = 3/16$이다.
 
 </aside>
 
@@ -183,4 +211,3 @@ $$
 - <mark>손실</mark>은 모델이 정답에 높은 확률을 주도록 만드는 음의 로그 우도에서 나온다.
 - 가우시안은 MSE, 베르누이는 BCE, 범주형은 소프트맥스 <mark>교차 엔트로피</mark>를 낳는다.
 - <mark>소프트맥스</mark> 손실의 로짓 기울기는 $\mathbf{p} - \text{onehot}$이다.
-

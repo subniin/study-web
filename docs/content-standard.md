@@ -226,6 +226,12 @@ SVG는 `viewBox="0 0 400 252"` 전후로 둔다. 좌표는 스크립트로 계�
 - `.viz-table`이 있는 표는 `tabindex`가 없는 `.viz-tables` 바깥에서 스크롤되면 axe가 `scrollable-region-focusable`을 낸다. 표는 항상 `.viz-tables` 안에 둔다.
 - 그래프는 모식도일 수 있다. 모식도는 제목에 "(모식도)"를 적는다.
 
+### 8.7 글자 한도를 재는 법과 시험 용어 표지
+
+- 그림 글자 한도(덩이 16개, 덩이당 14자, 합 120자)는 `scripts/figure-limits.mjs`가 잰다. SVG `<text>`, 흐름과 층의 `b`와 `span`, 배열 칸과 행 이름을 덩이로 세고, 단계 보기는 단계 하나를 그림 하나로 본다. 캡션, 범례, 해설, 단계 문장, 표 칸은 설명이라 세지 않는다. 비교 표(`viz-compare`)의 칸은 40자 이하다. `tests/unit/viz-content.test.ts`가 모든 단원에 적용한다.
+- 시험 용어는 `## 핵심 개념`에서 `<mark>용어</mark>`, `<dfn>용어</dfn>`, `**용어**` 중 하나로 표시한다. 세 가지 모두 `exam.ts`가 읽는다. 일반 강조용 굵은 글씨는 단원당 20곳 이하이고, 용어 표지는 `<dfn>`을 쓴다(굵은 글씨보다 약한 점선 밑줄). `node scripts/exam-terms-diff.mjs <ref>`로 개편 전후 용어 집합을 비교한다.
+- 비교는 표(`cmp`)로 쓴다. 카드 모양은 쓰지 않는다.
+
 ## 9. 검수 체크리스트
 
 - [ ] 제목에 번호가 없고 `check-content --strict`가 통과한다.
