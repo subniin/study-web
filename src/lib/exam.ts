@@ -15,7 +15,7 @@ export function extractExam(body: string, labelPrefix = ''): ExamExtract {
     renderInline(`$$${m[1].trim()}$$`, labelPrefix ? `${labelPrefix} 수식 ${i + 1}` : `수식 ${i + 1}`),
   );
   const concepts = noCode.match(/^##\s+핵심 개념[^\n]*\n([\s\S]*?)(?=^##\s|(?![\s\S]))/m)?.[1] ?? '';
-  const stripMark = (s: string) => s.replaceAll('<mark>', '').replaceAll('</mark>', '').trim();
+  const stripMark = (s: string) => s.replaceAll('<mark>', '').replaceAll('</mark>', '').replaceAll('**', '').trim();
   const terms = [...new Set(
     [...concepts.matchAll(/\*\*([^*\n]+)\*\*|<mark>([^<\n]+)<\/mark>/g)]
       .map((m) => stripMark(m[1] ?? m[2] ?? ''))

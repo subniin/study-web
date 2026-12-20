@@ -40,4 +40,20 @@ describe('extractExam terms', () => {
     const { terms } = extractExam(marked);
     assert.deepEqual(terms, ['드롭아웃', '멤버 초기화 리스트(member initializer list)']);
   });
+
+  it('drops bold markers inside a mark so definition callouts give clean terms', () => {
+    const body = `## 핵심 개념
+
+<div class="callout callout--def" data-label="정의">
+
+<mark>**선택 문제(Selection Problem)**</mark>는 k번째로 작은 값을 찾는 문제다.
+
+</div>
+
+## 핵심 요약
+
+- 요약
+`;
+    assert.deepEqual(extractExam(body).terms, ['선택 문제(Selection Problem)']);
+  });
 });
