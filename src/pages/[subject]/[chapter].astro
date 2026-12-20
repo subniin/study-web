@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import '../../styles/learn.css';
 import Base from '../../layouts/Base.astro';
 import ChapterNav from '../../components/ChapterNav.astro';
 import Toc from '../../components/Toc.astro';
@@ -80,6 +81,8 @@ const quizItems = quizData?.items ?? [];
   import { openStore, toggleComplete, visit } from '../../lib/progress.ts';
 
   initFigures(document.querySelector('article')!);
+  // Visual components load only on chapters that use them.
+  if (document.querySelector('[data-viz]')) void import('../../lib/viz.ts').then((m) => m.initViz());
   initToc(document.querySelector<HTMLElement>('.toc-list')!);
 
   const inlineMathLabel = '수식, 가로로 움직여 볼 수 있음';

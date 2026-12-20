@@ -43,7 +43,7 @@ function rehypeAccessibleScrollables() {
             role: 'region',
             ariaLabel: `수식 ${formulaIndex}`,
           };
-        } else if (node.tagName === 'table') {
+        } else if (node.tagName === 'table' && !classes.includes('viz-table')) {
           node.properties = {
             ...node.properties,
             tabIndex: 0,
