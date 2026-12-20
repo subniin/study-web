@@ -69,7 +69,7 @@
     {
       "id": "dl-07-07",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "$f_0=-1+2x$, $h=\\mathrm{ReLU}(f_0)$, $f_1=3+4h$, $L=(f_1-y)^2$이고 $x=1$, $y=2$일 때 $\\partial L/\\partial f_1$는?",
       "choices": [
         "10",
@@ -83,7 +83,7 @@
     {
       "id": "dl-07-08",
       "type": "ox",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "시그모이드 은닉 유닛의 입력이 큰 음수이면 그 유닛을 지나는 기울기가 매우 작아져 학습이 느려질 수 있다.",
       "answer": true,
       "explanation": "시그모이드는 입력이 큰 음수이면 출력이 0에 가깝고 도함수도 0에 가까워 앞쪽 층으로 기울기가 거의 전달되지 않는다."

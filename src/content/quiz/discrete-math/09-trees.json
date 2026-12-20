@@ -61,7 +61,7 @@
     {
       "id": "dm-09-06",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "높이 $3$인 포화 이진트리의 노드 수는?",
       "choices": [
         "7",
@@ -75,7 +75,7 @@
     {
       "id": "dm-09-07",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "문자 빈도 $A:5$, $B:2$, $C:2$, $D:1$에 허프만 부호화를 적용할 때 전체 비트 수는?",
       "choices": [
         "18",

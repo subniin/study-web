@@ -69,7 +69,7 @@
     {
       "id": "dl-06-07",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "$P=(1/2,1/2)$, $Q=(1/4,3/4)$이고 로그 밑이 2일 때 교차 엔트로피 $H(P,Q)$에 가장 가까운 값은?",
       "choices": [
         "0.81",
@@ -83,7 +83,7 @@
     {
       "id": "dl-06-08",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "절댓값 오차의 평균을 최소화하는 위치 모수는 표본 $2, 5, 11$에서 무엇인가?",
       "choices": [
         "2",

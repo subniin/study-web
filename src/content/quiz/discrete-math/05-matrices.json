@@ -61,7 +61,7 @@
     {
       "id": "dm-05-06",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "부울 행렬 $A=\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$, $B=\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$의 논리합 $A \\lor B$는?",
       "choices": [
         "$\\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$",
@@ -75,7 +75,7 @@
     {
       "id": "dm-05-07",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "연립방정식 $2x+y=5$, $x-y=1$의 해 $(x,y)$는?",
       "choices": [
         "$(1,3)$",

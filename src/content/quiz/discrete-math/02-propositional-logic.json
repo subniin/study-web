@@ -61,7 +61,7 @@
     {
       "id": "dm-02-06",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "$(p \\oplus q) \\oplus p$와 논리적으로 동치인 식은?",
       "choices": [
         "$q$",
@@ -75,7 +75,7 @@
     {
       "id": "dm-02-07",
       "type": "ox",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "$\\forall x\\, P(x)$의 부정은 $\\exists x\\, \\neg P(x)$이다.",
       "answer": true,
       "explanation": "전칭 명제가 거짓이려면 성질을 만족하지 않는 원소가 하나라도 있으면 되므로 부정은 존재 한정과 부정이다."

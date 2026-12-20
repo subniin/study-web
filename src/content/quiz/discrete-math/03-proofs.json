@@ -61,7 +61,7 @@
     {
       "id": "dm-03-06",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "명제 \"$n^2$이 짝수이면 $n$은 짝수이다\"를 대우로 증명할 때 가정하는 것은?",
       "choices": [
         "$n$이 짝수이다.",
@@ -75,7 +75,7 @@
     {
       "id": "dm-03-07",
       "type": "ox",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "모든 실수 $x$에 대해 $x^2 > x$이다.",
       "answer": false,
       "explanation": "$x=0$이면 $0>0$이 거짓이고, $x=1/2$이면 $1/4 > 1/2$도 거짓이다. 반례 하나로 전칭 명제를 반증한다."

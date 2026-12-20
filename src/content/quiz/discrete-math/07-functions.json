@@ -61,7 +61,7 @@
     {
       "id": "dm-07-06",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "$f:\\mathbb{N}\\to\\mathbb{R}$, $f(n)=\\sqrt{n}+1$의 성질로 옳은 것은? 여기서 $\\mathbb{N}=\\{1,2,3,\\dots\\}$이다.",
       "choices": [
         "단사이지만 전사가 아니다.",
@@ -75,7 +75,7 @@
     {
       "id": "dm-07-07",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "$f:\\mathbb{Z}\\to\\mathbb{Z}$, $f(x)=x+3$의 역함수는?",
       "choices": [
         "$f^{-1}(x)=x+3$",

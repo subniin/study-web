@@ -61,7 +61,7 @@
     {
       "id": "dm-08-06",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "연결된 무방향 그래프의 차수가 $3,3,2,2,2$일 때 옳은 것은?",
       "choices": [
         "오일러 회로가 있다.",
@@ -75,7 +75,7 @@
     {
       "id": "dm-08-07",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "가중 그래프에서 간선 $a$-$b$는 2, $a$-$c$는 6, $b$-$c$는 1, $b$-$d$는 7, $c$-$d$는 2이다. $a$에서 $d$까지 최단 거리는?",
       "choices": [
         "5",

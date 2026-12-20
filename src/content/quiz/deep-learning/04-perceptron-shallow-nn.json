@@ -75,7 +75,7 @@
     {
       "id": "dl-04-07",
       "type": "ox",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "두 이진 입력의 NAND 함수는 가중치와 임계값을 고른 단일 퍼셉트론으로 구현할 수 있다.",
       "answer": true,
       "explanation": "NAND는 입력 $(1,1)$만 0이고 나머지는 1이라 직선 하나로 나뉜다. 예를 들어 가중치 $(-1,-1)$, 편향 $1.5$이면 된다."
@@ -83,7 +83,7 @@
     {
       "id": "dl-04-08",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "1입력 1출력 ReLU 얕은 신경망에 은닉 유닛이 2개 있으면 선형 구간 수의 최댓값은?",
       "choices": [
         "3",

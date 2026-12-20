@@ -81,7 +81,7 @@
     {
       "id": "dl-02-07",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "$\\mathbf{x}=(5,-12)^\\top$일 때 $\\|\\mathbf{x}\\|_1$과 $\\|\\mathbf{x}\\|_2$를 순서대로 고르면?",
       "choices": [
         "17과 13",
@@ -95,7 +95,7 @@
     {
       "id": "dl-02-08",
       "type": "choice",
-      "origin": "past-exam",
+      "origin": "authored",
       "question": "세 결과의 확률이 $(1/4, 1/4, 1/2)$이고 로그 밑이 2일 때 엔트로피 $H$는?",
       "choices": [
         "1",
