@@ -59,7 +59,18 @@ $T$가 작을수록 분포가 뾰족해져 탐욕 쪽에 가깝고, 클수록 �
 
 디코더가 마지막 문맥 벡터 하나가 아니라 모든 인코더 상태 $\mathbf{h}_1,\dots,\mathbf{h}_n$을 매 시점 다시 읽게 하면 병목이 사라진다. 디코더 상태 $\mathbf{s}$(질의)와 각 인코더 상태(키)의 유사도로 점수를 만들고 소프트맥스로 가중치를 구한 뒤 가중합을 문맥 벡터로 쓴다.
 
-![Seq2Seq 인코더-디코더 병목 문제와 Bahdanau/Dot-Product Attention 동적 문맥 벡터 구조](../../../assets/chapters/deep-learning/15-seq2seq.svg)
+<figure class="viz" data-viz="flow">
+<p class="viz-title">그림. 인코더, 어텐션, 디코더</p>
+<div class="viz-stage">
+<ol class="viz-flow">
+<li><b>인코더</b><span>h₁ … h_S 생성</span></li>
+<li><b>어텐션</b><span>유사도 → softmax α</span></li>
+<li><b>컨텍스트</b><span>Σ α·h</span></li>
+<li><b>디코더</b><span>다음 단어 생성</span></li>
+</ol>
+</div>
+<figcaption>디코더가 단어를 만들 때마다 현재 상태 s_t를 모든 h_i와 비교해, 중요한 입력 단어에 큰 가중치를 준다.</figcaption>
+</figure>
 
 $$
 e_i = \mathbf{s}^\top\mathbf{h}_i, \qquad \alpha_i = \frac{\exp(e_i)}{\sum_j\exp(e_j)}, \qquad \mathbf{c} = \sum_i \alpha_i\mathbf{h}_i
@@ -139,6 +150,8 @@ $$
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **<mark>양방향의 한계</mark>**: 양방향 RNN은 전체 입력을 알고 있을 때만 쓸 수 있다. 다음 토큰을 생성하는 디코더에는 쓸 수 없다.
 - **<mark>교사 강요의 위치</mark>**: 교사 강요는 학습에서만 쓴다. 추론에서는 모델 자신의 예측을 입력한다.
 - **<mark>문맥 벡터 병목</mark>**: 병목은 기본 seq2seq의 문제이고 어텐션이 이를 완화한다. 어텐션이 있어도 인코더 디코더 구조 자체는 남는다.
@@ -146,6 +159,8 @@ $$
 - **빔 탐색의 보장**: 빔 탐색은 전역 최적을 보장하지 않는다. 빔 크기가 클수록 좋은 해를 찾을 가능성이 커질 뿐이다.
 - **어텐션 점수와 가중치의 구분**: $e_i$는 소프트맥스 이전의 점수, $\alpha_i$는 소프트맥스 이후의 가중치다. 가중합에는 $\alpha_i$를 쓴다.
 - **문맥 벡터와 은닉 상태의 혼동**: 어텐션을 쓰면 문맥 벡터는 매 시점 달라지고 마지막 인코더 상태 하나로 고정되지 않는다.
+
+</div>
 
 <aside class="supplement">
 
