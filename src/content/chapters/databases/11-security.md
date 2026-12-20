@@ -50,7 +50,7 @@ GRANT 권한목록 ON 객체명 TO 사용자목록 [WITH GRANT OPTION];
 ```sql
 REVOKE [GRANT OPTION FOR] 권한목록 ON 객체명 FROM 사용자목록 {CASCADE | RESTRICT};
 ```
-권한이 `DBA → A → B → C`처럼 여러 단계로 재부여되었을 때, 중간의 `A`로부터 권한을 회수하면 `B`와 `C`의 권한을 어떻게 처리할지 결정해야 한다.
+권한이 `DBA -> A -> B -> C`처럼 여러 단계로 재부여되었을 때, 중간의 `A`로부터 권한을 회수하면 `B`와 `C`의 권한을 어떻게 처리할지 결정해야 한다.
 - **`CASCADE` (연쇄 회수)**: `A`의 권한을 회수하면서, **`A`를 유일한 근거로 하여 연쇄적으로 재부여된 `B`와 `C`의 권한도 함께 모두 회수**한다. (단, 만약 `B`가 `A`뿐 아니라 `DBA`나 다른 독립된 경로 `D`로부터도 같은 권한을 따로 받았다면 `B`의 권한은 살아남는다!)
 - **`RESTRICT` (제한 회수)**: `A`가 다른 사람(`B`)에게 재부여한 의존 권한이 하나라도 남아 있으면 **회수 명령 자체를 거부(오류 발생)**하여 의도치 않은 대량 권한 상실을 막는다.
 
@@ -117,16 +117,16 @@ GRANT UPDATE(salary) ON Emp TO u2 WITH GRANT OPTION;
 ### 예제 2: 권한 전파 그래프와 `CASCADE` vs `RESTRICT` 회수 추적
 
 상황:
-1. `DBA`가 `u2`에게 `UPDATE(salary) ON Emp`를 `WITH GRANT OPTION`으로 부여 (`DBA → u2`).
-2. `u2`가 `u3`에게 같은 권한을 `WITH GRANT OPTION`으로 부여 (`u2 → u3`).
-3. `u3`가 `u4`에게 같은 권한을 부여 (`u3 → u4`).
+1. `DBA`가 `u2`에게 `UPDATE(salary) ON Emp`를 `WITH GRANT OPTION`으로 부여 (`DBA -> u2`).
+2. `u2`가 `u3`에게 같은 권한을 `WITH GRANT OPTION`으로 부여 (`u2 -> u3`).
+3. `u3`가 `u4`에게 같은 권한을 부여 (`u3 -> u4`).
 
 이제 `DBA`가 `u2`의 권한을 회수하려 한다.
 - `REVOKE UPDATE(salary) ON Emp FROM u2 CASCADE;` 실행:
   - `u2`의 권한이 회수되고, `u2`에서 파생된 `u3`와 그 아래 `u4`의 권한까지 <mark>모두 연쇄 회수</mark>된다.
 - `REVOKE UPDATE(salary) ON Emp FROM u2 RESTRICT;` 실행:
   - `u2`에 의존하는 `u3`의 권한이 존재하므로 <mark>회수 자체가 거부</mark>되고 `u2, u3, u4`의 권한이 모두 그대로 남는다.
-- 변형(독립 경로가 있을 때): 만약 2번 직후에 `DBA`가 `u3`에게 직접 `GRANT UPDATE(salary) ON Emp TO u3 WITH GRANT OPTION;`을 따로 주었다면(`DBA → u3`), `REVOKE ... FROM u2 CASCADE`를 실행해도 `u2`만 사라지고 `u3`와 `u4`는 `DBA`로부터 받은 독립 경로가 살아 있으므로 <mark>권한이 유지</mark>된다.
+- 변형(독립 경로가 있을 때): 만약 2번 직후에 `DBA`가 `u3`에게 직접 `GRANT UPDATE(salary) ON Emp TO u3 WITH GRANT OPTION;`을 따로 주었다면(`DBA -> u3`), `REVOKE ... FROM u2 CASCADE`를 실행해도 `u2`만 사라지고 `u3`와 `u4`는 `DBA`로부터 받은 독립 경로가 살아 있으므로 <mark>권한이 유지</mark>된다.
 
 ### 예제 3: 뷰(View)를 이용한 열·행 수준 접근 통제
 

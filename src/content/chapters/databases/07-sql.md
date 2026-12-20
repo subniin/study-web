@@ -201,5 +201,5 @@ WHERE salary > (SELECT AVG(salary) FROM Emp x WHERE x.dept_id = e.dept_id);
 ## 핵심 요약
 
 - `CREATE TABLE`에서 `PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `CHECK`, `FOREIGN KEY`로 무결성을 강제하며, `UPDATE`/`DELETE`는 `WHERE` 절 누락에 각별히 주의한다.
-- `SELECT`의 논리적 실행 순서는 `FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY`이며, 행 조건은 `WHERE`, 그룹 집계 조건은 `HAVING`에 쓴다.
+- `SELECT`의 논리적 실행 순서는 `FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY`이며, 행 조건은 `WHERE`, 그룹 집계 조건은 `HAVING`에 쓴다.
 - 집계 함수는 `NULL`을 제외하고 계산하며(`COUNT(*)`만 예외), `LEFT JOIN`에서 0건 그룹을 셀 때는 반드시 `COUNT(오른쪽_기본키)`를 사용한다.

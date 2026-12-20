@@ -85,8 +85,8 @@ RAM 접근($\sim 100\text{ns}$)과 디스크 I/O가 끼는 Major Page Fault($\si
 | **LRU** | 과거에 **가장 오래전에 참조된** 페이지 | 시간 지역성 적극 활용, OPT에 근접, **스택 성질(역설 없음)** | 매 메모리 참조마다 타임스탬프·리스트 갱신해야 해 하드웨어 비용 과다 |
 | **Second-Chance (Clock)** | 원형 포인터가 돌며 **`ref == 0`**인 첫 페이지 교체 (`ref == 1`은 `0`으로 꺾고 한 번 기회 부여) | 하드웨어 `reference bit` 1비트만으로 **LRU를 저렴하게 근사** (실무 표준) | 모든 `ref == 1`이면 한 바퀴 돌아 결국 FIFO처럼 동작할 수 있음 |
 
-- **Belady의 역설(Belady's Anomaly)**: 상식적으로는 물리 프레임을 3개에서 4개로 늘리면 페이지 폴트가 줄어들어야 한다. 하지만 FIFO에서는 특정 참조열(예: `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`)에서 프레임을 늘렸는데 오히려 폴트가 `9회 → 10회`로 늘어나는 기현상이 발생한다. 반면 OPT와 LRU는 "프레임 $k$개일 때 메모리에 있는 페이지 집합이 항상 $k+1$개일 때 집합의 부분집합"인 **스택 성질(Stack Property)**을 만족하므로 Belady의 역설이 절대 일어나지 않는다.
-- **Enhanced Second-Chance**: `(reference, dirty)` 두 비트를 조합해 `(0,0) → (0,1) → (1,0) → (1,1)` 순으로 깨끗하고 최근에 안 쓴 페이지를 우선 교체해 디스크 쓰기 비용을 줄인다. 현대 Linux는 **Active/Inactive 2-List LRU**와 **MGLRU**로 근사 LRU를 구현한다.
+- **Belady의 역설(Belady's Anomaly)**: 상식적으로는 물리 프레임을 3개에서 4개로 늘리면 페이지 폴트가 줄어들어야 한다. 하지만 FIFO에서는 특정 참조열(예: `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`)에서 프레임을 늘렸는데 오히려 폴트가 `9회 -> 10회`로 늘어나는 기현상이 발생한다. 반면 OPT와 LRU는 "프레임 $k$개일 때 메모리에 있는 페이지 집합이 항상 $k+1$개일 때 집합의 부분집합"인 **스택 성질(Stack Property)**을 만족하므로 Belady의 역설이 절대 일어나지 않는다.
+- **Enhanced Second-Chance**: `(reference, dirty)` 두 비트를 조합해 `(0,0) -> (0,1) -> (1,0) -> (1,1)` 순으로 깨끗하고 최근에 안 쓴 페이지를 우선 교체해 디스크 쓰기 비용을 줄인다. 현대 Linux는 **Active/Inactive 2-List LRU**와 **MGLRU**로 근사 LRU를 구현한다.
 
 <p class="source">근거: os-10, 28-46쪽</p>
 
@@ -222,7 +222,7 @@ RAM 접근($\sim 100\text{ns}$)과 디스크 I/O가 끼는 Major Page Fault($\si
 
 ## 핵심 요약
 
-- <mark>요구</mark> 페이징은 참조 시점에만 페이지를 적재하며, 페이지 폴트는 `VMA 합법성 확인 → 프레임 확보(교체) → 디스크 적재 → PTE 갱신(Valid=1) → 명령어 재시작` 순으로 처리된다.
+- <mark>요구</mark> 페이징은 참조 시점에만 페이지를 적재하며, 페이지 폴트는 `VMA 합법성 확인 -> 프레임 확보(교체) -> 디스크 적재 -> PTE 갱신(Valid=1) -> 명령어 재시작` 순으로 처리된다.
 - 페이지 교체에서 OPT는 이론적 최소, FIFO는 단순하나 Belady의 역설 위험, LRU는 스택 성질로 우수하나 비용이 커 실무에서는 Reference/Dirty 비트 기반의 Clock(Second-Chance) <mark>계열</mark>을 사용한다.
 - 프로세스의 Working Set보다 <mark>할당</mark> 프레임이 부족하면 스래싱이 발생하며 Working Set 모델, PFF, 프로세스 Suspend로 완화한다.
 - <mark>커널 내부</mark> 작은 객체는 Buddy System과 Slab Allocator로 관리하며, 행 우선 배열 순회와 I/O Interlock이 가상 메모리 성능과 안전성에 필수적이다. 파일 시스템은 원본 강의 범위 밖이다.
