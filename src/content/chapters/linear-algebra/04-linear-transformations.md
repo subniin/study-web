@@ -52,7 +52,37 @@ $$
 
 유한차원 벡터공간 $V$에서 정의된 선형변환 $T: V \to W$는 **<mark>차원 정리</mark>(Rank-Nullity Theorem)**를 만족한다.
 
-![선형변환 T: V -> W의 핵(Ker T), 치역(Im T) 및 차원 정리 dim(Ker) + dim(Im) = dim(V)](../../../assets/chapters/linear-algebra/04-linear-transformations.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. 전단 T(x) = [[1, 1], [0, 1]]x가 정사각형을 기울이는 모습</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">단위 정사각형이 평행사변형으로 기울어진다</title>
+<desc id="v1-d">단위 정사각형의 꼭짓점 (0,0), (1,0), (1,1), (0,1)이 (0,0), (1,0), (2,1), (1,1)로 옮겨진다. 아래 변은 그대로고 윗변이 오른쪽으로 밀려 평행사변형이 되며 넓이는 같다.</desc>
+<line class="g-grid" x1="40" y1="216" x2="388" y2="216"/>
+<line class="g-grid" x1="40" y1="73.1" x2="388" y2="73.1"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<polyline class="g-ref" points="40,216 185,216 185,73.1 40,73.1 40,216"/>
+<polyline class="g-s1" points="40,216 185,216 330,73.1 185,73.1 40,216"/>
+<text class="g-tick" x="34" y="220" text-anchor="end">0</text>
+<text class="g-tick" x="34" y="77.1" text-anchor="end">1</text>
+<text class="g-tick" x="40" y="236" text-anchor="middle">0</text>
+<text class="g-tick" x="185" y="236" text-anchor="middle">1</text>
+<text class="g-tick" x="330" y="236" text-anchor="middle">2</text>
+<text class="g-label" x="46" y="10">y</text>
+<text class="g-label" x="388" y="254" text-anchor="end">x</text>
+</svg>
+<ul class="viz-legend">
+<li><i class="ref"></i>원래</li>
+<li><i class=""></i>T 적용 후</li>
+</ul>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>꼭짓점</th><th>(0,0)</th><th>(1,0)</th><th>(1,1)</th><th>(0,1)</th></tr></thead><tbody><tr><th>T 적용 후</th><td>(0,0)</td><td>(1,0)</td><td>(2,1)</td><td>(1,1)</td></tr></tbody></table>
+</details>
+
+<figcaption>표준행렬의 j열은 T(e_j)다. 직선과 원점은 직선과 원점으로 가므로 선형이다. 정의역의 차원은 dim Ker T + dim Im T(차원 정리)다.</figcaption>
+</figure>
 
 $$
 \dim(\ker T) + \dim(\operatorname{Im} T) = \dim(V)
@@ -96,7 +126,11 @@ T(1, -1) &= (2, -2) = 0(1, 1) + 2(1, -1)
 \end{aligned}
 $$
 
-각 기저벡터의 상을 $\mathcal{B}$ 좌표로 쓴 열을 모으면 $[T]_{\mathcal{B}} = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$로 대각행렬이 된다. $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$이면 $P^{-1}AP = \tfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 4 & 2 \\ 4 & -2 \end{pmatrix} = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$으로 확인된다. 같은 변환이지만 기저를 잘 고르면 행렬이 간단해지고, 그 최선의 기저가 다음 단원의 고유벡터이다.
+각 기저벡터의 상을 $\mathcal{B}$ 좌표로 쓴 열을 모으면 $[T]_{\mathcal{B}} = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$로 대각행렬이 된다.
+
+$P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$이면 $P^{-1}AP = \tfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 4 & 2 \\ 4 & -2 \end{pmatrix} = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$으로 확인된다.
+
+같은 변환이지만 기저를 잘 고르면 행렬이 간단해지고, 그 최선의 기저가 다음 단원의 고유벡터이다.
 
 <p class="source">근거: la-01, 차례 4.1~4.3절(선형변환 기본개념, 성질, 행렬표현)</p>
 
@@ -106,14 +140,14 @@ $$
 
 선형변환 $T: \mathbb{R}^3 \to \mathbb{R}^2$가 $T(x, y, z) = (x + 2y - z,\ 2x + 4y + z)$로 주어졌다.
 
-1. **표준행렬**:
+1. 표준행렬:
    - $T(\mathbf{e}_1) = (1, 2)^T$, $T(\mathbf{e}_2) = (2, 4)^T$, $T(\mathbf{e}_3) = (-1, 1)^T$.
    - 따라서 $A = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 4 & 1 \end{pmatrix}$.
-2. **RREF 계산**:
+2. RREF 계산:
    - $R_2 \leftarrow R_2 - 2R_1$: $\begin{pmatrix} 1 & 2 & -1 \\ 0 & 0 & 3 \end{pmatrix} \to \begin{pmatrix} 1 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix}$.
-3. **핵(Kernel)**: $x + 2y = 0, z = 0$이므로 $y = t$라 두면 $\ker(T) = \operatorname{span}\{(-2, 1, 0)^T\}$, $\dim(\ker T) = 1$.
-4. **치역(Range)**: 피벗이 2개이므로 $\dim(\operatorname{Im} T) = 2 = \dim(\mathbb{R}^2)$, 즉 $\operatorname{Im}(T) = \mathbb{R}^2$.
-5. **판정**: $\dim(\ker T) = 1 \neq 0$이므로 **<mark>단사</mark>는 아니며**, 치역이 $\mathbb{R}^2$ 전체이므로 **<mark>전사</mark>**다. 차원 정리 검산: $1 + 2 = 3 = \dim(\mathbb{R}^3)$.
+3. 핵(Kernel): $x + 2y = 0, z = 0$이므로 $y = t$라 두면 $\ker(T) = \operatorname{span}\{(-2, 1, 0)^T\}$, $\dim(\ker T) = 1$.
+4. 치역(Range): 피벗이 2개이므로 $\dim(\operatorname{Im} T) = 2 = \dim(\mathbb{R}^2)$, 즉 $\operatorname{Im}(T) = \mathbb{R}^2$.
+5. 판정: $\dim(\ker T) = 1 \neq 0$이므로 <mark>단사</mark>는 아니며, 치역이 $\mathbb{R}^2$ 전체이므로 <mark>전사</mark>다. 차원 정리 검산: $1 + 2 = 3 = \dim(\mathbb{R}^3)$.
 
 ### 예제 2: 평면 회전 및 대칭 변환의 합성 행렬
 
@@ -150,11 +184,13 @@ $P_2$(차수 $2$ 이하 다항식)에서 미분 $D(a + bx + cx^2) = b + 2cx$를 
 
 <aside class="supplement">
 
-**보충 설명.** 다항식 공간 $P_2$나 행렬 공간 $M_{2\times2}$ 위의 미분/적분/전치 연산도 모두 선형변환이다. 유한차원 공간이라면 기저를 고정해 좌표벡터로 바꾸면 항상 $\mathbb{R}^n \to \mathbb{R}^m$ 행렬 곱셈 문제로 환원된다.
+보충 설명. 다항식 공간 $P_2$나 행렬 공간 $M_{2\times2}$ 위의 미분/적분/전치 연산도 모두 선형변환이다. 유한차원 공간이라면 기저를 고정해 좌표벡터로 바꾸면 항상 $\mathbb{R}^n \to \mathbb{R}^m$ 행렬 곱셈 문제로 환원된다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **평행이동을 선형변환으로 착각**: $T(\mathbf{x}) = \mathbf{x} + \mathbf{b}$ ($\mathbf{b} \neq \mathbf{0}$)는 $T(\mathbf{0}) = \mathbf{b} \neq \mathbf{0}$이므로 선형변환이 아니다(<mark>아핀 변환</mark>이다).
 - **표준행렬 작성 시 행과 열 전치 실수**: $T(\mathbf{e}_j)$는 표준행렬의 $j$번째 **열**에 적어야 한다. 행에 적으면 전치행렬이 되어 틀린다.
@@ -163,6 +199,8 @@ $P_2$(차수 $2$ 이하 다항식)에서 미분 $D(a + bx + cx^2) = b + 2cx$를 
 - **핵과 치역을 같은 공간에서 찾기**: 핵은 정의역 $V$의 부분공간이고 치역은 공역 $W$의 부분공간이다. 표준행렬로는 핵이 $\mathbb{R}^n$의 벡터, 치역이 $\mathbb{R}^m$의 벡터이다.
 - **회전 행렬의 방향**: $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$는 반시계 방향이다. 부호 위치를 바꾸면 시계 방향이 된다.
 - **닮은 행렬이면 같은 행렬이라는 착각**: 닮은 행렬은 같은 변환의 다른 기저 표현이므로 고윳값, 행렬식, 대각합은 같지만 성분은 다르다.
+
+</div>
 
 <aside class="supplement">
 

@@ -28,9 +28,38 @@ $m$개의 식과 $n$개의 미지수를 가진 연립일차방정식은 계수�
 
 **왜 연립일차방정식인가.** 회로의 전류 계산, 영양소 배합, 경제 모델, 이미지 처리, 머신러닝의 학습은 모두 "여러 조건을 동시에 만족하는 값을 찾는" 일차식의 모임으로 귀결된다. 이 문제를 보는 방법이 두 가지 있다. **행 그림**은 각 방정식을 직선(평면)으로 보고 그 교점을 찾는다. **열 그림**은 $A\mathbf{x} = x_1\mathbf{a}_1 + \dots + x_n\mathbf{a}_n$처럼 $A$의 열벡터들을 어떻게 섞어야 $\mathbf{b}$가 되는지를 묻는다. 예를 들어 $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, $\mathbf{x} = (5, 6)^T$이면 $A\mathbf{x} = 5(1, 3)^T + 6(2, 4)^T = (17, 39)^T$이다. 열 그림에서 "$\mathbf{b}$가 $A$의 열들의 선형결합인가"가 해의 존재 조건이므로 이후 열공간, 계수의 개념이 자연스럽게 이어진다.
 
-두 미지수 두 식에서 해의 모양은 기하로도 보인다. 두 직선이 한 점에서 만나면 유일해, 평행하면 해가 없고, 겹치면 무수히 많다. 예를 들어 $x + 2y = 3$, $2x + ay = 7$에서 둘째 식에서 첫 식의 $2$배를 빼면 $(a - 4)y = 1$이다. $a \ne 4$이면 $y = 1/(a-4)$로 유일해, $a = 4$이면 $0 = 1$로 모순이어서 해가 없다. $a = 4$일 때 우변이 $6$이었다면 $0 = 0$이 되어 무수히 많은 해가 생긴다.
+두 미지수 두 식에서 해의 모양은 기하로도 보인다. 두 직선이 한 점에서 만나면 유일해, 평행하면 해가 없고, 겹치면 무수히 많다. 예를 들어 $x + 2y = 3$, $2x + ay = 7$에서 둘째 식에서 첫 식의 $2$배를 빼면 $(a - 4)y = 1$이다.
 
-![연립일차방정식 Ax=b의 Gauss-Jordan 소거법(RREF) 해 판별과 LU 분해 파이프라인](../../../assets/chapters/linear-algebra/01-matrices-linear-systems.svg)
+$a \ne 4$이면 $y = 1/(a-4)$로 유일해, $a = 4$이면 $0 = 1$로 모순이어서 해가 없다. $a = 4$일 때 우변이 $6$이었다면 $0 = 0$이 되어 무수히 많은 해가 생긴다.
+
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. x + y = 3, x − y = 1을 소거로 풀기</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>첨가행렬</h4>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>x</th><th>y</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>3</td></tr><tr><td>1</td><td>-1</td><td>1</td></tr></tbody></table></div>
+<p>계수행렬 A와 우변 b를 붙인 [A | b]다.</p>
+</li>
+<li>
+<h4>R2 ← R2 − R1</h4>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>x</th><th>y</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>3</td></tr><tr><td class="ok">0</td><td>-2</td><td>-2</td></tr></tbody></table></div>
+<p>기본행연산(행 교환, 상수배, 행 덧셈)으로 아래쪽을 0으로 만든다.</p>
+</li>
+<li>
+<h4>R2 ← R2 ÷ (−2)</h4>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>x</th><th>y</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>3</td></tr><tr><td>0</td><td class="ok">1</td><td>1</td></tr></tbody></table></div>
+<p>두 번째 행의 선행 원소를 1로 만든다.</p>
+</li>
+<li>
+<h4>R1 ← R1 − R2</h4>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>x</th><th>y</th><th>b</th></tr></thead><tbody><tr><td class="ok">1</td><td>0</td><td>2</td></tr><tr><td>0</td><td class="ok">1</td><td>1</td></tr></tbody></table></div>
+<p>기약 행 사다리꼴(RREF)이 되었다. x = 2, y = 1이다.</p>
+</li>
+</ol>
+</div>
+<figcaption>가우스-조단 소거는 RREF까지 가고, LU 분해는 소거 과정을 하삼각 L과 상삼각 U의 곱으로 저장해 우변이 바뀌어도 다시 푼다.</figcaption>
+</figure>
 
 - **<mark>기약행사다리꼴</mark>(RREF)**: (1) 영행은 맨 아래, (2) 각 비영행의 선도 성분(pivot)은 `1`, (3) 아래 행의 피벗은 위 행보다 오른쪽, (4) 피벗이 있는 열의 다른 성분은 모두 `0`.
 
@@ -54,7 +83,11 @@ $m$개의 식과 $n$개의 미지수를 가진 연립일차방정식은 계수�
 
 $n \times n$ 정사각행렬 $A$에 대해 $AB = BA = I_n$을 만족하는 $B$가 존재하면 $A$를 **<mark>가역행렬</mark>(invertible)**이라 하고 $B = A^{-1}$이라 쓴다. 모든 기본행연산은 단위행렬 $I_n$에 같은 연산을 적용한 **<mark>기본행렬</mark>(elementary matrix) $E$**를 왼쪽에 곱하는 것과 같다. 따라서 $E_k \cdots E_1 A = I_n$이면 $A^{-1} = E_k \cdots E_1$이며, 이는 $[A \mid I_n] \to [I_n \mid A^{-1}]$ 절차의 근거가 된다.
 
-기본행렬의 예를 들어 보자. $R_2 \leftarrow R_2 - 3R_1$에 해당하는 $2 \times 2$ 기본행렬은 $E = \begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}$이고 그 역행렬은 되돌리는 연산 $R_2 \leftarrow R_2 + 3R_1$에 해당하는 $E^{-1} = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$이다. 이 사실이 LU 분해에서 승수의 부호가 $+$로 나타나는 이유이다. 역행렬의 기본 성질은 다음과 같다.
+기본행렬의 예를 들어 보자.
+
+$R_2 \leftarrow R_2 - 3R_1$에 해당하는 $2 \times 2$ 기본행렬은 $E = \begin{pmatrix} 1 & 0 \\ -3 & 1 \end{pmatrix}$이고 그 역행렬은 되돌리는 연산 $R_2 \leftarrow R_2 + 3R_1$에 해당하는 $E^{-1} = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$이다.
+
+이 사실이 LU 분해에서 승수의 부호가 $+$로 나타나는 이유이다. 역행렬의 기본 성질은 다음과 같다.
 
 | 성질 | 식 |
 |------|-----|
@@ -68,7 +101,9 @@ $(AB)^{-1} = B^{-1}A^{-1}$인 이유는 양말을 신고 신발을 신으면 벗
 
 ### LU 분해와 LDU 분해
 
-행 교환 없이 가우스 소거법만으로 $A$를 상삼각행렬 $U$로 만들 수 있으면, 소거 시 사용한 승수(multiplier) $l_{ij}$를 대각선이 모두 1인 단위 하삼각행렬 $L$에 모아 $A = LU$로 분해한다. 나아가 $U$의 각 행을 피벗 $d_i$로 나누어 대각선이 1인 단위 상삼각행렬 $\tilde{U}$와 대각행렬 $D = \operatorname{diag}(d_1, \dots, d_n)$으로 분리하면 유일한 **<mark>LDU 분해</mark>**를 얻는다.
+행 교환 없이 가우스 소거법만으로 $A$를 상삼각행렬 $U$로 만들 수 있으면, 소거 시 사용한 승수(multiplier) $l_{ij}$를 대각선이 모두 1인 단위 하삼각행렬 $L$에 모아 $A = LU$로 분해한다.
+
+나아가 $U$의 각 행을 피벗 $d_i$로 나누어 대각선이 1인 단위 상삼각행렬 $\tilde{U}$와 대각행렬 $D = \operatorname{diag}(d_1, \dots, d_n)$으로 분리하면 유일한 **<mark>LDU 분해</mark>**를 얻는다.
 
 $$
 A = L D \tilde{U}
@@ -76,7 +111,9 @@ $$
 
 $A = LU$를 한 번 구해 두면 우변 $\mathbf{b}$가 여러 번 바뀌어도 $L\mathbf{y} = \mathbf{b}$(전진 대입)와 $U\mathbf{x} = \mathbf{y}$(후진 대입)만으로 매번 빠르게 해를 구할 수 있다.
 
-LU 분해가 실용적인 이유는 비용 구조에 있다. 분해 자체는 $O(n^3)$이지만 한 번만 하면 되고, 우변이 바뀔 때마다 전진 대입과 후진 대입의 $O(n^2)$만 든다. 같은 계수행렬에 우변이 $k$개이면 처음부터 소거를 $k$번 하는 $O(kn^3)$ 대신 $O(n^3 + kn^2)$로 풀 수 있다. 역행렬을 구해 곱하는 방법은 수치적으로도 덜 안정적이어서 $A^{-1}$ 자체가 필요하지 않다면 LU로 푸는 것이 일반적이다. 소거 중 피벗이 $0$이거나 매우 작으면 행을 교환하는 **부분 피벗팅**을 쓰고, 그 결과가 $PA = LU$이다.
+LU 분해가 실용적인 이유는 비용 구조에 있다. 분해 자체는 $O(n^3)$이지만 한 번만 하면 되고, 우변이 바뀔 때마다 전진 대입과 후진 대입의 $O(n^2)$만 든다. 같은 계수행렬에 우변이 $k$개이면 처음부터 소거를 $k$번 하는 $O(kn^3)$ 대신 $O(n^3 + kn^2)$로 풀 수 있다.
+
+역행렬을 구해 곱하는 방법은 수치적으로도 덜 안정적이어서 $A^{-1}$ 자체가 필요하지 않다면 LU로 푸는 것이 일반적이다. 소거 중 피벗이 $0$이거나 매우 작으면 행을 교환하는 **부분 피벗팅**을 쓰고, 그 결과가 $PA = LU$이다.
 
 <p class="source">근거: la-01, 차례 1.1~1.6절(행렬연산, 연립일차방정식, Gauss-Jordan 소거법, 역행렬, 해와 행렬, LDU 분해)</p>
 
@@ -145,11 +182,13 @@ $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$의 역행렬을 $[A \mid I]$�
 
 <aside class="supplement">
 
-**보충 설명.** 위 두 예제는 독창적으로 구성하고 모든 성분을 재검산한 풀이다. $LDU$ 분해에서 $A$가 대칭행렬이면 반드시 $\tilde{U} = L^T$가 성립하므로 $A = LDL^T$로 깔끔하게 인수분해된다.
+보충 설명. 위 두 예제는 독창적으로 구성하고 모든 성분을 재검산한 풀이다. $LDU$ 분해에서 $A$가 대칭행렬이면 반드시 $\tilde{U} = L^T$가 성립하므로 $A = LDL^T$로 깔끔하게 인수분해된다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **동차방정식 $A\mathbf{x} = \mathbf{0}$의 해 존재성 오해**: 동차방정식은 항상 <mark>자명해</mark> $\mathbf{x} = \mathbf{0}$을 가지므로 절대 불능(해 없음)이 될 수 없다. 미지수 개수 $n$이 식 개수 $m$보다 크면($n > m$) 자유변수가 적어도 하나 생기므로 반드시 비자명해가 무수히 많다.
 - **$L$ 행렬 <mark>승수</mark>의 부호 착각**: $R_i \leftarrow R_i - m R_j$로 소거했을 때 $L$의 $(i, j)$ 위치에 들어가는 값은 $-m$이 아니라 **$+m$**이다(원래 행을 복원하려면 $+m R_j$를 다시 더해야 하기 때문이다).
@@ -158,6 +197,8 @@ $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$의 역행렬을 $[A \mid I]$�
 - **자유변수를 $0$으로 두고 일반해라고 쓰기**: 자유변수를 $0$으로 둔 해는 특수해 하나일 뿐이다. 일반해는 특수해에 동차 해공간의 모든 원소를 더한 $\mathbf{x}_p + t_1\mathbf{v}_1 + \dots$ 꼴이다.
 - **행 교환 후 $L$ 구성**: 소거 중 행 교환이 있었다면 그 행을 따라 $L$의 앞선 승수도 같이 교환해야 한다. 순서를 무시하고 모으면 $PA = LU$가 성립하지 않는다.
 - **$AB = AC$에서 $B = C$로 단정**: $A$가 가역이 아니면 양변에서 $A$를 약분할 수 없다. 행렬에는 <mark>영인자</mark>가 있다.
+
+</div>
 
 <aside class="supplement">
 

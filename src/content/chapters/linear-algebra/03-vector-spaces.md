@@ -39,7 +39,9 @@ sources:
 
 - **일차독립(Linear Independence)**: $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$의 유일한 해가 $c_1 = \dots = c_k = 0$일 때 일차독립이다.
 
-일차독립과 생성, 기저, 차원을 계산으로 확인하는 방법은 모두 같은 틀이다. 벡터들을 열로 놓은 행렬 $A$를 만들고 RREF를 구한다. 피벗이 모든 열에 있으면 일차독립(자유변수가 없어 $A\mathbf{c} = \mathbf{0}$이 자명해뿐)이고, 피벗이 모든 행에 있으면 공간 전체를 생성한다. 둘이 동시에 성립할 때가 기저이다. $\mathbb{R}^n$에서 $n$개의 벡터는 일차독립, 생성, 기저 셋 중 하나만 확인하면 나머지가 자동으로 성립한다. 반대로 $n$보다 많은 벡터는 항상 일차종속이고 $n$보다 적은 벡터는 $\mathbb{R}^n$을 생성할 수 없다. 기저가 중요한 이유는 모든 벡터가 기저의 선형결합으로 **유일하게** 표현되기 때문이다.
+일차독립과 생성, 기저, 차원을 계산으로 확인하는 방법은 모두 같은 틀이다. 벡터들을 열로 놓은 행렬 $A$를 만들고 RREF를 구한다. 피벗이 모든 열에 있으면 일차독립(자유변수가 없어 $A\mathbf{c} = \mathbf{0}$이 자명해뿐)이고, 피벗이 모든 행에 있으면 공간 전체를 생성한다. 둘이 동시에 성립할 때가 기저이다.
+
+$\mathbb{R}^n$에서 $n$개의 벡터는 일차독립, 생성, 기저 셋 중 하나만 확인하면 나머지가 자동으로 성립한다. 반대로 $n$보다 많은 벡터는 항상 일차종속이고 $n$보다 적은 벡터는 $\mathbb{R}^n$을 생성할 수 없다. 기저가 중요한 이유는 모든 벡터가 기저의 선형결합으로 **유일하게** 표현되기 때문이다.
 - **<mark>기저</mark>(Basis)와 차원(Dimension)**: 일차독립이면서 공간 $V$ 전체를 생성(span)하는 집합이 기저이며, 기저의 원소 개수가 **차원 $\dim(V)$**이다.
 - **행공간, 열공간, 영공간**: $m \times n$ 행렬 $A$의 계수(피벗 수)를 $r = \operatorname{rank}(A)$라 하면:
 
@@ -60,15 +62,64 @@ sources:
 
 ### 좌표벡터와 기저변환
 
-순서기저 $\mathcal{B} = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}$에 대해 $\mathbf{v} = c_1\mathbf{b}_1 + \dots + c_n\mathbf{b}_n$이면 $[\mathbf{v}]_{\mathcal{B}} = (c_1, \dots, c_n)^T$가 좌표벡터다. 기저 $\mathcal{B}$에서 기저 $\mathcal{C}$로의 **전이행렬(기저변환 행렬)** $P_{\mathcal{C} \leftarrow \mathcal{B}} = \begin{bmatrix} [\mathbf{b}_1]_{\mathcal{C}} & \cdots & [\mathbf{b}_n]_{\mathcal{C}} \end{bmatrix}$은 $[\mathbf{v}]_{\mathcal{C}} = P_{\mathcal{C} \leftarrow \mathcal{B}} [\mathbf{v}]_{\mathcal{B}}$를 만족한다.
+순서기저 $\mathcal{B} = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}$에 대해 $\mathbf{v} = c_1\mathbf{b}_1 + \dots + c_n\mathbf{b}_n$이면 $[\mathbf{v}]_{\mathcal{B}} = (c_1, \dots, c_n)^T$가 좌표벡터다.
 
-기저변환의 의미를 작은 예로 확인하자. $\mathbb{R}^2$의 기저 $\mathcal{B} = \{(1, 1)^T, (1, -1)^T\}$에서 $\mathbf{v} = (3, 1)^T$의 좌표를 구하려면 $c_1(1, 1) + c_2(1, -1) = (3, 1)$을 풀어 $c_1 + c_2 = 3$, $c_1 - c_2 = 1$에서 $c_1 = 2$, $c_2 = 1$이다. 따라서 $[\mathbf{v}]_{\mathcal{B}} = (2, 1)^T$이다. 표준기저에서 $\mathcal{B}$로 가는 변환행렬은 $P_{\mathcal{E} \leftarrow \mathcal{B}} = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$의 역행렬 $\dfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$이고, $\dfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$로 일치한다. 같은 벡터라도 어떤 기저를 쓰느냐에 따라 좌표가 달라진다는 점은 이후 고유벡터 기저로 행렬을 대각화하는 아이디어의 바탕이다.
+기저 $\mathcal{B}$에서 기저 $\mathcal{C}$로의 **전이행렬(기저변환 행렬)** $P_{\mathcal{C} \leftarrow \mathcal{B}} = \begin{bmatrix} [\mathbf{b}_1]_{\mathcal{C}} & \cdots & [\mathbf{b}_n]_{\mathcal{C}} \end{bmatrix}$은 $[\mathbf{v}]_{\mathcal{C}} = P_{\mathcal{C} \leftarrow \mathcal{B}} [\mathbf{v}]_{\mathcal{B}}$를 만족한다.
+
+기저변환의 의미를 작은 예로 확인하자.
+
+$\mathbb{R}^2$의 기저 $\mathcal{B} = \{(1, 1)^T, (1, -1)^T\}$에서 $\mathbf{v} = (3, 1)^T$의 좌표를 구하려면 $c_1(1, 1) + c_2(1, -1) = (3, 1)$을 풀어 $c_1 + c_2 = 3$, $c_1 - c_2 = 1$에서 $c_1 = 2$, $c_2 = 1$이다.
+
+따라서 $[\mathbf{v}]_{\mathcal{B}} = (2, 1)^T$이다.
+
+표준기저에서 $\mathcal{B}$로 가는 변환행렬은 $P_{\mathcal{E} \leftarrow \mathcal{B}} = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$의 역행렬 $\dfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$이고, $\dfrac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$로 일치한다.
+
+같은 벡터라도 어떤 기저를 쓰느냐에 따라 좌표가 달라진다는 점은 이후 고유벡터 기저로 행렬을 대각화하는 아이디어의 바탕이다.
 
 ### 내적공간, 그람-슈미트 정규직교화, 최소제곱법
 
 일차독립인 기저 $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$로부터 직교기저 $\{\mathbf{w}_1, \dots, \mathbf{w}_k\}$와 정규직교기저 $\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$를 차례로 구성하는 절차가 **<mark>그람-슈미트</mark>(Gram-Schmidt) 과정**이다.
 
-![벡터공간 기저·차원, 그람-슈미트(Gram-Schmidt) 직교 투영 과정 및 최소제곱법 정규방정식](../../../assets/chapters/linear-algebra/03-vector-spaces.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. 기저 b1 = (1, 0), b2 = (1, 1)로 (3, 2) 나타내기</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">점 (3, 2)는 b1 한 번과 b2 두 번을 더한 것</title>
+<desc id="v1-d">평면의 벡터 (3,2)는 b1=(1,0)을 1번, b2=(1,1)을 2번 더해 만든다. 두 기저 벡터는 일차독립이라 평면의 모든 점을 이런 식으로 유일하게 나타낸다.</desc>
+<line class="g-grid" x1="40" y1="216" x2="388" y2="216"/>
+<line class="g-grid" x1="40" y1="136" x2="388" y2="136"/>
+<line class="g-grid" x1="40" y1="56" x2="388" y2="56"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<polyline class="g-s1" points="40,216 139.4,216"/>
+<polyline class="g-s2" points="40,216 139.4,136"/>
+<polyline class="g-ref" points="40,216 139.4,216 238.9,136 338.3,56"/>
+<g class="g-mark"><circle cx="338.3" cy="56" r="9"/><text x="338.3" y="56">1</text></g>
+<text class="g-tick" x="34" y="220" text-anchor="end">0</text>
+<text class="g-tick" x="34" y="140" text-anchor="end">1</text>
+<text class="g-tick" x="34" y="60" text-anchor="end">2</text>
+<text class="g-tick" x="40" y="236" text-anchor="middle">0</text>
+<text class="g-tick" x="139.4" y="236" text-anchor="middle">1</text>
+<text class="g-tick" x="238.9" y="236" text-anchor="middle">2</text>
+<text class="g-tick" x="338.3" y="236" text-anchor="middle">3</text>
+<text class="g-label" x="46" y="10">y</text>
+<text class="g-label" x="388" y="254" text-anchor="end">x</text>
+</svg>
+<ul class="viz-legend">
+<li><i class=""></i>b1 = (1, 0)</li>
+<li><i class="s2"></i>b2 = (1, 1)</li>
+<li><i class="ref"></i>b1 + 2·b2</li>
+</ul>
+<ol class="viz-notes">
+<li><b>1</b><span>(3, 2) = 1·b1 + 2·b2. 계수 (1, 2)가 이 기저에서의 좌표다.</span></li>
+</ol>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>단계</th><th>위치</th></tr></thead><tbody><tr><th>b1 한 번</th><td>(1, 0)</td></tr><tr><th>b2 한 번 더</th><td>(2, 1)</td></tr><tr><th>b2 또 한 번</th><td>(3, 2)</td></tr></tbody></table>
+</details>
+
+<figcaption>기저는 일차독립이면서 공간을 생성하는 벡터들이고, 그 개수가 차원이다. 그람-슈미트는 기저를 정규직교 기저로 바꾸고, 최소제곱법은 투영으로 가장 가까운 해를 구한다.</figcaption>
+</figure>
 
 $$
 \begin{aligned}
@@ -80,7 +131,15 @@ $$
 
 해가 없는 과결정 연립방정식 $A\mathbf{x} = \mathbf{b}$에서 오차 노름 $\|A\mathbf{x} - \mathbf{b}\|_2$를 최소화하는 **<mark>최소제곱해</mark> $\hat{\mathbf{x}}$**는 $\mathbf{b}$를 열공간 $\operatorname{Col}(A)$에 정사영하는 조건 $A^T(A\hat{\mathbf{x}} - \mathbf{b}) = \mathbf{0}$, 즉 **정규방정식(Normal Equation)**을 풀어 구한다.
 
-정규방정식이 유도되는 이유는 기하로 읽으면 쉽다. $\mathbf{b}$에서 열공간 $\operatorname{Col}(A)$ 위의 가장 가까운 점 $A\hat{\mathbf{x}}$는 오차 $\mathbf{r} = \mathbf{b} - A\hat{\mathbf{x}}$가 열공간과 수직일 때이다. 수직이라는 것은 $A$의 모든 열과 내적이 $0$이라는 뜻이므로 $A^T\mathbf{r} = \mathbf{0}$이고, 이를 풀어 쓰면 $A^T A\hat{\mathbf{x}} = A^T\mathbf{b}$이다. $A$의 열이 일차독립이면 $A^T A$는 가역이어서 해가 유일하다. 직선 하나로의 정사영은 $\operatorname{proj}_{\mathbf{a}}\mathbf{b} = \dfrac{\mathbf{a} \cdot \mathbf{b}}{\mathbf{a} \cdot \mathbf{a}}\mathbf{a}$이다. 예를 들어 $\mathbf{b} = (2, 3)$을 $\mathbf{a} = (1, 1)$ 방향으로 정사영하면 $\dfrac{5}{2}(1, 1) = (2.5, 2.5)$이고 오차 $(-0.5, 0.5)$는 $\mathbf{a}$와 내적이 $0$이다. 그람-슈미트로 얻은 정규직교기저를 열로 하는 행렬을 $Q$라 하면 $A = QR$ (여기서 $R$은 상삼각)이고 이것이 QR 분해이다. 이때 $Q^T Q = I$여서 정규방정식이 $R\hat{\mathbf{x}} = Q^T\mathbf{b}$로 단순해져 수치적으로 안정적이다.
+정규방정식이 유도되는 이유는 기하로 읽으면 쉽다. $\mathbf{b}$에서 열공간 $\operatorname{Col}(A)$ 위의 가장 가까운 점 $A\hat{\mathbf{x}}$는 오차 $\mathbf{r} = \mathbf{b} - A\hat{\mathbf{x}}$가 열공간과 수직일 때이다.
+
+수직이라는 것은 $A$의 모든 열과 내적이 $0$이라는 뜻이므로 $A^T\mathbf{r} = \mathbf{0}$이고, 이를 풀어 쓰면 $A^T A\hat{\mathbf{x}} = A^T\mathbf{b}$이다. $A$의 열이 일차독립이면 $A^T A$는 가역이어서 해가 유일하다.
+
+직선 하나로의 정사영은 $\operatorname{proj}_{\mathbf{a}}\mathbf{b} = \dfrac{\mathbf{a} \cdot \mathbf{b}}{\mathbf{a} \cdot \mathbf{a}}\mathbf{a}$이다.
+
+예를 들어 $\mathbf{b} = (2, 3)$을 $\mathbf{a} = (1, 1)$ 방향으로 정사영하면 $\dfrac{5}{2}(1, 1) = (2.5, 2.5)$이고 오차 $(-0.5, 0.5)$는 $\mathbf{a}$와 내적이 $0$이다.
+
+그람-슈미트로 얻은 정규직교기저를 열로 하는 행렬을 $Q$라 하면 $A = QR$ (여기서 $R$은 상삼각)이고 이것이 QR 분해이다. 이때 $Q^T Q = I$여서 정규방정식이 $R\hat{\mathbf{x}} = Q^T\mathbf{b}$로 단순해져 수치적으로 안정적이다.
 
 $$
 A^T A \hat{\mathbf{x}} = A^T \mathbf{b}
@@ -161,11 +220,13 @@ $\mathbf{v}_1 = (1, 0, 1)^T$, $\mathbf{v}_2 = (1, 1, 0)^T$, $\mathbf{v}_3 = (0, 
 
 <aside class="supplement">
 
-**보충 설명.** 최소제곱해의 핵심 검산법은 잔차 $\mathbf{r} = \mathbf{b} - A\hat{\mathbf{x}}$가 $A$의 모든 열과 직교하는지($A^T \mathbf{r} = \mathbf{0}$) 확인하는 것이다. 위 예제에서 $(1,1,1)\cdot(-1,2,-1)/6 = 0$이고 $(0,1,2)\cdot(-1,2,-1)/6 = 0$으로 정확히 직교한다.
+보충 설명. 최소제곱해의 핵심 검산법은 잔차 $\mathbf{r} = \mathbf{b} - A\hat{\mathbf{x}}$가 $A$의 모든 열과 직교하는지($A^T \mathbf{r} = \mathbf{0}$) 확인하는 것이다. 위 예제에서 $(1,1,1)\cdot(-1,2,-1)/6 = 0$이고 $(0,1,2)\cdot(-1,2,-1)/6 = 0$으로 정확히 직교한다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **<mark>열공간</mark>의 기저를 RREF 열에서 고르는 실수**: 기본행연산은 행공간은 보존하지만 **열공간은 바꾼다**. 따라서 열공간의 기저는 RREF의 피벗 열 위치에 해당하는 **원래 행렬 $A$의 열들**을 가져와야 한다.
 - **부분공간 판별에서 $\mathbf{0}$ 누락**: $x + y = 1$ 같은 평면은 원점 $(0, 0)$을 지나지 않으므로 부분공간이 아니다. 먼저 영벡터 포함 여부부터 확인한다.
@@ -174,6 +235,8 @@ $\mathbf{v}_1 = (1, 0, 1)^T$, $\mathbf{v}_2 = (1, 1, 0)^T$, $\mathbf{v}_3 = (0, 
 - **열의 개수가 곧 차원이라는 오해**: $A$의 열이 $n$개라도 일차독립인 열의 개수(계수)가 열공간의 차원이다. 종속인 열은 기저에서 빼야 한다.
 - **직교와 <mark>정규직교</mark> 혼동**: 직교는 서로 수직이고 정규직교는 수직이면서 길이가 모두 $1$이다. 그람-슈미트의 $\mathbf{w}_j$는 직교만 되어 있고 정규화 단계를 거쳐야 $\mathbf{u}_j$가 된다.
 - **최소제곱에서 $A^T A$의 가역성 무시**: $A$의 열이 일차종속이면 $A^T A$가 가역이 아니라서 $\hat{\mathbf{x}}$가 유일하지 않다. 설계 행렬의 열 독립성을 먼저 확인한다.
+
+</div>
 
 <aside class="supplement">
 

@@ -42,17 +42,68 @@ $$
 \langle \mathbf{u}, \mathbf{v} \rangle = \sum_{j=1}^{n} u_j \overline{v_j} = \mathbf{v}^* \mathbf{u}
 $$
 
-여기서 $A^* = \overline{A}^T$(또는 $A^H$)는 행렬 $A$의 각 성분에 켤레를 취하고 전치한 **<mark>켤레전치</mark>(conjugate transpose)**다. 복소 내적은 켤레 대칭성 $\langle \mathbf{v}, \mathbf{u} \rangle = \overline{\langle \mathbf{u}, \mathbf{v} \rangle}$을 만족하며, 표준 복소 내적이 주어진 $\mathbb{C}^n$을 **유니터리 공간(Unitary space)**이라 한다.
+여기서 $A^* = \overline{A}^T$(또는 $A^H$)는 행렬 $A$의 각 성분에 켤레를 취하고 전치한 **<mark>켤레전치</mark>(conjugate transpose)**다.
+
+복소 내적은 켤레 대칭성 $\langle \mathbf{v}, \mathbf{u} \rangle = \overline{\langle \mathbf{u}, \mathbf{v} \rangle}$을 만족하며, 표준 복소 내적이 주어진 $\mathbb{C}^n$을 **유니터리 공간(Unitary space)**이라 한다.
 
 ### 에르미트 행렬과 유니터리 행렬
 
 실수 공간의 대칭행렬과 직교행렬을 복소 공간으로 확장한 개념이다.
 
-에르미트 행렬의 고윳값이 실수인 이유는 짧게 증명된다. $A\mathbf{v} = \lambda\mathbf{v}$ ($\mathbf{v} \ne \mathbf{0}$)의 양변에 왼쪽에서 $\mathbf{v}^*$를 곱하면 $\mathbf{v}^*A\mathbf{v} = \lambda\mathbf{v}^*\mathbf{v} = \lambda\lVert\mathbf{v}\rVert^2$이다. 한편 $(\mathbf{v}^*A\mathbf{v})^* = \mathbf{v}^*A^*\mathbf{v} = \mathbf{v}^*A\mathbf{v}$이므로 이 수는 자기 켤레와 같은 실수이다. $\lVert\mathbf{v}\rVert^2 > 0$이므로 $\lambda$도 실수이다. 유니터리 행렬에서는 $U\mathbf{v} = \lambda\mathbf{v}$일 때 $\lVert U\mathbf{v} \rVert = \lVert \mathbf{v} \rVert$이므로 $\lvert\lambda\rvert\lVert\mathbf{v}\rVert = \lVert\mathbf{v}\rVert$, 곧 $\lvert\lambda\rvert = 1$이다.
+에르미트 행렬의 고윳값이 실수인 이유는 짧게 증명된다.
 
-유니터리 행렬의 예로 $U = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}$를 보자. $U^* = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix}$이고 $U^*U = \dfrac{1}{2}\begin{pmatrix} 1 + (-i)(i) & i - i \\ -i + i & (-i)(i) + 1 \end{pmatrix} = \dfrac{1}{2}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = I$이다($(-i)(i) = -i^2 = 1$). 실수에서 직교행렬이 항상 유니터리이므로 회전 행렬 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$의 고윳값 $\pm i$도 $\lvert\lambda\rvert = 1$을 만족한다.
+$A\mathbf{v} = \lambda\mathbf{v}$ ($\mathbf{v} \ne \mathbf{0}$)의 양변에 왼쪽에서 $\mathbf{v}^*$를 곱하면 $\mathbf{v}^*A\mathbf{v} = \lambda\mathbf{v}^*\mathbf{v} = \lambda\lVert\mathbf{v}\rVert^2$이다.
 
-![실수 벡터공간 vs 복소 벡터공간(켤레 전치 A*, 에르미트, 유니터리 행렬) 및 조르당 표준형 비교](../../../assets/chapters/linear-algebra/06-complex-vector-spaces.svg)
+한편 $(\mathbf{v}^*A\mathbf{v})^* = \mathbf{v}^*A^*\mathbf{v} = \mathbf{v}^*A\mathbf{v}$이므로 이 수는 자기 켤레와 같은 실수이다. $\lVert\mathbf{v}\rVert^2 > 0$이므로 $\lambda$도 실수이다.
+
+유니터리 행렬에서는 $U\mathbf{v} = \lambda\mathbf{v}$일 때 $\lVert U\mathbf{v} \rVert = \lVert \mathbf{v} \rVert$이므로 $\lvert\lambda\rvert\lVert\mathbf{v}\rVert = \lVert\mathbf{v}\rVert$, 곧 $\lvert\lambda\rvert = 1$이다.
+
+유니터리 행렬의 예로 $U = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}$를 보자.
+
+$U^* = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix}$이고 $U^*U = \dfrac{1}{2}\begin{pmatrix} 1 + (-i)(i) & i - i \\ -i + i & (-i)(i) + 1 \end{pmatrix} = \dfrac{1}{2}\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = I$이다($(-i)(i) = -i^2 = 1$).
+
+실수에서 직교행렬이 항상 유니터리이므로 회전 행렬 $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$의 고윳값 $\pm i$도 $\lvert\lambda\rvert = 1$을 만족한다.
+
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. 복소수 평면의 z = 3 + 2i와 켤레</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">z = 3 + 2i는 위쪽 점이고 켤레는 아래쪽 점</title>
+<desc id="v1-d">복소수 3+2i는 실수축 3, 허수축 2인 점이다. 켤레 3−2i는 실수축을 기준으로 아래로 뒤집힌 점이다.</desc>
+<line class="g-grid" x1="40" y1="182.7" x2="388" y2="182.7"/>
+<line class="g-grid" x1="40" y1="116" x2="388" y2="116"/>
+<line class="g-grid" x1="40" y1="49.3" x2="388" y2="49.3"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<polyline class="g-s1" points="40,116 301,49.3"/>
+<polyline class="g-s2" points="40,116 301,182.7"/>
+<g class="g-mark"><circle cx="301" cy="49.3" r="9"/><text x="301" y="49.3">1</text><circle cx="301" cy="182.7" r="9"/><text x="301" y="182.7">2</text></g>
+<text class="g-tick" x="34" y="186.7" text-anchor="end">-2</text>
+<text class="g-tick" x="34" y="120" text-anchor="end">0</text>
+<text class="g-tick" x="34" y="53.3" text-anchor="end">2</text>
+<text class="g-tick" x="40" y="236" text-anchor="middle">0</text>
+<text class="g-tick" x="127" y="236" text-anchor="middle">1</text>
+<text class="g-tick" x="214" y="236" text-anchor="middle">2</text>
+<text class="g-tick" x="301" y="236" text-anchor="middle">3</text>
+<text class="g-tick" x="388" y="236" text-anchor="middle">4</text>
+<text class="g-label" x="46" y="10">허수부</text>
+<text class="g-label" x="388" y="254" text-anchor="end">실수부</text>
+</svg>
+<ul class="viz-legend">
+<li><i class=""></i>z = 3 + 2i</li>
+<li><i class="s2"></i>켤레 z̄ = 3 − 2i</li>
+</ul>
+<ol class="viz-notes">
+<li><b>1</b><span>z는 실수축 위로 2만큼 있다.</span></li>
+<li><b>2</b><span>켤레는 실수축을 거울로 뒤집은 점이다.</span></li>
+</ol>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>수</th><th>실수부</th><th>허수부</th></tr></thead><tbody><tr><th>z</th><td>3</td><td>2</td></tr><tr><th>켤레 z̄</th><td>3</td><td>−2</td></tr></tbody></table>
+</details>
+
+<figcaption>복소 공간에서는 전치 대신 켤레 전치(A*)를 쓴다. 복소 내적은 ⟨u, v⟩ = u*v이고, 에르미트 행렬은 A* = A, 유니터리 행렬은 A*A = I다.</figcaption>
+</figure>
 
 | 실수 공간 ($\mathbb{R}^n$) | 복소 공간 ($\mathbb{C}^n$) | 정의 | 고윳값 성질 |
 |---|---|---|---|
@@ -124,17 +175,21 @@ $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$의 조르당 표준형과 �
 
 1. 두 행렬 모두 특성방정식이 $(2 - \lambda)^3 = 0$이므로 $\lambda = 2$의 대수적 중복도는 $3$이다.
 2. 행렬 $A$: $A - 2I = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$의 계수가 1이므로 기하적 중복도 $= 3 - 1 = 2$.
-   - 따라서 조르당 블록이 **2개**이며 크기의 합이 3이 되어야 하므로 크기 $2$ 블록 1개 + 크기 $1$ 블록 1개다: $J_A = \operatorname{diag}(J_2(2), J_1(2)) = A$.
+   - 따라서 조르당 블록이 2개이며 크기의 합이 3이 되어야 하므로 크기 $2$ 블록 1개 + 크기 $1$ 블록 1개다: $J_A = \operatorname{diag}(J_2(2), J_1(2)) = A$.
 3. 행렬 $B$: $B - 2I$의 계수가 2이므로 기하적 중복도 $= 3 - 2 = 1$.
-   - 따라서 조르당 블록이 **1개**(크기 $3$)다: $J_B = J_3(2) = B$.
+   - 따라서 조르당 블록이 1개(크기 $3$)다: $J_B = J_3(2) = B$.
 
 <aside class="supplement">
 
-**보충 설명.** $4 \times 4$ 행렬에서 $\lambda$의 대수적 중복도가 4이고 기하적 중복도가 2이면 가능한 블록 분할이 $(3, 1)$과 $(2, 2)$ 두 가지다. 이때는 $(A - \lambda I)^2$의 영공간 차원을 추가로 구하면 $(2, 2)$에서는 $(A - \lambda I)^2 = 0$(영공간 차원 4)이지만 $(3, 1)$에서는 영공간 차원이 3이 되어 유일하게 구별된다.
+보충 설명. $4 \times 4$ 행렬에서 $\lambda$의 대수적 중복도가 4이고 기하적 중복도가 2이면 가능한 블록 분할이 $(3, 1)$과 $(2, 2)$ 두 가지다.
+
+이때는 $(A - \lambda I)^2$의 영공간 차원을 추가로 구하면 $(2, 2)$에서는 $(A - \lambda I)^2 = 0$(영공간 차원 4)이지만 $(3, 1)$에서는 영공간 차원이 3이 되어 유일하게 구별된다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **복소 내적에서 켤레 누락**: $\mathbf{u} = (i, 0)^T$에 켤레 없이 $\sum u_j^2$을 계산하면 $i^2 = -1 < 0$이 되어 노름이 허수가 된다. 반드시 $\langle \mathbf{u}, \mathbf{v} \rangle = \sum u_j \overline{v_j}$(또는 교재에 따라 $\sum \overline{u_j} v_j$)로 한쪽에 켤레를 취한다.
 - **에르미트 행렬의 대각성분**: $A^* = A$이면 주대각선 성분은 $\overline{a_{ii}} = a_{ii}$여야 하므로 **대각성분은 반드시 실수**다. 대각선에 허수가 있으면 에르미트 행렬이 아니다.
@@ -143,6 +198,8 @@ $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$의 조르당 표준형과 �
 - **복소 고유벡터의 정규화에서 절댓값 대신 제곱**: 노름 제곱은 각 성분의 $\lvert z \rvert^2 = a^2 + b^2$의 합이다. $z^2$을 쓰면 허수가 섞여 틀린다.
 - **정규행렬과 에르미트의 구분**: 모든 에르미트 행렬은 <mark>정규행렬</mark>이지만 역은 아니다. 유니터리 행렬도 정규행렬이지만 고윳값이 실수일 필요는 없다.
 - **일반화 고유벡터의 선택**: $(A - \lambda I)\mathbf{w} = \mathbf{v}$의 해는 $\mathbf{v}$의 배수만큼 자유로이 다를 수 있으나, 일반화 고유벡터가 $\mathbf{v}$와 일차독립이 되도록 골라야 $P$가 가역이 된다.
+
+</div>
 
 <aside class="supplement">
 

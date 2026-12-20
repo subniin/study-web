@@ -41,7 +41,13 @@ $$
 
 비자명해 $\mathbf{v} \neq \mathbf{0}$이 존재할 필요충분조건은 **<mark>특성방정식</mark>** $\det(A - \lambda I) = 0$이다. 핵심 검산 성질 두 가지는 항상 기억해 둔다.
 
-고윳값을 구하는 절차를 한 번 정리하면 다음과 같다. (1) $\det(A - \lambda I) = 0$을 $\lambda$에 대한 $n$차 방정식으로 쓴다. (2) 근 $\lambda_i$를 구하고 대각합, 행렬식으로 검산한다. (3) 각 $\lambda_i$에 대해 $(A - \lambda_i I)\mathbf{v} = \mathbf{0}$을 풀어 영공간의 기저를 구한다. 삼각행렬의 고윳값은 대각성분 그대로이다. 예를 들어 $\begin{pmatrix} 2 & 5 \\ 0 & 3 \end{pmatrix}$의 고윳값은 $2, 3$이다. 또한 **케일리-해밀턴 정리**에 따라 $A$는 자신의 특성방정식을 만족한다. 앞 예제의 $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$에서 $A^2 - 7A + 10I = \begin{pmatrix} 18 & 7 \\ 14 & 11 \end{pmatrix} - \begin{pmatrix} 28 & 7 \\ 14 & 21 \end{pmatrix} + \begin{pmatrix} 10 & 0 \\ 0 & 10 \end{pmatrix} = O$이다.
+고윳값을 구하는 절차를 한 번 정리하면 다음과 같다. (1) $\det(A - \lambda I) = 0$을 $\lambda$에 대한 $n$차 방정식으로 쓴다. (2) 근 $\lambda_i$를 구하고 대각합, 행렬식으로 검산한다.
+
+(3) 각 $\lambda_i$에 대해 $(A - \lambda_i I)\mathbf{v} = \mathbf{0}$을 풀어 영공간의 기저를 구한다. 삼각행렬의 고윳값은 대각성분 그대로이다. 예를 들어 $\begin{pmatrix} 2 & 5 \\ 0 & 3 \end{pmatrix}$의 고윳값은 $2, 3$이다.
+
+또한 **케일리-해밀턴 정리**에 따라 $A$는 자신의 특성방정식을 만족한다.
+
+앞 예제의 $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$에서 $A^2 - 7A + 10I = \begin{pmatrix} 18 & 7 \\ 14 & 11 \end{pmatrix} - \begin{pmatrix} 28 & 7 \\ 14 & 21 \end{pmatrix} + \begin{pmatrix} 10 & 0 \\ 0 & 10 \end{pmatrix} = O$이다.
 - 모든 고윳값의 **합** = 대각합 $\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}$.
 - 모든 고윳값의 **곱** = 행렬식 $\det(A)$.
 
@@ -52,7 +58,13 @@ $$
 - **충분조건**: $n$개의 고윳값이 모두 서로 다르면 항상 대각화 가능하다.
 - **응용**: $A = P D P^{-1}$이면 거듭제곱이 $A^k = P D^k P^{-1}$로 단순화되며, 대각행렬 $D^k$는 대각성분만 $k$제곱하면 된다. 연립미분방정식 $\mathbf{y}' = A\mathbf{y}$ 역시 $\mathbf{z} = P^{-1}\mathbf{y}$로 변수 변환하면 독립된 1차 방정식 $z_i' = \lambda_i z_i$로 분리된다.
 
-대각화가 거듭제곱을 쉽게 하는 이유는 $A^k = (PDP^{-1})(PDP^{-1})\cdots(PDP^{-1}) = PD^kP^{-1}$처럼 가운데의 $P^{-1}P$가 모두 $I$로 사라지기 때문이다. 이 원리가 장기 거동을 알려 준다. 예를 들어 두 지역 사이의 이동을 나타내는 열 합이 $1$인 행렬 $A = \begin{pmatrix} 0.9 & 0.5 \\ 0.1 & 0.5 \end{pmatrix}$를 보자. 대각합 $1.4$, 행렬식 $0.45 - 0.05 = 0.4$이므로 특성방정식 $\lambda^2 - 1.4\lambda + 0.4 = (\lambda - 1)(\lambda - 0.4) = 0$에서 고윳값은 $1$, $0.4$이다. $\lambda = 1$의 고유벡터는 $(5, 1)^T$, $\lambda = 0.4$는 $(1, -1)^T$이다. $A^k\mathbf{x}_0$에서 $0.4^k$ 성분은 빠르게 사라지고 $1^k$ 성분만 남아 상태가 $(5, 1)$ 방향, 비율 $5 : 1$ (곧 $\tfrac{5}{6}$, $\tfrac{1}{6}$)로 수렴한다. 이것이 정상상태이다.
+대각화가 거듭제곱을 쉽게 하는 이유는 $A^k = (PDP^{-1})(PDP^{-1})\cdots(PDP^{-1}) = PD^kP^{-1}$처럼 가운데의 $P^{-1}P$가 모두 $I$로 사라지기 때문이다. 이 원리가 장기 거동을 알려 준다.
+
+예를 들어 두 지역 사이의 이동을 나타내는 열 합이 $1$인 행렬 $A = \begin{pmatrix} 0.9 & 0.5 \\ 0.1 & 0.5 \end{pmatrix}$를 보자.
+
+대각합 $1.4$, 행렬식 $0.45 - 0.05 = 0.4$이므로 특성방정식 $\lambda^2 - 1.4\lambda + 0.4 = (\lambda - 1)(\lambda - 0.4) = 0$에서 고윳값은 $1$, $0.4$이다. $\lambda = 1$의 고유벡터는 $(5, 1)^T$, $\lambda = 0.4$는 $(1, -1)^T$이다.
+
+$A^k\mathbf{x}_0$에서 $0.4^k$ 성분은 빠르게 사라지고 $1^k$ 성분만 남아 상태가 $(5, 1)$ 방향, 비율 $5 : 1$ (곧 $\tfrac{5}{6}$, $\tfrac{1}{6}$)로 수렴한다. 이것이 정상상태이다.
 
 대각화 가능성 판정을 표로 정리하면 다음과 같다.
 
@@ -63,7 +75,44 @@ $$
 | $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ | $\lambda = 2$가 $2$ | $1$ ($A - 2I$의 계수 $1$) | 불가능 |
 | 실대칭행렬 | 항상 같음 | 항상 같음 | 항상 가능(직교) |
 
-![고유벡터 기하적 의미(Av = λv 방향 보존), 대각화 A = P D P^-1 및 대칭행렬 직교대각화](../../../assets/chapters/linear-algebra/05-eigenvalues-eigenvectors.svg)
+<figure class="viz" data-viz="graph">
+<p class="viz-title">그림. A = [[3, 1], [0, 2]]에서 고유벡터는 방향이 그대로</p>
+<div class="viz-stage viz-plot">
+<svg viewBox="0 0 400 256" role="img" aria-labelledby="v1-t" aria-describedby="v1-d" focusable="false">
+<title id="v1-t">v = (1, -1)은 A를 곱해도 같은 방향으로 2배가 된다</title>
+<desc id="v1-d">v=(1,-1)에 A를 곱하면 (2,-2)로, 같은 직선 위에서 길이만 2배가 된다. 그래서 v는 고윳값 2의 고유벡터다.</desc>
+<line class="g-grid" x1="40" y1="182.7" x2="388" y2="182.7"/>
+<line class="g-grid" x1="40" y1="99.3" x2="388" y2="99.3"/>
+<line class="g-grid" x1="40" y1="16" x2="388" y2="16"/>
+<polyline class="g-axis" points="40,16 40,216 388,216"/>
+<polyline class="g-s1" points="40,16 185,99.3"/>
+<polyline class="g-s2" points="40,16 330,182.7"/>
+<g class="g-mark"><circle cx="185" cy="99.3" r="9"/><text x="185" y="99.3">1</text><circle cx="330" cy="182.7" r="9"/><text x="330" y="182.7">2</text></g>
+<text class="g-tick" x="34" y="186.7" text-anchor="end">-2</text>
+<text class="g-tick" x="34" y="103.3" text-anchor="end">-1</text>
+<text class="g-tick" x="34" y="20" text-anchor="end">0</text>
+<text class="g-tick" x="40" y="236" text-anchor="middle">0</text>
+<text class="g-tick" x="185" y="236" text-anchor="middle">1</text>
+<text class="g-tick" x="330" y="236" text-anchor="middle">2</text>
+<text class="g-label" x="46" y="10">y</text>
+<text class="g-label" x="388" y="254" text-anchor="end">x</text>
+</svg>
+<ul class="viz-legend">
+<li><i class=""></i>v = (1, −1)</li>
+<li><i class="s2"></i>Av = (2, −2) = 2v</li>
+</ul>
+<ol class="viz-notes">
+<li><b>1</b><span>v에서 Av로 길이만 2배, 방향은 같다. λ = 2.</span></li>
+<li><b>2</b><span>다른 고윳값은 3이고 고유벡터는 (1, 0)이다.</span></li>
+</ol>
+</div>
+<details>
+<summary>그래프 값을 표로 보기</summary>
+<table><thead><tr><th>벡터</th><th>끝점</th></tr></thead><tbody><tr><th>v</th><td>(1, −1)</td></tr><tr><th>Av</th><td>(2, −2)</td></tr></tbody></table>
+</details>
+
+<figcaption>Av = λv. 특성방정식 det(A − λI) = 0의 근이 고윳값이다. 고유벡터가 충분하면 A = PDP⁻¹로 대각화한다.</figcaption>
+</figure>
 
 ### 실대칭행렬의 직교대각화 (<mark>스펙트럼 정리</mark>)
 
@@ -128,11 +177,13 @@ $A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$는 대각화 가능한가?
 
 <aside class="supplement">
 
-**보충 설명.** $3 \times 3$ 대칭행렬에서 2중근 고윳값이 나오면, 그 2차원 고유공간 안에서 구한 두 고유벡터가 서로 직교하지 않을 수 있다. 이때는 그 고유공간 내부에서 그람-슈미트 정규직교화를 한 번 적용한 뒤 $Q$의 열로 넣으면 완벽한 직교행렬 $Q$를 얻는다.
+보충 설명. $3 \times 3$ 대칭행렬에서 2중근 고윳값이 나오면, 그 2차원 고유공간 안에서 구한 두 고유벡터가 서로 직교하지 않을 수 있다. 이때는 그 고유공간 내부에서 그람-슈미트 정규직교화를 한 번 적용한 뒤 $Q$의 열로 넣으면 완벽한 직교행렬 $Q$를 얻는다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **고유벡터로 영벡터 $\mathbf{0}$을 허용하는 실수**: 정의상 고유벡터는 반드시 $\mathbf{v} \neq \mathbf{0}$이어야 한다(단, 고윳값 $\lambda = 0$은 허용되며 이는 $\det(A) = 0$과 동치다).
 - **$P$의 열 순서와 $D$의 대각성분 순서 불일치**: $P = [\mathbf{v}_1 \ \mathbf{v}_2]$로 두었으면 $D$의 $(1,1)$ 성분은 $\mathbf{v}_1$의 고윳값 $\lambda_1$, $(2,2)$ 성분은 $\mathbf{v}_2$의 고윳값 $\lambda_2$여야 한다.
@@ -141,6 +192,8 @@ $A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$는 대각화 가능한가?
 - **고윳값 개수의 착각**: $n \times n$ 행렬의 특성방정식은 $n$차이므로 중복을 포함해 근이 $n$개(복소수 포함)이다. 실수 근만 세면 개수가 모자랄 수 있다.
 - **고유벡터의 스칼라배 구분**: $(2, 1)^T$와 $(4, 2)^T$는 같은 고유공간에 속하는 같은 방향이다. 서로 다른 고유벡터로 세지 않는다.
 - **고윳값이 서로 다르면 직교라는 오해**: 서로 다른 고윳값의 고유벡터가 항상 직교하는 것은 대칭행렬일 때만이다. 일반 행렬에서는 일차독립일 뿐이다.
+
+</div>
 
 <aside class="supplement">
 
