@@ -56,11 +56,11 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>z</th><th>-3</th><th>-2</th><th>-1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>z</th><th>-3</th><th>-2</th><th>-1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
 <tr><th>N(0, 1)</th><td>0.004</td><td>0.054</td><td>0.242</td><td>0.399</td><td>0.242</td><td>0.054</td><td>0.004</td></tr>
 <tr><th>±1σ (68.3%)</th><td>-</td><td>-</td><td>0</td><td>0.2</td><td>0.24197072451914337</td><td>-</td><td>-</td></tr>
 <tr><th>±2σ (95.4%)</th><td>-</td><td>0</td><td>0.1</td><td>0.1</td><td>0.1</td><td>0.05399096651318806</td><td>-</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>표준화 Z = (X − μ)/σ로 어떤 정규분포든 표준정규로 바꿔 표를 쓴다. 평균 ±3σ 안에 99.7%가 든다.</figcaption>
 </figure>

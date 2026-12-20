@@ -71,23 +71,19 @@ Scikit-learn의 최대 강점은 선형 회귀, SVM, 의사결정나무, 랜덤 
 <p class="viz-title">그림. scikit-learn 표준 워크플로</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>분할</b><span>Train / Val / Test</span></li>
-<li><b>fit</b><span>훈련 데이터로 w, b 학습</span></li>
+<li><b>분할</b><span>3분할</span></li>
+<li><b>fit</b><span>w, b 학습</span></li>
 <li><b>predict</b><span>검증 데이터로 점검, 조정</span></li>
 <li><b>평가</b><span>Test는 마지막에 1회</span></li>
 </ol>
 </div>
-<figcaption>Test를 미리 보면 데이터 누수가 생겨 성능이 부풀려진다. 전처리도 Train에서만 fit한다.</figcaption>
+<figcaption>Test를 미리 보면 데이터 누수가 생겨 성능이 부풀려진다. 전처리도 Train에서만 fit한다. 3분할은 Train, Val, Test이고 fit은 훈련 데이터로 w, b를 배운다.</figcaption>
 </figure>
 
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 과소적합, 적절, 과적합</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>과소적합</h4><ul><li>훈련 오차와 검증 오차 모두 크다</li><li>모델이 너무 단순(편향 큼)</li></ul></div>
-<div class="viz-card"><h4>적절</h4><ul><li>두 오차가 낮고 서로 비슷하다</li></ul></div>
-<div class="viz-card"><h4>과적합</h4><ul><li>훈련 오차는 작은데 검증 오차가 크다</li><li>모델이 너무 복잡(분산 큼)</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">과소적합</th><th scope="col">적절</th><th scope="col">과적합</th></tr></thead><tbody><tr><td>훈련 오차와 검증 오차 모두 크다</td><td>두 오차가 낮고 서로 비슷하다</td><td>훈련 오차는 작은데 검증 오차가 크다</td></tr><tr><td>모델이 너무 단순(편향 큼)</td><td></td><td>모델이 너무 복잡(분산 큼)</td></tr></tbody></table></div>
 </div>
 <figcaption>훈련 오차와 검증 오차의 간격으로 상태를 읽는다.</figcaption>
 </figure>

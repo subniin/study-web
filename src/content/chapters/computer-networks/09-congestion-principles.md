@@ -91,10 +91,10 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>제공 부하 λin</th><th>0</th><th>0.25</th><th>R/4</th><th>0.75</th><th>R/2</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>제공 부하 λin</th><th>0</th><th>0.25</th><th>R/4</th><th>0.75</th><th>R/2</th></tr></thead><tbody>
 <tr><th>이상적 (R/2 한계)</th><td>0</td><td>0.3</td><td>0.5</td><td>0.8</td><td>1</td></tr>
 <tr><th>혼잡 붕괴</th><td>0</td><td>0.214</td><td>0.268</td><td>0.184</td><td>0.082</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>혼잡의 비용: 큐잉 지연의 급증, 버퍼 손실과 조기 재전송, 하류에서 버려진 패킷에 쓴 상류 전송 용량의 낭비.</figcaption>
 </figure>

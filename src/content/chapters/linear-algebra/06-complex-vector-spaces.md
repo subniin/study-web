@@ -99,7 +99,7 @@ $U^* = \dfrac{1}{\sqrt{2}}\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix}$이고 
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>수</th><th>실수부</th><th>허수부</th></tr></thead><tbody><tr><th>z</th><td>3</td><td>2</td></tr><tr><th>켤레 z̄</th><td>3</td><td>−2</td></tr></tbody></table>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>수</th><th>실수부</th><th>허수부</th></tr></thead><tbody><tr><th>z</th><td>3</td><td>2</td></tr><tr><th>켤레 z̄</th><td>3</td><td>−2</td></tr></tbody></table></div>
 </details>
 <figcaption>복소 공간에서는 전치 대신 켤레 전치(A*)를 쓴다. 복소 내적은 ⟨u, v⟩ = u*v이고, 에르미트 행렬은 A* = A, 유니터리 행렬은 A*A = I다.</figcaption>
 </figure>

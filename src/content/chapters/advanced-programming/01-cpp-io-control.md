@@ -26,12 +26,12 @@ C++은 자료형을 컴파일할 때 자동으로 가려 내는 <mark>스트림(
 <p class="viz-title">그림. C++ 입출력 스트림</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>cin</b><span>&gt;&gt; 로 추출, 공백과 개행으로 구분</span></li>
+<li><b>cin</b><span>&gt;&gt; 추출</span></li>
 <li><b>변수</b><span>프로그램이 처리</span></li>
-<li><b>cout</b><span>&lt;&lt; 로 삽입, 이어 쓰기 가능</span></li>
+<li><b>cout</b><span>&lt;&lt; 삽입</span></li>
 </ol>
 </div>
-<figcaption>입력이 끝날 때까지 읽는 관용구는 while (cin >> x)다. EOF에서 cin >> x는 false가 된다. C 문자열은 strcmp(a, b) == 0으로 비교한다(== 는 주소를 비교한다).</figcaption>
+<figcaption>입력이 끝날 때까지 읽는 관용구는 while (cin >> x)다. EOF에서 cin >> x는 false가 된다. C 문자열은 strcmp(a, b) == 0으로 비교한다(== 는 주소를 비교한다). cin은 공백과 개행으로 값을 나눠 읽고, cout은 &lt;&lt; 를 이어 써서 출력한다.</figcaption>
 </figure>
 
 ```cpp

@@ -45,10 +45,7 @@ OSPF는 링크 상태 방식의 IGP다. 모든 라우터가 링크 상태를 같
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. AS 안은 OSPF, AS 사이는 BGP</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>Intra-AS: OSPF</h4><ul><li>Link-State(Dijkstra)</li><li>목표는 성능, 최소 비용 경로</li><li>Backbone Area 0과 지역 Area</li><li>IP 위에서 직접 동작</li></ul></div>
-<div class="viz-card"><h4>Inter-AS: BGP</h4><ul><li>정책 기반 도달 가능성</li><li>eBGP는 AS 사이, iBGP는 AS 안</li><li>AS-PATH(루프 방지), NEXT-HOP</li><li>목표는 정책과 확장성</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">Intra-AS: OSPF</th><th scope="col">Inter-AS: BGP</th></tr></thead><tbody><tr><td>Link-State(Dijkstra)</td><td>정책 기반 도달 가능성</td></tr><tr><td>목표는 성능, 최소 비용 경로</td><td>eBGP는 AS 사이, iBGP는 AS 안</td></tr><tr><td>Backbone Area 0과 지역 Area</td><td>AS-PATH(루프 방지), NEXT-HOP</td></tr><tr><td>IP 위에서 직접 동작</td><td>목표는 정책과 확장성</td></tr></tbody></table></div>
 </div>
 <figcaption>한 AS 안에서는 성능을, AS 사이에서는 정책을 우선한다.</figcaption>
 </figure>

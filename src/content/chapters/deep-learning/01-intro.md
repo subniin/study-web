@@ -38,12 +38,12 @@ sources:
 <div class="viz-stage">
 <ol class="viz-flow">
 <li><b>순전파</b><span>ŷ = f(x; θ)</span></li>
-<li><b>손실</b><span>L(y, ŷ), MSE, CE</span></li>
+<li><b>손실</b><span>L(y, ŷ)</span></li>
 <li><b>기울기</b><span>∇θ L</span></li>
 <li><b>갱신</b><span>θ ← θ − η∇L</span></li>
 </ol>
 </div>
-<figcaption>이 네 단계를 데이터 묶음(배치)마다 반복한다. η는 학습률이다.</figcaption>
+<figcaption>이 네 단계를 데이터 묶음(배치)마다 반복한다. η는 학습률이다. 손실은 MSE나 CE를 쓴다.</figcaption>
 </figure>
 
 <p class="source">근거: dl-01, AI와 ML과 DL의 계층 및 머신러닝 정의 구간</p>

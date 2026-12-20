@@ -48,10 +48,7 @@ HTTP 메시지는 사람이 읽을 수 있는 텍스트다. 요청 메시지의 
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. HTTP 연결 방식</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>비지속 (HTTP/1.0)</h4><ul><li>객체마다 TCP 연결을 새로 수립</li><li>객체 1개: 2 RTT + 전송 시간</li><li>객체 N개(직렬): 2(N+1) RTT</li><li>연결 오버헤드가 큼</li></ul></div>
-<div class="viz-card"><h4>지속 (HTTP/1.1, 2)</h4><ul><li>한 TCP 연결을 재사용</li><li>연결 수립은 처음 1 RTT만</li><li>객체 N개: 1 RTT + N RTT</li><li>파이프라이닝 시 약 2 RTT</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">비지속 (HTTP/1.0)</th><th scope="col">지속 (HTTP/1.1, 2)</th></tr></thead><tbody><tr><td>객체마다 TCP 연결을 새로 수립</td><td>한 TCP 연결을 재사용</td></tr><tr><td>객체 1개: 2 RTT + 전송 시간</td><td>연결 수립은 처음 1 RTT만</td></tr><tr><td>객체 N개(직렬): 2(N+1) RTT</td><td>객체 N개: 1 RTT + N RTT</td></tr><tr><td>연결 오버헤드가 큼</td><td>파이프라이닝 시 약 2 RTT</td></tr></tbody></table></div>
 </div>
 <figcaption>지속 연결은 3-way handshake를 한 번만 치른다. HTTP는 상태가 없어서 쿠키로 상태를 보완한다.</figcaption>
 </figure>

@@ -27,13 +27,13 @@ sources:
 <p class="viz-title">그림. fact(3) 호출 스택 (위가 최신)</p>
 <div class="viz-stage">
 <ol class="viz-layers">
-<li><b>fact(1)</b><span>n=1, 기저 조건에서 1 반환</span></li>
-<li><b>fact(2)</b><span>n=2, fact(1)을 기다림</span></li>
-<li><b>fact(3)</b><span>n=3, fact(2)를 기다림</span></li>
+<li><b>fact(1)</b><span>n=1, 1 반환</span></li>
+<li><b>fact(2)</b><span>n=2, 대기</span></li>
+<li><b>fact(3)</b><span>n=3, 대기</span></li>
 <li><b>main</b><span>fact(3)을 호출</span></li>
 </ol>
 </div>
-<figcaption>호출마다 매개변수와 복귀 주소의 프레임이 쌓이고, 반환할 때 거꾸로 풀린다. 기저 조건이 없으면 무한 재귀로 스택 오버플로가 난다.</figcaption>
+<figcaption>호출마다 매개변수와 복귀 주소의 프레임이 쌓이고, 반환할 때 거꾸로 풀린다. 기저 조건이 없으면 무한 재귀로 스택 오버플로가 난다. fact(1)은 기저 조건에서 1을 돌려주고, fact(2)와 fact(3)은 아래 호출의 결과를 기다린다.</figcaption>
 </figure>
 
 1. 종료 조건: 더 이상 호출하지 않고 값을 돌려주는 가장 작은 경우.

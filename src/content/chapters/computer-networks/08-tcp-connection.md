@@ -76,7 +76,7 @@ rwnd가 0이면 송신자는 1바이트짜리 세그먼트를 보내 재개 시�
 <ol class="viz-steps">
 <li>
 <h4>연결 열기 (3-way)</h4>
-<ol class="viz-flow"><li><b>클라이언트</b><span>SYN, seq=x</span></li><li><b>서버</b><span>SYN+ACK, seq=y, ack=x+1</span></li><li><b>클라이언트</b><span>ACK, ack=y+1</span></li></ol>
+<ol class="viz-flow"><li><b>클라이언트</b><span>SYN, seq=x</span></li><li><b>서버 SYN+ACK</b><span>seq=y, ack=x+1</span></li><li><b>클라이언트</b><span>ACK, ack=y+1</span></li></ol>
 <p>세 번째 메시지로 연결이 성립한다. 이 메시지에는 데이터를 실을 수 있다.</p>
 </li>
 <li>

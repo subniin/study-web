@@ -33,7 +33,7 @@ $k$개($k \ge 3$) 독립 정규모집단(공통 모분산 $\sigma^2$ 가정)의 
 <figure class="viz" data-viz="table">
 <p class="viz-title">그림. 일원 분산분석표 (집단 k개, 전체 N개)</p>
 <div class="viz-stage">
-<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>요인</th><th>제곱합 SS</th><th>자유도 df</th><th>평균제곱 MS</th><th>F 비</th></tr></thead><tbody><tr><td>처리 (집단 간)</td><td>SSB</td><td>k − 1</td><td>SSB / (k−1)</td><td>MSB / MSE</td></tr><tr><td>오차 (집단 내)</td><td>SSW</td><td>N − k</td><td>SSW / (N−k)</td><td></td></tr><tr><td>전체</td><td>SST</td><td>N − 1</td><td></td><td></td></tr></tbody></table></div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>요인</th><th>제곱합 SS</th><th>자유도 df</th><th>평균제곱 MS</th><th>F 비</th></tr></thead><tbody><tr><td>처리 (집단 간)</td><td>SSB</td><td>k − 1</td><td>SSB / (k−1)</td><td>MSB / MSW</td></tr><tr><td>오차 (집단 내)</td><td>SSW</td><td>N − k</td><td>SSW / (N−k)</td><td></td></tr><tr><td>전체</td><td>SST</td><td>N − 1</td><td></td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>SST = SSB + SSW. F가 크면 집단 평균이 다르다고 본다. 귀무가설이 기각되면 어느 집단이 다른지 Tukey 같은 사후 다중비교로 찾는다.</figcaption>
 </figure>

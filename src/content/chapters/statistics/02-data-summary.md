@@ -41,13 +41,13 @@ sources:
 <p class="viz-title">그림. 측정 척도 네 단계 (위로 갈수록 정보가 많다)</p>
 <div class="viz-stage">
 <ol class="viz-layers">
-<li><b>비율 척도</b><span>절대 0점 있음, 배수 가능 (키, 소득)</span></li>
-<li><b>등간 척도</b><span>간격 의미 있음, 절대 0 없음 (온도)</span></li>
+<li><b>비율 척도</b><span>절대 0점 있음</span></li>
+<li><b>등간 척도</b><span>간격만 의미</span></li>
 <li><b>서열 척도</b><span>순서만 있음 (등급)</span></li>
 <li><b>명목 척도</b><span>구분만 있음 (혈액형)</span></li>
 </ol>
 </div>
-<figcaption>척도에 맞는 요약과 그래프를 고른다. 범주형은 막대, 수치형은 히스토그램과 상자그림이 맞다.</figcaption>
+<figcaption>척도에 맞는 요약과 그래프를 고른다. 범주형은 막대, 수치형은 히스토그램과 상자그림이 맞다. 비율 척도 예는 키, 소득이고 등간 척도 예는 온도다. 등간 척도는 절대 0이 없다.</figcaption>
 </figure>
 
 | 척도 | 분류 | 구분 | 순서 | 동일 간격(덧셈/뺄셈) | 절대영점(배수 비율) | 예시 |

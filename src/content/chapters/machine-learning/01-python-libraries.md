@@ -64,11 +64,7 @@ Python 기본 `list`는 각 원소가 메모리의 흩어진 곳에 놓인 객�
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 라이브러리의 역할</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>NumPy</h4><ul><li>배열 연산, 벡터화</li><li>브로드캐스팅</li></ul></div>
-<div class="viz-card"><h4>Pandas</h4><ul><li>표 형태 데이터</li><li>결측치, 그룹별 집계</li></ul></div>
-<div class="viz-card"><h4>Matplotlib</h4><ul><li>그래프로 시각화</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">NumPy</th><th scope="col">Pandas</th><th scope="col">Matplotlib</th></tr></thead><tbody><tr><td>배열 연산, 벡터화</td><td>표 형태 데이터</td><td>그래프로 시각화</td></tr><tr><td>브로드캐스팅</td><td>결측치, 그룹별 집계</td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>파이썬 루프 대신 벡터화된 배열 연산을 쓰면 훨씬 빠르다.</figcaption>
 </figure>

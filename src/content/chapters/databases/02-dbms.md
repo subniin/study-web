@@ -74,12 +74,12 @@ DBMS는 데이터베이스의 구조를 **외부(사용자 뷰) - 개념(전체 
 <p class="viz-title">그림. DBMS의 위치와 3대 기능</p>
 <div class="viz-stage">
 <ol class="viz-layers">
-<li><b>응용 프로그램</b><span>SQL 질의를 보낸다. 물리 저장은 몰라도 된다</span></li>
-<li><b>DBMS</b><span>DDL 구조 정의, DML 조작, DCL 보안과 동시성</span></li>
+<li><b>응용 프로그램</b><span>SQL 질의</span></li>
+<li><b>DBMS</b><span>DDL, DML, DCL</span></li>
 <li><b>물리 데이터베이스</b><span>인덱스, 페이지, 디스크</span></li>
 </ol>
 </div>
-<figcaption>정의(DDL)로 구조를 만들고, 조작(DML)으로 검색, 삽입, 수정, 삭제하며, 제어(DCL)로 보안과 동시성을 관리한다.</figcaption>
+<figcaption>정의(DDL)로 구조를 만들고, 조작(DML)으로 검색, 삽입, 수정, 삭제하며, 제어(DCL)로 보안과 동시성을 관리한다. 응용은 물리 저장을 몰라도 된다.</figcaption>
 </figure>
 
 | 변경 사례 | 바뀌는 스키마 | 같이 고치는 사상 | 그대로 유지되는 것 | 지켜진 독립성 |

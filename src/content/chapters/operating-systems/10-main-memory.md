@@ -70,11 +70,11 @@ Base+Limit 방식처럼 프로세스 하나를 물리 메모리의 **연속된 �
 <ol class="viz-flow">
 <li><b>논리 주소</b><span>VPN | 오프셋</span></li>
 <li><b>TLB 조회</b><span>hit면 PFN</span></li>
-<li><b>페이지 테이블</b><span>miss면 PTBR + VPN</span></li>
+<li><b>페이지 테이블</b><span>miss면 표 조회</span></li>
 <li><b>물리 주소</b><span>PFN | 오프셋</span></li>
 </ol>
 </div>
-<figcaption>TLB가 hit이면 페이지 테이블을 거치지 않아 빠르다. miss이면 PTE의 유효, 권한 비트를 검사하고 TLB를 갱신한다.</figcaption>
+<figcaption>TLB가 hit이면 페이지 테이블을 거치지 않아 빠르다. miss이면 PTE의 유효, 권한 비트를 검사하고 TLB를 갱신한다. miss이면 PTBR와 VPN으로 페이지 테이블 항목을 찾는다.</figcaption>
 </figure>
 
 $$

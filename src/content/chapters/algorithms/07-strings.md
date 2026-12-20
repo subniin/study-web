@@ -64,8 +64,7 @@ Rabin-Karp가 해시라는 확률적 지름길로 평균 $O(n + m)$을 달성했
 <figure class="viz" data-viz="cells">
 <p class="viz-title">그림. KMP 실패 함수 π (패턴 ABABC)</p>
 <div class="viz-stage">
-<div class="viz-cellrow"><span>패턴</span><ul class="viz-cells"><li>A</li><li>B</li><li>A</li><li>B</li><li>C</li></ul></div>
-<div class="viz-cellrow"><span>인덱스</span><ul class="viz-cells"><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li></ul></div>
+<div class="viz-cellrow"><span>패턴</span><ul class="viz-cells"><li>A<small>0</small></li><li>B<small>1</small></li><li>A<small>2</small></li><li>B<small>3</small></li><li>C<small>4</small></li></ul></div>
 <div class="viz-cellrow"><span>π</span><ul class="viz-cells"><li>0</li><li>0</li><li>1</li><li>2</li><li>0</li></ul></div>
 </div>
 <figcaption>π[i]는 앞 i+1글자에서 접두사와 접미사가 같은 가장 긴 길이다. 불일치가 j번째에서 나면 처음부터 다시 맞추지 않고 j ← π[j−1]로 옮겨 비교를 이어 간다. 시간은 O(n+m)이다.</figcaption>

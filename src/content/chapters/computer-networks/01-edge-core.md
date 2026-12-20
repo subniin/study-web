@@ -62,7 +62,7 @@ store-and-forward가 왜 지연을 키우는지 단계별로 보자. 패킷 하�
 <ol class="viz-layers">
 <li><b>엣지</b><span>호스트, 서버</span></li>
 <li><b>액세스 네트워크</b><span>가정, 기업, 모바일 접속</span></li>
-<li><b>코어</b><span>라우터가 이어 붙인 망의 망</span></li>
+<li><b>코어</b><span>라우터가 잇는 망</span></li>
 </ol>
 </div>
 <figcaption>엣지의 호스트는 액세스 네트워크를 거쳐 코어로 들어간다. 코어의 라우터는 패킷을 한 홉씩 저장 후 전달(store-and-forward)한다.</figcaption>

@@ -48,12 +48,7 @@ LSTM 비유로는 강의 노트가 좋다. 셀 상태 $\mathbf{c}$는 노트 필
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. LSTM의 셀 상태와 세 게이트</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>망각 게이트</h4><ul><li>이전 셀 상태를 얼마나 지울지</li></ul></div>
-<div class="viz-card"><h4>입력 게이트</h4><ul><li>새 정보를 얼마나 쓸지</li></ul></div>
-<div class="viz-card"><h4>출력 게이트</h4><ul><li>셀 상태를 얼마나 내보낼지</li></ul></div>
-<div class="viz-card"><h4>셀 상태</h4><ul><li>덧셈으로 갱신해 기울기가 먼 과거까지 흐른다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">망각 게이트</th><th scope="col">입력 게이트</th><th scope="col">출력 게이트</th><th scope="col">셀 상태</th></tr></thead><tbody><tr><td>이전 셀 상태를 얼마나 지울지</td><td>새 정보를 얼마나 쓸지</td><td>셀 상태를 얼마나 내보낼지</td><td>덧셈으로 갱신해 기울기가 먼 과거까지 흐른다</td></tr></tbody></table></div>
 </div>
 <figcaption>BPTT는 시간 축으로 (W_hh)ᵏ를 곱하므로 |W_hh| < 1이면 기울기 소실, > 1이면 폭발이 일어난다. LSTM은 이를 셀 상태의 덧셈 경로로 줄인다.</figcaption>
 </figure>

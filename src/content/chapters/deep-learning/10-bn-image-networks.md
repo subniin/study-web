@@ -58,12 +58,12 @@ ReLU는 음수를 잘라 분산을 절반으로 줄이므로 배율이 $D\sigma_
 <div class="viz-stage">
 <ol class="viz-flow">
 <li><b>통계</b><span>미니배치 μ, σ²</span></li>
-<li><b>표준화</b><span>(x − μ) / √(σ² + ε)</span></li>
+<li><b>표준화</b><span>(x − μ) / σ</span></li>
 <li><b>스케일, 이동</b><span>γ · x̂ + β</span></li>
 <li><b>출력</b><span>표현력 복원</span></li>
 </ol>
 </div>
-<figcaption>γ와 β는 학습되는 값이다. 학습 중에는 미니배치 통계를 쓰고, 추론 때는 학습 중 모은 이동 평균을 쓴다.</figcaption>
+<figcaption>γ와 β는 학습되는 값이다. 학습 중에는 미니배치 통계를 쓰고, 추론 때는 학습 중 모은 이동 평균을 쓴다. 분모에는 ε을 더해 √(σ² + ε)로 쓴다.</figcaption>
 </figure>
 
 $$

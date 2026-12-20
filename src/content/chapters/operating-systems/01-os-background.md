@@ -27,13 +27,13 @@ sources:
 <p class="viz-title">그림. 컴퓨터 시스템의 계층</p>
 <div class="viz-stage">
 <ol class="viz-layers">
-<li><b>사용자 응용 프로그램</b><span>사용자 모드, 브라우저, 컴파일러</span></li>
+<li><b>사용자 응용 프로그램</b><span>사용자 모드</span></li>
 <li><b>시스템 콜 인터페이스</b><span>trap으로 커널에 진입</span></li>
-<li><b>운영체제 커널</b><span>커널 모드, CPU, 메모리, I/O 관리</span></li>
-<li><b>하드웨어</b><span>CPU, RAM, 디스크, NIC</span></li>
+<li><b>운영체제 커널</b><span>커널 모드</span></li>
+<li><b>하드웨어</b><span>CPU, RAM</span></li>
 </ol>
 </div>
-<figcaption>운영체제는 자원 관리자이면서 하드웨어를 감춰 주는 가상 머신이다. 응용은 시스템 콜로만 커널 서비스를 부른다.</figcaption>
+<figcaption>운영체제는 자원 관리자이면서 하드웨어를 감춰 주는 가상 머신이다. 응용은 시스템 콜로만 커널 서비스를 부른다. 응용은 브라우저, 컴파일러 같은 프로그램이다. 커널은 CPU, 메모리, I/O를 관리하고 하드웨어에는 디스크, NIC도 있다.</figcaption>
 </figure>
 
 운영체제가 하드웨어를 통제하는 방식을 이해하려면 먼저 **폰 노이만(von Neumann) 구조**를 알아야 한다. 폰 노이만 구조에서는 프로그램의 기계어 명령어와 프로그램이 다루는 데이터가 **같은 주 메모리(DRAM)**에 나란히 저장된다. CPU는 세 종류의 시스템 버스를 통해 메모리 및 입출력 장치와 대화한다.

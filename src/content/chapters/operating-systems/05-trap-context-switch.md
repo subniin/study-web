@@ -42,10 +42,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 상태를 저장하는 두 층</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>1층: trap / interrupt</h4><ul><li>주체: CPU 하드웨어가 자동으로</li><li>저장 위치: 현재 프로세스의 커널 스택</li><li>저장 대상: 사용자 PC, SP, 플래그</li><li>프로세스는 바뀌지 않는다</li></ul></div>
-<div class="viz-card"><h4>2층: context switch</h4><ul><li>주체: 커널의 switch 루틴(소프트웨어)</li><li>저장 위치: 프로세스 구조체(PCB)</li><li>저장 대상: 커널 레지스터와 커널 SP</li><li>다른 프로세스로 바뀐다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">1층: trap / interrupt</th><th scope="col">2층: context switch</th></tr></thead><tbody><tr><td>주체: CPU 하드웨어가 자동으로</td><td>주체: 커널의 switch 루틴(소프트웨어)</td></tr><tr><td>저장 위치: 현재 프로세스의 커널 스택</td><td>저장 위치: 프로세스 구조체(PCB)</td></tr><tr><td>저장 대상: 사용자 PC, SP, 플래그</td><td>저장 대상: 커널 레지스터와 커널 SP</td></tr><tr><td>프로세스는 바뀌지 않는다</td><td>다른 프로세스로 바뀐다</td></tr></tbody></table></div>
 </div>
 <figcaption>타이머 인터럽트가 오면 먼저 1층이 사용자 상태를 저장하고, 스케줄러가 다른 프로세스를 고르면 2층이 커널 상태를 바꿔 끼운다.</figcaption>
 </figure>

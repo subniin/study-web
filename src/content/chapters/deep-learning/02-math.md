@@ -69,10 +69,10 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>x</th><th>-3</th><th>-2</th><th>0</th><th>2</th><th>3</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>x</th><th>-3</th><th>-2</th><th>0</th><th>2</th><th>3</th></tr></thead><tbody>
 <tr><th>f(x) = x²</th><td>9</td><td>4</td><td>0</td><td>4</td><td>9</td></tr>
 <tr><th>x=2의 접선 (기울기 4)</th><td>-</td><td>-</td><td>-</td><td>4</td><td>8</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>다변수 함수에서는 기울기가 벡터(∇f)이고, 등고선에 수직이며 가장 가파르게 오르는 방향을 가리킨다.</figcaption>
 </figure>

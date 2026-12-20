@@ -72,19 +72,19 @@ $3\times3$ 층 둘은 $5\times5$ 층 하나와 수용 영역이 같지만 파라
 <figure class="viz viz-volume" data-viz="volume" data-rx="-16" data-ry="-34">
 <p class="viz-title">그림. 필터 K개가 만드는 출력 볼륨</p>
 <div class="viz-stage">
-<div class="vol-scene" role="group" aria-label="3차원 그림. 입력 32×32×3, 필터 5×5×3, 출력 28×28×K. 끌어서 돌리거나 방향키를 누른다." aria-describedby="vol-desc">
+<div class="vol-scene" role="group" aria-label="3차원 그림. 입력 H×W×3, 필터 3×3×3, 출력 H′×W′×K. 끌어서 돌리거나 방향키를 누른다." aria-describedby="vol-desc">
 <div class="vol-world">
 <div class="vol-stack vol-in"><i class="pl"></i><i class="pl"></i><i class="pl"></i></div>
 <div class="vol-stack vol-f"><i class="pl"></i><i class="pl"></i><i class="pl"></i></div>
-<div class="vol-stack vol-out" style="--n:10"><i class="pl" style="--i:0"></i><i class="pl" style="--i:1"></i><i class="pl" style="--i:2"></i><i class="pl" style="--i:3"></i><i class="pl" style="--i:4"></i><i class="pl" style="--i:5"></i><i class="pl" style="--i:6"></i><i class="pl" style="--i:7"></i><i class="pl" style="--i:8"></i><i class="pl" style="--i:9"></i></div>
+<div class="vol-stack vol-out" style="--n:16"><i class="pl" style="--i:0"></i><i class="pl" style="--i:1"></i><i class="pl" style="--i:2"></i><i class="pl" style="--i:3"></i><i class="pl" style="--i:4"></i><i class="pl" style="--i:5"></i><i class="pl" style="--i:6"></i><i class="pl" style="--i:7"></i><i class="pl" style="--i:8"></i><i class="pl" style="--i:9"></i><i class="pl" style="--i:10"></i><i class="pl" style="--i:11"></i><i class="pl" style="--i:12"></i><i class="pl" style="--i:13"></i><i class="pl" style="--i:14"></i><i class="pl" style="--i:15"></i></div>
 </div>
 </div>
 <ul class="vol-labels">
-<li><b>입력</b><span>32×32×3</span></li>
-<li><b>필터 1개</b><span>5×5×3</span></li>
-<li><b>출력</b><span>28×28×<span data-k-label>10</span></span></li>
+<li><b>입력</b><span>H × W × 3</span></li>
+<li><b>필터 1개</b><span>3 × 3 × 3</span></li>
+<li><b>출력</b><span>H′ × W′ × <span data-k-label>16</span></span></li>
 </ul>
-<div class="viz-controls js-only"><label>필터 개수 K <input type="range" min="1" max="10" value="10"> <span data-k-label>10</span></label></div>
+<div class="viz-controls js-only"><label>필터 개수 K <input type="range" min="1" max="16" value="16"> <span data-k-label>16</span></label></div>
 <p class="vol-hint js-only">그림을 끌어서 돌려 본다. 방향키도 쓸 수 있다.</p>
 </div>
 <figcaption id="vol-desc">입력의 세 채널(빨강, 초록, 파랑 판)을 필터의 세 판이 한 번에 훑어 지도 한 장을 만든다. 필터가 K개면 지도 K장이 깊이 방향으로 쌓인다. 필터 깊이 3은 입력 깊이와 같아야 한다.</figcaption>

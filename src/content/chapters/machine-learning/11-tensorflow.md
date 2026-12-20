@@ -35,13 +35,13 @@ TensorFlow의 기본 데이터 단위는 GPU 가속을 지원하는 다차원 �
 <p class="viz-title">그림. GradientTape 학습 한 걸음</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>순전파 기록</b><span>with GradientTape()</span></li>
+<li><b>순전파 기록</b><span>Tape 기록</span></li>
 <li><b>손실</b><span>loss_fn(y, ŷ)</span></li>
 <li><b>기울기</b><span>tape.gradient</span></li>
-<li><b>갱신</b><span>optimizer.apply_gradients</span></li>
+<li><b>갱신</b><span>apply</span></li>
 </ol>
 </div>
-<figcaption>Tape가 순전파 연산을 기록해 두었다가 자동 미분으로 기울기를 계산한다.</figcaption>
+<figcaption>Tape가 순전파 연산을 기록해 두었다가 자동 미분으로 기울기를 계산한다. Tape 기록로 기록하고 apply로 갱신한다. Tape 기록로 기록하고 apply로 갱신한다. with GradientTape()로 기록하고 optimizer.apply_gradients로 갱신한다.</figcaption>
 </figure>
 
 ```python

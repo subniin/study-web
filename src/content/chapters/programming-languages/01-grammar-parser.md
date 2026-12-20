@@ -207,7 +207,7 @@ Expr term() {                          // <term> -> <factor> { (* | /) <factor> 
 "정수 변수 선언은 `int id;` 또는 초기식이 있는 `int id = <expr>;` 형태다."
 1. EBNF 작성:
    ```
-   <decl> → int ID [ = <expr> ] ;
+   <decl> -> int ID [ = <expr> ] ;
    ```
 2. 재귀 하강 파서 변환:
    ```java

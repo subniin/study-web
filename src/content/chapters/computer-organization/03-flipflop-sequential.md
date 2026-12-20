@@ -43,11 +43,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 플립플롭 세 가지의 동작</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>D</h4><ul><li>Q(t+1) = D</li><li>입력을 한 클록 늦춰 저장</li></ul></div>
-<div class="viz-card"><h4>JK</h4><ul><li>JK = 00: 유지</li><li>JK = 01: 리셋(0)</li><li>JK = 10: 셋(1)</li><li>JK = 11: 반전</li></ul></div>
-<div class="viz-card"><h4>T</h4><ul><li>Q(t+1) = T ⊕ Q(t)</li><li>T = 1이면 반전, 0이면 유지</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">D</th><th scope="col">JK</th><th scope="col">T</th></tr></thead><tbody><tr><td>Q(t+1) = D</td><td>JK = 00: 유지</td><td>Q(t+1) = T ⊕ Q(t)</td></tr><tr><td>입력을 한 클록 늦춰 저장</td><td>JK = 01: 리셋(0)</td><td>T = 1이면 반전, 0이면 유지</td></tr><tr><td></td><td>JK = 10: 셋(1)</td><td></td></tr><tr><td></td><td>JK = 11: 반전</td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>동기식 순차회로는 클록에 맞춰 현재 상태와 입력에서 다음 상태를 정한다. 상태 전이는 상태 다이어그램과 표로 설계한다.</figcaption>
 </figure>

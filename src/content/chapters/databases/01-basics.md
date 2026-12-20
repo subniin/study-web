@@ -80,10 +80,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 파일 시스템과 데이터베이스</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>파일 시스템</h4><ul><li>응용 프로그램마다 따로 파일을 관리</li><li>구조가 바뀌면 프로그램을 고쳐야 한다(데이터 종속)</li><li>부서별로 중복 저장해 불일치가 생긴다</li><li>동시 접근과 회복을 직접 처리해야 한다</li></ul></div>
-<div class="viz-card"><h4>데이터베이스</h4><ul><li>통합해 저장하고 여럿이 공유</li><li>구조가 바뀌어도 프로그램은 그대로(데이터 독립)</li><li>중복을 줄여 일관성과 무결성 유지</li><li>DBMS가 동시성 제어와 회복을 제공</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">파일 시스템</th><th scope="col">데이터베이스</th></tr></thead><tbody><tr><td>응용 프로그램마다 따로 파일을 관리</td><td>통합해 저장하고 여럿이 공유</td></tr><tr><td>구조가 바뀌면 프로그램을 고쳐야 한다(데이터 종속)</td><td>구조가 바뀌어도 프로그램은 그대로(데이터 독립)</td></tr><tr><td>부서별로 중복 저장해 불일치가 생긴다</td><td>중복을 줄여 일관성과 무결성 유지</td></tr><tr><td>동시 접근과 회복을 직접 처리해야 한다</td><td>DBMS가 동시성 제어와 회복을 제공</td></tr></tbody></table></div>
 </div>
 <figcaption>DBMS는 데이터를 응용 프로그램에서 떼어 내 한곳에서 관리한다.</figcaption>
 </figure>

@@ -85,12 +85,12 @@ $X = (A + B) \times (C + D)$ 같은 한 수식도 구성에 따라 명령어 수
 <div class="viz-stage">
 <ol class="viz-layers">
 <li><b>3-주소</b><span>ADD R1, R2, R3</span></li>
-<li><b>2-주소</b><span>ADD R1, R2 (R1 ← R1 + R2)</span></li>
-<li><b>1-주소</b><span>ADD X (AC ← AC + M[X])</span></li>
-<li><b>0-주소</b><span>PUSH A, PUSH B, ADD (스택 머신)</span></li>
+<li><b>2-주소</b><span>ADD R1, R2</span></li>
+<li><b>1-주소</b><span>ADD X</span></li>
+<li><b>0-주소</b><span>PUSH A, B, ADD</span></li>
 </ol>
 </div>
-<figcaption>주소 수가 적을수록 명령어는 짧아지지만 같은 일을 하는 데 명령어가 더 필요하다.</figcaption>
+<figcaption>주소 수가 적을수록 명령어는 짧아지지만 같은 일을 하는 데 명령어가 더 필요하다. 2-주소는 R1 ← R1 + R2, 1-주소는 AC ← AC + M[X]이고 0-주소는 스택 머신이다.</figcaption>
 </figure>
 
 - <mark>**즉시(Immediate)**</mark>: 피연산자 값 자체가 명령어 주소 필드에 들어 있다(메모리 참조 0회).

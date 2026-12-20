@@ -104,12 +104,12 @@ $$
 <p class="viz-title">그림. VAE의 구조</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>인코더</b><span>q(z|x) → μ, log σ²</span></li>
+<li><b>인코더</b><span>μ, log σ²</span></li>
 <li><b>재매개변수화</b><span>z = μ + σ ⊙ ε</span></li>
 <li><b>디코더</b><span>p(x|z) → x̂</span></li>
 </ol>
 </div>
-<figcaption>ε ~ N(0, I)를 밖에서 뽑아 두면 z가 μ와 σ의 함수가 되어 역전파가 이어진다. 목적 함수 ELBO = 복원 항 − KL 항이다.</figcaption>
+<figcaption>ε ~ N(0, I)를 밖에서 뽑아 두면 z가 μ와 σ의 함수가 되어 역전파가 이어진다. 목적 함수 ELBO = 복원 항 − KL 항이다. 인코더는 q(z|x)의 μ와 log σ²를 출력한다.</figcaption>
 </figure>
 
 $$

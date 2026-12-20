@@ -99,12 +99,12 @@ $x$ 값이 평균에서 먼 점은 회귀직선을 크게 움직이는 지렛대
 <p class="viz-title">그림. 변동의 분해: SST = SSR + SSE</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>SST</b><span>Σ(y − ȳ)², 자유도 n−1</span></li>
-<li><b>SSR</b><span>Σ(ŷ − ȳ)², 자유도 k</span></li>
-<li><b>SSE</b><span>Σ(y − ŷ)², 자유도 n−k−1</span></li>
+<li><b>SST</b><span>자유도 n−1</span></li>
+<li><b>SSR</b><span>자유도 k</span></li>
+<li><b>SSE</b><span>자유도 n−k−1</span></li>
 </ol>
 </div>
-<figcaption>SST는 전체 변동, SSR은 회귀로 설명한 변동, SSE는 설명하지 못한 잔차 변동이다. 결정계수 R² = SSR / SST다. 잔차 그림으로 가정을 진단한다.</figcaption>
+<figcaption>SST는 전체 변동, SSR은 회귀로 설명한 변동, SSE는 설명하지 못한 잔차 변동이다. 결정계수 R² = SSR / SST다. 잔차 그림으로 가정을 진단한다. SST = Σ(y − ȳ)², SSR = Σ(ŷ − ȳ)², SSE = Σ(y − ŷ)²이다.</figcaption>
 </figure>
 
 ### 중회귀분석 (Multiple Linear Regression)

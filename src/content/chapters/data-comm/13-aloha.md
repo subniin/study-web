@@ -97,10 +97,10 @@ ALOHA는 지상 무선 방송에서 시작했다. 순수 ALOHA는 보낼 데이�
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>부하 G</th><th>0.5</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>부하 G</th><th>0.5</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
 <tr><th>Slotted: S = G e^(−G)</th><td>0.303</td><td>0.368</td><td>0.271</td><td>0.149</td></tr>
 <tr><th>Pure: S = G e^(−2G)</th><td>0.184</td><td>0.135</td><td>0.037</td><td>0.007</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>부하를 무작정 올리면 충돌이 늘어 처리율이 오히려 떨어진다.</figcaption>
 </figure>

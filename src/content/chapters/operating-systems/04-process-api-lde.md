@@ -65,7 +65,7 @@ sources:
 </li>
 <li>
 <h4>시스템 콜</h4>
-<ol class="viz-flow"><li><b>trap</b><span>레지스터 저장, 커널 모드</span></li><li><b>커널</b><span>서비스 처리</span></li><li><b>return-from-trap</b><span>사용자 모드 복귀</span></li></ol>
+<ol class="viz-flow"><li><b>trap</b><span>레지스터 저장, 커널 모드</span></li><li><b>커널</b><span>서비스 처리</span></li><li><b>복귀</b><span>사용자 모드 복귀</span></li></ol>
 <p>권한이 필요한 일은 trap으로 커널에 맡기고 끝나면 돌아온다.</p>
 </li>
 <li>
@@ -75,7 +75,7 @@ sources:
 </li>
 </ol>
 </div>
-<figcaption>직접 실행은 성능을, trap과 타이머 인터럽트는 OS의 통제권을 지킨다.</figcaption>
+<figcaption>직접 실행은 성능을, trap과 타이머 인터럽트는 OS의 통제권을 지킨다. 복귀는 return-from-trap 명령으로 한다.</figcaption>
 </figure>
 
 #### 문제 1: 제한된 연산(Restricted Operations)은 어떻게 통제하는가?

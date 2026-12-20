@@ -118,9 +118,9 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>a = Tp / Tf</th><th>0</th><th>1</th><th>2</th><th>5</th><th>10</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>a = Tp / Tf</th><th>0</th><th>1</th><th>2</th><th>5</th><th>10</th></tr></thead><tbody>
 <tr><th>U = 1/(1+2a)</th><td>1</td><td>0.333</td><td>0.2</td><td>0.091</td><td>0.048</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>U = (1) / (1+2a). 링크가 길거나 빠를수록 a가 커져 정지 대기는 대역폭을 거의 쓰지 못한다.</figcaption>
 </figure>
@@ -141,13 +141,13 @@ $$
 
 프레임 표기는 (seq, ack, packet)이다. 두 쪽이 동시에 시작하면 전송 오류가 없어도 중복이 생기는 비효율이 있지만 정확성은 유지된다.
 
-효율을 올리려면 ACK를 기다리지 않고 $W$개를 연속으로 보내는 파이프라이닝이 필요하며 이것이 Go-Back-N과 Selective Repeat다(L12).
+효율을 올리려면 ACK를 기다리지 않고 $W$개를 연속으로 보내는 파이프라이닝이 필요하며 이것이 Go-Back-N과 Selective Repeat다(12장).
 
 <p class="source">근거: dc-11, Bidirectional Transmission, Sliding Window, One-bit Sliding Window 구간</p>
 
 <aside class="supplement">
 
-**보충 설명.** 정지 대기에서 순서 번호가 1비트면 충분한 이유는 송신기가 한 번에 프레임을 하나만 내보내서 "지금 것인가 이전 것인가"만 구별하면 되기 때문이다. 윈도우 크기가 커지면 필요한 번호 범위도 커진다. L12에서 이 관계를 유도한다.
+**보충 설명.** 정지 대기에서 순서 번호가 1비트면 충분한 이유는 송신기가 한 번에 프레임을 하나만 내보내서 "지금 것인가 이전 것인가"만 구별하면 되기 때문이다. 윈도우 크기가 커지면 필요한 번호 범위도 커진다. 12장에서 이 관계를 유도한다.
 
 </aside>
 

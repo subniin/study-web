@@ -53,10 +53,7 @@ int g()  { int x = 20; return f(); } // g가 지역 변수 x를 만든 뒤 f를 
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 정적 스코프와 동적 스코프</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>정적(Lexical)</h4><ul><li>함수가 정의된 위치로 변수를 찾는다</li><li>정적 링크를 따라 바깥 블록을 탐색</li><li>컴파일 시점에 바인딩 확정 가능</li><li>읽기 쉽고 예측 가능</li></ul></div>
-<div class="viz-card"><h4>동적</h4><ul><li>호출된 순서(호출 스택)로 변수를 찾는다</li><li>실행 시점에 결정</li><li>같은 함수도 호출자에 따라 다른 값을 본다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">정적(Lexical)</th><th scope="col">동적</th></tr></thead><tbody><tr><td>함수가 정의된 위치로 변수를 찾는다</td><td>호출된 순서(호출 스택)로 변수를 찾는다</td></tr><tr><td>정적 링크를 따라 바깥 블록을 탐색</td><td>실행 시점에 결정</td></tr><tr><td>컴파일 시점에 바인딩 확정 가능</td><td>같은 함수도 호출자에 따라 다른 값을 본다</td></tr><tr><td>읽기 쉽고 예측 가능</td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>대부분의 현대 언어는 정적 스코프를 쓴다.</figcaption>
 </figure>

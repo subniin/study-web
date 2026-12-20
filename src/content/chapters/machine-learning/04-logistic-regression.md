@@ -61,10 +61,10 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>z = wᵀx + b</th><th>-6</th><th>-2</th><th>0</th><th>2</th><th>6</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>z = wᵀx + b</th><th>-6</th><th>-2</th><th>0</th><th>2</th><th>6</th></tr></thead><tbody>
 <tr><th>σ(z)</th><td>0.002</td><td>0.119</td><td>0.5</td><td>0.881</td><td>0.998</td></tr>
 <tr><th>p = 0.5</th><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.5</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>선형 점수 z를 확률로 바꾼다. 손실은 이진 교차 엔트로피(BCE)이고, log(p/(1−p))는 로짓이다.</figcaption>
 </figure>

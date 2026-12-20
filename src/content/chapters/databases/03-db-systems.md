@@ -59,7 +59,7 @@ sources:
 <ol class="viz-layers">
 <li><b>외부 단계</b><span>사용자별 뷰, 여러 개</span></li>
 <li><b>외부/개념 사상</b><span>논리적 데이터 독립성</span></li>
-<li><b>개념 단계</b><span>조직 전체의 논리 구조, 1개</span></li>
+<li><b>개념 단계</b><span>조직 전체, 1개</span></li>
 <li><b>개념/내부 사상</b><span>물리적 데이터 독립성</span></li>
 <li><b>내부 단계</b><span>물리적 저장 구조</span></li>
 </ol>

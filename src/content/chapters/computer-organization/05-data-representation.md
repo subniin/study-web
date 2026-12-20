@@ -100,11 +100,11 @@ $$
 <div class="viz-stage">
 <ol class="viz-flow">
 <li><b>S</b><span>부호 1비트 (31)</span></li>
-<li><b>E</b><span>지수 8비트 (30~23), 편향 127</span></li>
+<li><b>E</b><span>8비트, 편향 127</span></li>
 <li><b>M</b><span>가수 23비트 (22~0)</span></li>
 </ol>
 </div>
-<figcaption>정규화한 값은 V = (−1)^S × 1.M × 2^(E−127)이다. 앞의 1은 저장하지 않는 숨은 비트다.</figcaption>
+<figcaption>정규화한 값은 V = (−1)^S × 1.M × 2^(E−127)이다. 앞의 1은 저장하지 않는 숨은 비트다. 지수는 30~23번 비트다.</figcaption>
 </figure>
 
 IEEE 754의 비트 필드 해석 규칙을 표로 정리하자.

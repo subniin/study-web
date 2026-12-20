@@ -77,11 +77,7 @@ $$d(\mathbf{x}, \mathbf{z}) = \left(\sum_{j=1}^N \lvert x_j - z_j \rvert^p\right
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 세 가지 분류기</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>Decision Tree</h4><ul><li>불순도 감소가 최대인 분할을 고른다</li><li>지니 = 1 − Σp², 순수할수록 0</li><li>스케일링이 필요 없고 해석이 쉽다</li><li>과적합은 가지치기, 랜덤 포레스트로</li></ul></div>
-<div class="viz-card"><h4>kNN</h4><ul><li>가까운 k개의 다수결</li><li>거리 기반이라 스케일링 필요</li><li>k가 작으면 과적합, 크면 과소적합</li></ul></div>
-<div class="viz-card"><h4>SVM</h4><ul><li>마진을 최대화하는 경계</li><li>서포트 벡터만 경계를 정한다</li><li>커널로 비선형 경계</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">Decision Tree</th><th scope="col">kNN</th><th scope="col">SVM</th></tr></thead><tbody><tr><td>불순도 감소가 최대인 분할을 고른다</td><td>가까운 k개의 다수결</td><td>마진을 최대화하는 경계</td></tr><tr><td>지니 = 1 − Σp², 순수할수록 0</td><td>거리 기반이라 스케일링 필요</td><td>서포트 벡터만 경계를 정한다</td></tr><tr><td>스케일링이 필요 없고 해석이 쉽다</td><td>k가 작으면 과적합, 크면 과소적합</td><td>커널로 비선형 경계</td></tr><tr><td>과적합은 가지치기, 랜덤 포레스트로</td><td></td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>선형 경계로 안 나뉘면 트리나 kNN, 커널 SVM이 후보다.</figcaption>
 </figure>

@@ -88,10 +88,7 @@ C++ 표준은 `nullptr`에 `delete`나 `delete[]`를 호출해도 아무 일도 
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 얕은 복사와 깊은 복사</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>얕은 복사 (기본 복사 생성자)</h4><ul><li>포인터 주소값만 복사</li><li>A와 B가 같은 힙 배열을 가리킨다</li><li>A를 고치면 B도 바뀐다</li><li>A와 B가 차례로 소멸하면 이중 해제(Double Free)</li></ul></div>
-<div class="viz-card"><h4>깊은 복사</h4><ul><li>새 힙 공간을 할당</li><li>내용을 복사해 넣는다</li><li>A와 B가 서로 독립</li><li>각자 한 번씩만 해제</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">얕은 복사 (기본 복사 생성자)</th><th scope="col">깊은 복사</th></tr></thead><tbody><tr><td>포인터 주소값만 복사</td><td>새 힙 공간을 할당</td></tr><tr><td>A와 B가 같은 힙 배열을 가리킨다</td><td>내용을 복사해 넣는다</td></tr><tr><td>A를 고치면 B도 바뀐다</td><td>A와 B가 서로 독립</td></tr><tr><td>A와 B가 차례로 소멸하면 이중 해제(Double Free)</td><td>각자 한 번씩만 해제</td></tr></tbody></table></div>
 </div>
 <figcaption>동적 메모리를 가진 클래스는 소멸자, 복사 생성자, 복사 대입 연산자를 함께 직접 정의한다(Rule of 3).</figcaption>
 </figure>

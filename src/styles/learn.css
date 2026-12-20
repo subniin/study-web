@@ -4,10 +4,10 @@
  * Rules for using these classes: docs/content-standard.md
  */
 
-/* Series colors: dataviz palette slots 1 and 2 (blue, orange), validated on light and dark surfaces. */
+/* Series colors: dataviz palette slots 1 and 2 (blue, orange), light --s2 darkened to #d9541a: 3.9:1 on the composited glass card, 3.6:1 on the page (recomputed). */
 :root {
   --s1: #257de0;
-  --s2: #f47230;
+  --s2: #d9541a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -870,4 +870,18 @@ h1 .chapter-no {
   stroke: var(--s2);
   stroke-width: 2.5;
   stroke-dasharray: 7 5;
+}
+
+/* Figure data tables: numbers never wrap */
+.viz details .viz-table th,
+.viz details .viz-table td {
+  white-space: nowrap;
+}
+
+/* Comparison tables: one column per concept */
+.viz-tables .viz-compare th,
+.viz-tables .viz-compare td {
+  min-width: 120px;
+  vertical-align: top;
+  text-align: left;
 }

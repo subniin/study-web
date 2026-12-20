@@ -63,12 +63,12 @@ $$
 <div class="viz-stage">
 <ol class="viz-flow">
 <li><b>분포 선택</b><span>정규, 베르누이, 범주</span></li>
-<li><b>모수화</b><span>μ=f(x), p=σ(f), softmax</span></li>
+<li><b>모수화</b><span>μ, p, softmax</span></li>
 <li><b>NLL 최소화</b><span>−log p(y|x)</span></li>
 <li><b>손실 함수</b><span>MSE, BCE, CE</span></li>
 </ol>
 </div>
-<figcaption>회귀는 정규분포라서 MSE, 이진 분류는 베르누이라서 BCE, 다중 분류는 범주분포라서 CE가 나온다.</figcaption>
+<figcaption>회귀는 정규분포라서 MSE, 이진 분류는 베르누이라서 BCE, 다중 분류는 범주분포라서 CE가 나온다. 회귀는 μ = f(x), 이진은 p = σ(f(x)), 다중은 softmax로 모수를 만든다.</figcaption>
 </figure>
 
 <p class="source">근거: dl-06, 최대 우도와 손실 함수 설계 순서 구간. dl-07, 복습 구간의 동전 예제 아이디어를 새 상황으로 바꿈</p>

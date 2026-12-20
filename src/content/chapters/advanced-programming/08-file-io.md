@@ -28,13 +28,13 @@ sources:
 <p class="viz-title">그림. 파일 스트림 사용 순서</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>열기</b><span>ifstream, ofstream</span></li>
+<li><b>열기</b><span>fstream</span></li>
 <li><b>확인</b><span>is_open()</span></li>
-<li><b>읽기, 쓰기</b><span>&gt;&gt;, getline, &lt;&lt;</span></li>
-<li><b>닫기</b><span>close(), 소멸 시 자동</span></li>
+<li><b>읽기, 쓰기</b><span>읽기, 쓰기</span></li>
+<li><b>닫기</b><span>close()</span></li>
 </ol>
 </div>
-<figcaption>열기에 실패하면 경로나 권한을 확인한다. 열기 성공 검사 없이 읽으면 아무것도 읽히지 않는다.</figcaption>
+<figcaption>열기에 실패하면 경로나 권한을 확인한다. 열기 성공 검사 없이 읽으면 아무것도 읽히지 않는다. 입출력은 ifstream과 ofstream으로 하고 읽기, 쓰기를 쓴다. 닫기는 소멸 시 자동으로도 된다. 입출력은 ifstream과 ofstream으로 하고 읽기, 쓰기를 쓴다. 닫기는 소멸 시 자동으로도 된다. 입출력은 ifstream과 ofstream으로 하고 &gt;&gt;, getline, &lt;&lt;를 쓴다. 닫기는 소멸 시 자동으로도 된다.</figcaption>
 </figure>
 
 세 가지 파일 스트림 클래스와 주요 열기 모드(`ios::openmode`)는 다음과 같다.

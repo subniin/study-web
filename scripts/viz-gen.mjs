@@ -22,10 +22,13 @@ export function layers({title, items, cap}) {
   const li = items.map(([a,b]) => `<li><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</li>`).join('\n');
   return fig('layers', title, `<div class="viz-stage">\n<ol class="viz-layers">\n${li}\n</ol>\n</div>`, cap);
 }
-// cmp: two or three cards. cards: [{h, items:[...]}]
+// cmp: comparison table, one column per card. cards: [{h, items:[...]}]. Cells are table cells (<= 40 chars each).
 export function cmp({title, cards, cap}) {
-  const c = cards.map(k => `<div class="viz-card${k.c?' '+k.c:''}"><h4>${esc(k.h)}</h4><ul>${k.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('\n');
-  return fig('cmp', title, `<div class="viz-stage">\n<div class="viz-cmp">\n${c}\n</div>\n</div>`, cap);
+  const rows = Math.max(...cards.map(k => k.items.length));
+  let t = '<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr>' + cards.map(k => `<th scope="col">${esc(k.h)}</th>`).join('') + '</tr></thead><tbody>';
+  for (let i = 0; i < rows; i++) t += '<tr>' + cards.map(k => `<td>${k.items[i] === undefined ? '' : esc(k.items[i])}</td>`).join('') + '</tr>';
+  t += '</tbody></table></div>';
+  return fig('cmp', title, `<div class="viz-stage">\n${t}\n</div>`, cap);
 }
 // steps: [{h, flow:[[a,b]...] | html, p}]
 export function steps({title, steps:st, cap}) {

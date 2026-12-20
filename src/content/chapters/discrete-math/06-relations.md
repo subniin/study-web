@@ -103,10 +103,7 @@ $12$의 약수 $\{1, 2, 3, 4, 6, 12\}$에 약수 관계를 주면 덮는 쌍은 
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 동치관계와 부분순서</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>동치관계</h4><ul><li>반사: 모든 a에 (a, a) ∈ R</li><li>대칭: (a, b)이면 (b, a)</li><li>추이: (a, b), (b, c)이면 (a, c)</li><li>예: mod n 합동, 동치류로 분할</li></ul></div>
-<div class="viz-card"><h4>부분순서</h4><ul><li>반사</li><li>반대칭: (a, b), (b, a)이면 a = b</li><li>추이</li><li>예: ≤, 포함 관계 ⊆</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">동치관계</th><th scope="col">부분순서</th></tr></thead><tbody><tr><td>반사: 모든 a에 (a, a) ∈ R</td><td>반사</td></tr><tr><td>대칭: (a, b)이면 (b, a)</td><td>반대칭: (a, b), (b, a)이면 a = b</td></tr><tr><td>추이: (a, b), (b, c)이면 (a, c)</td><td>추이</td></tr><tr><td>예: mod n 합동, 동치류로 분할</td><td>예: ≤, 포함 관계 ⊆</td></tr></tbody></table></div>
 </div>
 <figcaption>폐포는 어떤 성질이 모자란 관계에 쌍을 최소한으로 더해 그 성질을 갖게 한 것이다.</figcaption>
 </figure>

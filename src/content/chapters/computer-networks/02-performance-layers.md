@@ -86,9 +86,9 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>La/R</th><th>0</th><th>0.2</th><th>0.5</th><th>0.8</th><th>0.9</th><th>0.95</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>La/R</th><th>0</th><th>0.2</th><th>0.5</th><th>0.8</th><th>0.9</th><th>0.95</th></tr></thead><tbody>
 <tr><th>큐잉 지연</th><td>0</td><td>0.25</td><td>1</td><td>4</td><td>9</td><td>19</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>La/R ≈ 0은 거의 지연이 없고, La/R > 1이면 버퍼가 넘쳐 패킷을 버린다. 곡선은 모식도다.</figcaption>
 </figure>

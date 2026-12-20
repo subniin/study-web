@@ -30,12 +30,12 @@ C 언어에서는 같은 이름의 함수를 둘 이상 만들 수 없다. 그�
 <div class="viz-stage">
 <ol class="viz-layers">
 <li><b>1순위: 정확한 일치</b><span>타입과 개수가 완전히 같다</span></li>
-<li><b>2순위: 타입 승격</b><span>char → int, float → double</span></li>
-<li><b>3순위: 표준 변환</b><span>int ↔ double 등, 손실 가능</span></li>
+<li><b>2순위: 타입 승격</b><span>char → int</span></li>
+<li><b>3순위: 표준 변환</b><span>int ↔ double</span></li>
 <li><b>같은 순위 후보 2개 이상</b><span>모호성 오류, 컴파일 에러</span></li>
 </ol>
 </div>
-<figcaption>오버로딩은 매개변수의 타입이나 개수가 달라야 성립한다. 반환형만 다르면 안 된다.</figcaption>
+<figcaption>오버로딩은 매개변수의 타입이나 개수가 달라야 성립한다. 반환형만 다르면 안 된다. 타입 승격에는 float → double도 있다. 표준 변환은 값이 손실될 수 있다.</figcaption>
 </figure>
 
 ```cpp

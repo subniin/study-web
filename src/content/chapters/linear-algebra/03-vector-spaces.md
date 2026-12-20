@@ -115,7 +115,7 @@ $\mathbb{R}^2$의 기저 $\mathcal{B} = \{(1, 1)^T, (1, -1)^T\}$에서 $\mathbf{
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>단계</th><th>위치</th></tr></thead><tbody><tr><th>b1 한 번</th><td>(1, 0)</td></tr><tr><th>b2 한 번 더</th><td>(2, 1)</td></tr><tr><th>b2 또 한 번</th><td>(3, 2)</td></tr></tbody></table>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>단계</th><th>위치</th></tr></thead><tbody><tr><th>b1 한 번</th><td>(1, 0)</td></tr><tr><th>b2 한 번 더</th><td>(2, 1)</td></tr><tr><th>b2 또 한 번</th><td>(3, 2)</td></tr></tbody></table></div>
 </details>
 <figcaption>기저는 일차독립이면서 공간을 생성하는 벡터들이고, 그 개수가 차원이다. 그람-슈미트는 기저를 정규직교 기저로 바꾸고, 최소제곱법은 투영으로 가장 가까운 해를 구한다.</figcaption>
 </figure>

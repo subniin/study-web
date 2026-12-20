@@ -81,10 +81,10 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>모델 복잡도</th><th>낮음</th><th>2</th><th>4</th><th>6</th><th>8</th><th>높음</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>모델 복잡도</th><th>낮음</th><th>2</th><th>4</th><th>6</th><th>8</th><th>높음</th></tr></thead><tbody>
 <tr><th>훈련 오차</th><td>8.3</td><td>4.27</td><td>2.27</td><td>1.28</td><td>0.79</td><td>0.54</td></tr>
 <tr><th>검증 오차</th><td>8.3</td><td>4.35</td><td>2.59</td><td>2</td><td>2.07</td><td>2.54</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>훈련 오차만 보고 모델을 고르면 과적합을 못 본다. 그래서 검증 데이터를 따로 둔다.</figcaption>
 </figure>

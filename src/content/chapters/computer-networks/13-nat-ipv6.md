@@ -30,17 +30,17 @@ NAT 라우터는 내부 사설 주소 영역을 외부에는 하나의 공인 �
 <ol class="viz-steps">
 <li>
 <h4>나갈 때</h4>
-<ol class="viz-flow"><li><b>내부 10.0.0.1:3345</b></li><li><b>NAT</b><span>표에 기록</span></li><li><b>공인 138.76.29.7:5001</b></li></ol>
+<ol class="viz-flow"><li><b>내부</b><span>10.0.0.1:3345</span></li><li><b>NAT</b><span>표에 기록</span></li><li><b>공인</b><span>138.76.29.7</span></li></ol>
 <p>사설 주소와 포트를 공인 주소와 새 포트로 바꾸고, 바꾼 짝을 NAT 표에 적어 둔다.</p>
 </li>
 <li>
 <h4>돌아올 때</h4>
-<ol class="viz-flow"><li><b>공인 138.76.29.7:5001</b></li><li><b>NAT</b><span>표를 거꾸로 조회</span></li><li><b>내부 10.0.0.1:3345</b></li></ol>
+<ol class="viz-flow"><li><b>공인</b><span>138.76.29.7</span></li><li><b>NAT</b><span>표 조회</span></li><li><b>내부</b><span>10.0.0.1:3345</span></li></ol>
 <p>응답의 목적지를 표에서 찾아 원래 내부 주소로 되돌린다.</p>
 </li>
 </ol>
 </div>
-<figcaption>공인 IPv4 하나로 여러 기기를 쓴다. 3계층 장치가 4계층 포트를 고치는 계층 위반이어서 P2P가 어렵다. 사설 대역: 10/8, 172.16/12, 192.168/16.</figcaption>
+<figcaption>공인 IPv4 하나로 여러 기기를 쓴다. 3계층 장치가 4계층 포트를 고치는 계층 위반이어서 P2P가 어렵다. 사설 대역: 10/8, 172.16/12, 192.168/16. 예: 내부 10.0.0.1:3345는 공인 138.76.29.7:5001로 바뀐다.</figcaption>
 </figure>
 
 | 항목 | 나가는 패킷 | 들어오는 패킷 |

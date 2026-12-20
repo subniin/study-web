@@ -33,12 +33,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 증명 방법 네 가지</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>직접 증명</h4><ul><li>p를 참으로 가정하고 q를 이끈다</li></ul></div>
-<div class="viz-card"><h4>대우 증명</h4><ul><li>¬q를 가정해 ¬p를 보인다</li><li>p → q와 동치</li></ul></div>
-<div class="viz-card"><h4>귀류법</h4><ul><li>결론을 부정해 모순을 이끈다</li></ul></div>
-<div class="viz-card"><h4>수학적 귀납법</h4><ul><li>기저 사례를 보이고</li><li>n이 참이면 n+1도 참임을 보인다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">직접 증명</th><th scope="col">대우 증명</th><th scope="col">귀류법</th><th scope="col">수학적 귀납법</th></tr></thead><tbody><tr><td>p를 참으로 가정하고 q를 이끈다</td><td>¬q를 가정해 ¬p를 보인다</td><td>결론을 부정해 모순을 이끈다</td><td>기저 사례를 보이고</td></tr><tr><td></td><td>p → q와 동치</td><td></td><td>n이 참이면 n+1도 참임을 보인다</td></tr></tbody></table></div>
 </div>
 <figcaption>직접 증명이 막히면 대우나 귀류법을 시도한다. 자연수 전체에 대한 명제는 귀납법이 맞다.</figcaption>
 </figure>

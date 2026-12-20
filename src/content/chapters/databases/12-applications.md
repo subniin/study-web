@@ -45,11 +45,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 단편화와 데이터 웨어하우스</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>수평 단편화</h4><ul><li>행(투플)을 나눈다</li><li>조건 σ로 나누고 합집합 ∪로 복원</li></ul></div>
-<div class="viz-card"><h4>수직 단편화</h4><ul><li>열(속성)을 나눈다</li><li>기본키를 함께 두고 π로 나누며 조인 ⋈으로 복원</li></ul></div>
-<div class="viz-card"><h4>데이터 웨어하우스</h4><ul><li>주제 중심, 통합</li><li>읽기 중심으로 시간에 따른 변화를 쌓는다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">수평 단편화</th><th scope="col">수직 단편화</th><th scope="col">데이터 웨어하우스</th></tr></thead><tbody><tr><td>행(투플)을 나눈다</td><td>열(속성)을 나눈다</td><td>주제 중심, 통합</td></tr><tr><td>조건 σ로 나누고 합집합 ∪로 복원</td><td>기본키를 함께 두고 π로 나누며 조인 ⋈으로 복원</td><td>읽기 중심으로 시간에 따른 변화를 쌓는다</td></tr></tbody></table></div>
 </div>
 <figcaption>분산 DB는 사용자가 위치나 단편화를 몰라도 되게 투명성을 제공한다.</figcaption>
 </figure>

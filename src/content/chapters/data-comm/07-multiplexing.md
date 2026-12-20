@@ -60,6 +60,10 @@ sources:
 <text class="g-tick" x="290" y="152">주파수↑</text>
 </svg>
 </div>
+<details>
+<summary>그림 내용을 표로 보기</summary>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>방식</th><th>나누는 것</th><th>A, B, C가 쓰는 자리</th></tr></thead><tbody><tr><th>FDM</th><td>주파수</td><td>같은 시간에 서로 다른 주파수 띠</td></tr><tr><th>TDM</th><td>시간</td><td>같은 주파수에서 번갈아 가며 시간 조각</td></tr><tr><th>CDM</th><td>코드</td><td>같은 시간, 같은 주파수에 겹쳐 쓰고 코드로 분리</td></tr></tbody></table></div>
+</details>
 <figcaption>FDM은 주파수 띠를 나눠 동시에 쓴다. TDM은 시간 조각을 번갈아 쓴다. CDM은 같은 시간, 같은 주파수에 겹쳐 쓰고 직교 코드로 분리한다.</figcaption>
 </figure>
 

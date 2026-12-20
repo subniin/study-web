@@ -90,10 +90,10 @@ $A$는 최대 진폭(전압 단위, 신호가 싣는 에너지에 비례), $f$�
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>시간</th><th>0</th><th>π/4</th><th>π/2</th><th>3π/4</th><th>π</th><th>5π/4</th><th>3π/2</th><th>7π/4</th><th>2π</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>시간</th><th>0</th><th>π/4</th><th>π/2</th><th>3π/4</th><th>π</th><th>5π/4</th><th>3π/2</th><th>7π/4</th><th>2π</th></tr></thead><tbody>
 <tr><th>기본파 f</th><td>0</td><td>0.71</td><td>1</td><td>0.71</td><td>0</td><td>-0.7</td><td>-1</td><td>-0.71</td><td>0</td></tr>
 <tr><th>f + 3f + 5f</th><td>0</td><td>1.02</td><td>1.1</td><td>1.02</td><td>0</td><td>-1</td><td>-1.1</td><td>-1.02</td><td>0</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>고조파를 더할수록 모서리가 가파르다. 채널이 높은 고조파를 통과시키지 못하면(대역폭이 좁으면) 사각파가 둥글게 무뎌진다.</figcaption>
 </figure>

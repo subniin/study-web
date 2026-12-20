@@ -29,10 +29,7 @@ $224 \times 224 \times 3$ 크기 컬러 사진 1장을 일반 MLP에 넣으려�
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. CNN과 RNN/LSTM</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>CNN (이미지, 공간)</h4><ul><li>국소 필터를 밀며 가중치 공유</li><li>출력 크기 ⌊(N + 2P − K)/S⌋ + 1</li><li>Conv 파라미터 F × (K×K×C_in + 1)</li><li>풀링으로 공간을 줄인다</li></ul></div>
-<div class="viz-card"><h4>RNN/LSTM (시계열, 순서)</h4><ul><li>은닉 상태로 이전 문맥을 전달</li><li>시점마다 같은 가중치 공유</li><li>긴 의존성은 기울기 소실</li><li>LSTM의 게이트로 완화</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">CNN (이미지, 공간)</th><th scope="col">RNN/LSTM (시계열, 순서)</th></tr></thead><tbody><tr><td>국소 필터를 밀며 가중치 공유</td><td>은닉 상태로 이전 문맥을 전달</td></tr><tr><td>출력 크기 ⌊(N + 2P − K)/S⌋ + 1</td><td>시점마다 같은 가중치 공유</td></tr><tr><td>Conv 파라미터 F × (K×K×C_in + 1)</td><td>긴 의존성은 기울기 소실</td></tr><tr><td>풀링으로 공간을 줄인다</td><td>LSTM의 게이트로 완화</td></tr></tbody></table></div>
 </div>
 <figcaption>공간 패턴은 CNN, 순서 패턴은 RNN 계열이 맞다.</figcaption>
 </figure>

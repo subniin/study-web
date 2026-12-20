@@ -173,12 +173,12 @@ $
 <div class="viz-stage">
 <ol class="viz-flow">
 <li><b>입력</b><span>32×32×3</span></li>
-<li><b>Conv</b><span>5×5×3 필터 10개<br>28×28×10</span></li>
+<li><b>Conv</b><span>28×28×10</span></li>
 <li><b>ReLU</b><span>크기 그대로<br>28×28×10</span></li>
-<li><b>Pool</b><span>2×2, 보폭 2<br>14×14×10</span></li>
+<li><b>Pool</b><span>14×14×10</span></li>
 </ol>
 </div>
-<figcaption>Conv가 깊이를 필터 개수로 바꾸고, ReLU는 크기를 바꾸지 않으며, Pool은 가로세로만 절반으로 줄인다.</figcaption>
+<figcaption>Conv는 5×5×3 필터 10개로 깊이를 10으로 바꾸고, ReLU는 크기를 바꾸지 않으며, Pool은 2×2, 보폭 2로 가로세로만 절반으로 줄인다.</figcaption>
 </figure>
 
 <p class="source">근거: cg-03, 39-46쪽(Pooling Layer, Max/Average Pooling). cg-05, 1-2쪽(풀링 개념 및 계산 유형)</p>

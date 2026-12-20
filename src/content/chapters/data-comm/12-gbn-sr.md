@@ -23,7 +23,7 @@ sources:
 
 물 호스에 비유하면 호스(링크)를 가득 채우는 데 필요한 물의 양이 대역폭 지연 곱이고, 윈도우는 호스에 한 번에 넣을 수 있는 물의 양이다. 번호가 부족하면 윈도우를 키울 수 없으므로 번호 비트 수는 링크의 BDP로부터 정해진다.
 
-L11의 프로토콜은 모두 윈도우 크기 1이라 한 왕복에 프레임 하나만 보낸다. 슬라이딩 윈도우에서는 송신 윈도우가 "보냈지만 아직 ACK를 못 받은 프레임과 더 보내도 되는 프레임"의 번호 범위를, 수신 윈도우가 "받아도 되는 번호 범위"를 나타낸다. $W$개를 연달아 보내면 이용률은
+11장의 프로토콜은 모두 윈도우 크기 1이라 한 왕복에 프레임 하나만 보낸다. 슬라이딩 윈도우에서는 송신 윈도우가 "보냈지만 아직 ACK를 못 받은 프레임과 더 보내도 되는 프레임"의 번호 범위를, 수신 윈도우가 "받아도 되는 번호 범위"를 나타낸다. $W$개를 연달아 보내면 이용률은
 
 $$
 U = \min\!\left(1,\ \frac{W}{1+2a}\right), \qquad a = \frac{T_p}{T_f}
@@ -42,10 +42,7 @@ $$
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. Go-Back-N과 Selective Repeat</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>Go-Back-N</h4><ul><li>송신 윈도우 ≤ 2^m − 1</li><li>수신 윈도우 = 1</li><li>누적 ACK</li><li>손실 프레임부터 전부 재전송</li><li>수신 버퍼 필요 없음</li></ul></div>
-<div class="viz-card"><h4>Selective Repeat</h4><ul><li>송신 윈도우 ≤ 2^(m−1)</li><li>수신 윈도우 ≤ 2^(m−1)</li><li>개별 ACK</li><li>손실 프레임만 재전송</li><li>수신 버퍼 필요</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">Go-Back-N</th><th scope="col">Selective Repeat</th></tr></thead><tbody><tr><td>송신 윈도우 ≤ 2^m − 1</td><td>송신 윈도우 ≤ 2^(m−1)</td></tr><tr><td>수신 윈도우 = 1</td><td>수신 윈도우 ≤ 2^(m−1)</td></tr><tr><td>누적 ACK</td><td>개별 ACK</td></tr><tr><td>손실 프레임부터 전부 재전송</td><td>손실 프레임만 재전송</td></tr><tr><td>수신 버퍼 필요 없음</td><td>수신 버퍼 필요</td></tr></tbody></table></div>
 </div>
 <figcaption>GBN은 수신 쪽이 단순하고 재전송이 많다. SR은 재전송이 적고 수신 쪽 버퍼와 로직이 복잡하다. m은 순서 번호 비트 수다.</figcaption>
 </figure>

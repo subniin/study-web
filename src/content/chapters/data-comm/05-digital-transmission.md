@@ -97,7 +97,7 @@ AMI는 1이 번갈아 극성을 바꾸므로 같은 극성의 1이 연속으로 
 </div>
 <details>
 <summary>파형 규칙을 표로 보기</summary>
-<table><thead><tr><th>방식</th><th>1 비트</th><th>0 비트</th></tr></thead><tbody><tr><th>NRZ-L</th><td>-V 유지</td><td>+V 유지</td></tr><tr><th>Manchester</th><td>-V에서 +V</td><td>+V에서 -V</td></tr></tbody></table>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>방식</th><th>1 비트</th><th>0 비트</th></tr></thead><tbody><tr><th>NRZ-L</th><td>-V 유지</td><td>+V 유지</td></tr><tr><th>Manchester</th><td>-V에서 +V</td><td>+V에서 -V</td></tr></tbody></table></div>
 </details>
 <figcaption>NRZ-L은 같은 비트가 이어지면 전이가 없어 동기가 흐트러진다. Manchester는 비트마다 전이가 있어 동기를 얻지만 신호율이 2배다.</figcaption>
 </figure>

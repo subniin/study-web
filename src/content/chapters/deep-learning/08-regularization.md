@@ -65,10 +65,10 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>에폭</th><th>0</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>에폭</th><th>0</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr></thead><tbody>
 <tr><th>훈련 오차</th><td>2.1</td><td>1</td><td>0.5</td><td>0.28</td><td>0.18</td><td>0.14</td></tr>
 <tr><th>검증 오차</th><td>2.3</td><td>1.28</td><td>1.02</td><td>1.2</td><td>1.66</td><td>2.34</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>규제는 이 간격을 줄인다. L2(가중치 감쇠), L1, 드롭아웃, 조기 종료, 데이터 증강이 대표적이다. 편향과 분산 사이의 균형이 핵심이다.</figcaption>
 </figure>

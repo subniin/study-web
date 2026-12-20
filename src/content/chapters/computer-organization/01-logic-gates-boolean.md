@@ -63,12 +63,7 @@ NAND와 NOR가 범용인 이유는 이 게이트만으로 NOT, AND, OR를 만들
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 기본 게이트와 출력 규칙</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>AND (x·y)</h4><ul><li>둘 다 1일 때만 1</li></ul></div>
-<div class="viz-card"><h4>OR (x+y)</h4><ul><li>하나라도 1이면 1</li></ul></div>
-<div class="viz-card"><h4>XOR (x⊕y)</h4><ul><li>서로 다를 때 1</li><li>가산기의 핵심</li></ul></div>
-<div class="viz-card"><h4>NAND, NOR</h4><ul><li>각각 하나만으로 모든 회로를 만든다(범용 게이트)</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">AND (x·y)</th><th scope="col">OR (x+y)</th><th scope="col">XOR (x⊕y)</th><th scope="col">NAND, NOR</th></tr></thead><tbody><tr><td>둘 다 1일 때만 1</td><td>하나라도 1이면 1</td><td>서로 다를 때 1</td><td>각각 하나만으로 모든 회로를 만든다(범용 게이트)</td></tr><tr><td></td><td></td><td>가산기의 핵심</td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>NAND나 NOR 하나만 있으면 AND, OR, NOT을 모두 만들 수 있어 범용 게이트라 한다.</figcaption>
 </figure>

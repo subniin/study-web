@@ -39,14 +39,14 @@ SDN 컨트롤러는 아래로는 장비와 통신하는 계층, 가운데는 망
 <p class="viz-title">그림. SDN 아키텍처 (위에서 아래로)</p>
 <div class="viz-stage">
 <ol class="viz-layers">
-<li><b>제어 응용</b><span>라우팅, 방화벽, 로드밸런서</span></li>
+<li><b>제어 응용</b><span>라우팅, 방화벽</span></li>
 <li><b>Northbound API</b><span>REST 등, 추상화</span></li>
 <li><b>SDN 컨트롤러</b><span>네트워크 OS, 전역 상태</span></li>
-<li><b>Southbound API</b><span>OpenFlow, 플로 테이블 배포</span></li>
-<li><b>데이터 평면</b><span>스위치, Match + Action</span></li>
+<li><b>Southbound API</b><span>OpenFlow</span></li>
+<li><b>데이터 평면</b><span>Match + Action</span></li>
 </ol>
 </div>
-<figcaption>제어 평면을 컨트롤러로 모으고 스위치는 표대로 전달만 한다. ICMP는 IP 위에서 오류를 알리고 ping(Echo Type 8과 0)으로 도달성을 본다.</figcaption>
+<figcaption>제어 평면을 컨트롤러로 모으고 스위치는 표대로 전달만 한다. ICMP는 IP 위에서 오류를 알리고 ping(Echo Type 8과 0)으로 도달성을 본다. 제어 응용에는 로드밸런서도 있고, Southbound API는 OpenFlow로 플로 테이블을 배포한다.</figcaption>
 </figure>
 
 | 항목 | 라우터별 제어 평면 | SDN |

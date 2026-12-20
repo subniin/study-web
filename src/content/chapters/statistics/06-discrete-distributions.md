@@ -75,9 +75,9 @@ $n = 4$, $p = 0.5$의 분포를 쓰면 $P(X = 0, 1, 2, 3, 4) = \tfrac{1}{16}, \t
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>성공 횟수 k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>성공 횟수 k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
 <tr><th>B(10, 0.3)</th><td>0.028</td><td>0.121</td><td>0.233</td><td>0.267</td><td>0.2</td><td>0.103</td><td>0.037</td><td>0.009</td><td>0.001</td><td>0</td><td>0</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>E(X) = np = 3, Var(X) = np(1−p) = 2.1이다. 초기하분포는 비복원 추출, 포아송분포는 단위 시간의 드문 사건 수에 쓴다.</figcaption>
 </figure>

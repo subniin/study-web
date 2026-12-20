@@ -87,13 +87,13 @@ sources:
 <p class="viz-title">그림. 명령어 사이클</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>Fetch</b><span>AR←PC, IR←M[AR]</span></li>
-<li><b>Decode</b><span>D0~D7, I←IR(15)</span></li>
+<li><b>Fetch</b><span>AR←PC</span></li>
+<li><b>Decode</b><span>D0~D7</span></li>
 <li><b>Indirect</b><span>I=1이면 AR←M[AR]</span></li>
 <li><b>Execute</b><span>메모리, 레지스터, I/O</span></li>
 </ol>
 </div>
-<figcaption>이 순환이 타이밍 신호 T0~T5에 맞춰 반복된다. 핵심 레지스터는 PC, AR, IR, DR, AC, TR이다.</figcaption>
+<figcaption>이 순환이 타이밍 신호 T0~T5에 맞춰 반복된다. 핵심 레지스터는 PC, AR, IR, DR, AC, TR이다. Fetch는 AR←PC 다음 IR←M[AR]이고, Decode는 I←IR(15)도 한다.</figcaption>
 </figure>
 
 1. **Fetch (인출, $T_0, T_1$)**:

@@ -59,10 +59,7 @@ Scikit-learn의 **`make_pipeline(StandardScaler(), PCA(n_components=2), Logistic
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 앙상블의 두 방식</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>Bagging</h4><ul><li>부트스트랩 표본으로 독립적으로 학습</li><li>투표나 평균으로 합쳐 분산을 줄인다</li><li>예: 랜덤 포레스트</li></ul></div>
-<div class="viz-card"><h4>Boosting</h4><ul><li>앞 모델의 오류를 다음 모델이 보완</li><li>순차적으로 학습해 편향을 줄인다</li><li>예: AdaBoost, Gradient Boosting</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">Bagging</th><th scope="col">Boosting</th></tr></thead><tbody><tr><td>부트스트랩 표본으로 독립적으로 학습</td><td>앞 모델의 오류를 다음 모델이 보완</td></tr><tr><td>투표나 평균으로 합쳐 분산을 줄인다</td><td>순차적으로 학습해 편향을 줄인다</td></tr><tr><td>예: 랜덤 포레스트</td><td>예: AdaBoost, Gradient Boosting</td></tr></tbody></table></div>
 </div>
 <figcaption>배깅은 병렬로, 부스팅은 순서대로 모델을 쌓는다.</figcaption>
 </figure>

@@ -80,12 +80,12 @@ DASH는 영상을 몇 초 단위 조각(chunk)으로 나누어 여러 비트율�
 <ol class="viz-steps">
 <li>
 <h4>UDP: 연결 없음</h4>
-<ol class="viz-flow"><li><b>소켓 생성</b></li><li><b>sendto</b><span>패킷마다 목적지 IP:Port</span></li><li><b>recvfrom</b><span>보낸 쪽 주소도 받음</span></li></ol>
+<ol class="viz-flow"><li><b>소켓 생성</b></li><li><b>sendto</b><span>목적지 붙임</span></li><li><b>recvfrom</b><span>보낸 쪽 주소도 받음</span></li></ol>
 <p>연결 설정 없이 패킷마다 목적지를 붙여 보낸다.</p>
 </li>
 <li>
 <h4>TCP: 연결이 먼저</h4>
-<ol class="viz-flow"><li><b>서버 listen</b><span>환영 소켓</span></li><li><b>클라이언트 connect</b><span>3-way handshake</span></li><li><b>accept</b><span>연결 전용 새 소켓</span></li><li><b>send / recv</b><span>바이트 스트림</span></li></ol>
+<ol class="viz-flow"><li><b>서버 listen</b><span>환영 소켓</span></li><li><b>클라이언트 connect</b><span>3-way</span></li><li><b>accept</b><span>연결 전용 새 소켓</span></li><li><b>send / recv</b><span>바이트 스트림</span></li></ol>
 <p>환영 소켓이 요청을 받으면 클라이언트마다 새 연결 소켓을 만든다.</p>
 </li>
 </ol>

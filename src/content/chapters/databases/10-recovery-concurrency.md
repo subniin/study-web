@@ -50,11 +50,11 @@ sources:
 <ol class="viz-flow">
 <li><b>로그 먼저</b><span>변경 전에 로그를 쓴다</span></li>
 <li><b>장애</b><span>시스템이 멈춘다</span></li>
-<li><b>Redo</b><span>Commit한 것을 다시 적용</span></li>
-<li><b>Undo</b><span>Commit 못한 것을 취소</span></li>
+<li><b>Redo</b><span>Commit한 것</span></li>
+<li><b>Undo</b><span>Commit 못한 것</span></li>
 </ol>
 </div>
-<figcaption>ACID: 원자성, 일관성, 격리성, 지속성. 병행 제어는 직렬 가능성을 지키려고 2PL(잠금)을 쓴다.</figcaption>
+<figcaption>ACID: 원자성, 일관성, 격리성, 지속성. 병행 제어는 직렬 가능성을 지키려고 2PL(잠금)을 쓴다. Redo는 Commit한 변경을 다시 적용하고, Undo는 Commit 못한 변경을 취소한다.</figcaption>
 </figure>
 
 <p class="source">근거: db-11, 트랜잭션과 회복 구간</p>

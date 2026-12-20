@@ -43,12 +43,12 @@ sources:
 <div class="viz-stage">
 <ol class="viz-flow">
 <li><b>레지스터</b><span>A, B, C, D</span></li>
-<li><b>버스 MUX</b><span>4×1 MUX, 선택선 S1 S0</span></li>
+<li><b>버스 MUX</b><span>4×1 MUX</span></li>
 <li><b>ALU</b><span>산술, 논리, 시프트</span></li>
 <li><b>목적 레지스터</b><span>load 신호로 저장</span></li>
 </ol>
 </div>
-<figcaption>선택선이 한 번에 하나의 레지스터만 버스에 올린다. 전송은 R2 ← R1처럼 레지스터 전송 언어(RTL)로 쓴다.</figcaption>
+<figcaption>선택선이 한 번에 하나의 레지스터만 버스에 올린다. 전송은 R2 ← R1처럼 레지스터 전송 언어(RTL)로 쓴다. 선택선은 S1, S0이다.</figcaption>
 </figure>
 
 - `P: R2 <- R1`: 제어 함수 $P=1$일 때 다음 클록 엣지에서 `R1`의 내용을 `R2`로 복사한다.

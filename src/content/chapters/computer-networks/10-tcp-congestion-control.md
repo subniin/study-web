@@ -93,11 +93,11 @@ TCP는 망의 상태를 직접 볼 수 없고 라우터도 알려 주지 않는�
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>라운드</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>라운드</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr></thead><tbody>
 <tr><th>Reno</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>17</td><td>18</td><td>19</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>1</td><td>2</td><td>4</td><td>6</td><td>7</td><td>8</td></tr>
 <tr><th>Tahoe</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>17</td><td>18</td><td>19</td><td>1</td><td>2</td><td>4</td><td>8</td><td>9</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
 <tr><th>ssthresh</th><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td><td>9</td><td>9</td><td>9</td><td>9</td><td>9</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>1~5라운드는 slow start(2배), 6~8라운드는 선형이다. 손실이 나면 cwnd가 급락하고, 기준선 ssthresh도 함께 낮아진다.</figcaption>
 </figure>

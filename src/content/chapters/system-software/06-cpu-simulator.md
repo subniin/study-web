@@ -67,10 +67,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 0x12345678의 바이트 배치</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>Big-Endian</h4><ul><li>낮은 주소부터 12 34 56 78</li><li>SIC, 네트워크 바이트 순서</li></ul></div>
-<div class="viz-card"><h4>Little-Endian</h4><ul><li>낮은 주소부터 78 56 34 12</li><li>x86</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">Big-Endian</th><th scope="col">Little-Endian</th></tr></thead><tbody><tr><td>낮은 주소부터 12 34 56 78</td><td>낮은 주소부터 78 56 34 12</td></tr><tr><td>SIC, 네트워크 바이트 순서</td><td>x86</td></tr></tbody></table></div>
 </div>
 <figcaption>가장 높은 자리(MSB)를 낮은 주소에 두면 Big, 가장 낮은 자리를 먼저 두면 Little이다.</figcaption>
 </figure>

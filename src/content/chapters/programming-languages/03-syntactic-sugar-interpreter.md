@@ -33,12 +33,12 @@ sources:
 <ol class="viz-steps">
 <li>
 <h4>설탕 구문</h4>
-<ol class="viz-flow"><li><b>for (init; cond; step)</b><span>body</span></li></ol>
+<ol class="viz-flow"><li><b>for</b><span>init; 조건; step</span></li></ol>
 <p>읽기 편한 고수준 문법이다.</p>
 </li>
 <li>
 <h4>핵심 구문으로 변환</h4>
-<ol class="viz-flow"><li><b>init;</b></li><li><b>while (cond)</b><span>{ body; step; }</span></li></ol>
+<ol class="viz-flow"><li><b>init;</b></li><li><b>while (cond)</b><span>{ body; step }</span></li></ol>
 <p>핵심 언어에 없는 for를 while로 바꾼다(desugaring).</p>
 </li>
 <li>

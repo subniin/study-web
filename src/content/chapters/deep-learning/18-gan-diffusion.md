@@ -29,10 +29,7 @@ GAN은 밀도 $p(x)$를 명시적으로 모델링하지 않고 게임으로 접�
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. GAN과 확산 모델</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>GAN</h4><ul><li>생성자 G(z): 잡음으로 가짜를 만든다</li><li>판별자 D(x): 진짜(1)와 가짜(0)를 가른다</li><li>둘이 minimax 게임을 한다</li></ul></div>
-<div class="viz-card"><h4>확산 모델</h4><ul><li>순방향: 데이터에 노이즈를 조금씩 더한다</li><li>역방향: 노이즈를 지우는 법을 학습</li><li>순수 노이즈에서 시작해 이미지를 만든다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">GAN</th><th scope="col">확산 모델</th></tr></thead><tbody><tr><td>생성자 G(z): 잡음으로 가짜를 만든다</td><td>순방향: 데이터에 노이즈를 조금씩 더한다</td></tr><tr><td>판별자 D(x): 진짜(1)와 가짜(0)를 가른다</td><td>역방향: 노이즈를 지우는 법을 학습</td></tr><tr><td>둘이 minimax 게임을 한다</td><td>순수 노이즈에서 시작해 이미지를 만든다</td></tr></tbody></table></div>
 </div>
 <figcaption>GAN은 학습이 불안정할 수 있고, 확산 모델은 안정적이지만 생성에 여러 단계가 든다.</figcaption>
 </figure>

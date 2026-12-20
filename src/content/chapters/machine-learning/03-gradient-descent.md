@@ -58,10 +58,10 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>θ</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>θ</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody>
 <tr><th>J(θ)</th><td>10</td><td>5</td><td>2</td><td>1</td><td>2</td><td>5</td><td>10</td></tr>
 <tr><th>이동 경로</th><td>10</td><td>5.8</td><td>2.1</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>θ ← θ − η∇J. 학습률 η가 너무 작으면 느리고 너무 크면 최솟값을 넘나들며 발산한다. 규제는 L2(Ridge)와 L1(Lasso)이 있다.</figcaption>
 </figure>

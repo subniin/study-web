@@ -43,11 +43,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 세 가지 현대 모델</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>AutoEncoder</h4><ul><li>인코더가 z로 압축, 디코더가 복원</li><li>차원 축소, 잡음 제거, 이상 탐지</li></ul></div>
-<div class="viz-card"><h4>GAN</h4><ul><li>생성자와 판별자가 경쟁</li><li>진짜 같은 가짜를 만든다</li></ul></div>
-<div class="viz-card"><h4>Transformer / GPT</h4><ul><li>어텐션으로 모든 토큰을 연결</li><li>GPT는 다음 토큰을 예측하는 디코더</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">AutoEncoder</th><th scope="col">GAN</th><th scope="col">Transformer / GPT</th></tr></thead><tbody><tr><td>인코더가 z로 압축, 디코더가 복원</td><td>생성자와 판별자가 경쟁</td><td>어텐션으로 모든 토큰을 연결</td></tr><tr><td>차원 축소, 잡음 제거, 이상 탐지</td><td>진짜 같은 가짜를 만든다</td><td>GPT는 다음 토큰을 예측하는 디코더</td></tr></tbody></table></div>
 </div>
 <figcaption>t-SNE는 고차원 데이터를 2차원으로 펼쳐 시각화한다.</figcaption>
 </figure>

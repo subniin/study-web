@@ -101,7 +101,7 @@ MLFQ는 우선순위가 다른 여러 개의 큐를 층층이 쌓아 두고, 다
 </div>
 <details>
 <summary>실행 구간을 표로 보기</summary>
-<table><thead><tr><th>정책</th><th>평균 반환 시간</th></tr></thead><tbody><tr><th>FIFO</th><td>(6+9+10)/3 ≈ 8.3</td></tr><tr><th>SJF</th><td>(1+4+10)/3 = 5</td></tr><tr><th>RR (q=3)</th><td>(10+6+7)/3 ≈ 7.7</td></tr></tbody></table>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>정책</th><th>평균 반환 시간</th></tr></thead><tbody><tr><th>FIFO</th><td>(6+9+10)/3 ≈ 8.3</td></tr><tr><th>SJF</th><td>(1+4+10)/3 = 5</td></tr><tr><th>RR (q=3)</th><td>(10+6+7)/3 ≈ 7.7</td></tr></tbody></table></div>
 </details>
 <figcaption>P1(6), P2(3), P3(1)이 모두 시간 0에 도착한 경우다. SJF가 평균 반환 시간이 가장 짧고, RR은 응답 시간이 좋다. MLFQ는 이 정책들을 우선순위 큐로 묶는다.</figcaption>
 </figure>

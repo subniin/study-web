@@ -64,12 +64,12 @@ $T$가 작을수록 분포가 뾰족해져 탐욕 쪽에 가깝고, 클수록 �
 <div class="viz-stage">
 <ol class="viz-flow">
 <li><b>인코더</b><span>h₁ … h_S 생성</span></li>
-<li><b>어텐션</b><span>유사도 → softmax α</span></li>
+<li><b>어텐션</b><span>softmax α</span></li>
 <li><b>컨텍스트</b><span>Σ α·h</span></li>
 <li><b>디코더</b><span>다음 단어 생성</span></li>
 </ol>
 </div>
-<figcaption>디코더가 단어를 만들 때마다 현재 상태 s_t를 모든 h_i와 비교해, 중요한 입력 단어에 큰 가중치를 준다.</figcaption>
+<figcaption>디코더가 단어를 만들 때마다 현재 상태 s_t를 모든 h_i와 비교해, 중요한 입력 단어에 큰 가중치를 준다. 유사도를 softmax에 넣어 가중치 α를 얻는다.</figcaption>
 </figure>
 
 $$

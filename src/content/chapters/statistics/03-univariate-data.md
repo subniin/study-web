@@ -77,9 +77,9 @@ sources:
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>4</th><th>6</th><th>8</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>4</th><th>6</th><th>8</th></tr></thead><tbody>
 <tr><th>밀도 f(x) = x·e^(−x)</th><td>0</td><td>0.368</td><td>0.271</td><td>0.073</td><td>0.015</td><td>0.003</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>꼬리가 긴 쪽으로 평균이 끌려간다(양의 왜도). 그래서 치우친 자료는 평균보다 중앙값이 대표값으로 낫다.</figcaption>
 </figure>

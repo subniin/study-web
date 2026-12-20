@@ -43,10 +43,7 @@ UDP 소켓은 (목적지 IP, 목적지 포트) 두 값으로 식별한다. 출�
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 역다중화가 소켓을 찾는 키</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>UDP: 2-튜플</h4><ul><li>(목적지 IP, 목적지 포트)</li><li>출발지가 달라도 같은 소켓</li><li>출발지 포트는 반송 주소로 쓴다</li><li>소켓 1개로 여러 클라이언트 처리</li></ul></div>
-<div class="viz-card"><h4>TCP: 4-튜플</h4><ul><li>(출발 IP, 출발 포트, 목적 IP, 목적 포트)</li><li>출발지가 다르면 다른 소켓</li><li>연결마다 소켓이 따로 있다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">UDP: 2-튜플</th><th scope="col">TCP: 4-튜플</th></tr></thead><tbody><tr><td>(목적지 IP, 목적지 포트)</td><td>(출발 IP, 출발 포트, 목적 IP, 목적 포트)</td></tr><tr><td>출발지가 달라도 같은 소켓</td><td>출발지가 다르면 다른 소켓</td></tr><tr><td>출발지 포트는 반송 주소로 쓴다</td><td>연결마다 소켓이 따로 있다</td></tr><tr><td>소켓 1개로 여러 클라이언트 처리</td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>호스트 쪽 전송 계층은 세그먼트에 포트 번호를 붙여 보내고(다중화), 받을 때 그 번호로 소켓을 찾아 넘긴다(역다중화).</figcaption>
 </figure>

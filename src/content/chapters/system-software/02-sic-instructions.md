@@ -27,12 +27,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. SIC 명령어 분류</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>데이터 이동</h4><ul><li>LDA, STA (A와 메모리 워드)</li><li>LDX, STX, LDL, STL</li></ul></div>
-<div class="viz-card"><h4>산술</h4><ul><li>ADD, SUB, MUL, DIV</li><li>A와 메모리 워드 연산</li></ul></div>
-<div class="viz-card"><h4>문자</h4><ul><li>LDCH, STCH</li><li>바이트 하나 적재, 저장</li></ul></div>
-<div class="viz-card"><h4>비교와 분기</h4><ul><li>COMP, J, JEQ, JLT, JGT</li><li>JSUB, RSUB</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">데이터 이동</th><th scope="col">산술</th><th scope="col">문자</th><th scope="col">비교와 분기</th></tr></thead><tbody><tr><td>LDA, STA (A와 메모리 워드)</td><td>ADD, SUB, MUL, DIV</td><td>LDCH, STCH</td><td>COMP, J, JEQ, JLT, JGT</td></tr><tr><td>LDX, STX, LDL, STL</td><td>A와 메모리 워드 연산</td><td>바이트 하나 적재, 저장</td><td>JSUB, RSUB</td></tr></tbody></table></div>
 </div>
 <figcaption>모든 연산이 누산기 A 중심이다. 워드는 3바이트(24비트)다.</figcaption>
 </figure>

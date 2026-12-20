@@ -30,10 +30,7 @@ LS 방식에서는 모든 노드가 링크 상태 정보를 망 전체에 방송
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. Link-State와 Distance-Vector</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>Link-State (Dijkstra)</h4><ul><li>전역 토폴로지를 모두에게 방송</li><li>자기 기준 최단 경로 트리 계산</li><li>수렴이 빠르다</li><li>메시지 O(nE), 계산 O(n²)</li></ul></div>
-<div class="viz-card"><h4>Distance-Vector (Bellman-Ford)</h4><ul><li>이웃과 거리 벡터만 반복 교환</li><li>d_x(y) = min_v { c(x,v) + d_v(y) }</li><li>분산형, 구현이 단순</li><li>링크 비용이 오르면 수렴이 느리다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">Link-State (Dijkstra)</th><th scope="col">Distance-Vector (Bellman-Ford)</th></tr></thead><tbody><tr><td>전역 토폴로지를 모두에게 방송</td><td>이웃과 거리 벡터만 반복 교환</td></tr><tr><td>자기 기준 최단 경로 트리 계산</td><td>d_x(y) = min_v { c(x,v) + d_v(y) }</td></tr><tr><td>수렴이 빠르다</td><td>분산형, 구현이 단순</td></tr><tr><td>메시지 O(nE), 계산 O(n²)</td><td>링크 비용이 오르면 수렴이 느리다</td></tr></tbody></table></div>
 </div>
 <figcaption>DV의 무한 카운트 문제는 Poisoned Reverse로 완화한다.</figcaption>
 </figure>

@@ -85,10 +85,7 @@ $\mathbf{W}$와 $\mathbf{b}$를 같은 배수로 키우면 경계의 위치는 �
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. Multiclass SVM과 Softmax</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>Multiclass SVM (힌지 손실)</h4><ul><li>정답 점수가 오답보다 마진 Δ 이상 크면 손실 0</li><li>L_i = Σ max(0, s_j − s_y + Δ)</li><li>마진만 넘으면 더 안 따진다</li></ul></div>
-<div class="viz-card"><h4>Softmax (교차 엔트로피)</h4><ul><li>점수를 확률로 바꾼다</li><li>L_i = −log(e^(s_y) / Σ e^(s_j))</li><li>정답 확률을 1에 가깝게 계속 밀어붙인다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">Multiclass SVM (힌지 손실)</th><th scope="col">Softmax (교차 엔트로피)</th></tr></thead><tbody><tr><td>정답 점수가 오답보다 마진 Δ 이상 크면 손실 0</td><td>점수를 확률로 바꾼다</td></tr><tr><td>L_i = Σ max(0, s_j − s_y + Δ)</td><td>L_i = −log(e^(s_y) / Σ e^(s_j))</td></tr><tr><td>마진만 넘으면 더 안 따진다</td><td>정답 확률을 1에 가깝게 계속 밀어붙인다</td></tr></tbody></table></div>
 </div>
 <figcaption>둘 다 f = Wx + b 위에서 쓴다. 점수 s는 클래스별 선형 점수다.</figcaption>
 </figure>

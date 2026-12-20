@@ -39,10 +39,7 @@ $$
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 독립 표본과 대응 표본</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>독립 표본</h4><ul><li>서로 다른 두 집단의 평균을 비교</li><li>등분산이면 합동분산 s_p², 자유도 n₁ + n₂ − 2</li><li>등분산이 아니면 Welch 검정</li></ul></div>
-<div class="viz-card"><h4>대응 표본 (paired)</h4><ul><li>같은 대상의 전과 후를 비교</li><li>차이 d를 만들어 한 표본 t검정</li><li>자유도 n − 1</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">독립 표본</th><th scope="col">대응 표본 (paired)</th></tr></thead><tbody><tr><td>서로 다른 두 집단의 평균을 비교</td><td>같은 대상의 전과 후를 비교</td></tr><tr><td>등분산이면 합동분산 s_p², 자유도 n₁ + n₂ − 2</td><td>차이 d를 만들어 한 표본 t검정</td></tr><tr><td>등분산이 아니면 Welch 검정</td><td>자유도 n − 1</td></tr></tbody></table></div>
 </div>
 <figcaption>짝이 있으면 대응 표본, 없으면 독립 표본으로 고른다. 대응으로 풀면 개인차가 사라져 검정력이 높다.</figcaption>
 </figure>

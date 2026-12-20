@@ -67,12 +67,12 @@ Box<string> b("hi");    // 클래스 템플릿은 자료형을 명시 (C++17부�
 <p class="viz-title">그림. STL의 세 축</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>Container</b><span>vector, list, map, set</span></li>
-<li><b>Iterator</b><span>[first, last) 순회</span></li>
-<li><b>Algorithm</b><span>sort, find, ...</span></li>
+<li><b>Container</b><span>vector, list</span></li>
+<li><b>Iterator</b><span>순회</span></li>
+<li><b>Algorithm</b><span>sort, find</span></li>
 </ol>
 </div>
-<figcaption>template <typename T>로 만든 제네릭 코드를 컴파일할 때 타입별로 만든다. 반복자가 컨테이너와 알고리즘을 이어 준다. end()는 마지막 원소 다음을 가리키는 반열린 구간이다.</figcaption>
+<figcaption>template <typename T>로 만든 제네릭 코드를 컴파일할 때 타입별로 만든다. 반복자가 컨테이너와 알고리즘을 이어 준다. end()는 마지막 원소 다음을 가리키는 반열린 구간이다. 컨테이너에는 map, set도 있다. 반복자는 [first, last) 구간을 순회한다.</figcaption>
 </figure>
 
 실전에서 가장 자주 쓰는 컨테이너의 내부 구조와 시간 복잡도를 비교하면 다음과 같다.

@@ -108,7 +108,7 @@ $A^k\mathbf{x}_0$에서 $0.4^k$ 성분은 빠르게 사라지고 $1^k$ 성분만
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>벡터</th><th>끝점</th></tr></thead><tbody><tr><th>v</th><td>(1, −1)</td></tr><tr><th>Av</th><td>(2, −2)</td></tr></tbody></table>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>벡터</th><th>끝점</th></tr></thead><tbody><tr><th>v</th><td>(1, −1)</td></tr><tr><th>Av</th><td>(2, −2)</td></tr></tbody></table></div>
 </details>
 <figcaption>Av = λv. 특성방정식 det(A − λI) = 0의 근이 고윳값이다. 고유벡터가 충분하면 A = PDP⁻¹로 대각화한다.</figcaption>
 </figure>

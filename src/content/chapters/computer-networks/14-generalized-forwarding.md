@@ -46,12 +46,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 하나의 표로 여러 장비의 일을 한다</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>라우터</h4><ul><li>목적지 IP로 매칭</li></ul></div>
-<div class="viz-card"><h4>스위치</h4><ul><li>목적지 MAC으로 매칭</li></ul></div>
-<div class="viz-card"><h4>방화벽</h4><ul><li>IP와 포트로 매칭해 차단</li></ul></div>
-<div class="viz-card"><h4>NAT</h4><ul><li>IP와 포트를 고쳐 쓴다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">라우터</th><th scope="col">스위치</th><th scope="col">방화벽</th><th scope="col">NAT</th></tr></thead><tbody><tr><td>목적지 IP로 매칭</td><td>목적지 MAC으로 매칭</td><td>IP와 포트로 매칭해 차단</td><td>IP와 포트를 고쳐 쓴다</td></tr></tbody></table></div>
 </div>
 <figcaption>매칭하는 필드와 동작만 바꾸면 같은 구조가 장비 기능이 된다.</figcaption>
 </figure>

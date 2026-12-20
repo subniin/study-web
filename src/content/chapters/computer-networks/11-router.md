@@ -49,10 +49,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 데이터 평면과 제어 평면</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>데이터 평면</h4><ul><li>포워딩, ns 단위</li><li>하드웨어로 로컬 전달</li><li>가장 긴 접두어 일치(LPM)</li></ul></div>
-<div class="viz-card"><h4>제어 평면</h4><ul><li>라우팅, ms~초 단위</li><li>전체 경로 계산</li><li>포워딩 테이블을 채운다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">데이터 평면</th><th scope="col">제어 평면</th></tr></thead><tbody><tr><td>포워딩, ns 단위</td><td>라우팅, ms~초 단위</td></tr><tr><td>하드웨어로 로컬 전달</td><td>전체 경로 계산</td></tr><tr><td>가장 긴 접두어 일치(LPM)</td><td>포워딩 테이블을 채운다</td></tr></tbody></table></div>
 </div>
 <figcaption>제어 평면이 계산한 결과가 포워딩 테이블이 되고, 데이터 평면이 그 표대로 패킷을 보낸다.</figcaption>
 </figure>

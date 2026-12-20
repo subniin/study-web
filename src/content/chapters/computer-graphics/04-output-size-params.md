@@ -23,23 +23,23 @@ sources:
 패딩 없이 합성곱을 반복하면 층을 지날수록 특징 지도의 크기가 빠르게 줄어들고, 이미지 가장자리 픽셀은 중앙 픽셀보다 훨씬 적게 참조된다. <mark>**제로 패딩(zero padding)**</mark>은 입력 테두리에 0을 $P$줄 덧붙여 <mark>출력 크기</mark>를 유지하고 가장자리 정보 손실을 막는다.
 
 <figure class="viz" data-viz="steps">
-<p class="viz-title">그림. CNN 출력 크기와 파라미터 수 (입력 32×32×3, 필터 5×5, 10개)</p>
+<p class="viz-title">그림. CNN 출력 크기와 파라미터 수 (입력 32×32×3, 필터 5×5, 필터 10개)</p>
 <div class="viz-stage">
 <ol class="viz-steps">
 <li>
 <h4>출력 크기</h4>
-<ol class="viz-flow"><li><b>O</b><span>⌊(W − K + 2P) / S⌋ + 1</span></li></ol>
-<p>W는 입력, K는 커널, P는 패딩, S는 스트라이드다.</p>
+<ol class="viz-flow"><li><b>W, F</b><span>입력, 필터</span></li><li><b>P, S</b><span>패딩, 보폭</span></li></ol>
+<p>출력 크기는 ⌊(W − F + 2P) / S⌋ + 1이다.</p>
 </li>
 <li>
 <h4>값 넣기</h4>
-<ol class="viz-flow"><li><b>(32 − 5 + 0) / 1 + 1</b><span>= 28</span></li></ol>
-<p>패딩 0, 스트라이드 1이면 28이다. Same 패딩(S=1)은 P = (K−1)/2다.</p>
+<ol class="viz-flow"><li><b>W = 32, F = 5</b><span>P = 0, S = 1</span></li><li><b>출력</b><span>28</span></li></ol>
+<p>(32 − 5 + 0) / 1 + 1 = 28이다. S = 1에서 크기를 유지하는 Same 패딩은 P = (F − 1) / 2다.</p>
 </li>
 <li>
 <h4>파라미터 수</h4>
-<ol class="viz-flow"><li><b>F × (K·K·C_in + 1)</b><span>10 × (75 + 1) = 760</span></li></ol>
-<p>필터마다 가중치 75개와 편향 1개가 있다. 입력 크기와는 무관하다.</p>
+<ol class="viz-flow"><li><b>필터 1개</b><span>75 + 1</span></li><li><b>필터 10개</b><span>760</span></li></ol>
+<p>파라미터 수는 (F · F · C_in + 1) · C_out = (5 · 5 · 3 + 1) · 10 = 760이다. 필터마다 가중치 75개와 편향 1개가 있고 입력 크기와는 무관하다.</p>
 </li>
 </ol>
 </div>

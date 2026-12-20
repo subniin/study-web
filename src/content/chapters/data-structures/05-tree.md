@@ -106,12 +106,7 @@ void inorder(TNode *t) {
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 네 가지 순회 결과</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>전위 (V-L-R)</h4><ul><li>A B D E C F</li></ul></div>
-<div class="viz-card"><h4>중위 (L-V-R)</h4><ul><li>D B E A C F</li></ul></div>
-<div class="viz-card"><h4>후위 (L-R-V)</h4><ul><li>D E B F C A</li></ul></div>
-<div class="viz-card"><h4>레벨 (층별)</h4><ul><li>A B C D E F</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">전위 (V-L-R)</th><th scope="col">중위 (L-V-R)</th><th scope="col">후위 (L-R-V)</th><th scope="col">레벨 (층별)</th></tr></thead><tbody><tr><td>A B D E C F</td><td>D B E A C F</td><td>D E B F C A</td><td>A B C D E F</td></tr></tbody></table></div>
 </div>
 <figcaption>BST를 중위로 돌면 정렬된 순서가 나온다. 전위는 트리 복제에, 후위는 하위를 먼저 처리해야 할 때 쓴다.</figcaption>
 </figure>

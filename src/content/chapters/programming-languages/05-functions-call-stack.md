@@ -85,10 +85,10 @@ Value Eval(Call c, State st) {
 <p class="viz-title">그림. fact(3)의 호출 스택 (위가 최신)</p>
 <div class="viz-stage">
 <ol class="viz-layers">
-<li><b>Frame #3: fact(n=1)</b><span>Top, 기저 조건에서 1 반환</span></li>
-<li><b>Frame #2: fact(n=2)</b><span>대기: 2 * fact(1)</span></li>
-<li><b>Frame #1: fact(n=3)</b><span>대기: 3 * fact(2)</span></li>
-<li><b>Frame #0: main()</b><span>호출자의 지역 변수</span></li>
+<li><b>#3 fact(1)</b><span>기저, 1 반환</span></li>
+<li><b>#2 fact(2)</b><span>대기</span></li>
+<li><b>#1 fact(3)</b><span>대기</span></li>
+<li><b>#0 main()</b></li>
 </ol>
 </div>
 <figcaption>함수 호출은 인자 평가(값에 의한 호출), 프레임 생성, 본문 실행, 반환 값 전달과 프레임 제거 순으로 진행된다.</figcaption>

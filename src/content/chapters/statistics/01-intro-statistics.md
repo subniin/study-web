@@ -78,13 +78,13 @@ sources:
 <p class="viz-title">그림. 모집단과 표본의 추론 흐름</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>모집단</b><span>모수 μ, σ, p (미지의 상수)</span></li>
+<li><b>모집단</b><span>모수 μ, σ, p</span></li>
 <li><b>표본추출</b><span>확률 표본</span></li>
 <li><b>표본</b><span>통계량 x̄, s, p̂</span></li>
 <li><b>추론</b><span>모수를 추정, 검정</span></li>
 </ol>
 </div>
-<figcaption>모수는 고정된 미지의 값이고 통계량은 표본마다 달라지는 확률변수다.</figcaption>
+<figcaption>모수는 고정된 미지의 값이고 통계량은 표본마다 달라지는 확률변수다. 모수는 미지의 상수다.</figcaption>
 </figure>
 
 <p class="source">근거: stat-01, 차례 1.1~1.5절(통계의 의미와 종류, 통계학 용어, 기술통계학과 추측통계학)</p>

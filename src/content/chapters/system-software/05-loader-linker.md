@@ -30,12 +30,12 @@ C 소스 코드가 CPU에서 실행되기까지는 다음 5단계 파이프라�
 <p class="viz-title">그림. 어셈블에서 적재까지</p>
 <div class="viz-stage">
 <ol class="viz-flow">
-<li><b>목적 모듈</b><span>.o, 외부 참조(EXTREF)</span></li>
+<li><b>목적 모듈</b><span>.o 파일</span></li>
 <li><b>링커</b><span>ESTAB, 연결, 재배치</span></li>
 <li><b>로더</b><span>공간 할당, 적재, 수정</span></li>
 </ol>
 </div>
-<figcaption>따로 번역된 모듈의 EXTDEF와 EXTREF를 링커가 이어 주고, 로더가 메모리에 올리며 주소를 고친다.</figcaption>
+<figcaption>따로 번역된 모듈의 EXTDEF와 EXTREF를 링커가 이어 주고, 로더가 메모리에 올리며 주소를 고친다. 목적 모듈은 외부 참조(EXTREF)를 포함한다.</figcaption>
 </figure>
 
 | 단계 | 도구 / 명령어 | 입력 → 출력 | 핵심 작업 |

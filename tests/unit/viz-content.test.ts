@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { violations } from '../../scripts/figure-limits.mjs';
 
 const ROOT = join(process.cwd(), 'src/content/chapters');
 const SKIP = new Set(['buddhism', 'psychology', 'extras', 'autonomous-things']);
@@ -39,9 +40,6 @@ test('figures follow the standard: caption, no blank lines, no math, small svg t
     for (const svg of block.match(/<svg[\s\S]*?<\/svg>/g) ?? []) {
       assert.match(svg, /role="img"/, `${where}: svg needs role=img`);
       assert.match(svg, /aria-label=|aria-labelledby=/, `${where}: svg needs an accessible name`);
-      const texts = [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
-      assert.ok(texts.length <= 16, `${where}: ${texts.length} text items in one svg`);
-      for (const t of texts) assert.ok([...t].length <= 14, `${where}: svg text too long: ${t}`);
     }
   }
 });
@@ -56,4 +54,10 @@ test('ids inside figures are unique per page', () => {
     }
     seen.set(where, ids);
   }
+});
+
+test('figure label limits hold for svg text and for html figure blocks (flow, layers, cells, steps, comparison cells)', () => {
+  const bad: string[] = [];
+  for (const { where, block } of figures()) for (const v of violations(block) as string[]) bad.push(`${where}: ${v}`);
+  assert.deepEqual(bad, []);
 });

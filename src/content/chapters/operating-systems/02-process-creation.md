@@ -35,24 +35,25 @@ sources:
 <li><b>New</b><span>생성</span></li>
 <li><b>Ready</b><span>CPU를 기다림</span></li>
 <li><b>Running</b><span>CPU에서 실행</span></li>
-<li><b>Exit</b><span>종료</span></li>
+<li><b>Waiting</b><span>I/O 대기</span></li>
+<li><b>Terminated</b><span>종료</span></li>
 </ol>
 </div>
-<figcaption>Ready에서 스케줄되면 Running이 되고, 시간을 다 쓰면 Ready로 돌아온다. I/O를 기다리면 Blocked가 되고 I/O가 끝나면 Ready로 간다.</figcaption>
+<figcaption>Ready에서 스케줄되면 Running이 되고, 시간을 다 쓰면 Ready로 돌아온다. I/O를 기다리면 Waiting(Blocked라고도 부른다)이 되고 I/O가 끝나면 Ready로 간다. 실행을 마치면 Terminated가 된다.</figcaption>
 </figure>
 
 <figure class="viz" data-viz="layers">
 <p class="viz-title">그림. 프로세스 주소 공간 (높은 주소 → 낮은 주소)</p>
 <div class="viz-stage">
 <ol class="viz-layers">
-<li><b>스택</b><span>지역 변수, 호출 기록, 아래로 자란다</span></li>
+<li><b>스택</b><span>지역 변수, 호출 기록</span></li>
 <li><b>(빈 공간)</b></li>
-<li><b>힙</b><span>malloc/new, 위로 자란다</span></li>
+<li><b>힙</b><span>malloc, new</span></li>
 <li><b>데이터</b><span>전역 변수, 정적 변수</span></li>
 <li><b>코드</b><span>실행 명령어</span></li>
 </ol>
 </div>
-<figcaption>프로그램은 디스크의 정적 코드이고, 프로세스는 메모리에 올라 실행 중인 그 프로그램이다. PCB가 프로세스의 상태를 담는다.</figcaption>
+<figcaption>프로그램은 디스크의 정적 코드이고, 프로세스는 메모리에 올라 실행 중인 그 프로그램이다. PCB가 프로세스의 상태를 담는다. 스택은 아래로, 힙은 위로 자란다.</figcaption>
 </figure>
 
 CPU를 다른 프로세스로 넘길 때는 **결정하는 역할(정책)**과 **실행하는 역할(메커니즘)**을 명확히 구분해야 한다.

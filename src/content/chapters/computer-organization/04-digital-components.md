@@ -58,12 +58,7 @@ MUX는 데이터 선택기이면서 함수 발생기이기도 하다. 3변수 �
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 핵심 디지털 부품</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>디코더 n × 2ⁿ</h4><ul><li>n비트 코드를 받아 2ⁿ개 출력 중 하나만 켠다</li></ul></div>
-<div class="viz-card"><h4>멀티플렉서 2ⁿ × 1</h4><ul><li>선택선 n비트로 2ⁿ개 입력 중 하나를 고른다</li></ul></div>
-<div class="viz-card"><h4>레지스터</h4><ul><li>플립플롭 n개를 묶어 n비트를 저장</li><li>load 신호로 갱신</li></ul></div>
-<div class="viz-card"><h4>트라이스테이트 버퍼</h4><ul><li>High-Z로 출력을 끊어 한 선을 여럿이 나눠 쓴다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">디코더 n × 2ⁿ</th><th scope="col">멀티플렉서 2ⁿ × 1</th><th scope="col">레지스터</th><th scope="col">트라이스테이트 버퍼</th></tr></thead><tbody><tr><td>n비트 코드를 받아 2ⁿ개 출력 중 하나만 켠다</td><td>선택선 n비트로 2ⁿ개 입력 중 하나를 고른다</td><td>플립플롭 n개를 묶어 n비트를 저장</td><td>High-Z로 출력을 끊어 한 선을 여럿이 나눠 쓴다</td></tr><tr><td></td><td></td><td>load 신호로 갱신</td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>4×1 MUX 2개와 2×1 MUX 1개로 8×1 MUX를 만든다(트리 확장).</figcaption>
 </figure>

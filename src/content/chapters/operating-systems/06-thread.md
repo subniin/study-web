@@ -33,10 +33,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 스레드가 공유하는 것과 따로 가진 것</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>모든 스레드가 공유</h4><ul><li>코드</li><li>데이터, BSS (전역, 정적 변수)</li><li>힙</li><li>열린 파일 디스크립터, 시그널 핸들러</li></ul></div>
-<div class="viz-card"><h4>스레드마다 따로</h4><ul><li>레지스터, PC</li><li>스택 (지역 변수, 호출 기록)</li><li>스레드 ID와 상태</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">모든 스레드가 공유</th><th scope="col">스레드마다 따로</th></tr></thead><tbody><tr><td>코드</td><td>레지스터, PC</td></tr><tr><td>데이터, BSS (전역, 정적 변수)</td><td>스택 (지역 변수, 호출 기록)</td></tr><tr><td>힙</td><td>스레드 ID와 상태</td></tr><tr><td>열린 파일 디스크립터, 시그널 핸들러</td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>같은 힙과 전역 변수를 함께 쓰기 때문에 스레드 사이 통신이 쉽고, 그래서 동기화가 필요해진다.</figcaption>
 </figure>

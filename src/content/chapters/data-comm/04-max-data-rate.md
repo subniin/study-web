@@ -111,10 +111,10 @@ Shannon은 이 균형이 어디서 끊기는지 SNR로 알려 주는 상한이�
 </div>
 <details>
 <summary>그래프 값을 표로 보기</summary>
-<table><thead><tr><th>SNR (dB)</th><th>0</th><th>10</th><th>20</th><th>30</th><th>40</th></tr></thead><tbody>
+<div class="viz-tables" tabindex="0" role="region" aria-label="표, 가로로 움직여 볼 수 있음"><table class="viz-table"><thead><tr><th>SNR (dB)</th><th>0</th><th>10</th><th>20</th><th>30</th><th>40</th></tr></thead><tbody>
 <tr><th>B = 3 kHz</th><td>3</td><td>10.38</td><td>19.97</td><td>29.9</td><td>39.86</td></tr>
 <tr><th>B = 6 kHz</th><td>6</td><td>20.76</td><td>39.95</td><td>59.8</td><td>79.73</td></tr>
-</tbody></table>
+</tbody></table></div>
 </details>
 <figcaption>C = Blog2(1+SNR). 대역폭은 용량에 비례하고, SNR은 로그로만 영향을 준다. SNR이 10dB 늘어도 용량은 같은 비율로 늘지 않는다.</figcaption>
 </figure>

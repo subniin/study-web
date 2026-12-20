@@ -66,21 +66,18 @@ PintOS의 스레드 상태는 **`THREAD_RUNNING`, `THREAD_READY`, `THREAD_BLOCKE
 <p class="viz-title">그림. Pintos 스레드 페이지 (4KB, 높은 주소 → 낮은 주소)</p>
 <div class="viz-stage">
 <ol class="viz-layers">
-<li><b>커널 스택</b><span>페이지 위에서 아래로 자란다</span></li>
-<li><b>(빈 공간)</b><span>스택이 넘치면 struct를 덮는다</span></li>
+<li><b>커널 스택</b><span>아래로 자람</span></li>
+<li><b>(빈 공간)</b><span>넘치면 덮음</span></li>
 <li><b>struct thread</b><span>페이지 맨 아래에 있다</span></li>
 </ol>
 </div>
-<figcaption>한 스레드가 4KB 페이지 하나를 쓴다. 스택이 아래로 자라 struct thread에 닿으면 깨지므로 큰 지역 변수를 피한다.</figcaption>
+<figcaption>한 스레드가 4KB 페이지 하나를 쓴다. 스택이 아래로 자라 struct thread에 닿으면 깨지므로 큰 지역 변수를 피한다. 스택이 넘치면 struct thread를 덮어쓴다.</figcaption>
 </figure>
 
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. Alarm Clock: 바쁜 대기와 sleep queue</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>바쁜 대기 (기존)</h4><ul><li>while (elapsed &lt; ticks) thread_yield()</li><li>READY와 RUNNING을 계속 오간다</li><li>CPU와 문맥 교환 낭비</li></ul></div>
-<div class="viz-card"><h4>sleep queue (개선)</h4><ul><li>깰 시각을 적고 BLOCKED로 둔다</li><li>타이머 인터럽트가 깰 시각을 확인</li><li>때가 되면 READY로 옮긴다</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">바쁜 대기 (기존)</th><th scope="col">sleep queue (개선)</th></tr></thead><tbody><tr><td>thread_yield() 반복</td><td>깰 시각을 적고 BLOCKED로 둔다</td></tr><tr><td>READY와 RUNNING을 계속 오간다</td><td>타이머 인터럽트가 깰 시각을 확인</td></tr><tr><td>CPU와 문맥 교환 낭비</td><td>때가 되면 READY로 옮긴다</td></tr></tbody></table></div>
 </div>
 <figcaption>기다리는 스레드는 CPU를 쓰지 않아야 한다.</figcaption>
 </figure>

@@ -60,12 +60,7 @@ sources:
 <figure class="viz" data-viz="cmp">
 <p class="viz-title">그림. 대표 CNN 아이디어</p>
 <div class="viz-stage">
-<div class="viz-cmp">
-<div class="viz-card"><h4>VGG</h4><ul><li>3×3 커널을 겹쳐 쓴다</li><li>3×3 두 번 = 5×5 수용 영역</li><li>파라미터 약 28% 절감</li><li>ReLU가 2번이라 비선형성 증가</li></ul></div>
-<div class="viz-card"><h4>ResNet</h4><ul><li>잔차 연결 y = F(x) + x</li><li>항등 지름길(skip)</li><li>기울기가 지름길로 흘러 깊은 망도 학습</li></ul></div>
-<div class="viz-card"><h4>U-Net</h4><ul><li>인코더와 디코더 + 스킵 연결</li><li>픽셀 단위 분할에 쓴다</li></ul></div>
-<div class="viz-card"><h4>전이 학습</h4><ul><li>사전 학습한 가중치를 가져와</li><li>새 과제에 미세 조정</li></ul></div>
-</div>
+<div class="viz-tables" tabindex="0" role="region" aria-label="비교표, 가로로 움직여 볼 수 있음"><table class="viz-table viz-compare"><thead><tr><th scope="col">VGG</th><th scope="col">ResNet</th><th scope="col">U-Net</th><th scope="col">전이 학습</th></tr></thead><tbody><tr><td>3×3 커널을 겹쳐 쓴다</td><td>잔차 연결 y = F(x) + x</td><td>인코더와 디코더 + 스킵 연결</td><td>사전 학습한 가중치를 가져와</td></tr><tr><td>3×3 두 번 = 5×5 수용 영역</td><td>항등 지름길(skip)</td><td>픽셀 단위 분할에 쓴다</td><td>새 과제에 미세 조정</td></tr><tr><td>파라미터 약 28% 절감</td><td>기울기가 지름길로 흘러 깊은 망도 학습</td><td></td><td></td></tr><tr><td>ReLU가 2번이라 비선형성 증가</td><td></td><td></td><td></td></tr></tbody></table></div>
 </div>
 <figcaption>잔차 연결은 층이 항등 함수를 쉽게 배우게 하고 기울기 소실을 줄인다.</figcaption>
 </figure>
