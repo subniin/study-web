@@ -17,7 +17,13 @@ sources: []
 
 ### 템플릿
 
-두 값 중 큰 값을 돌려주는 함수가 필요할 때 함수 오버로딩만 쓰면 `maxOf(int, int)`, `maxOf(double, double)`, `maxOf(string, string)`처럼 논리는 100% 똑같은 코드를 자료형마다 복붙해야 한다. <mark>템플릿(template)</mark>은 알고리즘이나 자료구조의 논리를 한 번만 적고, 자료형 `T`를 매개변수로 열어 두는 <mark>일반화 프로그래밍(generic programming)</mark> 도구다.
+두 값 중 큰 값을 돌려주는 함수가 필요할 때 함수 오버로딩만 쓰면 `maxOf(int, int)`, `maxOf(double, double)`, `maxOf(string, string)`처럼 논리는 100% 똑같은 코드를 자료형마다 복붙해야 한다.
+
+<div class="callout callout--def" data-label="정의">
+
+<mark>**템플릿(template)**</mark>은 알고리즘이나 자료구조의 논리를 한 번만 적고, 자료형 `T`를 매개변수로 열어 두는 <mark>일반화 프로그래밍(generic programming)</mark> 도구다.
+
+</div>
 
 ```cpp
 template <typename T>
@@ -49,9 +55,25 @@ Box<string> b("hi");    // 클래스 템플릿은 자료형을 명시 (C++17부�
 
 ### 주요 컨테이너
 
-<mark>STL(Standard Template Library)</mark>은 템플릿으로 만든 C++ 표준 자료구조와 알고리즘 모음이다. <mark>컨테이너, 반복자, 알고리즘</mark> 세 축으로 나뉜다. 컨테이너와 알고리즘이 직접 결합되지 않고 반복자라는 공통 인터페이스를 사이에 두기 때문에, 컨테이너 $M$종과 알고리즘 $N$종을 $M \times N$개가 아니라 $M + N$개의 코드만으로 자유롭게 조합할 수 있다.
+<div class="callout callout--def" data-label="정의">
 
-![C++ 템플릿 일반화와 STL 3대 축(컨테이너, 반복자, 알고리즘) 구조 및 복잡도 비교](../../../assets/chapters/advanced-programming/07-template-stl.svg)
+<mark>**STL(Standard Template Library)**</mark>은 템플릿으로 만든 C++ 표준 자료구조와 알고리즘 모음이다. <mark>컨테이너, 반복자, 알고리즘</mark> 세 축으로 나뉜다.
+
+</div>
+
+컨테이너와 알고리즘이 직접 결합되지 않고 반복자라는 공통 인터페이스를 사이에 두기 때문에, 컨테이너 $M$종과 알고리즘 $N$종을 $M \times N$개가 아니라 $M + N$개의 코드만으로 자유롭게 조합할 수 있다.
+
+<figure class="viz" data-viz="flow">
+<p class="viz-title">그림. STL의 세 축</p>
+<div class="viz-stage">
+<ol class="viz-flow">
+<li><b>Container</b><span>vector, list, map, set</span></li>
+<li><b>Iterator</b><span>[first, last) 순회</span></li>
+<li><b>Algorithm</b><span>sort, find, ...</span></li>
+</ol>
+</div>
+<figcaption>template <typename T>로 만든 제네릭 코드를 컴파일할 때 타입별로 만든다. 반복자가 컨테이너와 알고리즘을 이어 준다. end()는 마지막 원소 다음을 가리키는 반열린 구간이다.</figcaption>
+</figure>
 
 실전에서 가장 자주 쓰는 컨테이너의 내부 구조와 시간 복잡도를 비교하면 다음과 같다.
 
@@ -144,7 +166,7 @@ cout << "최빈 단어: " << bestWord << " (" << bestCnt << "회)\n";
 
 ### 예제 2: 다중 기준 사용자 정의 정렬 (`pair` + 람다)
 
-`pair<string, int>` 목록 `(이름, 점수)`를 **점수 내림차순, 점수가 같으면 이름 오름차순**으로 정렬해 보자.
+`pair<string, int>` 목록 `(이름, 점수)`를 점수 내림차순, 점수가 같으면 이름 오름차순으로 정렬해 보자.
 
 ```cpp
 vector<pair<string, int>> p = {{"lee", 70}, {"kim", 90}, {"park", 70}};
@@ -154,7 +176,7 @@ sort(p.begin(), p.end(), [](const auto &a, const auto &b) {
 });
 ```
 
-- 비교자 `comp(a, b)`는 "`a`가 `b`보다 **앞에 와야 하면** `true`"를 반환하도록 설계한다.
+- 비교자 `comp(a, b)`는 "`a`가 `b`보다 앞에 와야 하면 `true`"를 반환하도록 설계한다.
 - `kim(90)`은 `lee(70)`, `park(70)`보다 점수가 크므로 맨 앞으로 간다.
 - `lee(70)`과 `park(70)`은 점수가 같으므로 `a.first < b.first`를 비교해 `"lee" < "park"`가 참이 되어 `lee`가 `park`보다 앞에 온다.
 - 최종 순서: `("kim", 90)`, `("lee", 70)`, `("park", 70)`.
@@ -166,24 +188,28 @@ template <typename T>
 T add(T a, T b) { return a + b; }
 ```
 
-- `add(1, 2)`: 두 인자가 모두 `int` -> `T = int` 추론 -> 반환 `3`.
-- `add(1.5, 2.0)`: 두 인자가 모두 `double` -> `T = double` 추론 -> 반환 `3.5`.
-- `add(1, 2.0)`: 첫 인자 `int`, 둘째 인자 `double`로 `T` 추론 충돌 -> **컴파일 오류**.
+- `add(1, 2)`: 두 인자가 모두 `int` → `T = int` 추론 → 반환 `3`.
+- `add(1.5, 2.0)`: 두 인자가 모두 `double` → `T = double` 추론 → 반환 `3.5`.
+- `add(1, 2.0)`: 첫 인자 `int`, 둘째 인자 `double`로 `T` 추론 충돌 → 컴파일 오류.
 - `add<double>(1, 2.0)`: `T`를 `double`로 명시하면 추론 단계를 건너뛰고 첫 인자 `1`이 `1.0`으로 표준 변환되어 `3.0`을 반환한다.
 
 <aside class="supplement">
 
-**보충 설명.** 세 예제 모두 새로 만든 값이다.
+보충 설명. 세 예제 모두 새로 만든 값이다.
 
 </aside>
 
 ## 자주 틀리는 부분
+
+<div class="callout callout--warn" data-label="주의">
 
 - **`end()` 역참조**: `v.end()`는 마지막 원소가 아니라 그 다음 빈 자리다. `*v.end()`를 읽거나 쓰면 즉시 미정의 동작이다. 마지막 원소는 `v.back()` 또는 `*(v.end() - 1)`로 접근한다(빈 벡터 검사 선행).
 - **순회 중 반복자 무효화**: `for (auto it = v.begin(); it != v.end(); ++it)` 도중에 `v.push_back(...)`을 호출해 재할당이 일어나면 `it`와 `v.end()`가 옛 메모리를 가리키게 되어 프로그램이 망가진다. 원소를 지울 때는 `it = v.erase(it);`처럼 `erase`가 돌려주는 새 유효 반복자를 받아야 한다.
 - **`map::operator[]`의 암묵적 삽입**: `const map`에서는 `m[key]` 자체가 컴파일 오류이며, 일반 `map`에서도 없는 키를 조회만 하려다 `0` 값이 끼어들어 `m.size()`가 늘어난다. 조회는 `find`/`count`/`at`을 쓴다.
 - **<mark>엄격한 약순서(Strict Weak Ordering)</mark> 위반**: `sort` 비교자에서 `return a <= b;`처럼 등호를 넣으면 같은 원소끼리 `comp(x, x)`가 `true`가 되어 비반사성을 깬다. 이 경우 `std::sort` 내부 퀵정렬 파티션이 배열 경계를 넘어 크래시가 날 수 있다. 비교자는 반드시 `<` 또는 `>`만 쓴다.
 - **범위 기반 `for`의 불필요한 복사**: `vector<string>`을 `for (auto s : v)`로 순회하면 매 반복마다 문자열이 통째로 복사된다. 읽기 전용이면 `for (const auto &s : v)`, 수정이 필요하면 `for (auto &s : v)`를 습관화한다.
+
+</div>
 
 <aside class="supplement">
 

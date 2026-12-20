@@ -19,9 +19,37 @@ sources:
 
 ### string 클래스
 
-C 문자열(`char` 배열)은 배열 크기를 미리 고정해야 하고, 복사에는 `strcpy`, 연결에는 `strcat`, 비교에는 `strcmp`를 따로 호출해야 하는 불편함이 있다. 게다가 배열 크기를 한 글자라도 넘기면 메모리 침범(버퍼 오버플로)이 일어난다. C++ 표준 라이브러리 `<string>`의 <mark>std::string</mark>은 힙(heap) 메모리를 필요에 따라 늘리고, 길이도 함께 기억해서 이 문제를 넘긴다. 프로그래머는 마치 `int`나 `double` 같은 기본 자료형처럼 값으로 복사하고, `+`로 이어 붙이고, `==`나 `<`로 직관적으로 비교할 수 있다.
+C 문자열(`char` 배열)은 배열 크기를 미리 고정해야 하고, 복사에는 `strcpy`, 연결에는 `strcat`, 비교에는 `strcmp`를 따로 호출해야 하는 불편함이 있다. 게다가 배열 크기를 한 글자라도 넘기면 메모리 침범(버퍼 오버플로)이 일어난다.
 
-![C++ std::string 주요 멤버 함수(find, substr, replace)와 cin >> 후 getline() 버퍼 처리 흐름](../../../assets/chapters/advanced-programming/02-strings.svg)
+<div class="callout callout--def" data-label="정의">
+
+C++ 표준 라이브러리 `<string>`의 <mark>**std::string**</mark>은 힙(heap) 메모리를 필요에 따라 늘리고, 길이도 함께 기억해서 이 문제를 넘긴다. 프로그래머는 마치 `int`나 `double` 같은 기본 자료형처럼 값으로 복사하고, `+`로 이어 붙이고, `==`나 `<`로 직관적으로 비교할 수 있다.
+
+</div>
+
+<figure class="viz" data-viz="steps">
+<p class="viz-title">그림. cin &gt;&gt; n 다음에 getline을 쓸 때</p>
+<div class="viz-stage">
+<ol class="viz-steps">
+<li>
+<h4>숫자를 읽은 뒤</h4>
+<div class="viz-cellrow"><span>버퍼</span><ul class="viz-cells"><li class="hi">⏎</li><li>h</li><li>e</li><li>l</li><li>l</li><li>o</li><li>⏎</li></ul></div>
+<p>cin >> n은 숫자만 가져가고 개행(⏎)을 버퍼에 남긴다.</p>
+</li>
+<li>
+<h4>개행을 지운다</h4>
+<div class="viz-cellrow"><span>버퍼</span><ul class="viz-cells"><li>h</li><li>e</li><li>l</li><li>l</li><li>o</li><li>⏎</li></ul></div>
+<p>cin.ignore()로 남은 개행을 버린다.</p>
+</li>
+<li>
+<h4>한 줄을 읽는다</h4>
+<div class="viz-cellrow"><span>s</span><ul class="viz-cells"><li class="hi">hello</li></ul></div>
+<p>getline(cin, s)는 공백을 포함해 개행까지 읽는다. 개행을 안 지우면 빈 줄을 읽는다.</p>
+</li>
+</ol>
+</div>
+<figcaption>문자열 처리는 find와 substr로 찾아 자르고, stoi와 to_string으로 숫자와 문자열을 바꾼다.</figcaption>
+</figure>
 
 ```cpp
 #include <string>
@@ -78,10 +106,10 @@ for (int i = 0; i < n; i++) {
 
 | 함수 | 변환 대상 | 예시 | 비고 |
 |---|---|---|---|
-| `stoi(str)` | `int` | `stoi("42")` -> `42` | 선행 공백 무시, 숫자 뒤 문자는 중단 |
+| `stoi(str)` | `int` | `stoi("42")` → `42` | 선행 공백 무시, 숫자 뒤 문자는 중단 |
 | `stol(str)` / `stoll(str)` | `long` / `long long` | `stoll("3000000000")` | `int` 범위(약 21억) 초과 시 필수 |
-| `stod(str)` | `double` | `stod("3.14")` -> `3.14` | 실수 문자열 변환 |
-| `to_string(num)` | 숫자 -> `string` | `to_string(123)` -> `"123"` | 정수와 실수를 문자열로 역변환 |
+| `stod(str)` | `double` | `stod("3.14")` → `3.14` | 실수 문자열 변환 |
+| `to_string(num)` | 숫자 → `string` | `to_string(123)` → `"123"` | 정수와 실수를 문자열로 역변환 |
 
 `stoi`는 문자열이 숫자로 시작하지 않으면 <mark>invalid_argument</mark> 예외를, `int` 범위를 넘으면 `out_of_range` 예외를 던진다. 예를 들어 `stoi("12abc")`는 앞부분 `12`까지 읽고 멈추지만, `stoi("abc12")`는 예외를 발생시킨다.
 
@@ -220,11 +248,15 @@ for (char ch : s) {
 
 ## 자주 틀리는 부분
 
+<div class="callout callout--warn" data-label="주의">
+
 - **`getline` 앞 버퍼 찌꺼기**: `cin >> n` 뒤에 `cin.ignore(...)` 없이 `getline`을 쓰면 버퍼에 남은 `'\n'` 때문에 첫 줄이 빈 문자열 `""`로 읽히고 마지막 줄은 입력받지 못한다. 반대로 `getline` 사이에 불필요한 `cin.ignore()`를 넣으면 다음 줄의 첫 글자가 사라진다.
 - **`find` 반환값 오용**: `s.find("xyz")`가 문자열을 못 찾으면 `-1`이 아니라 <mark>string::npos</mark>(부호 없는 최댓값)를 반환한다. `if (s.find("xyz") >= 0)`처럼 쓰면 부호 없는 정수는 항상 0 이상이므로 무조건 참이 된다. 반드시 `if (s.find("xyz") == string::npos)` 또는 `!= string::npos`로 비교한다.
 - **`substr`의 두 번째 인자 혼동**: Python 슬라이싱 `s[start:end]`와 달리 `s.substr(pos, len)`의 두 번째 인자는 <mark>끝 인덱스가 아니라 길이</mark>다. 인덱스 `i`부터 `j - 1`까지 자르려면 `s.substr(i, j - i)`라고 써야 한다.
 - **`stoi` 예외 미처리**: 빈 문자열이나 `"abc"`처럼 숫자가 아닌 문자열을 `stoi`에 넘기면 `invalid_argument` 예외가 발생해 프로그램이 강제 종료된다. 미리 `isdigit`으로 숫자 구간만 잘라 넘기거나 `try / catch`로 예외를 잡아야 한다.
 - **범위 검사 없는 배열 접근**: 입력받은 줄 수 `n`이 `lines[10]`의 크기인 10을 넘거나 음수일 때 검사 없이 반복문을 돌리면 스택 메모리를 덮어쓴다. 항상 `1 <= n && n <= 10`을 먼저 확인하거나 동적 크기의 `vector<string>`을 사용한다.
+
+</div>
 
 <aside class="supplement">
 
